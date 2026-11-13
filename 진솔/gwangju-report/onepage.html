@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>광주 관광 한눈에</title>
+<style>
+  :root{--ink:#1b1f2a;--sub:#5b6375;--line:#e3e6ee;--bg:#f6f7fb;--red:#d64545;--redbg:#fdecec;--amber:#d98a1c;--amberbg:#fff4e2;--green:#2f9e6b;--greenbg:#e7f6ee;--blue:#2f6fd6;--bluebg:#e8f0fc;--gray:#b8bfcc}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#fff;font-family:"Malgun Gothic","맑은 고딕",sans-serif;color:var(--ink);line-height:1.4;word-break:keep-all}
+  .poster{width:1200px;padding:40px 44px 28px;background:#fff}
+  .top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+  .kicker{font-size:14px;font-weight:700;color:var(--red);letter-spacing:.1em}
+  h1{font-size:40px;font-weight:800;letter-spacing:-.03em;margin-top:4px}
+  h1 em{font-style:normal;color:var(--red)}
+  .src{font-size:12px;color:var(--sub);text-align:right}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 18px}
+  .k{background:var(--bg);border-radius:14px;padding:14px 16px;border-left:5px solid var(--gray)}
+  .k.r{border-left-color:var(--red)} .k.a{border-left-color:var(--amber)}
+  .k .v{font-size:34px;font-weight:800;letter-spacing:-.03em}
+  .k.r .v{color:var(--red)} .k.a .v{color:var(--amber)}
+  .k .l{font-size:14px;font-weight:700;margin-top:2px}
+  .k .d{font-size:12.5px;color:var(--sub)}
+  .charts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .c{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .c h3{font-size:16px;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .n{width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-size:13px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .bar{display:grid;grid-template-columns:64px 1fr 48px;gap:8px;align-items:center;font-size:13px;margin:4px 0}
+  .t{height:13px;background:#eef0f5;border-radius:7px;overflow:hidden}
+  .f{height:100%;background:var(--gray);border-radius:7px}
+  .f.r{background:var(--red)} .f.g{background:var(--green)}
+  .bar .v{text-align:right;font-weight:700}
+  .bar.hl .k1,.bar.hl .v{color:var(--red);font-weight:800}
+  .msg{margin-top:8px;font-size:13px;font-weight:700;color:var(--red);background:var(--redbg);border-radius:8px;padding:5px 9px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .probs{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .p{display:flex;gap:8px;align-items:flex-start;font-size:13px;background:var(--bg);border-radius:10px;padding:8px 10px}
+  .p b{display:block;font-size:14px}
+  .p span.s{color:var(--sub);font-size:12px}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .sg{border-radius:12px;padding:10px 11px;font-size:12.5px}
+  .sg.g{background:var(--greenbg)} .sg.y{background:var(--amberbg)} .sg.x{background:var(--redbg)}
+  .sg .h{font-size:12.5px;font-weight:800}
+  .sg.g .h{color:var(--green)} .sg.y .h{color:#a5640a} .sg.x .h{color:var(--red)}
+  .sg .w{font-size:16px;font-weight:800;margin:3px 0 5px;letter-spacing:-.02em}
+  .sg .e{margin-top:6px;font-weight:700;font-size:12px}
+  .fixes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  .fx{background:var(--bluebg);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--sub)}
+  .fx b{display:block;color:var(--blue);font-size:13.5px}
+  .bottom{margin-top:14px;background:var(--ink);color:#fff;border-radius:14px;padding:16px 22px;display:flex;align-items:center;gap:20px}
+  .bottom .tt{font-size:20px;font-weight:800;white-space:nowrap}
+  .bottom .bb{font-size:15px;color:#d5dae4}
+  .bottom .bb b{color:#fff}
+  .foot{font-size:11px;color:#8a92a3;margin-top:10px;display:flex;justify-content:space-between}
+  .sec{font-size:16px;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .sec::before{content:"";width:5px;height:17px;background:var(--red);border-radius:3px}
+</style>
+</head>
+<body>
+<div class="poster" id="poster">
+  <div class="top">
+    <div>
+      <div class="kicker">GWANGJU TOURISM · 한눈에 보는 문제점</div>
+      <h1>광주 관광, 사람은 오는데 <em>머물지 않는다</em></h1>
+    </div>
+    <div class="src">한국관광데이터랩 기반 보도(2025.3~2026.4)<br>광주관광공사 자료 종합</div>
+  </div>
+
+  <div class="kpis">
+    <div class="k"><div class="v">7,200만</div><div class="l">연간 방문객</div><div class="d">전년 대비 +9.6%</div></div>
+    <div class="k a"><div class="v">+2.4%</div><div class="l">관광 소비 증가</div><div class="d">방문객 증가의 4분의 1</div></div>
+    <div class="k r"><div class="v">0.8%</div><div class="l">숙박업 지출 비중</div><div class="d">10년 전 2.1% → 급감</div></div>
+    <div class="k r"><div class="v">8.7%</div><div class="l">20대 이하 비중</div><div class="d">40~50대는 51.6%</div></div>
+  </div>
+
+  <div class="charts">
+    <div class="c">
+      <h3><span class="n">1</span>쇼핑에 쓰고 잠은 안 잔다</h3>
+      <div class="bar hl"><span class="k1">쇼핑</span><div class="t"><div class="f r" style="width:96%"></div></div><span class="v">48.1%</span></div>
+      <div class="bar"><span class="k1">식음료</span><div class="t"><div class="f" style="width:60%"></div></div><span class="v">30.2%</span></div>
+      <div class="bar"><span class="k1">운송</span><div class="t"><div class="f" style="width:32%"></div></div><span class="v">16.1%</span></div>
+      <div class="bar"><span class="k1">의료</span><div class="t"><div class="f" style="width:5.6%"></div></div><span class="v">2.8%</span></div>
+      <div class="bar"><span class="k1">여가</span><div class="t"><div class="f" style="width:3.8%"></div></div><span class="v">1.9%</span></div>
+      <div class="bar hl"><span class="k1">숙박</span><div class="t"><div class="f r" style="width:1.6%"></div></div><span class="v">0.8%</span></div>
+      <div class="msg">관광·여가 소비 4% 미만</div>
+    </div>
+    <div class="c">
+      <h3><span class="n">2</span>40~50대 편중, 청년 공백</h3>
+      <div class="bar hl"><span class="k1">10~20대</span><div class="t"><div class="f r" style="width:33%"></div></div><span class="v">8.7%</span></div>
+      <div class="bar"><span class="k1">30대</span><div class="t"><div class="f" style="width:80%"></div></div><span class="v">21.1%</span></div>
+      <div class="bar"><span class="k1">40대</span><div class="t"><div class="f g" style="width:100%"></div></div><span class="v">26.2%</span></div>
+      <div class="bar"><span class="k1">50대</span><div class="t"><div class="f g" style="width:97%"></div></div><span class="v">25.4%</span></div>
+      <div class="bar"><span class="k1">60대</span><div class="t"><div class="f" style="width:55%"></div></div><span class="v">14.3%</span></div>
+      <div class="bar"><span class="k1">70대+</span><div class="t"><div class="f" style="width:16%"></div></div><span class="v">4.3%</span></div>
+      <div class="msg">'젊은 도시' 이미지 부재</div>
+    </div>
+    <div class="c">
+      <h3><span class="n">3</span>호남 생활권에 갇힌 유입</h3>
+      <div class="bar hl"><span class="k1">전남</span><div class="t"><div class="f r" style="width:100%"></div></div><span class="v">50.6%</span></div>
+      <div class="bar"><span class="k1">경기</span><div class="t"><div class="f" style="width:23.5%"></div></div><span class="v">11.9%</span></div>
+      <div class="bar"><span class="k1">서울</span><div class="t"><div class="f" style="width:20.2%"></div></div><span class="v">10.2%</span></div>
+      <div class="bar"><span class="k1">전북</span><div class="t"><div class="f" style="width:19.8%"></div></div><span class="v">10.0%</span></div>
+      <div class="bar"><span class="k1">충남</span><div class="t"><div class="f" style="width:5.1%"></div></div><span class="v">2.6%</span></div>
+      <div class="bar hl"><span class="k1">부산</span><div class="t"><div class="f r" style="width:3%"></div></div><span class="v">1.5%</span></div>
+      <div class="msg">호남권 약 90% (전남 최대 78%)</div>
+    </div>
+  </div>
+
+  <div class="row2">
+    <div class="c">
+      <div class="sec">6가지 구조적 문제</div>
+      <div class="probs">
+        <div class="p"><span class="n">1</span><div><b>통과 도시</b><span class="s">숙박해도 1박이 50% 이상</span></div></div>
+        <div class="p"><span class="n">2</span><div><b>쇼핑 편중</b><span class="s">지출의 절반이 백화점·아울렛</span></div></div>
+        <div class="p"><span class="n">3</span><div><b>청년층 공백</b><span class="s">10~20대 8.7%</span></div></div>
+        <div class="p"><span class="n">4</span><div><b>호남권 편중</b><span class="s">수도권 약 22%, 영남 미미</span></div></div>
+        <div class="p"><span class="n">5</span><div><b>목적지 = 교통·쇼핑</b><span class="s">Top 10 중 7곳</span></div></div>
+        <div class="p"><span class="n">6</span><div><b>콘텐츠·외국인 미약</b><span class="s">외국인 약 4,300명(2023)</span></div></div>
+      </div>
+    </div>
+    <div class="c">
+      <div class="sec">누가 오고, 누가 안 오나</div>
+      <div class="seg">
+        <div class="sg g"><div class="h">● 핵심 수요층</div><div class="w">전남 40~50대</div>쇼핑·외식·볼일, 출장·MICE<div class="e">당일치기 → 효과 작음</div></div>
+        <div class="sg y"><div class="h">● 잠재 수요층</div><div class="w">수도권 가족·2030 팬</div>KIA 야구, ACC·비엔날레<div class="e">숙박 가능성 → 키울 대상</div></div>
+        <div class="sg x"><div class="h">● 비수요층</div><div class="w">10~20대·영남권</div>여행 후보에 광주가 없음<div class="e">인식 전환 필요</div></div>
+      </div>
+      <div class="fixes">
+        <div class="fx"><b>야간·체류 콘텐츠</b>ACC 야간 미디어아트, 야시장</div>
+        <div class="fx"><b>KIA 원정 1박 패키지</b>경기 + 숙박 + 코스</div>
+        <div class="fx"><b>KTX + 숙박 연계</b>광주 1박 + 전남 1박</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="tt">핵심 진단</div>
+    <div class="bb">광주 방문의 중심은 <b>전남 40~50대의 당일 쇼핑·외식</b>입니다. 해법은 이미 오는 <b>야구 팬·업무 방문객·수도권 가족을 하룻밤 더 머물게 하는 것</b>입니다.</div>
+  </div>
+  <div class="foot"><span>출처: 무등일보(2026.3.25), 광주MBC(2026.4.28), 광주관광공사(2024.7), 연합뉴스(2026.9.14)</span><span>※ 방문목적은 소비·목적지 데이터 기반 추정</span></div>
+</div>
+</body>
+</html>

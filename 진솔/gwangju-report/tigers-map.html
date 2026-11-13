@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>광주 원정팬 코스 지도</title>
+<style>
+  :root{--ink:#16181d;--sub:#5f6673;--line:#e6e3df;--red:#d0202e;--redbg:#fdeceb;--blue:#2f6fd6;--bluebg:#eaf1fc;--gold:#c9952b;--goldbg:#fbf3e2;--cream:#f7f6f3}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#fff;font-family:"Malgun Gothic","맑은 고딕",sans-serif;color:var(--ink);line-height:1.4;word-break:keep-all}
+  .emo{font-family:"Segoe UI Emoji","Apple Color Emoji",sans-serif}
+  .poster{width:1600px;background:#fff}
+  .hero{background:linear-gradient(135deg,#1a1c22 0%,#2a1316 100%);color:#fff;padding:28px 48px 24px;display:flex;justify-content:space-between;align-items:flex-end}
+  .tag{display:inline-block;background:var(--red);font-size:14px;font-weight:800;padding:5px 12px;border-radius:999px}
+  .hero h1{font-size:40px;font-weight:800;letter-spacing:-.03em;margin:10px 0 4px}
+  .hero h1 em{font-style:normal;color:#ff5a64}
+  .hero p{font-size:16px;color:#d6d9e0}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;max-width:620px}
+  .legend span{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:700}
+  .legend i{display:inline-block;width:26px;height:0;border-top:4px solid}
+  .legend i.d{border-top-style:dashed}
+  .wrap{padding:22px 48px 20px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .panel{border:2px solid var(--line);border-radius:18px;padding:16px 18px 14px}
+  .ph{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .badge{color:#fff;font-size:14px;font-weight:800;padding:5px 12px;border-radius:8px}
+  .ph h2{font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .ph small{font-size:13px;color:var(--sub);font-weight:700}
+  svg{display:block;width:100%;height:auto;border-radius:12px}
+  .steps{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:12px}
+  .steps div{display:flex;gap:8px;align-items:flex-start;font-size:13.5px}
+  .steps b.n{flex:none;width:22px;height:22px;border-radius:50%;color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+  .steps span small{display:block;font-size:12px;color:var(--sub)}
+  .steps .h{grid-column:1/-1;font-size:13px;font-weight:800;color:var(--sub);margin-top:4px}
+  .foot{padding:0 48px 18px;display:flex;justify-content:space-between;font-size:12px;color:#8a909b}
+</style>
+</head>
+<body>
+<div class="poster" id="poster">
+  <div class="hero">
+    <div>
+      <span class="tag"><span class="emo">🗺️</span> 광주 원정팬 코스 지도</span>
+      <h1>한눈에 보는 <em>직관 원정 동선</em></h1>
+      <p>광주송정역에서 챔피언스필드, 선수 단골집까지 · 1박 2일과 당일치기</p>
+    </div>
+    <div class="legend">
+      <span><i style="border-color:#ff5a64"></i>1박 DAY 1</span>
+      <span><i style="border-color:#6f9ff0"></i>1박 DAY 2</span>
+      <span><i style="border-color:#e0b04f"></i>당일치기</span>
+      <span><i class="d" style="border-color:#c9cdd6"></i>택1 선택지</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="panel">
+      <div class="ph"><span class="badge" style="background:var(--red)">코스 A</span><h2>1박 2일 "직관 원정"</h2><small>야간 경기 기준</small></div>
+      <div id="mapA"></div>
+      <div class="steps">
+        <div class="h">DAY 1 · 야구의 날</div>
+        <div><b class="n" style="background:var(--red)">1</b><span>광주송정역 · 송정 떡갈비<small>12:00 도착, 역 앞에서 점심</small></span></div>
+        <div><b class="n" style="background:var(--red)">2</b><span>챔피언스필드<small>역사관 · 팀스토어 · 인크커피 · 직관</small></span></div>
+        <div><b class="n" style="background:var(--red)">3</b><span>뒤풀이: 진식당 or 농성화로<small>선수 단골집, 진식당은 24시간</small></span></div>
+        <div class="h">DAY 2 · 여유의 날</div>
+        <div><b class="n" style="background:var(--blue)">4</b><span>점심: 영미오리탕 or 산수쌈밥<small>광주 별미 / 동명동 도보</small></span></div>
+        <div><b class="n" style="background:var(--blue)">5</b><span>동명동 카페거리 → 창억떡<small>쉬어 가기, 선물 포장</small></span></div>
+        <div><b class="n" style="background:var(--blue)">6</b><span>광주송정역 귀가<small>16:00 전후</small></span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><span class="badge" style="background:var(--gold)">당일치기</span><h2>주말 "낮 경기" 직관</h2><small>14:00 경기 기준</small></div>
+      <div id="mapB"></div>
+      <div class="steps">
+        <div class="h">경기 전</div>
+        <div><b class="n" style="background:var(--gold)">1</b><span>광주송정역 · 송정 떡갈비<small>10:00 도착, 창억떡 전화 주문</small></span></div>
+        <div><b class="n" style="background:var(--gold)">2</b><span>챔피언스필드<small>역사관 · 팀스토어 · 인크커피</small></span></div>
+        <div class="h">경기 & 귀가</div>
+        <div><b class="n" style="background:var(--gold)">3</b><span>낮 경기 관람<small>14:00 · 구장 먹거리</small></span></div>
+        <div><b class="n" style="background:var(--gold)">4</b><span>저녁: 진식당 or 농성화로<small>17:30 선수 단골집</small></span></div>
+        <div><b class="n" style="background:var(--gold)">5</b><span>창억떡 픽업<small>19:00 주문해 둔 떡 찾기</small></span></div>
+        <div><b class="n" style="background:var(--gold)">6</b><span>광주송정역 귀가<small>20:00~ KTX</small></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>※ 위치는 동선 이해를 위한 개략도로 실제 거리·방향과 다를 수 있어요 · 창억떡집은 지점이 여러 곳이니 동선상 가까운 곳을 이용하세요</span><span>광주 관광 분석 프로젝트</span></div>
+</div>
+
+<script>
+const W = 720, H = 470;
+const P = {
+  station: [95, 300], galbi: [95, 360],
+  champ: [420, 175], jin: [520, 120], nong: [360, 335],
+  yeongmi: [570, 195], sansu: [585, 350], cafe: [650, 255], tteok: [610, 425],
+};
+const LABEL = {
+  station: ["🚄", "광주송정역"], galbi: ["🥩", "송정 떡갈비"],
+  champ: ["⚾", "챔피언스필드"], jin: ["🐟", "진식당"], nong: ["🔥", "농성화로"],
+  yeongmi: ["🍲", "영미오리탕"], sansu: ["🥬", "산수쌈밥"], cafe: ["☕", "동명동 카페거리"], tteok: ["🍡", "창억떡집"],
+};
+const SUB = { champ: "역사관 · 팀스토어 · 인크커피", jin: "24시간", nong: "고기", yeongmi: "광주 별미", sansu: "동명동", tteok: "가까운 지점", galbi: "역 앞 도보" };
+
+function base(){
+  return `
+  <rect width="${W}" height="${H}" fill="#f4f6f2"/>
+  <path d="M0 0 H${W} V${H} H0Z" fill="url(#g)" opacity=".5"/>
+  <defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#e3e7df" stroke-width="1"/></pattern>
+  <marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+  <!-- 영산강 -->
+  <path d="M215 0 C 190 90, 250 170, 205 250 S 230 400, 250 ${H}" fill="none" stroke="#b9d6ee" stroke-width="22" stroke-linecap="round"/>
+  <text x="168" y="440" font-size="13" fill="#6a93b8" font-weight="700">영산강</text>
+  <!-- 광주천 -->
+  <path d="M215 210 C 300 230, 330 270, 420 270 S 560 300, 620 ${H}" fill="none" stroke="#c8e0f2" stroke-width="10" stroke-linecap="round"/>
+  <text x="440" y="292" font-size="12" fill="#6a93b8" font-weight="700">광주천</text>
+  <!-- 무등산 -->
+  <path d="M640 ${H} L 690 380 L 720 410 L 720 ${H} Z" fill="#dfe8d6"/>
+  <text x="655" y="455" font-size="12" fill="#7d9468" font-weight="700">무등산 방면</text>
+  <!-- 구 이름 -->
+  <g font-size="15" font-weight="800" fill="#c5cbc0">
+    <text x="40" y="60">광산구</text><text x="300" y="400">서구</text><text x="330" y="70">북구</text><text x="610" y="210">동구</text>
+  </g>`;
+}
+function curve(a,b,bend){
+  const [x1,y1]=P[a],[x2,y2]=P[b];
+  const mx=(x1+x2)/2, my=(y1+y2)/2, dx=x2-x1, dy=y2-y1, len=Math.hypot(dx,dy)||1;
+  const cx=mx - dy/len*bend, cy=my + dx/len*bend;
+  return `M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}`;
+}
+function route(a,b,color,opt={}){
+  return `<path d="${curve(a,b,opt.bend??30)}" fill="none" stroke="${color}" stroke-width="${opt.w??5}" stroke-linecap="round" ${opt.dash?'stroke-dasharray="9 8"':''} marker-end="url(#ar)" opacity="${opt.op??1}"/>`;
+}
+function node(k,color,num,opt={}){
+  const [x,y]=P[k]; const big=opt.big; const r=big?30:22;
+  const [e,name]=LABEL[k]; const sub=SUB[k]||"";
+  const lx = opt.left ? x - r - 8 : x + r + 8; const anchor = opt.left ? "end" : "start";
+  const ly = opt.below ? y + r + 20 : y - 2;
+  const lxx = opt.below ? x : lx; const anc = opt.below ? "middle" : anchor;
+  return `
+  <circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${color}" stroke-width="${big?5:4}"/>
+  <text x="${x}" y="${y+ (big?10:7)}" text-anchor="middle" font-size="${big?28:20}" font-family="Segoe UI Emoji">${e}</text>
+  ${num?`<circle cx="${x+r-4}" cy="${y-r+4}" r="11" fill="${color}"/><text x="${x+r-4}" y="${y-r+8}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${num}</text>`:''}
+  <text x="${lxx}" y="${ly}" text-anchor="${anc}" font-size="${big?17:15}" font-weight="800" fill="#16181d" paint-order="stroke" stroke="#f4f6f2" stroke-width="5">${name}</text>
+  ${sub?`<text x="${lxx}" y="${ly+17}" text-anchor="${anc}" font-size="12" fill="#5f6673" paint-order="stroke" stroke="#f4f6f2" stroke-width="4">${sub}</text>`:''}`;
+}
+function svg(inner){ return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Malgun Gothic">${base()}${inner}</svg>`; }
+
+const R="#d0202e", B="#2f6fd6", G="#c9952b", GR="#9aa1ad";
+// Course A: 1박 2일
+document.getElementById("mapA").innerHTML = svg(`
+  ${route("galbi","champ",R,{bend:-40})}
+  ${route("champ","jin",R,{bend:-20,dash:true})}
+  ${route("champ","nong",R,{bend:30,dash:true})}
+  ${route("jin","yeongmi",B,{bend:-25,dash:true,op:.9})}
+  ${route("nong","sansu",B,{bend:-40,dash:true,op:.9})}
+  ${route("yeongmi","cafe",B,{bend:-30})}
+  ${route("sansu","cafe",B,{bend:15,w:4})}
+  ${route("cafe","tteok",B,{bend:-20})}
+  ${route("tteok","station",B,{bend:-90})}
+  <line x1="95" y1="322" x2="95" y2="338" stroke="${R}" stroke-width="4"/>
+  ${node("station",R,"1",{left:false})}
+  ${node("galbi",R,"",{})}
+  ${node("champ",R,"2",{big:true,below:true})}
+  ${node("jin",R,"3",{})}
+  ${node("nong",R,"3",{left:true})}
+  ${node("yeongmi",B,"4",{})}
+  ${node("sansu",B,"4",{left:true})}
+  ${node("cafe",B,"5",{below:true})}
+  ${node("tteok",B,"5",{left:true})}
+`);
+// Course B: 당일치기
+document.getElementById("mapB").innerHTML = svg(`
+  ${route("galbi","champ",G,{bend:-40})}
+  ${route("champ","jin",G,{bend:-20,dash:true})}
+  ${route("champ","nong",G,{bend:30,dash:true})}
+  ${route("jin","tteok",G,{bend:-40,dash:true,op:.85})}
+  ${route("nong","tteok",G,{bend:-30,dash:true,op:.85})}
+  ${route("tteok","station",G,{bend:-90})}
+  <line x1="95" y1="322" x2="95" y2="338" stroke="${G}" stroke-width="4"/>
+  ${node("station",G,"1",{})}
+  ${node("galbi",G,"",{})}
+  ${node("champ",G,"2·3",{big:true,below:true})}
+  ${node("jin",G,"4",{})}
+  ${node("nong",G,"4",{left:true})}
+  ${node("tteok",G,"5",{left:true})}
+`);
+</script>
+</body>
+</html>

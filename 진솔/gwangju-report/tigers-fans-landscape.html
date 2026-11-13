@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>광주 직관팬 분석 (가로)</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root{
+    --ink:#1b1f2a; --sub:#5b6375; --line:#e3e6ee; --bg:#f6f7fb;
+    --red:#d64545; --redbg:#fdecec; --amber:#d98a1c; --amberbg:#fff4e2;
+    --green:#2f9e6b; --greenbg:#e7f6ee; --blue:#2f6fd6; --bluebg:#e8f0fc; --gray:#b8bfcc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#fff}
+  body{font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif;color:var(--ink);font-size:11px;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{width:210mm;height:297mm;padding:12mm 12mm 9mm;position:relative;overflow:hidden;page-break-after:always;break-after:page}
+  .page:last-child{page-break-after:auto;break-after:auto}
+  header .kicker{font-size:10px;font-weight:700;color:var(--red);letter-spacing:.08em}
+  header h1{font-size:23px;font-weight:800;letter-spacing:-.02em;margin:3px 0 3px}
+  header p{color:var(--sub);font-size:11px}
+  .hero{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}
+  .stat{background:var(--bg);border-radius:10px;padding:9px 10px;border-top:3px solid var(--red)}
+  .stat .v{font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--red)}
+  .stat .l{font-size:10px;color:var(--sub)}
+  .stat .d{font-size:9.5px;margin-top:3px;font-weight:600}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .full{grid-column:1/-1}
+  .card{border:1px solid var(--line);border-radius:12px;padding:10px 12px 11px;break-inside:avoid}
+  .card h2{font-size:13px;font-weight:800;display:flex;align-items:center;gap:7px;margin-bottom:2px}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font-size:11px;font-weight:800;flex:none}
+  .why{color:var(--sub);font-size:10px;margin-bottom:7px}
+  .bar{display:grid;grid-template-columns:96px 1fr 44px;align-items:center;gap:6px;margin:3px 0;font-size:10px}
+  .bar .t{height:11px;background:#eef0f5;border-radius:6px;overflow:hidden}
+  .bar .f{height:100%;border-radius:6px;background:var(--gray)}
+  .bar .f.r{background:var(--red)} .bar .f.g{background:var(--green)} .bar .f.b{background:var(--blue)} .bar .f.a{background:var(--amber)}
+  .bar .n{text-align:right;font-weight:700}
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+  .vs div{border-radius:8px;padding:6px 8px;font-size:10px}
+  .vs .x{background:#eef0f5;color:var(--sub)} .vs .o{background:var(--redbg);color:var(--red)}
+  .vs b{display:block;font-size:15px}
+  ul.dots{list-style:none;font-size:10.2px}
+  ul.dots li{padding:2px 0 2px 11px;position:relative}
+  ul.dots li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--red)}
+  .route{display:flex;flex-direction:column;gap:4px;font-size:10px}
+  .route .r{display:grid;grid-template-columns:78px 1fr 64px;gap:6px;align-items:center}
+  .route .r span:first-child{font-weight:700}
+  .route .r .t{height:9px;border-radius:5px;background:#eef0f5;overflow:hidden}
+  .route .r .t i{display:block;height:100%;background:var(--blue);border-radius:5px}
+  .route .r span:last-child{text-align:right;color:var(--sub)}
+  .seg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:4px}
+  .seg .s{border-radius:9px;padding:7px 8px;background:var(--bg);font-size:9.6px;border-top:3px solid var(--gray)}
+  .seg .s b{display:block;font-size:11px;margin-bottom:2px}
+  .seg .s.core{border-top-color:var(--green)} .seg .s.grow{border-top-color:var(--red)} .seg .s.out{border-top-color:var(--blue)} .seg .s.away{border-top-color:var(--amber)}
+  .seg .s em{display:inline-block;font-style:normal;font-size:8.8px;font-weight:700;padding:1px 6px;border-radius:999px;margin-top:4px}
+  .seg .core em{background:var(--greenbg);color:var(--green)} .seg .grow em{background:var(--redbg);color:var(--red)}
+  .seg .out em{background:var(--bluebg);color:var(--blue)} .seg .away em{background:var(--amberbg);color:#a5640a} .seg .home em{background:#e9ebf1;color:#596176}
+  .conclusion{margin-top:9px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px}
+  .conclusion b{font-size:13.5px;display:block;margin-bottom:2px}
+  .conclusion span{font-size:10.5px;color:#c9cfdb}
+  .note{font-size:9px;color:var(--sub);margin-top:6px}
+  footer{position:absolute;left:12mm;right:12mm;bottom:6mm;font-size:8.5px;color:var(--sub);display:flex;justify-content:space-between}
+
+  /* page 2: problem -> solution */
+  .flow{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+  .row{display:grid;grid-template-columns:1fr 18px 1fr 18px 1.25fr;align-items:stretch;gap:0;break-inside:avoid}
+  .box{border-radius:10px;padding:8px 10px;font-size:10px}
+  .box h3{font-size:11.5px;font-weight:800;margin-bottom:3px;display:flex;gap:6px;align-items:center}
+  .box .k{font-size:9px;font-weight:800;letter-spacing:.06em;margin-bottom:2px}
+  .prob{background:var(--redbg)} .prob .k{color:var(--red)}
+  .evid{background:var(--bluebg)} .evid .k{color:var(--blue)}
+  .sol{background:var(--greenbg)} .sol .k{color:var(--green)}
+  .sol ul{list-style:none} .sol li{padding-left:10px;position:relative;margin:1px 0}
+  .sol li::before{content:"→";position:absolute;left:0;color:var(--green);font-weight:800}
+  .arrow{display:flex;align-items:center;justify-content:center;color:var(--gray);font-size:15px;font-weight:800}
+  .big{font-weight:800}
+  .colhead{display:grid;grid-template-columns:1fr 18px 1fr 18px 1.25fr;font-size:10px;font-weight:800;color:var(--sub);margin-top:9px}
+  .colhead span:nth-child(1){color:var(--red)} .colhead span:nth-child(3){color:var(--blue)} .colhead span:nth-child(5){color:var(--green)}
+
+  /* page 3 */
+  .road{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+  .road .c{border:1px solid var(--line);border-radius:12px;padding:10px 12px;border-top:4px solid var(--green)}
+  .road .c:nth-child(2){border-top-color:var(--amber)} .road .c:nth-child(3){border-top-color:var(--blue)}
+  .road .c b{font-size:12.5px;display:block;margin-bottom:4px}
+  table{width:100%;border-collapse:collapse;font-size:10px}
+  th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+  th{background:var(--bg);font-weight:800;font-size:9.8px}
+  td.n{text-align:right;font-weight:700;white-space:nowrap}
+  .src{font-size:8.8px;color:var(--sub);line-height:1.5}
+  .src li{margin-left:13px}
+  /* ---- landscape overrides ---- */
+  @page { size: A4 landscape; margin: 0; }
+  .page{width:297mm;height:210mm;padding:9mm 12mm 8mm}
+  header h1{font-size:22px} .hero{margin:8px 0}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 0.95fr;gap:9px}
+  .grid3 .seg{grid-template-columns:1fr;gap:5px}
+  .grid3 .seg .s{display:grid;grid-template-columns:96px 1fr;column-gap:8px;align-items:start;padding:6px 8px;border-top:none;border-left:3px solid var(--gray)}
+  .grid3 .seg .s b{grid-row:1/3}
+  .grid3 .seg .s em{justify-self:start;margin-top:2px}
+  .grid3 .seg .s br{display:none}
+  .grid3 .seg .core{border-left-color:var(--green)} .grid3 .seg .grow{border-left-color:var(--red)} .grid3 .seg .out{border-left-color:var(--blue)} .grid3 .seg .away{border-left-color:var(--amber)}
+  .conclusion{margin-top:8px;padding:9px 14px}
+  .flow{gap:6px;margin-top:6px} .colhead{margin-top:6px}
+  .row{grid-template-columns:0.9fr 18px 1fr 18px 1.35fr} .colhead{grid-template-columns:0.9fr 18px 1fr 18px 1.35fr}
+  .box{padding:7px 10px}
+  .p3{display:grid;grid-template-columns:1.25fr 1fr;gap:9px;margin-top:8px}
+  .p3 .road{grid-template-columns:1fr 1fr 1fr;margin-top:0}
+  .src{columns:1}
+  footer{bottom:5mm}
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 : 누가 왔나 ============ -->
+<section class="page">
+  <header>
+    <div class="kicker">광주 관광 진단 · 부록 ⚾ KIA 타이거즈 직관팬 분석</div>
+    <h1>챔피언스필드에 오는 사람은 '광주 관광객'과 다르다</h1>
+    <p>광주를 찾는 일반 방문객은 대부분 전남에 사는 40~50대입니다. 반면 야구장에는 2030 세대와 수도권·외지 팬이 몰립니다.</p>
+  </header>
+
+  <div class="hero">
+    <div class="stat"><div class="v">129.9만</div><div class="l">2026 정규시즌 홈 관중</div><div class="d">구단 최다 · 2025년보다 20%↑</div></div>
+    <div class="stat"><div class="v">51.8%</div><div class="l">경기장 주변 소비자 중 30대 이하</div><div class="d">광주 관광 전체 20대 이하는 8.7%</div></div>
+    <div class="stat"><div class="v">+85.1%</div><div class="l">수도권 원정팬 증가 (BC카드, 2024)</div><div class="d">이들의 소비는 113.7%↑</div></div>
+    <div class="stat"><div class="v">17.3만원</div><div class="l">관람객 1인당 평균 지출</div><div class="d">이 중 54%를 경기장 안에서 씀</div></div>
+  </div>
+
+  <div class="grid3">
+    <!-- 연령층 -->
+    <div class="card">
+      <h2><span class="num">1</span>연령층: 2030이 주인공</h2>
+      <div class="why">챔필 관중 전체의 연령 통계는 공개되지 않아 카드·예매 데이터로 추정했습니다.</div>
+      <div class="bar"><span>주변 소비 30대 이하</span><div class="t"><div class="f r" style="width:51.8%"></div></div><span class="n">51.8%</span></div>
+      <div class="bar"><span>예매자 중 여성</span><div class="t"><div class="f r" style="width:57.8%"></div></div><span class="n">57.8%</span></div>
+      <div class="bar"><span>예매자 중 2030 여성</span><div class="t"><div class="f r" style="width:38.3%"></div></div><span class="n">38.3%</span></div>
+      <div class="bar"><span>20대 여성 관심 증가</span><div class="t"><div class="f a" style="width:77.9%"></div></div><span class="n">77.9%</span></div>
+      <div class="vs">
+        <div class="x">광주 관광 전체<br>20대 이하 비중<b>8.7%</b></div>
+        <div class="o">챔필 주변 소비자<br>30대 이하 비중<b>51.8%</b></div>
+      </div>
+      <ul class="dots" style="margin-top:6px">
+        <li>원정팬 소비 증가폭은 <b>20대가 가장 컸고</b>, 20대 여성 원정팬의 소비는 <b>2배 이상</b> 늘었습니다.</li>
+        <li>굿즈 지출: 30대 여성 연 <b>27.3만원</b>, 20대 여성 <b>23.7만원</b>으로 전체 평균(23.5만원)보다 많습니다.</li>
+      </ul>
+    </div>
+
+    <!-- 출발지 -->
+    <div class="card">
+      <h2><span class="num">2</span>출발지: KTX·고속버스로 오는 외지 팬</h2>
+      <div class="why">2024년 9~10월 만원 경기 10일과 경기가 없는 10일을 비교했습니다 (광주시 분석).</div>
+      <div class="route">
+        <div class="r"><span>챔필 주변 버스</span><div class="t"><i style="width:100%"></i></div><span>+85% (2.1만명)</span></div>
+        <div class="r"><span>임동 유동인구</span><div class="t"><i style="width:60%"></i></div><span>+51.4%</span></div>
+        <div class="r"><span>운암2동 (호남고속道)</span><div class="t"><i style="width:35%"></i></div><span>+30%</span></div>
+        <div class="r"><span>KTX 광주송정역</span><div class="t"><i style="width:13%"></i></div><span>+11.1% (1.2만명)</span></div>
+        <div class="r"><span>유스퀘어 터미널</span><div class="t"><i style="width:10.5%"></i></div><span>+8.9% (7.7천명)</span></div>
+      </div>
+      <ul class="dots" style="margin-top:7px">
+        <li>T맵 기준, 경기장에 도착한 차량 중 <b>2,925대가 다른 지역</b>에서 출발했습니다.</li>
+        <li>2024 한국시리즈 1차전 날 고속버스 <b>32대 추가 편성</b>: 서울 14 · 전주 8 · 대구 5 · 순천 3 · 목포 2</li>
+        <li>외지 방문객 숙박 소비는 <b>치평동(상무지구) 2.72억원</b>이 가장 많았고, 우산동과 충장동이 뒤를 이었습니다.</li>
+        <li>2024년 광주를 찾은 수도권 원정팬은 <b>+85.1%</b>로, 삼성(+51.2%)과 전체 평균(+44.6%)보다 높습니다.</li>
+      </ul>
+    </div>
+
+    <!-- 팬층 -->
+    <div class="card">
+      <h2><span class="num">3</span>팬층: 다섯 집단이 섞여 있다</h2>
+      <div class="seg">
+        <div class="s core"><b>광주·전남 홈팬</b>40~60대 전통 팬과 그 가족. 운암2동·신안동 등 생활권에서 차로 온다.<br><em>핵심 · 당일 귀가</em></div>
+        <div class="s grow"><b>2030 신규 팬</b>여성이 주도. SNS·굿즈·드레스코드 문화를 즐기며 경기장 안 소비가 크다.<br><em>성장 · 객단가↑</em></div>
+        <div class="s out"><b>수도권 '전국구' KIA팬</b>호남 출향민과 2세대 팬. 갤럽 인기구단 1위. KTX로 와서 숙박한다.<br><em>숙박 전환 1순위</em></div>
+        <div class="s away"><b>원정팀 팬</b>삼성(달빛동맹)·롯데·한화 등. 맛집 순례·'밥투어'로 관광 소비가 많다.<br><em>영남권 유입 통로</em></div>
+        <div class="s home"><b>집관·거리응원족</b>표를 못 구한 지역민. 공공배달앱 주문 4배, 5·18광장 단체응원.<br><em>도심 상권 수요</em></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="conclusion">
+    <b>야구는 광주 관광이 놓쳐 온 '2030 · 수도권 · 영남권'을 이미 데려오고 있습니다.</b>
+    <span>문제는 이들이 경기만 보고 떠난다는 점입니다. 소비의 54%가 경기장 안에서 일어나고, 시가 경기 후 마련한 수송도 송정역·터미널로 가는 귀가용입니다.</span>
+  </div>
+  <div class="note">※ 연령 수치는 챔필 관중 전수조사가 아닙니다. 신한카드(챔필 주변 가맹점, 2024.3~5), 티켓링크(6개 구단 온라인 예매, 2025.5), KBO 팬 조사(2024) 등 대리 지표이며, 조사 시기와 범위가 서로 다릅니다.</div>
+  <footer><span>광주 관광 진단 · KIA 타이거즈 직관팬 부록</span><span>1 / 3</span></footer>
+</section>
+
+<!-- ============ PAGE 2 : 문제 -> 해결 ============ -->
+<section class="page">
+  <header>
+    <div class="kicker">문제 → 야구 데이터 → 해결방안</div>
+    <h1>광주 관광의 6가지 문제, 야구로 푼다</h1>
+    <p>'광주관광 문제점 진단'의 6가지 문제마다 KIA 직관팬 데이터를 근거로 붙여 해결방안을 도출했습니다.</p>
+  </header>
+
+  <div class="colhead"><span>광주 관광의 문제</span><span></span><span>야구 데이터가 보여주는 것</span><span></span><span>해결방안</span></div>
+  <div class="flow">
+    <div class="row">
+      <div class="box prob"><h3><span class="num">1</span>머물지 않는 '통과 도시'</h3>숙박 지출 비중 <span class="big">0.8%</span>로 10년 전 2.1%에서 줄었습니다. 숙박하더라도 절반 이상이 1박입니다.</div>
+      <div class="arrow">›</div>
+      <div class="box evid"><div class="k">근거</div>경기일 외지인 숙박 소비 <b>치평동 2.7억원</b>. 한국시리즈 기간 호텔은 만실이었습니다. 숙박 수요가 있는데도 야간 경기 뒤 바로 귀가합니다.</div>
+      <div class="arrow">›</div>
+      <div class="box sol"><div class="k">해결</div><ul><li><b>'나이트게임 + 1박' 패키지</b>: 숙박 예약자에게 예매 우선권 제공</li><li>주말 3연전 <b>2박 '시리즈 패스'</b></li><li>경기 후 셔틀을 송정역뿐 아니라 <b>상무지구·충장로 숙박지</b>로도 운행</li></ul></div>
+    </div>
+
+    <div class="row">
+      <div class="box prob"><h3><span class="num">2</span>관광이 아니라 쇼핑에 쓴다</h3>쇼핑이 48.1%이고, 관광·여가 소비는 4%에 못 미칩니다.</div>
+      <div class="arrow">›</div>
+      <div class="box evid"><div class="k">근거</div>1인 지출 17.3만원 중 <b>54%가 경기장 안</b>에서 나갑니다. 관람객이 주변에 바라는 시설은 식당 31.9%, 야구용품점 27.2%입니다.</div>
+      <div class="arrow">›</div>
+      <div class="box sol"><div class="k">해결</div><ul><li><b>티켓 스텁 할인</b>: 당일 티켓 QR로 전통시장·로컬 맛집 할인</li><li>충장로 빈 점포에 <b>팀스토어 + 27개 시군 특산품 팝업</b></li><li>'선수 추천 맛집' 지도를 공식 콘텐츠로</li></ul></div>
+    </div>
+
+    <div class="row">
+      <div class="box prob"><h3><span class="num">3</span>40~50대 편중, 청년층 공백</h3>20대 이하 <span class="big">8.7%</span>, 40~50대 51.6%입니다. 광주에는 '젊은 도시' 이미지가 없습니다.</div>
+      <div class="arrow">›</div>
+      <div class="box evid"><div class="k">근거</div>야구장 주변 소비자의 <b>51.8%가 30대 이하</b>이고, 예매자의 57.8%가 여성입니다. 20대 여성 원정팬 소비는 2배 넘게 늘었고 이들은 SNS로 정보를 얻습니다.</div>
+      <div class="arrow">›</div>
+      <div class="box sol"><div class="k">해결</div><ul><li>야구장 → <b>동명동 카페거리 → ACC</b>로 이어지는 2030 동선</li><li><b>광주 시내에서만 파는 한정 굿즈</b>로 도심 방문 유도</li><li>인스타그램 인증 스탬프 투어, 드레스코드 데이 연계</li></ul></div>
+    </div>
+
+    <div class="row">
+      <div class="box prob"><h3><span class="num">4</span>호남 생활권에 갇힌 유입</h3>호남권이 약 90%입니다. 수도권은 약 22%, 부산 1.5%, 경남 1.9%에 그칩니다.</div>
+      <div class="arrow">›</div>
+      <div class="box evid"><div class="k">근거</div>수도권 원정팬 <b>+85.1%</b>, 경기일 송정역 하차객 <b>+1.2만명</b>. 삼성과의 '달빛' PO 때 대구행 버스가 매진됐고, 영남 팬도 원정을 옵니다.</div>
+      <div class="arrow">›</div>
+      <div class="box sol"><div class="k">해결</div><ul><li><b>KTX + 티켓 + 숙박</b> 결합 상품 상시화 (코레일 연계 확대)</li><li>삼성·롯데전 <b>영남 원정팬 전용 패키지</b>와 달빛 셔틀</li><li>수도권 KIA 팬클럽 '홈 원정단' 정기 모집</li></ul></div>
+    </div>
+
+    <div class="row">
+      <div class="box prob"><h3><span class="num">5</span>목적지가 교통·쇼핑 시설뿐</h3>외지인 목적지 Top 10 가운데 교통 3곳, 쇼핑 4곳입니다. 챔필은 9위입니다.</div>
+      <div class="arrow">›</div>
+      <div class="box evid"><div class="k">근거</div>외지 팬은 송정역과 유스퀘어로 들어옵니다. 경기 3~4시간 전에 도착하고, 우천 취소 때는 곧바로 맛집·관광지로 옮겨 갑니다.</div>
+      <div class="arrow">›</div>
+      <div class="box sol"><div class="k">해결</div><ul><li>'야구광 트립'을 <b>모든 주말 홈경기 정기 운행</b>으로 확대</li><li>송정역·유스퀘어 <b>짐 보관 + 경기 전 3시간 코스</b></li><li><b>우천 취소 대체 코스</b>를 알림톡으로 즉시 발송</li></ul></div>
+    </div>
+
+    <div class="row">
+      <div class="box prob"><h3><span class="num">6</span>체험·야간 콘텐츠 부족</h3>"가족이 놀 곳과 야간 콘텐츠가 부족하다"는 지적이 있고, 외국인 관광객은 4,300명에 그칩니다.</div>
+      <div class="arrow">›</div>
+      <div class="box evid"><div class="k">근거</div>관람객의 <b>24.6%가 야구 체험시설</b>을 원합니다. 거리응원에는 수백 명이 모이고, 공공배달앱 주문은 4배로 늘었습니다.</div>
+      <div class="arrow">›</div>
+      <div class="box sol"><div class="k">해결</div><ul><li>원정 경기일 <b>5·18광장 대형 응원 + 야시장</b> 정례화</li><li><b>타이거즈 역사관·야구 체험관</b> (V12의 '야구성지' 브랜딩)</li><li>경기 후 22시 이후 운영하는 <b>심야 미식 거리</b></li></ul></div>
+    </div>
+  </div>
+  <footer><span>광주 관광 진단 · KIA 타이거즈 직관팬 부록</span><span>2 / 3</span></footer>
+</section>
+
+<!-- ============ PAGE 3 : 실행 & KPI ============ -->
+<section class="page">
+  <header>
+    <div class="kicker">실행 계획</div>
+    <h1>'경기만 보는 하루'를 '광주에서 1박'으로</h1>
+    <p>야구팬은 이미 광주에 와 있습니다. 경기 전후의 시간과 밤 시간을 광주 안에 붙잡는 것이 핵심입니다.</p>
+  </header>
+
+  <div class="road">
+    <div class="c"><b>단기 · 2027 시즌 개막 전</b>
+      <ul class="dots">
+        <li>나이트게임 + 1박 패키지 (숙박 예약자 예매 우선권)</li>
+        <li>KTX + 티켓 + 숙박 결합 상품 상시 판매</li>
+        <li>티켓 스텁 할인 (전통시장·로컬 맛집)</li>
+        <li>경기 후 숙박지행 셔틀</li>
+      </ul>
+    </div>
+    <div class="c"><b>중기 · 2027 시즌 중</b>
+      <ul class="dots">
+        <li>주말 홈경기마다 '야구광 트립' 정기 운행</li>
+        <li>충장로 팀스토어·특산품 팝업</li>
+        <li>영남 원정팬 패키지 (삼성·롯데전)</li>
+        <li>5·18광장 응원 + 야시장 정례화</li>
+      </ul>
+    </div>
+    <div class="c"><b>장기 · 2년 이상</b>
+      <ul class="dots">
+        <li>타이거즈 역사관·야구 체험관</li>
+        <li>'야구성지 광주' 도시 브랜딩</li>
+        <li>달빛철도 개통에 맞춘 영호남 교류 관광</li>
+        <li>비시즌(11~3월) 팬 이벤트 상품</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid3" style="margin-top:8px;grid-template-columns:1fr 1fr 1fr">
+    <div class="card">
+      <h2>타깃별 메시지</h2>
+      <table>
+        <tr><th>팬층</th><th>지금 행동</th><th>바꿀 행동</th></tr>
+        <tr><td><b>수도권 KIA팬</b></td><td>KTX 당일 왕복</td><td>금요일 경기 + 토요일 관광 1박</td></tr>
+        <tr><td><b>2030 여성</b></td><td>경기장 안 굿즈·먹거리</td><td>동명동·ACC 인증 투어</td></tr>
+        <tr><td><b>영남 원정팬</b></td><td>맛집 1~2곳 후 귀가</td><td>원정 패키지 + 1박</td></tr>
+        <tr><td><b>전남 홈팬</b></td><td>차로 왔다 귀가</td><td>원도심 뒤풀이 상권</td></tr>
+        <tr><td><b>집관족</b></td><td>배달 주문</td><td>광장 응원 + 야시장</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h2>성과 지표 (KPI, 제안값)</h2>
+      <table>
+        <tr><th>지표</th><th style="text-align:right">현재</th><th style="text-align:right">목표</th></tr>
+        <tr><td>경기장 밖 소비 비중</td><td class="n">46%</td><td class="n">60%</td></tr>
+        <tr><td>광주 전체 숙박 지출 비중</td><td class="n">0.8%</td><td class="n">2.1%</td></tr>
+        <tr><td>경기일 송정역 추가 하차객</td><td class="n">+1.2만명/10일</td><td class="n">↑ (숙박 연계율 측정)</td></tr>
+        <tr><td>20~30대 방문 비중</td><td class="n">29.6%</td><td class="n">↑</td></tr>
+        <tr><td>영남권(부산·경남) 방문 비중</td><td class="n">3.4%</td><td class="n">↑</td></tr>
+        <tr><td>야구광 트립 운행</td><td class="n">시범</td><td class="n">주말 홈경기 전체</td></tr>
+      </table>
+      <div class="note">숙박 연계율: 경기일 외지인 카드 소비 가운데 숙박업 비중 (광주시 카드 데이터로 측정 가능)</div>
+    </div>
+    <div class="card">
+      <h2>출처</h2>
+      <ul class="src">
+        <li>광주시 '프로야구 경기일 비교 분석' (2024.9~10) — 광주일보·시민일보·KBC (2025.3)</li>
+        <li>BC카드 프로야구 관중 분석 (2024) — 인사이트코리아·전남일보 (2024.10.29)</li>
+        <li>신한카드 빅데이터연구소 챔필 주변 가맹점 (2024.3~5) — 남도일보</li>
+        <li>티켓링크 예매 데이터 (2025.5) — 연합뉴스 / KBO 팬 성향 조사 (2024) — 스포츠서울</li>
+        <li>조선대 김민철 교수 관람객 1,004명 조사 — KBS광주 (2026.10.29)</li>
+        <li>전남일보·브릿지경제·한국일보 (2026.10.27~29)</li>
+        <li>광남신문 (2026.3.27) / 매일경제 '1000만 관중 시대'</li>
+        <li>'광주관광_문제점진단' 보고서 (한국관광데이터랩·광주관광공사)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="conclusion">
+    <b>한 줄 결론</b>
+    <span>광주 관광의 약점인 청년층 공백, 수도권 유입 부족, 짧은 체류는 KIA 직관팬에게는 해당하지 않습니다. 야구를 '도시 관광의 입구'로 설계하면 세 문제를 함께 풀 수 있습니다.</span>
+  </div>
+
+  <footer><span>광주 관광 진단 · KIA 타이거즈 직관팬 부록</span><span>3 / 3</span></footer>
+</section>
+</body>
+</html>

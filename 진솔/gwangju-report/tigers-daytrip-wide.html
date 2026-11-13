@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>광주 원정팬 당일치기</title>
+<style>
+  :root{--ink:#16181d;--sub:#5f6673;--line:#e6e3df;--red:#d0202e;--redbg:#fdeceb;--gold:#c9952b;--goldbg:#fbf3e2;--cream:#f7f6f3}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#fff;font-family:"Malgun Gothic","맑은 고딕",sans-serif;color:var(--ink);line-height:1.4;word-break:keep-all}
+  .emo,.e{font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
+  .poster{width:1600px;background:#fff}
+  .hero{background:linear-gradient(135deg,#1a1c22 0%,#2a1316 100%);color:#fff;padding:34px 48px 30px;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 520px;gap:36px;align-items:center}
+  .hero::after{content:"";position:absolute;right:-110px;top:-140px;width:380px;height:380px;border-radius:50%;border:34px solid rgba(208,32,46,.3)}
+  .hero .l,.hero .r{position:relative;z-index:1}
+  .tag{display:inline-block;background:var(--gold);font-size:14px;font-weight:800;padding:5px 12px;border-radius:999px}
+  .hero h1{font-size:46px;font-weight:800;letter-spacing:-.03em;margin:12px 0 8px;line-height:1.15}
+  .hero h1 em{font-style:normal;color:#ff5a64}
+  .hero p{font-size:17px;color:#d6d9e0}
+  .slogan{display:flex;gap:10px;margin-top:18px}
+  .slogan span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:8px 14px;font-size:15px;font-weight:700}
+  .slogan b{color:#ff5a64}
+  .why{display:grid;gap:10px}
+  .why div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 16px;font-size:14px;color:#c9cdd6}
+  .why b{display:inline-block;min-width:118px;font-size:19px;color:#ff5a64;margin-right:8px}
+  .wrap{padding:24px 48px 22px}
+  .sec{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+  .badge{background:var(--red);color:#fff;font-size:14px;font-weight:800;padding:5px 12px;border-radius:8px}
+  .badge.g{background:var(--gold)}
+  .sec h2{font-size:24px;font-weight:800;letter-spacing:-.02em}
+  .sec .star{font-size:13px;font-weight:800;color:#8a6418;background:var(--goldbg);padding:4px 10px;border-radius:999px}
+  .main{display:grid;grid-template-columns:1fr 1fr 440px;gap:16px;align-items:stretch}
+  .day{border:2px solid var(--line);border-radius:16px;padding:16px 18px}
+  .day.d1{border-color:#f2c4c7;background:#fffafa}
+  .day h3{font-size:19px;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .day h3 small{font-size:13px;color:var(--sub);font-weight:700}
+  .tl{position:relative;padding-left:16px}
+  .tl::before{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:2px;background:var(--line)}
+  .st{position:relative;display:grid;grid-template-columns:54px 1fr;gap:6px;padding:6px 0}
+  .st::before{content:"";position:absolute;left:-16px;top:12px;width:10px;height:10px;border-radius:50%;background:#c3c8d2;box-shadow:0 0 0 3px #fff}
+  .st .t{font-size:14px;font-weight:800;color:var(--sub);padding-top:1px}
+  .st .p{font-size:16px;font-weight:800}
+  .st .d{font-size:13px;color:var(--sub);margin-top:1px}
+  .st.hl{background:var(--redbg);border-radius:10px;margin:2px -8px;padding:8px 8px}
+  .st.hl::before{background:var(--red);width:14px;height:14px;left:-10px;top:11px}
+  .st.hl .p{color:var(--red)}
+  .st.gd{background:var(--goldbg);border-radius:10px;margin:2px -8px;padding:8px 8px}
+  .st.gd::before{background:var(--gold);left:-10px}
+  .st.gd .p{color:#8a6418}
+  .opt{display:grid;gap:5px;margin-top:5px}
+  .opt span{display:block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:13px;color:var(--sub)}
+  .opt b{color:var(--ink);font-size:14px;margin-right:4px}
+  .tip{margin-top:10px;font-size:13px;background:var(--goldbg);color:#8a6418;border-radius:8px;padding:7px 10px;font-weight:700}
+  .warn{margin-top:8px;font-size:13px;background:var(--redbg);color:var(--red);border-radius:8px;padding:7px 10px;font-weight:700}
+  .side{display:grid;grid-template-rows:auto 1fr;gap:16px}
+  .checks{background:#16181d;color:#fff;border-radius:16px;padding:18px 20px}
+  .checks h3{font-size:18px;font-weight:800;margin-bottom:10px}
+  .checks div{font-size:14px;color:#d6d9e0;display:flex;gap:8px;margin:7px 0}
+  .checks div b{color:#fff}
+  .checks div::before{content:"✔";color:#ff5a64;font-weight:800}
+  .mission{border:2px solid var(--line);border-radius:16px;padding:16px 18px}
+  .mission h3{font-size:18px;font-weight:800;margin-bottom:8px}
+  .mission ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .mission li{background:var(--cream);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+  .mission li span{display:block;font-size:12px;color:var(--sub);font-weight:400}
+  .eat{margin-top:22px}
+  .food{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .food div{border-radius:14px;padding:14px 10px;text-align:center;background:var(--cream)}
+  .food .e{font-size:30px}
+  .food .w{display:inline-block;font-size:12px;font-weight:800;color:var(--red);background:var(--redbg);border-radius:999px;padding:2px 9px;margin-top:6px}
+  .food .w.n{background:#16181d;color:#fff}
+  .food b{display:block;font-size:15px;margin-top:6px}
+  .food span.s{display:block;font-size:12.5px;color:var(--sub);margin-top:2px}
+  .foot{display:flex;justify-content:space-between;font-size:12px;color:#8a909b;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="poster" id="poster">
+  <div class="hero">
+    <div class="l">
+      <span class="tag"><span class="emo">⚾</span> 광주 원정팬 가이드 · 당일치기</span>
+      <h1>낮 경기 보고, 저녁까지 먹고, <em>가볍게 귀가</em></h1>
+      <p>챔피언스필드 직관부터 선수 단골집 저녁까지, 야구팬을 위한 광주 당일치기</p>
+      <div class="slogan">
+        <span>직관은 <b>챔필</b>에서</span>
+        <span>저녁은 <b>선수 단골집</b>에서</span>
+        <span>선물은 <b>창억떡</b>으로</span>
+      </div>
+    </div>
+    <div class="r why">
+      <div><b>KTX 약 2시간</b>용산에서 광주송정역까지, 당일 왕복 가능</div>
+      <div><b>낮 경기가 정답</b>경기 끝나고 저녁까지 먹어도 여유 있게 귀가</div>
+      <div><b>짐 없이 가볍게</b>창억떡은 아침에 주문, 귀가 직전 픽업</div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="main">
+      <div class="day d1">
+        <div class="sec"><span class="badge g">당일치기</span><h2>주말 "낮 경기" 직관</h2><span class="star">14:00 경기 기준</span></div>
+        <h3>경기 전 <small>도착부터 챔필 성지순례까지</small></h3>
+        <div class="tl">
+          <div class="st"><span class="t">10:00</span><div><div class="p">광주송정역 도착</div></div></div>
+          <div class="st"><span class="t">10:10</span><div><div class="p">창억떡집 전화 주문</div><div class="d">호박인절미 등 미리 주문, 저녁에 픽업</div></div></div>
+          <div class="st"><span class="t">10:30</span><div><div class="p">송정 떡갈비 (이른 점심)</div><div class="d">역에서 도보, 광주 대표 메뉴</div></div></div>
+          <div class="st"><span class="t">11:45</span><div><div class="p">챔피언스필드로 이동</div><div class="d">택시 이용</div></div></div>
+          <div class="st"><span class="t">12:15</span><div><div class="p">역사관 → 팀스토어</div><div class="d">창단부터 V12까지 · 굿즈 장전</div></div></div>
+          <div class="st"><span class="t">13:00</span><div><div class="p">인크커피 챔필점</div><div class="d">선수 사진 포토존 · 야구공빵</div></div></div>
+          <div class="st"><span class="t">13:30</span><div><div class="p">입장, 구장 먹거리</div><div class="d">광주원샷 · 요아정 · 크림새우</div></div></div>
+        </div>
+      </div>
+
+      <div class="day">
+        <div class="sec" style="visibility:hidden"><span class="badge">-</span><h2>-</h2></div>
+        <h3>경기 & 귀가 <small>직관부터 KTX까지</small></h3>
+        <div class="tl">
+          <div class="st hl"><span class="t">14:00</span><div><div class="p"><span class="emo">⚾</span> 낮 경기 관람</div><div class="d">홈 응원석에서 떼창</div></div></div>
+          <div class="st"><span class="t">17:30</span><div><div class="p">선수 단골집 저녁 (택1)</div>
+            <div class="opt"><span><b>진식당</b>차로 약 5분 · 24시간 · 생선조림</span><span><b>농성화로</b>고기 한 판 · 나성범 선수 맛집</span></div>
+          </div></div>
+          <div class="st gd"><span class="t">19:00</span><div><div class="p"><span class="emo">🍡</span> 창억떡 픽업</div><div class="d">주문해 둔 떡 찾기 · 짐 없이 귀가 직전에</div></div></div>
+          <div class="st"><span class="t">19:30</span><div><div class="p">광주송정역으로 이동</div></div></div>
+          <div class="st"><span class="t">20:00~</span><div><div class="p">KTX 귀가</div></div></div>
+        </div>
+        <div class="tip"><span class="emo">💡</span> 떡집이 픽업 시간 전에 닫으면 저녁 전에 먼저 들르세요</div>
+        <div class="warn"><span class="emo">⚠️</span> 야간 경기라면 막차 위험! 1박 코스를 추천해요</div>
+      </div>
+
+      <div class="side">
+        <div class="checks">
+          <h3>출발 전 체크리스트</h3>
+          <div><span><b>낮 경기인지</b> 꼭 확인 (주로 봄·가을 주말)</span></div>
+          <div><span>KTX 귀가편은 <b>저녁 이후</b>로 예매</span></div>
+          <div><span>역사관·팀스토어 <b>운영 시간</b> 확인</span></div>
+          <div><span>창억떡 <b>예약 주문·마감 시간</b> 확인</span></div>
+          <div><span>농성화로 <b>영업 시작·휴무일</b> 확인</span></div>
+        </div>
+        <div class="mission">
+          <h3><span class="emo">📸</span> 팬 미션: 광주 성지 인증</h3>
+          <ul>
+            <li>V12 트로피 앞 한 장<span>역사관</span></li>
+            <li>선수 사진 포토존<span>인크커피</span></li>
+            <li>응원 떼창 영상<span>경기 중</span></li>
+            <li>선수 사인 벽 인증샷<span>진식당 / 농성화로</span></li>
+            <li>창억떡 언박싱<span>집에 도착해서</span></li>
+            <li>직관 승리 인증<span>오늘 승요는 나</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="eat">
+      <div class="sec"><span class="badge">EAT</span><h2>당일치기 먹킷리스트</h2></div>
+      <div class="food">
+        <div><div class="e">🥩</div><span class="w">점심</span><b>송정 떡갈비</b><span class="s">광주 대표 메뉴</span></div>
+        <div><div class="e">☕</div><span class="w">오후</span><b>인크커피</b><span class="s">야구공빵 · 포토존</span></div>
+        <div><div class="e">🍗</div><span class="w">경기 중</span><b>구장 먹거리</b><span class="s">광주원샷 · 요아정</span></div>
+        <div><div class="e">🔥</div><span class="w n">저녁</span><b>진식당 / 농성화로</b><span class="s">선수 단골집</span></div>
+        <div><div class="e">🍡</div><span class="w n">선물</span><b>창억떡</b><span class="s">귀가 직전 픽업</span></div>
+      </div>
+    </div>
+
+    <div class="foot"><span>※ 비공식 팬 여행 가이드 · 영업시간·휴무는 후기 기준이니 방문 전 확인 · 경기 일정은 구단 공식 채널에서 확인하세요</span><span>광주 관광 분석 프로젝트</span></div>
+  </div>
+</div>
+</body>
+</html>
