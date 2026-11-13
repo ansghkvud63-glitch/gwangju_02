@@ -1,4 +1,4 @@
-# L.L.M Academy - 광주 2기 | AX 크리에이티브 7팀
+# L.L.M Academy - 광주 2기 | AX 크리에이티브 7팀 야옹
 
 본 Repository는 L.L.M Academy 광주 2기 AX 크리에이티브 7팀의 프로젝트 수행을 위한 공간입니다.
 
