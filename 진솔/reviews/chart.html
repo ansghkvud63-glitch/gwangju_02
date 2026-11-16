@@ -61,9 +61,11 @@
   .kw { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr); gap: 12px; align-items: center; padding: 5px 0; }
   .kw .name { font-size: 13px; text-align: right; }
   .track { position: relative; height: 22px; }
-  .kbar { height: 100%; border-radius: 0 4px 4px 0; background: var(--bar); display: flex; align-items: center; cursor: default; }
+  .kstack { height: 100%; display: flex; gap: 2px; cursor: default; }
+  .kbar { height: 100%; background: var(--bar); min-width: 3px; }
+  .kbar:last-child { border-radius: 0 4px 4px 0; }
   .kbar.dim { background: var(--bar-dim); }
-  .kbar + .val { position: absolute; top: 0; height: 22px; display: flex; align-items: center; font-size: 12px; color: var(--ink-2); padding-left: 6px; font-variant-numeric: tabular-nums; }
+  .kstack + .val { position: absolute; top: 0; height: 22px; display: flex; align-items: center; font-size: 12px; color: var(--ink-2); padding-left: 6px; font-variant-numeric: tabular-nums; }
   .axis-line { border-left: 1px solid var(--axis); }
 
   details { margin-top: 18px; font-size: 13px; }
@@ -90,11 +92,11 @@
 <body>
 <main>
   <h1>춘설차 후기 차트</h1>
-  <p class="sub">자료: <code>all-reviews.csv</code> · 본문 있는 후기 99건 (구글 지도 52 · 네이버 스마트스토어 44 · 카카오맵 3) · 모든 숫자는 리뷰 수</p>
+  <p class="sub">자료: <code>all-reviews.csv</code> · 후기 148건 (구글 지도 52 · 네이버 스마트스토어 44 · 네이버 플레이스 49 · 카카오맵 3) · 모든 숫자는 리뷰 수</p>
 
   <section aria-labelledby="h-rating">
     <h2 id="h-rating">대상별 별점 분포</h2>
-    <p class="note">막대 길이는 각 대상 안에서의 비율(100%)입니다. 칸 안 숫자는 리뷰 수, 오른쪽은 평균 별점과 리뷰 수.</p>
+    <p class="note">막대 길이는 각 대상 안에서의 비율(100%)입니다. 칸 안 숫자는 리뷰 수, 오른쪽은 평균 별점과 별점이 있는 리뷰 수. 네이버 플레이스는 49건 중 별점이 있는 8건만 그렸고, 4.5점은 ★4 칸, 3.5점은 ★3 칸에 넣었습니다(평균은 실제 점수로 계산).</p>
     <div class="legend" id="legend"></div>
     <div id="rating"></div>
     <details>
@@ -105,7 +107,8 @@
 
   <section aria-labelledby="h-kw">
     <h2 id="h-kw">자주 나온 키워드 TOP 10</h2>
-    <p class="note">비슷한 표현을 묶어 그 표현이 한 번이라도 나온 리뷰 수를 셌습니다. 막대에 마우스를 올리면 묶은 표현과 근거 번호가 보입니다. 진한 막대는 상품 후기(스마트스토어)에서 주로 나온 키워드(차·녹차·티는 31건 중 22건), 연한 막대는 장소 후기(지도 앱)에서 주로 나온 키워드입니다.</p>
+    <p class="note">비슷한 표현을 묶어 그 표현이 한 번이라도 나온 리뷰 수를 셌습니다. 막대 하나를 장소 후기(지도 앱 104건)와 상품 후기(스마트스토어 44건)로 나눠 칠했습니다. 막대에 마우스를 올리면 묶은 표현과 근거 번호가 보입니다.</p>
+    <div class="legend"><span><i style="background:var(--bar-dim)"></i>장소 후기 (지도 앱)</span><span><i style="background:var(--bar)"></i>상품 후기 (스마트스토어)</span></div>
     <div id="kw"></div>
     <details>
       <summary>표로 보기 (근거 번호 포함)</summary>
@@ -114,9 +117,10 @@
   </section>
 
   <footer>
-    키워드 TOP 10 밖: '춘설차'라는 이름 7건(56, 65, 66, 68, 69, 72, 77 — 모두 스마트스토어), 품격·고급 7건, 건축·건물 6건.
+    키워드 TOP 10 밖: 향 11건, '춘설차'라는 이름 11건(스마트스토어 56, 65, 66, 68, 69, 72, 77 / 네이버 플레이스 106, 108, 112, 139), 품격·고급 7건, 건축·건물 7건.
+    네이버 플레이스 109번의 '선물 같은 미술 작품'은 비유라 선물에서 뺐습니다. 네이버 플레이스 114번은 구글 6번과 본문이 같습니다(같은 사람이 두 곳에 올린 것으로 보임).
     '좋다'는 거의 모든 후기에 나오는 평가어라 뺐습니다. 키워드는 사람이 읽고 묶은 것이라 경계가 애매한 리뷰가 있습니다.
-    번호는 <code>all-reviews.csv</code>의 번호(1–45 구글 의재미술관, 46–89 스마트스토어, 90–96 구글 춘설헌, 97–99 카카오 의재미술관).
+    번호는 <code>all-reviews.csv</code>의 번호(1–45 구글 의재미술관, 46–89 스마트스토어, 90–96 구글 춘설헌, 97–99 카카오 의재미술관, 100–148 네이버 플레이스 의재미술관 = 문화평 <code>reviews.csv</code> 1–49번).
   </footer>
 </main>
 <div id="tip" role="tooltip"></div>
@@ -128,6 +132,7 @@ const RATING = [
   { name: "의재미술관", src: "구글 지도", c: { 5: 26, 4: 11, 3: 4, 2: 3, 1: 1 } },
   { name: "허백련과 춘설헌", src: "구글 지도", c: { 5: 4, 4: 1, 3: 1, 2: 0, 1: 1 } },
   { name: "의재미술관", src: "카카오맵", c: { 5: 2, 4: 0, 3: 0, 2: 1, 1: 0 } },
+  { name: "의재미술관", src: "네이버 플레이스", c: { 5: 6, 4: 1, 3: 1, 2: 0, 1: 0 }, avgOverride: 4.75, note: "전체 49건 중 별점 있는 8건" },
   { group: "상품 후기 (네이버 스마트스토어)" },
   { name: "춘설차 티백 선물세트", src: "스마트스토어", c: { 5: 16, 4: 1, 3: 0, 2: 0, 1: 0 } },
   { name: "춘설녹차 티백 묘품", src: "스마트스토어", c: { 5: 11, 4: 0, 3: 0, 2: 0, 1: 0 } },
@@ -135,16 +140,16 @@ const RATING = [
   { name: "춘설발효차 티백", src: "스마트스토어", c: { 5: 6, 4: 1, 3: 0, 2: 0, 1: 0 } },
 ];
 const KW = [
-  { k: "차·녹차·티", n: 31, kind: "mix", words: "차, 녹차, 발효차, 홍차, 말차, 티백, 티세트, 찻잎", ids: "5 6 12 17 22 23 50 52 55 56 57 61 64 65 66 67 68 69 70 72 73 74 75 77 82 87 88 89 97 98 99" },
-  { k: "작품·전시·그림", n: 23, kind: "place", words: "작품, 그림, 전시, 동양화, 수묵, 먹물, 문인화", ids: "2 4 7 8 12 17 19 22 23 25 26 27 28 30 33 34 35 37 41 42 97 98 99" },
-  { k: "맛", n: 18, kind: "product", words: "맛있다, 맛이, 구수, 풍미, 쓴맛 없음", ids: "48 49 52 55 57 63 64 65 66 67 68 69 71 72 75 84 87 89" },
-  { k: "무등산·증심사", n: 15, kind: "place", words: "무등산, 증심사, 국립공원", ids: "4 9 13 22 23 24 25 26 27 29 33 37 41 73 74" },
-  { k: "선물", n: 12, kind: "product", words: "선물, 선물용, 추석선물", ids: "53 54 56 57 58 61 72 82 83 84 85 86" },
-  { k: "산행·걷기", n: 12, kind: "place", words: "산행, 등산, 산책, 하산, 산길, 가는 길에", ids: "6 11 20 21 24 25 26 28 33 37 39 45" },
-  { k: "향", n: 10, kind: "product", words: "향이 좋다, 은은, 그윽", ids: "48 49 61 62 63 71 78 79 82 89" },
-  { k: "입장료·가격", n: 9, kind: "place", words: "입장료, ~원, 비싸다, 티켓, 가성비", ids: "6 10 14 17 22 23 24 28 77" },
-  { k: "조용·힐링", n: 9, kind: "place", words: "조용, 한적, 호젓, 힐링, 편안, 여유", ids: "1 5 12 16 19 21 25 31 56" },
-  { k: "아름답다·멋", n: 9, kind: "place", words: "아름답다, 멋지다", ids: "2 8 10 17 25 29 44 90 91" },
+  { k: "차·녹차·티", n: 47, place: 25, product: 22, words: "차, 녹차, 발효차, 홍차, 말차, 티백, 티세트, 차세트, 찻잎, 음료", ids: "5 6 12 17 22 23 50 52 55 56 57 61 64 65 66 67 68 69 70 72 73 74 75 77 82 87 88 89 97 98 99 101 102 104 105 106 108 112 114 115 123 128 131 134 137 139 142" },
+  { k: "작품·전시·그림", n: 39, place: 39, product: 0, words: "작품, 그림, 전시, 동양화, 수묵, 한국화, 문인화, 관람", ids: "2 4 7 8 12 17 19 22 23 25 26 27 28 30 33 34 35 37 41 42 97 98 99 100 102 104 105 109 111 112 115 116 119 128 137 139 142 145 146" },
+  { k: "무등산·증심사", n: 29, place: 27, product: 2, words: "무등산, 무등, 증심사, 국립공원", ids: "4 9 13 22 23 24 25 26 27 29 33 37 41 73 74 101 102 105 107 109 115 117 119 120 122 130 131 139 142" },
+  { k: "산행·걷기", n: 25, place: 25, product: 0, words: "산행, 등산, 산책, 하산, 산길, 걸어서, 오르는 길, 가는 길에", ids: "6 11 20 21 24 25 26 28 33 37 39 45 100 102 105 107 109 114 115 117 123 131 134 139 142" },
+  { k: "맛", n: 23, place: 5, product: 18, words: "맛있다, 맛이, 구수, 풍미, 쓴맛 없음", ids: "48 49 52 55 57 63 64 65 66 67 68 69 71 72 75 84 87 89 104 110 125 128 135" },
+  { k: "입장료·가격", n: 17, place: 16, product: 1, words: "입장료, 입장권, ~원, 비싸다, 티켓, 가성비", ids: "6 10 14 17 22 23 24 28 77 100 102 108 112 114 123 128 139" },
+  { k: "조용·힐링", n: 16, place: 15, product: 1, words: "조용, 한적, 호젓, 힐링, 편안, 여유", ids: "1 5 12 16 19 21 25 31 56 100 101 107 121 134 142 146" },
+  { k: "빵·떡", n: 15, place: 15, product: 0, words: "춘설빵, 앙금빵, 빵, 풀빵, 떡", ids: "6 17 98 99 101 104 106 110 112 114 125 128 134 135 139" },
+  { k: "아름답다·멋", n: 14, place: 14, product: 0, words: "아름답다, 멋지다", ids: "2 8 10 17 25 29 44 90 91 104 105 115 118 139" },
+  { k: "선물", n: 12, place: 0, product: 12, words: "선물, 선물용, 추석선물", ids: "53 54 56 57 58 61 72 82 83 84 85 86" },
 ];
 
 const tip = document.getElementById("tip");
@@ -168,10 +173,10 @@ const rows = [];
 RATING.forEach(r => {
   if (r.group) { R.insertAdjacentHTML("beforeend", `<div class="group">${r.group}</div>`); return; }
   const total = STARS.reduce((a, s) => a + r.c[s], 0);
-  const avg = STARS.reduce((a, s) => a + s * r.c[s], 0) / total;
+  const avg = r.avgOverride ?? STARS.reduce((a, s) => a + s * r.c[s], 0) / total;
   rows.push({ ...r, total, avg });
   const row = document.createElement("div"); row.className = "row";
-  row.innerHTML = `<div class="label"><b>${r.name}</b><small>${r.src}</small></div><div class="stack"></div>
+  row.innerHTML = `<div class="label"><b>${r.name}</b><small>${r.src}${r.note ? " · " + r.note : ""}</small></div><div class="stack"></div>
     <div class="avg">★${avg.toFixed(2)}<small>${total}건</small></div>`;
   const stack = row.querySelector(".stack");
   STARS.forEach(s => {
@@ -195,14 +200,15 @@ const max = Math.max(...KW.map(d => d.n));
 KW.forEach((d, i) => {
   const row = document.createElement("div"); row.className = "kw";
   const w = d.n / max * 88;
+  const segs = [["place", "dim", "장소 후기"], ["product", "", "상품 후기"]].filter(([key]) => d[key] > 0);
   row.innerHTML = `<div class="name">${i + 1}. ${d.k}</div>
-    <div class="track axis-line"><div class="kbar ${d.kind === "place" ? "dim" : ""}" style="width:${w}%"></div><span class="val" style="left:${w}%">${d.n}건</span></div>`;
-  bindTip(row.querySelector(".kbar"), `<b>${d.k}</b> · ${d.n}건<br>묶은 표현: ${d.words}<br>근거 번호: ${d.ids.split(" ").join(", ")}`);
+    <div class="track axis-line"><div class="kstack" style="width:${w}%">${segs.map(([key, cls]) => `<div class="kbar ${cls}" style="flex:${d[key]} 1 0"></div>`).join("")}</div><span class="val" style="left:${w}%">${d.n}건</span></div>`;
+  bindTip(row.querySelector(".kstack"), `<b>${d.k}</b> · ${d.n}건 (장소 ${d.place} · 상품 ${d.product})<br>묶은 표현: ${d.words}<br>근거 번호: ${d.ids.split(" ").join(", ")}`);
   K.appendChild(row);
 });
 document.getElementById("kw-table").innerHTML =
-  `<tr><th class="num">순위</th><th>키워드</th><th class="num">리뷰 수</th><th>묶은 표현</th><th>근거 번호</th></tr>` +
-  KW.map((d, i) => `<tr><td class="num">${i + 1}</td><td>${d.k}</td><td class="num">${d.n}</td><td>${d.words}</td><td>${d.ids.split(" ").join(", ")}</td></tr>`).join("");
+  `<tr><th class="num">순위</th><th>키워드</th><th class="num">리뷰 수</th><th class="num">장소</th><th class="num">상품</th><th>묶은 표현</th><th>근거 번호</th></tr>` +
+  KW.map((d, i) => `<tr><td class="num">${i + 1}</td><td>${d.k}</td><td class="num">${d.n}</td><td class="num">${d.place}</td><td class="num">${d.product}</td><td>${d.words}</td><td>${d.ids.split(" ").join(", ")}</td></tr>`).join("");
 </script>
 </body>
 </html>
