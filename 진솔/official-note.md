@@ -120,16 +120,16 @@
 
 ### 4-6. 제품 이미지 (출처 9)
 
-- 이미지는 의재미술관 아트샵 상품 페이지의 대표 이미지를 **링크로만** 넣었다. 파일로 내려받아 저장하지 않았다.
-- 저작권은 판매처(의재미술관)에 있다. 사이트·발표 자료에 쓰려면 먼저 사용 허락을 받아야 한다.
-- 판매처가 이미지를 바꾸거나 지우면 아래 그림이 안 보일 수 있다.
+- 의재미술관 아트샵 상품 페이지의 대표 이미지(640×640 JPEG)를 2026-11-16에 내려받아 `images/chunseol/`에 저장했다.
+- 저작권은 판매처(의재미술관)에 있다. 팀 안 자료로만 쓰고, 사이트·발표 자료에 공개로 쓰려면 먼저 사용 허락을 받아야 한다.
+- 티백 선물세트와 잎차 선물세트는 판매처가 같은 대표 이미지를 쓴다(파일이 완전히 같음). 그래서 `giftset.jpg` 하나로 저장했다.
+- 포장에 "만약 다시 태어난다 해도, 여기서 녹차잎을 키우고 싶다 — 의재 허백련"이라는 글귀가 인쇄되어 있다(선물세트·묘품 티백 이미지에서 확인). 리뷰 `reviews/all-reviews.csv` 72번이 말한 글귀가 이것이다. 허백련이 실제로 남긴 말인지는 공식자료로 미확인.
 
 | 이미지 | 상품 | 가격 |
 |:---:|:---|---:|
-| <img src="https://shop-phinf.pstatic.net/20210506_201/162028042278219awT_JPEG/21416321491316604_431188592.jpg?type=f640_webp" width="140" alt="춘설녹차 티백 묘품"> | [춘설녹차 티백 묘품 24g](https://smartstore.naver.com/uijaemuseum/products/5569813982) | 18,000원 |
-| <img src="https://shop-phinf.pstatic.net/20210506_18/1620280972980mWget_JPEG/21416756681186504_61458755.jpg?type=f640_webp" width="140" alt="춘설발효차 티백"> | [춘설발효차 티백 24g](https://smartstore.naver.com/uijaemuseum/products/5569823766) | 18,000원 |
-| <img src="https://shop-phinf.pstatic.net/20210506_218/1620267937731yCA8g_JPEG/21403833264987826_112319750.jpg?type=f640_webp" width="140" alt="춘설녹차 잎차 능품"> | [춘설녹차 잎차 능품 40g](https://smartstore.naver.com/uijaemuseum/products/5569639075) | 40,000원 |
-| <img src="https://shop-phinf.pstatic.net/20210506_169/1620277999533AE3ee_JPEG/21413895181663131_1218307108.jpg?type=f640_webp" width="140" alt="춘설발효차 잎차"> | [춘설발효차 잎차 40g](https://smartstore.naver.com/uijaemuseum/products/5569692224) | 40,000원 |
-| <img src="https://shop-phinf.pstatic.net/20210506_274/1620281743052fj0rv_JPEG/21417577681025606_99382122.jpg?type=f640_webp" width="140" alt="춘설차 티백 선물세트"> | [춘설차 티백 선물세트 (24g+24g)](https://smartstore.naver.com/uijaemuseum/products/5569861297) | 39,000원 |
-| <img src="https://shop-phinf.pstatic.net/20210506_173/1620278816170q2ku5_JPEG/21414711893790959_616252975.jpg?type=f640_webp" width="140" alt="춘설차 잎차 선물세트"> | [춘설차 잎차 선물세트 (발효차+능품)](https://smartstore.naver.com/uijaemuseum/products/5569774257) | 83,000원 |
-| <img src="https://shop-phinf.pstatic.net/20210506_57/1620277815289aU6NX_JPEG/21413710989460230_376064136.jpg?type=f640_webp" width="140" alt="춘설녹차 잎차 신품"> | [춘설녹차 잎차 신품 40g](https://smartstore.naver.com/uijaemuseum/products/5569682074) | 120,000원 (품절) |
+| <img src="images/chunseol/greentea-teabag-myopum.jpg" width="140" alt="춘설녹차 티백 묘품"> | [춘설녹차 티백 묘품 24g](https://smartstore.naver.com/uijaemuseum/products/5569813982) | 18,000원 |
+| <img src="images/chunseol/fermented-teabag.jpg" width="140" alt="춘설발효차 티백"> | [춘설발효차 티백 24g](https://smartstore.naver.com/uijaemuseum/products/5569823766) | 18,000원 |
+| <img src="images/chunseol/greentea-leaf-neungpum.jpg" width="140" alt="춘설녹차 잎차 능품"> | [춘설녹차 잎차 능품 40g](https://smartstore.naver.com/uijaemuseum/products/5569639075) | 40,000원 |
+| <img src="images/chunseol/fermented-leaf.jpg" width="140" alt="춘설발효차 잎차"> | [춘설발효차 잎차 40g](https://smartstore.naver.com/uijaemuseum/products/5569692224) | 40,000원 |
+| <img src="images/chunseol/giftset.jpg" width="140" alt="춘설차 선물세트"> | [춘설차 티백 선물세트 (24g+24g)](https://smartstore.naver.com/uijaemuseum/products/5569861297)<br>[춘설차 잎차 선물세트 (발효차+능품)](https://smartstore.naver.com/uijaemuseum/products/5569774257) | 39,000원<br>83,000원 |
+| <img src="images/chunseol/greentea-leaf-sinpum.jpg" width="140" alt="춘설녹차 잎차 신품"> | [춘설녹차 잎차 신품 40g](https://smartstore.naver.com/uijaemuseum/products/5569682074) | 120,000원 (품절) |
