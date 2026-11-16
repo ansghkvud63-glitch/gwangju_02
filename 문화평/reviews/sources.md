@@ -1,0 +1,6 @@
+- 네이버, 네이버 플레이스 '의재미술관' 방문자 리뷰(최신순, reviews.csv 수집 원본, 2026-11-16 확인), https://m.place.naver.com/place/11620355/review/visitor?reviewSort=recent
+- 네이버, 네이버 플레이스 '의재미술관' 홈(업체 정보, 2026-11-16 확인), https://m.place.naver.com/place/11620355/home
+- 네이버, 네이버 통합검색 '의재미술관' 검색 결과(2026-11-16 확인), https://m.search.naver.com/search.naver?query=%EC%9D%98%EC%9E%AC%EB%AF%B8%EC%88%A0%EA%B4%80
+- 카카오, 카카오맵 '의재미술관' 후기(9건 중 본문 있는 3건을 kakao_reviews.csv에 저장, 2026-11-16 확인), https://place.map.kakao.com/10071641#review
+- 국가유산청, 국가유산포털 「허백련춘설헌」(주제 공식자료, 2026-11-16 확인), https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaKdcd=23&ccbaAsno=00050000&ccbaCtcd=24&pageNo=1_1_1_0
+- 의재미술관, 의재미술관 아트샵 스마트스토어(춘설차 판매처, 2026-11-16 확인), https://smartstore.naver.com/uijaemuseum
