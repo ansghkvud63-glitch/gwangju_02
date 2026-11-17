@@ -1,12 +1,12 @@
-제목: 제주다원
-출처: https://www.grandculture.net/seogwipo/multimedia/GC046P01135
-수집자: 권성윤
-열람일: 2026-11-17
-종류: 사진
-자료 기준일: 2012
-핵심어: jeju-dawon-tea-field
-태그: #비주얼
-저작권·광고: 공공누리1 / 광고 여부 아니오
+- 기관: 디지털서귀포문화대전
+- 자료 이름: 제주다원
+- URL: https://www.grandculture.net/seogwipo/multimedia/GC046P01135
+- 자료 기준일: 2012
+- 열람일: 2026-11-17
+- 수집자: 권성윤
+- 종류: 사진
+- 태그: #춘설차
+- 저작권·광고: 공공누리1 / 광고 여부 아니오
 
 ## 사진 설명
 

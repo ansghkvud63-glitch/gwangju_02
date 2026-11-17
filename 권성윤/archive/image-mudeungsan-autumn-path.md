@@ -1,12 +1,12 @@
-제목: [광주 방문의 해-⑧11월, 단풍·감성여행] 울긋불긋 단풍·은빛 억새…빛고을의 가을 파노라마
-출처: https://www.gwangju.go.kr/boardView.do?pageId=www789&boardId=BD_0000000027&seq=20964&movePage=1&recordCnt=15
-수집자: 권성윤
-열람일: 2026-11-17
-종류: 사진
-자료 기준일: 미표시
-핵심어: mudeungsan-autumn-path
-태그: #무등산 #비주얼
-저작권·광고: 공공누리1 / 광고 여부 아니오
+- 기관: 광주광역시
+- 자료 이름: [광주 방문의 해-⑧11월, 단풍·감성여행] 울긋불긋 단풍·은빛 억새…빛고을의 가을 파노라마
+- URL: https://www.gwangju.go.kr/boardView.do?pageId=www789&boardId=BD_0000000027&seq=20964&movePage=1&recordCnt=15
+- 자료 기준일: 미표시
+- 열람일: 2026-11-17
+- 수집자: 권성윤
+- 종류: 사진
+- 태그: #무등산길
+- 저작권·광고: 공공누리1 / 광고 여부 아니오
 
 ## 사진 설명
 

@@ -1,12 +1,12 @@
-제목: 눈 내린 다원
-출처: https://www.boseong.go.kr/www/open_administration/city_news/card?idx=1155160&page=2&mode=view
-수집자: 권성윤
-열람일: 2026-11-17
-종류: 사진
-자료 기준일: 미표시
-핵심어: boseong-snowy-tea-garden
-태그: #비주얼
-저작권·광고: 공공누리4 / 광고 여부 아니오
+- 기관: 보성군
+- 자료 이름: 눈 내린 다원
+- URL: https://www.boseong.go.kr/www/open_administration/city_news/card?idx=1155160&page=2&mode=view
+- 자료 기준일: 미표시
+- 열람일: 2026-11-17
+- 수집자: 권성윤
+- 종류: 사진
+- 태그: #춘설차
+- 저작권·광고: 공공누리4 / 광고 여부 아니오
 
 ## 사진 설명
 

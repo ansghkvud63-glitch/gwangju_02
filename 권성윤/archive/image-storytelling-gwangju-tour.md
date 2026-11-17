@@ -1,12 +1,12 @@
-제목: 광주시, ‘스토리텔링 광주’ 여행상품 선보인다
-출처: https://www.gwangju.go.kr/boardView.do?pageId=www789&boardId=BD_0000000027&seq=18899&movePage=5&recordCnt=15&searchTy=TM
-수집자: 권성윤
-열람일: 2026-11-17
-종류: 사진
-자료 기준일: 미표시
-핵심어: storytelling-gwangju-tour
-태그: #스토리 #무등산길
-저작권·광고: 공공누리1 / 광고 여부 아니오
+- 기관: 광주광역시
+- 자료 이름: 광주시, ‘스토리텔링 광주’ 여행상품 선보인다
+- URL: https://www.gwangju.go.kr/boardView.do?pageId=www789&boardId=BD_0000000027&seq=18899&movePage=5&recordCnt=15&searchTy=TM
+- 자료 기준일: 미표시
+- 열람일: 2026-11-17
+- 수집자: 권성윤
+- 종류: 사진
+- 태그: #무등산길
+- 저작권·광고: 공공누리1 / 광고 여부 아니오
 
 ## 사진 설명
 

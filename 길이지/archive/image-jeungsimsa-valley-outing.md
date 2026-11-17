@@ -1,12 +1,12 @@
-제목: 개산마을_금동선, 김경자_시아버지_무등산 증심사 계곡에서_단기4280년(서기1950년)
-출처: https://www.kogl.or.kr/recommend/recommendDivView.do?recommendIdx=62929&division=img
-수집자: 길이지
-열람일: 2026-11-17
-종류: 사진
-자료 기준일: 1950
-핵심어: jeungsimsa-valley-outing
-태그: #무등산길
-저작권·광고: 공공누리1 / 광고 여부 아니오
+- 기관: 전남광주통합특별시 강진군
+- 자료 이름: 개산마을_금동선, 김경자_시아버지_무등산 증심사 계곡에서_단기4280년(서기1950년)
+- URL: https://www.kogl.or.kr/recommend/recommendDivView.do?recommendIdx=62929&division=img
+- 자료 기준일: 1950
+- 열람일: 2026-11-17
+- 수집자: 길이지
+- 종류: 사진
+- 태그: #무등산길
+- 저작권·광고: 공공누리1 / 광고 여부 아니오
 
 ## 사진 설명
 

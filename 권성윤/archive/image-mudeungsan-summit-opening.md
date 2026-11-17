@@ -1,12 +1,12 @@
-제목: 무등산 단풍도 시민들 염원도 타올랐다…3800여명 국가인공지능컴퓨팅센터 유치 한마음
-출처: https://www.gwangju.go.kr/boardView.do?pageId=www789&boardId=BD_0000000027&seq=20828&movePage=1&recordCnt=15
-수집자: 권성윤
-열람일: 2026-11-17
-종류: 사진
-자료 기준일: 2025
-핵심어: mudeungsan-summit-opening
-태그: #무등산 #무등산길
-저작권·광고: 공공누리1 / 광고 여부 아니오
+- 기관: 광주광역시
+- 자료 이름: 무등산 단풍도 시민들 염원도 타올랐다…3800여명 국가인공지능컴퓨팅센터 유치 한마음
+- URL: https://www.gwangju.go.kr/boardView.do?pageId=www789&boardId=BD_0000000027&seq=20828&movePage=1&recordCnt=15
+- 자료 기준일: 2025
+- 열람일: 2026-11-17
+- 수집자: 권성윤
+- 종류: 사진
+- 태그: #무등산길
+- 저작권·광고: 공공누리1 / 광고 여부 아니오
 
 ## 사진 설명
 
