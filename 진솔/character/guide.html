@@ -9,7 +9,7 @@
 :root{--green:#5E9E2E;--green-d:#2F5A17;--green-l:#EEF5E4;--ink:#1E1E1C;--muted:#6B6A64;--paper:#FBF8F1;--line:#E3DDD0;--red:#B8322A;}
 @page{size:297mm 210mm;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Noto Sans KR','Malgun Gothic',sans-serif;color:var(--ink);background:var(--paper);font-size:10.5pt;line-height:1.6}
+body{font-family:'Noto Sans KR','Malgun Gothic',sans-serif;color:var(--ink);background:var(--paper);font-size:10.5pt;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .page{width:297mm;height:210mm;padding:14mm 16mm;position:relative;overflow:hidden;page-break-after:always;background:var(--paper)}
 .page:last-child{page-break-after:auto}
 .serif{font-family:'Noto Serif KR','Batang',serif}
@@ -31,18 +31,21 @@ th{width:22mm;color:var(--green-d);font-weight:700}
 .point{border-left:3px solid var(--green);padding:2mm 0 2mm 4mm;background:var(--green-l);font-size:10pt}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
 .quote{font-family:'Noto Serif KR',serif;font-size:13pt;color:var(--green-d)}
+.shot{position:relative}
+.shot img{height:68mm;object-fit:cover}
+.shot span{position:absolute;left:3mm;bottom:3mm;background:rgba(251,248,241,.92);border-radius:2mm;padding:.8mm 2.6mm;font-size:8.5pt;font-weight:700;color:var(--green-d)}
 </style>
 </head>
 <body>
 
 <!-- 1. 표지 -->
 <section class="page" style="padding:0">
-  <img src="daram-sheet.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#F7F3EC;border-radius:0">
+  <img src="../brand/two-shot-4-teapot.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0">
   <div style="position:absolute;left:0;top:0;right:0;height:62mm;background:linear-gradient(180deg,rgba(251,248,241,.95) 0%,rgba(251,248,241,.75) 70%,rgba(251,248,241,0) 100%)"></div>
   <div style="position:absolute;left:16mm;top:13mm">
     <div class="kicker">CHUNSEOL TEA · CHARACTER GUIDE</div>
     <h1 style="margin-top:2mm">춘설차 캐릭터 가이드</h1>
-    <div class="sub" style="color:#3f3e39;margin-top:1mm">봄눈 내리는 무등산 차밭의 길잡이 다람쥐 <span class="seal" style="margin-left:2mm">春</span></div>
+    <div class="sub" style="color:#3f3e39;margin-top:1mm">무등산 차 신선과 길잡이 다람쥐 설이 <span class="seal" style="margin-left:2mm">春</span></div>
   </div>
 </section>
 
@@ -50,20 +53,20 @@ th{width:22mm;color:var(--green-d);font-weight:700}
 <section class="page">
   <div class="kicker">01 · 세계관</div>
   <h2>봄눈 내리는 무등산 차밭 이야기</h2>
-  <p class="sub" style="margin-bottom:6mm">'춘설(春雪)'은 봄에 내리는 눈이에요. 봄눈 맞은 첫 잎을 모아 지친 사람에게 건네는 다람쥐가 캐릭터 세계관의 출발점이에요.</p>
+  <p class="sub" style="margin-bottom:6mm">'춘설(春雪)'은 봄에 내리는 눈이에요. 다실에서 차를 건네는 스승과, 산길에서 지친 사람을 데려오는 제자가 캐릭터 세계관의 출발점이에요.</p>
   <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:8mm">
     <div>
       <div class="card" style="margin-bottom:5mm">
-        <h3>배경 이야기</h3>
-        <p>무등산 자락의 차밭, 늦겨울 마지막 눈이 녹아내리는 날. 옛 화가의 화실 '춘설헌'에 드나들던 수묵 다람쥐 <b>설이</b>는 버려졌던 차밭을 다시 가꾸는 차 신선 어르신을 만나 심부름꾼 제자가 돼요. 설이는 숲길에서 지친 사람을 찾아 하얀 끝 찻잎을 건네고, 스승의 다실까지 데려와 '차 한 잔의 쉼'을 전해요. (상상)</p>
+        <h3>배경 이야기 <span style="font-weight:400;color:var(--muted);font-size:8.5pt">(상상)</span></h3>
+        <p>무등산을 넘나드는 이들에게 차를 대접하던 흰 수염 어르신이 어느 봄날 등선했어요. 산 아래 시름이 깊다는 소리를 찻물 끓는 소리로 듣고 다시 내려와, 버려진 차밭부터 돌보기 시작했지요. 옛 화가의 화실 '춘설헌'에 드나들던 수묵 다람쥐 <b>설이</b>는 찻잎 간식을 따라왔다가 봄눈 맞은 첫 잎을 먹고 말하는 영물이 되어 신선의 제자가 됐어요. 신선은 다실을 지키며 <b>차를 건네고</b>, 설이는 산길에서 지친 사람을 찾아 <b>다실까지 데려와요.</b></p>
       </div>
       <div class="card">
         <h3>브랜드에서 가져온 상징</h3>
         <table>
-          <tr><th>봄눈</th><td>브랜드명 '춘설' → 설이가 건네는 하얀 끝 찻잎, 눈 내리는 배경</td></tr>
-          <tr><th>찻잎</th><td>무등산 차밭의 첫 잎 → 설이가 볼 가득 모아 둔 찻잎</td></tr>
-          <tr><th>수묵화</th><td>춘설헌·남종화 전통 → 설이의 붓터치 무늬와 붓 꼬리</td></tr>
-          <tr><th>낙관</th><td>그림에 찍는 붉은 도장 → 설이 가슴의 포인트 컬러</td></tr>
+          <tr><th>봄눈</th><td>브랜드명 '춘설' → 설이가 건네는 하얀 끝 찻잎, 신선의 흰 수염</td></tr>
+          <tr><th>찻잎</th><td>무등산 차밭의 첫 잎 → 설이가 볼 가득 모아 둔 찻잎, 신선의 찻잎 주머니</td></tr>
+          <tr><th>수묵화</th><td>춘설헌·남종화 전통 → 설이의 붓터치 무늬와 붓 꼬리, 신선 도포의 먹 번짐</td></tr>
+          <tr><th>낙관</th><td>그림에 찍는 붉은 도장 → 설이 가슴에만 찍는 포인트 컬러</td></tr>
         </table>
       </div>
     </div>
@@ -75,7 +78,7 @@ th{width:22mm;color:var(--green-d);font-weight:700}
         <ul>
           <li>매트한 클레이 질감의 3D, 둥글고 통통한 비율</li>
           <li>연두 · 크림 화이트 · 먹색을 기본으로, 붉은 낙관을 아주 작게</li>
-          <li>귀엽지만 가볍지 않게, 전통의 여백이 느껴지는 연출</li>
+          <li>시끌벅적 제자와 느긋한 스승, 웃음 있는 힐링</li>
         </ul>
         <div style="display:flex;gap:3mm;margin-top:6mm">
           <div style="flex:1"><div style="height:13mm;border-radius:2mm;background:#7CB342"></div><div style="font-size:8pt;margin-top:1mm">찻잎 연두<br>#7CB342</div></div>
@@ -95,12 +98,12 @@ th{width:22mm;color:var(--green-d);font-weight:700}
     <div><div class="kicker">02 · 메인 캐릭터</div><h2>설이 <span class="serif" style="font-size:13pt;color:var(--muted);font-weight:400">Seol-i · 雪</span></h2></div>
     <div class="quote">"요짝이요 요짝! 나만 따라오믄 된당께요~"</div>
   </div>
-  <img src="daram-sheet.webp" style="height:92mm;object-fit:contain;background:#F7F3EC;margin:3mm 0 5mm">
+  <img src="../brand/character-sheet.png" style="height:92mm;object-fit:contain;background:#F7F3EC;margin:3mm 0 5mm">
   <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5mm">
     <div class="card">
       <h3>프로필</h3>
       <table>
-        <tr><th>정체</th><td>차 신선 어르신의 심부름꾼 제자, 춘설헌 화실 출신 수묵 다람쥐</td></tr>
+        <tr><th>정체</th><td>차 신선의 영물 제자. 춘설헌 화실 출신 수묵 다람쥐 (상상)</td></tr>
         <tr><th>성격</th><td>ENFP · 활발하고 호기심 많고 정 많음, 덤벙대도 길은 절대 안 헤맴</td></tr>
         <tr><th>좋아하는 것</th><td>찻잎 간식, 한지, 하얀 끝 찻잎 모으기</td></tr>
       </table>
@@ -108,10 +111,10 @@ th{width:22mm;color:var(--green-d);font-weight:700}
     <div class="card">
       <h3>외형 특징</h3>
       <ul>
-        <li>크림색 몸에 붓으로 그은 먹 줄무늬</li>
-        <li>흰 털 → 먹 묻은 끝 → 나무 붓대 모양 꼬리</li>
+        <li>약 2등신, 크림색 몸에 붓으로 그은 먹 줄무늬 (이마 3줄)</li>
+        <li>흰 털 → 먹 묻은 끝 → 나무 띠를 두른 붓 꼬리</li>
         <li>찻잎을 가득 문 빵빵한 볼</li>
-        <li>가슴의 작은 붉은 낙관</li>
+        <li>가슴의 작은 붉은 낙관 (낙관은 설이에게만)</li>
       </ul>
     </div>
     <div class="card">
@@ -120,50 +123,69 @@ th{width:22mm;color:var(--green-d);font-weight:700}
       <ul>
         <li>산길 안내 · 스탬프 · 하얀 끝 찻잎 선물 굿즈</li>
         <li>'꼬리 이불' 수면 컷 → 대표 굿즈 이미지</li>
-        <li>보완: 귀·주둥이를 더 다람쥐답게 다듬기</li>
+        <li>보완: 귀를 더 길고 뾰족하게 다듬기</li>
       </ul>
     </div>
   </div>
-  <div class="foot"><span>춘설차 캐릭터 가이드</span><span>03</span></div>
+  <div class="foot"><span>춘설차 캐릭터 가이드 · 자세히: brand/character-guide.md</span><span>03</span></div>
 </section>
 
-<!-- 4. 관계 / 장면 -->
+<!-- 4. 차 신선 -->
 <section class="page">
-  <div class="kicker">03 · 함께하는 장면</div>
-  <h2>스승의 다실로 가는 길</h2>
-  <div class="grid2" style="margin-top:4mm">
-    <div style="display:flex;flex-direction:column;gap:4mm">
-      <div class="card">
-        <h3>관계 설정</h3>
-        <p>차 신선 어르신은 차를 건네는 스승, 설이는 손님을 데려오는 심부름꾼 제자예요. 설이는 덤벙대도 길은 절대 헤매지 않고, 차는 스승만 따라요. (상상, 공용 brand/personadetail.md)</p>
-      </div>
-      <div class="card">
-        <h3>장면 흐름</h3>
-        <ul>
-          <li>발견: 숲길에서 지친 사람을 보자마자 쪼르르 달려감</li>
-          <li>건넴: 볼에 모아 둔 하얀 끝 찻잎을 손에 쏙 쥐여줌</li>
-          <li>안내: 폴짝폴짝 앞서 뛰며 예쁜 풍경을 소개함</li>
-          <li>도착: "짜잔~" 하고 스승의 다실을 보여 줌</li>
-        </ul>
-      </div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end">
+    <div><div class="kicker">03 · 스승 캐릭터</div><h2>차 신선 <span class="serif" style="font-size:13pt;color:var(--muted);font-weight:400">스승님 · 茶仙</span></h2></div>
+    <div class="quote">"자네, 뭣이 그리 급하당가. 차는 식어도 산은 안 도망가네잉."</div>
+  </div>
+  <img src="../brand/sage-sheet.png" style="height:92mm;object-fit:contain;background:#F7F3EC;margin:3mm 0 5mm">
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5mm">
+    <div class="card">
+      <h3>프로필</h3>
+      <table>
+        <tr><th>정체</th><td>차를 대접하다 등선한 뒤 다시 내려온 흰 수염 산신령 (상상)</td></tr>
+        <tr><th>성격</th><td>느긋한 · 정 많은 · 솔직한 · 초월한</td></tr>
+        <tr><th>하는 일</th><td>다실을 떠나지 않고 차를 건넨다. 짧은 한마디로 여운</td></tr>
+      </table>
     </div>
-    <div style="display:flex;flex-direction:column;gap:4mm">
-      <div class="card" style="border-color:#E8C9A8;background:#FFF8EF">
-        <h3 style="color:#9A5A1A">다음 버전 수정</h3>
-        <ul>
-          <li>차 신선 × 설이 장면 컷 새로 만들기 (예전 장면 컷과 표지 단체 컷에는 찻잎 캐릭터가 있어 쓰지 않음)</li>
-          <li>설이 질감을 클레이로 통일</li>
-          <li>하얀 끝 찻잎은 캐릭터 설정이지 실제 춘설차 잎의 특징이 아님</li>
-        </ul>
-      </div>
+    <div class="card">
+      <h3>외형 특징</h3>
+      <ul>
+        <li>약 3~3.5등신, 정수리 상투, 길게 늘어진 흰 눈썹</li>
+        <li>가슴까지 오는 흰 수염, 끝에 먹이 살짝 밴 붓털 느낌</li>
+        <li>크림색 도포, 소매·자락 끝이 먹물에 번진 듯</li>
+        <li>찻주전자·찻잔, 연두 찻잎 주머니, 발밑 옅은 구름</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>지킬 것</h3>
+      <div class="point" style="margin-bottom:2mm">허백련 선생 본인이 아니다. 얼굴은 전형적인 산신령으로</div>
+      <ul>
+        <li>실존 인물·기존 신선 캐릭터와 닮지 않게</li>
+        <li>지팡이·금색 장신구·붉은색은 쓰지 않음</li>
+        <li>설이 머리가 스승 무릎 조금 위에 오는 키</li>
+      </ul>
     </div>
   </div>
-  <div class="foot"><span>춘설차 캐릭터 가이드</span><span>04</span></div>
+  <div class="foot"><span>춘설차 캐릭터 가이드 · 프롬프트: brand/my-character-prompt.md</span><span>04</span></div>
 </section>
 
-<!-- 5. 확장 캐릭터 & 로드맵 -->
+<!-- 5. 함께하는 장면 -->
 <section class="page">
-  <div class="kicker">04 · 확장 캐릭터 &amp; 활용 계획</div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end">
+    <div><div class="kicker">04 · 함께하는 장면</div><h2>스승의 다실로 가는 길</h2></div>
+    <div style="font-size:9pt;color:var(--muted);text-align:right">설이가 데려오고, 스승이 차를 건넨다<br>장면은 모두 (상상)</div>
+  </div>
+  <div class="grid2" style="margin-top:4mm;gap:5mm">
+    <div class="shot"><img src="../brand/two-shot-1-tearoom.png"><span>다실에서 차 건네기 · 표지·대표 이미지</span></div>
+    <div class="shot"><img src="../brand/two-shot-3-teafield.png"><span>봄 차밭에서 첫 잎 모으기 · 봄 시즌·가족객</span></div>
+    <div class="shot"><img src="../brand/two-shot-4-teapot.png"><span>차 따르는 법을 배우는 설이 · 성장 이야기</span></div>
+    <div class="shot"><img src="../brand/two-shot-5-porch.png"><span>하루 끝, 나란히 쉬기 · 지친 현대인</span></div>
+  </div>
+  <div class="foot"><span>춘설차 캐릭터 가이드</span><span>05</span></div>
+</section>
+
+<!-- 6. 확장 캐릭터 & 로드맵 -->
+<section class="page">
+  <div class="kicker">05 · 확장 캐릭터 &amp; 활용 계획</div>
   <h2>춘설 유니버스</h2>
   <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5mm;margin:4mm 0 6mm">
     <div class="card">
@@ -184,21 +206,21 @@ th{width:22mm;color:var(--green-d);font-weight:700}
       <h3>캐릭터 역할 정리</h3>
       <table>
         <tr><th>설이</th><td>메인 마스코트 · 길잡이, 대중 홍보, 패키지, 이모티콘</td></tr>
-        <tr><th>차 신선</th><td>차를 건네는 스승 · 공용 brand/personadetail.md</td></tr>
+        <tr><th>차 신선</th><td>차를 건네는 스승 · 다실 장면, 쉼·힐링 콘텐츠</td></tr>
         <tr><th>확장 3종</th><td>SNS 콘텐츠 · 캠페인 · 제품 라인 구분</td></tr>
       </table>
     </div>
     <div class="card">
       <h3>다음 단계</h3>
       <ul>
-        <li>설이 시트 보완 (다람쥐 귀·주둥이)</li>
-        <li>차 신선 × 설이 장면 컷 새로 만들기</li>
-        <li>선물세트 패키지 목업 제작</li>
-        <li>설이 이모티콘 세트 · 계절 바리에이션</li>
+        <li>✓ 차 신선 시트와 설이 × 차 신선 장면 컷 4장 완성</li>
+        <li>장면 컷 다듬기 (낙관 위치, 붓 꼬리 크기)</li>
+        <li>설이 시트 보완 (다람쥐 귀)</li>
+        <li>선물세트 패키지 목업 · 설이 이모티콘 세트 · 계절 바리에이션</li>
       </ul>
     </div>
   </div>
-  <div class="foot"><span>춘설차 캐릭터 가이드</span><span>05</span></div>
+  <div class="foot"><span>춘설차 캐릭터 가이드</span><span>06</span></div>
 </section>
 
 </body>
