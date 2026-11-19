@@ -85,3 +85,7 @@
 - 근거: 진솔/brand/team-segments-final.md 2번 타겟 (편안·쉼 19건, 고요 14건)
 - 근거: 진솔/official-note.md 4-7 (공식 안내 "등산로를 따라 걸어서 20분, 1.4km")
 - 자세한 내용: [진솔/brand/my-what-we-build.md](진솔/brand/my-what-we-build.md)
+
+## 최종 캐릭터 시안
+
+![설이 최종 캐릭터 시안](문화평/brand/sheets/seori-sheet-3d.webp)
