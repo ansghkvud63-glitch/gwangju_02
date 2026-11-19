@@ -68,23 +68,26 @@
 중국풍 한푸·도사복, 지팡이, 금색 장신구, 글자, 워터마크, 사실적인 피부·털 묘사.
 ```
 
-### 1-4. 제미나이 복붙용 (영어)
+### 1-4. 제미나이 복붙용 최종본 (영어)
+
+- 제미나이 실습 5단계를 거쳐 다듬은 최종본이다 (4장 참고)
+- 처음 영어본에서 바뀐 점: 시트 균형(balanced), 독창 캐릭터 명시(original), 무등산 명시, 남종화 붓 터치, 남도식 도포와 둥근 깃(남도식 근거는 확인 필요), 자비로운 미소, 아랫줄 두 컷을 윗줄 높이에 맞춰 가운데 배치
 
 ```
-Create a single character reference sheet on a plain, warm off-white background that looks like Korean hanji paper. Do not add any text, labels, or watermarks.
+Create a single balanced character reference sheet on a plain, warm off-white background that looks like Korean hanji paper. Do not add any text, labels, or watermarks.
 
-The character is the "Tea Sage", a kind old sage who lives on a Korean mountain and serves tea to tired travelers. He is drawn as a soft, matte 3D vinyl figure, about three heads tall, with a large head, round shoulders, and a robe that flares out wide at the bottom so he looks calm and grounded. Only the lines of his clothing and the strands of his beard have a subtle ink-brush texture.
+The character is the "Tea Sage", an original kind old sage who lives on Mudeungsan Mountain in Korea and serves tea to tired travelers. He is drawn as a soft, matte 3D vinyl figure, about three heads tall, with a large head, round sloping shoulders, and a wide flared robe hem so he looks calm and grounded. Only the lines of his clothing and the strands of his beard have a subtle Namjonghwa ink-brush texture.
 
-His snow-white hair (#FAF8F2) is gathered into a small topknot on the crown of his head and tied once with a thin ink-black cord (#222222). His white beard reaches his chest, and its tip comes together to a point like the tip of a calligraphy brush. His face is gentle, with eyes half closed, a relaxed, kind smile, and soft smile wrinkles at the corners of his eyes. He never laughs loudly or frowns.
+His snow-white hair (#FAF8F2) is gathered into a small neat topknot on the crown of his head and tied once with a thin ink-black cord (#222222). His white beard reaches his chest, tapering to a point like the tip of a calligraphy brush. His face is deeply gentle and disarming, with eyes half closed, a relaxed, compassionate smile, and soft smile wrinkles at the corners of his eyes. He never laughs loudly or frowns.
 
-He wears a traditional Korean dopo robe in warm hanji beige (#E6DCC6) with wide, long sleeves. The collar, the ties, and the sleeve ends are edged with ink-black brush lines. A thin ink-black cord is tied around his waist, ending in a tiny red square seal stamp (#B8322A). He wears simple straw sandals. A long-haired ink-painting brush is tucked into his waist cord, and in one hand he holds a small white teacup filled with light green tea (#7CB342).
+He wears a traditional Namdo-style Korean dopo robe in warm hanji beige (#E6DCC6) with a broad, gently curved traditional collar and wide sleeves edged with ink-black brush lines. A thin ink-black cord is tied around his waist, ending in a tiny vermilion square seal stamp (#B8322A). He wears traditional woven straw sandals. A long-haired ink-painting brush is tucked into his waist cord, and in one hand he holds a small white teacup filled with light green tea (#7CB342).
 
 Arrange everything on one sheet:
-- Top row: four full-body views of the same size: front, three-quarter, side profile, and back. He stands relaxed, holding the teacup.
-- Bottom row: an upper-body view of him holding the teacup with both hands and smiling, and a close-up of his face with the gentle half-closed-eye smile.
-The bottom-row panels should not look larger than the full-body views. Keep his proportions, colors, clothing, hair, beard, and props exactly the same in every view. Use soft studio lighting and a light shadow on the floor.
+- Top row: four equal-sized full-body views standing relaxed: front, three-quarter, side profile, and back.
+- Bottom row: centered and balanced with two panels matching the height of the top row: an upper-body view of him holding the teacup warmly with both hands, and a close-up of his face with the gentle half-closed-eye smile.
+Keep his proportions, colors, clothing, hair, beard, and props identical in every view. Use soft studio lighting and a light shadow on the floor.
 
-Avoid: any resemblance to a real person or to an existing webtoon, anime, or game character; long loose flowing hair; ribbons; Chinese hanfu or Taoist priest robes; a walking staff; gold accessories; realistic skin or hair texture.
+Avoid: any resemblance to a real person or to any existing webtoon, anime, or game character; long loose flowing hair; ribbons; Chinese hanfu or Taoist priest robes; a walking staff; gold accessories; realistic skin or hair texture.
 ```
 
 ---
@@ -137,21 +140,24 @@ Avoid: any resemblance to a real person or to an existing webtoon, anime, or gam
 짧은 삼각형 귀, 갈색 몸에 줄 하나인 흔한 다람쥐 모양, 옷, 글자, 워터마크, 사람 손, 사실적인 털 묘사.
 ```
 
-### 2-4. 제미나이 복붙용 (영어)
+### 2-4. 제미나이 복붙용 최종본 (영어)
+
+- 제미나이 실습 5단계를 거쳐 다듬은 최종본이다 (4장 참고)
+- 처음 영어본에서 바뀐 점: 시트 균형(balanced), 독창 캐릭터 명시(original), 귀 끝 털을 먹색으로, 찻잎은 2장, 상반신 컷은 밝게 반기는 미소, 아랫줄 두 컷을 윗줄 높이에 맞춰 가운데 배치
 
 ```
-Create a single character reference sheet on a plain, warm off-white background that looks like Korean hanji paper. Do not add any text, labels, or watermarks.
+Create a single balanced character reference sheet on a plain, warm off-white background that looks like Korean hanji paper. Do not add any text, labels, or watermarks.
 
-The character is "Seoli", a small, chubby squirrel who is the spirit apprentice of a mountain tea sage. Seoli is a soft, matte 3D vinyl figure, about two heads tall, with a big head, puffy cheeks, a round belly, and short arms and legs. Only the body markings have an ink-brush texture.
+The character is "Seoli", an original small, chubby cream-colored (#F3EEE3) mountain squirrel who is the spirit apprentice of a Korean mountain tea sage. Seoli is a soft, matte 3D vinyl figure, about two heads tall, with a big round head, puffy cheeks, a plump belly, and short paws. Only the body markings have an ink-brush texture.
 
-Seoli's body is cream-colored (#F3EEE3). There are three ink-black (#222222) brush-stroke stripes on the forehead, ink-black eyeliner around the eyes, and loose brush-stroke ink stripes along the back and sides. Seoli has big, shiny black eyes with small star-shaped highlights, a pink nose, and pink inner ears. The ears are long and pointed, with small tufts of fur at the tips, so Seoli clearly reads as a squirrel and not a cat or a tiger cub.
+There are three ink-black (#222222) calligraphy brush-stroke stripes on the forehead, ink-black brush-line eyeliner around large shiny black eyes with small star-shaped highlights, a soft pink nose, and pink inner ears. The ears are long and pointed with small ink-tipped tufts of fur at the tips so Seoli clearly reads as a squirrel. Loose brush-stroke ink stripes accent the back and sides, and a tiny vermilion square seal stamp (#B8322A) sits on the chest.
 
-The tail is shaped like a large calligraphy brush. The fur is white at the base and turns ink-black toward the tip, and a brown wooden band wraps around the base of the tail like the handle of a brush. A tiny red square seal stamp (#B8322A) sits on the chest. Seoli holds two or three tea leaves in its mouth. Each leaf is light green (#7CB342) on the lower two-thirds and white only on the top third. Seoli wears no clothes.
+The large tail is shaped like an East Asian calligraphy brush, transitioning from creamy white at the base to an ink-black tip, with a brown wooden band wrapped around the base like a brush ferrule. Seoli wears no clothes and gently holds two fresh tea leaves in its mouth; each leaf is light green (#7CB342) on the lower two-thirds and pure white only on the top third.
 
 Arrange everything on one sheet:
-- Top row: four full-body views of the same size: front, three-quarter, side profile, and back. Seoli stands up straight.
-- Bottom row: an upper-body view of Seoli holding one tea leaf in its front paws with a small smile, with the brush tail visible behind its shoulder, and a close-up of the face with sparkling eyes and leaves in its mouth.
-The bottom-row panels should not look larger than the full-body views. Keep Seoli's proportions, markings, colors, brush tail, and leaf colors exactly the same in every view. Use soft studio lighting and a light shadow on the floor.
+- Top row: four equal-sized full-body views standing upright: front, three-quarter, side profile, and back.
+- Bottom row: centered and balanced with two panels matching the height of the top row: an upper-body view of Seoli holding a single white-tipped tea leaf in its front paws with a bright, welcoming smile and the brush tail visible behind its shoulder, and a close-up of the face with sparkling eyes and the tea leaves in its mouth.
+Keep Seoli's proportions, markings, colors, brush tail, and leaf colors identical in every view. Use soft studio lighting and a light shadow on the floor.
 
 Avoid: any resemblance to real people or to existing anime, game, or merchandise squirrels, hamsters, or cats; short triangular ears; a plain brown squirrel with a single stripe; clothes; human hands; realistic fur.
 ```
@@ -174,12 +180,46 @@ Avoid: any resemblance to real people or to existing anime, game, or merchandise
 | 색 구분 | 설이 몸은 크림 `#F3EEE3`, 신선 도포는 그보다 짙은 한지 미색 `#E6DCC6`이다. 붙어 있어도 섞이지 않는다 |
 | 역할 | 찻잔은 신선만 든다. 설이는 찻잎만 든다 (팀 규칙 2 "차는 신선만 따른다") |
 
-## 4. 다른 팀 파일과 다른 점
+## 4. 프롬프트 제작 과정 (제미나이 실습)
+
+- 출처: 내 정리 「쉬었茶 가랑께 캐릭터 프롬프트 제작 과정 정리」(PDF, 로컬)
+- 기획서의 글 설정(차 신선, ENFP 설이)을 실제 3D 캐릭터 시트로 만들기까지 프롬프트를 다듬은 기록이다
+
+### 4-1. 5단계로 다듬은 과정
+
+| 단계 | 해 본 것 | 문제와 고친 방법 |
+|---|---|---|
+| 1. 처음 그려 보기 | 2D 수묵 일러스트를 3D 애니메이션 그림체로 바꾸고, 초봄 꽃샘추위(눈·매화)와 방한 한복(누비 배자·목도리)을 넣었다 | 입체감은 살았지만, 신선이 무뚝뚝하고 평범한 할아버지처럼 보였다 |
+| 2. 인상·성격 고치기 | 실존 인물의 표정을 참고했다 (아래 주의 참고) | "친절한" 같은 형용사 대신 표정을 구체적으로 적었다: 반달 눈웃음, 눈가 웃음 주름, 별빛 하이라이트 |
+| 3. 그림체·색 맞추기 | 무광 3D 아트토이(바이닐 피규어) 재질에 남종화 붓 터치를 더하고, 대표 색 3개(한지 미색·먹색·춘설 연두)를 고정했다 | 사실적인 피부·털 질감을 '피할 것'에 넣어 굿즈용으로 깔끔한 모양을 만들었다 |
+| 4. 시트 규격 정하기 | 한지 배경에 전신 4방향(정면·3/4·측면·뒷면), 상반신, 얼굴 클로즈업까지 6컷 시트로 만들었다 | 모든 컷에서 비율(3등신/2등신), 옷 먹선, 소품(긴 털 붓·낙관·하얀 끝 찻잎)이 같게 하라고 적었다 |
+| 5. 합성 오류 고치기 | 입체감을 더 키우고 두 캐릭터를 한 장면에 넣었다 | 설이의 붓 꼬리가 스승님 등 뒤에 붙는 오류가 나왔다. 스승님 뒷모습에서 꼬리를 없애고 도포 뒷모습을 되살렸다 |
+
+> **주의: 실존 인물 참고는 최종 프롬프트에 넣지 않는다**
+> - 2단계에서는 실존 인물의 표정을 참고했다. 신선은 달라이 라마의 자비로운 미소, 설이는 배우 조보아의 밝은 눈망울이다.
+> - 우리 규칙은 "실제 사람을 닮게 그리지 않는다"이다. 그래서 최종본(1-4, 2-4)에는 사람 이름 없이 표정 묘사만 남겼다(compassionate smile, sparkling eyes).
+> - 5단계의 "토이스토리풍"도 이미 있는 작품 이름이라 최종 프롬프트에는 쓰지 않았다. 대신 "soft, matte 3D vinyl figure"로 적었다.
+
+### 4-2. 프롬프트를 짤 때 지킨 4가지
+
+| 구조 | 어떻게 썼나 |
+|---|---|
+| 재질과 질감 | "soft, matte 3D vinyl figure"로 전체 모양을 통일했다. "ink-brush texture"는 옷 윤곽선, 수염, 줄무늬에만 넣어 한국적인 느낌을 살렸다 |
+| 비율과 실루엣 | 차 신선은 3등신으로 아래가 퍼지는 도포, 설이는 2등신으로 둥근 배와 짧은 팔다리다. 숫자로 정해 둘의 체격 차이를 분명히 했다 |
+| 이야기가 담긴 소품 | 남종화를 떠올리게 하는 긴 털 붓과 주홍 낙관, 봄눈을 뜻하는 끝 1/3만 하얀 찻잎처럼 세계관 설정을 소품으로 바꿨다 |
+| 피할 것(Avoid) | 실존 인물이나 기존 웹툰·애니메이션 캐릭터와 닮은 모습, 중국풍 한푸·도사복, 과장된 웃음이나 찡그림을 적어서 막았다 |
+
+### 4-3. 둘을 한 장면에 넣을 때와 계절 변형
+
+- **몸 부위가 섞이지 않게 주인을 나눠 적는다.** 설이의 큰 붓 꼬리가 신선 등 뒤에 붙는 일이 생긴다. 그럴 때는 이렇게 덧붙인다: `Ensure the old sage has no tail on his back in any view.`
+- **계절 옷은 덧입히기만 한다.** 초봄 꽃샘추위 장면에서는 원래 옷(신선은 도포, 설이는 옷 없음) 위에 누비 배자와 털목도리만 더한다. 그래야 캐릭터 고유의 실루엣이 유지된다. 설이가 기본으로 옷을 입지 않는다는 규칙(팀)은 그대로다. 계절 장면에서만 쓴다
+
+## 5. 다른 팀 파일과 다른 점
 
 - **`진솔/brand/two-shot-prompts.md` ③**: 신선이 "laughing heartily, eyes curved like crescent moons"로 크게 웃는다. 신선의 표정 규칙은 "크게 웃지 않는다"이다. 바꾼다면 "smiling warmly with eyes half closed"가 맞다.
 - **같은 파일 ④**: 설이가 찻주전자를 든다. 팀 규칙 2(차는 신선만 따른다)와 부딪힐 수 있다. 다만 "설이의 꿈" 성장 이야기라서 배우는 장면이면 괜찮다. 팀에서 정할 일이다.
 
-## 5. 팀에서 정할 것
+## 6. 팀에서 정할 것
 
 - [ ] 차 신선 그림체: 설이와 같은 3D 피규어로 할지
 - [ ] 신선 도포 색: `#E6DCC6`(설이와 구분, 이 문서) 또는 `#F3EEE3`(설이와 같음, 문화평 안)
