@@ -68,22 +68,24 @@
 중국풍 한푸·도사복, 지팡이, 금색 장신구, 글자, 워터마크, 사실적인 피부·털 묘사.
 ```
 
-<details><summary>영어 요청문 (투샷 프롬프트가 영어라 맞춰 쓸 때)</summary>
+### 1-4. 제미나이 복붙용 (영어)
 
 ```
-One character reference sheet on a plain warm off-white hanji-paper background, no text.
-Character: "Tea Sage", a kind old mountain sage from Mudeungsan, Korea. About 3 heads tall, big head, round shoulders, robe flaring wide at the bottom.
-Soft matte 3D vinyl-figure style; only the clothing lines and beard strands have ink-brush texture.
-Hair: snow-white (#FAF8F2), tied in a small topknot on the crown with one ink-black (#222222) cord.
-Beard: white, reaching the chest, tip gathered like a brush tip.
-Clothes: Korean traditional dopo robe in hanji beige (#E6DCC6) with wide long sleeves; ink-black brush lines on the collar, ties and sleeve ends; thin ink-black waist cord ending in a tiny red seal stamp (#B8322A); straw sandals.
-Props: one long-haired ink-painting brush tucked in the waist cord; a small white teacup with light green tea (#7CB342) in one hand.
-Expression: calm, gentle smile with eyes half closed, smile wrinkles at the eyes.
-Layout on one sheet: top row — full body front, 3/4, side, back, same size, standing relaxed holding the cup. Bottom row — upper body holding the cup with both hands, face close-up with the gentle half-closed-eye smile. Keep proportions, colors, clothes, hair, beard and props identical in every view; bottom-row panels must not look larger than the full-body views.
-Soft studio lighting, light floor shadow.
-Avoid: resemblance to any real person or existing webtoon/anime/game character, long loose flowing hair, ribbons, Chinese hanfu or Taoist robes, walking staff, gold accessories, text, watermark, realistic skin or hair.
+Create a single character reference sheet on a plain, warm off-white background that looks like Korean hanji paper. Do not add any text, labels, or watermarks.
+
+The character is the "Tea Sage", a kind old sage who lives on a Korean mountain and serves tea to tired travelers. He is drawn as a soft, matte 3D vinyl figure, about three heads tall, with a large head, round shoulders, and a robe that flares out wide at the bottom so he looks calm and grounded. Only the lines of his clothing and the strands of his beard have a subtle ink-brush texture.
+
+His snow-white hair (#FAF8F2) is gathered into a small topknot on the crown of his head and tied once with a thin ink-black cord (#222222). His white beard reaches his chest, and its tip comes together to a point like the tip of a calligraphy brush. His face is gentle, with eyes half closed, a relaxed, kind smile, and soft smile wrinkles at the corners of his eyes. He never laughs loudly or frowns.
+
+He wears a traditional Korean dopo robe in warm hanji beige (#E6DCC6) with wide, long sleeves. The collar, the ties, and the sleeve ends are edged with ink-black brush lines. A thin ink-black cord is tied around his waist, ending in a tiny red square seal stamp (#B8322A). He wears simple straw sandals. A long-haired ink-painting brush is tucked into his waist cord, and in one hand he holds a small white teacup filled with light green tea (#7CB342).
+
+Arrange everything on one sheet:
+- Top row: four full-body views of the same size: front, three-quarter, side profile, and back. He stands relaxed, holding the teacup.
+- Bottom row: an upper-body view of him holding the teacup with both hands and smiling, and a close-up of his face with the gentle half-closed-eye smile.
+The bottom-row panels should not look larger than the full-body views. Keep his proportions, colors, clothing, hair, beard, and props exactly the same in every view. Use soft studio lighting and a light shadow on the floor.
+
+Avoid: any resemblance to a real person or to an existing webtoon, anime, or game character; long loose flowing hair; ribbons; Chinese hanfu or Taoist priest robes; a walking staff; gold accessories; realistic skin or hair texture.
 ```
-</details>
 
 ---
 
@@ -135,21 +137,31 @@ Avoid: resemblance to any real person or existing webtoon/anime/game character, 
 짧은 삼각형 귀, 갈색 몸에 줄 하나인 흔한 다람쥐 모양, 옷, 글자, 워터마크, 사람 손, 사실적인 털 묘사.
 ```
 
-<details><summary>영어 요청문</summary>
+### 2-4. 제미나이 복붙용 (영어)
 
 ```
-One character reference sheet on a plain warm off-white hanji-paper background, no text.
-Character: "Seoli", a small chubby squirrel, about 2 heads tall, big head, puffy cheeks.
-Soft matte 3D vinyl-figure style. Body cream (#F3EEE3); three ink-black (#222222) brush-stroke stripes on the forehead, ink eyeliner, brush-stroke ink stripes on the back and sides.
-Big black eyes with small star highlights, pink nose, pink inner ears. Ears long and pointed with small fur tufts at the tips.
-Tail shaped like a large calligraphy brush: white fur turning ink-black toward the tip, a brown wooden brush-handle band at the base.
-Tiny red seal stamp (#B8322A) on the chest. Holding two or three tea leaves in its mouth: bottom 2/3 light green (#7CB342), only the top 1/3 white. No clothes.
-Layout on one sheet: top row — full body front, 3/4, side, back, same size, standing straight. Bottom row — upper body holding a tea leaf in its paws and smiling with the brush tail visible behind the shoulder; face close-up with sparkling eyes and leaves in the mouth.
-Keep proportions, markings, colors, brush tail and leaf colors identical in every view; bottom-row panels must not look larger than the full-body views.
-Soft studio lighting, light floor shadow.
-Avoid: resemblance to real people or existing anime/game/merchandise squirrels, hamsters or cats, short triangular ears, a plain brown squirrel with one stripe, clothes, text, watermark, human hands, realistic fur.
+Create a single character reference sheet on a plain, warm off-white background that looks like Korean hanji paper. Do not add any text, labels, or watermarks.
+
+The character is "Seoli", a small, chubby squirrel who is the spirit apprentice of a mountain tea sage. Seoli is a soft, matte 3D vinyl figure, about two heads tall, with a big head, puffy cheeks, a round belly, and short arms and legs. Only the body markings have an ink-brush texture.
+
+Seoli's body is cream-colored (#F3EEE3). There are three ink-black (#222222) brush-stroke stripes on the forehead, ink-black eyeliner around the eyes, and loose brush-stroke ink stripes along the back and sides. Seoli has big, shiny black eyes with small star-shaped highlights, a pink nose, and pink inner ears. The ears are long and pointed, with small tufts of fur at the tips, so Seoli clearly reads as a squirrel and not a cat or a tiger cub.
+
+The tail is shaped like a large calligraphy brush. The fur is white at the base and turns ink-black toward the tip, and a brown wooden band wraps around the base of the tail like the handle of a brush. A tiny red square seal stamp (#B8322A) sits on the chest. Seoli holds two or three tea leaves in its mouth. Each leaf is light green (#7CB342) on the lower two-thirds and white only on the top third. Seoli wears no clothes.
+
+Arrange everything on one sheet:
+- Top row: four full-body views of the same size: front, three-quarter, side profile, and back. Seoli stands up straight.
+- Bottom row: an upper-body view of Seoli holding one tea leaf in its front paws with a small smile, with the brush tail visible behind its shoulder, and a close-up of the face with sparkling eyes and leaves in its mouth.
+The bottom-row panels should not look larger than the full-body views. Keep Seoli's proportions, markings, colors, brush tail, and leaf colors exactly the same in every view. Use soft studio lighting and a light shadow on the floor.
+
+Avoid: any resemblance to real people or to existing anime, game, or merchandise squirrels, hamsters, or cats; short triangular ears; a plain brown squirrel with a single stripe; clothes; human hands; realistic fur.
 ```
-</details>
+
+### 2-5. 제미나이에서 쓰는 팁
+
+- 캐릭터 하나마다 **새 대화**에서 만든다. 한 대화에서 둘을 만들면 그림체가 섞일 수 있다
+- 설이를 고칠 때는 지금 시트(`진솔/brand/character-sheet.png`)를 첨부하고, 첫 줄을 `Using the attached sheet as a reference, recreate it with these fixes:`로 바꾼다
+- 글자가 생기면 이어서 보낸다: `Remove all text and labels, keep everything else the same.`
+- 신선이 기존 캐릭터를 닮아 보이면 덧붙인다: `Make the face rounder and simpler, more like a soft toy figure.`
 
 ---
 
