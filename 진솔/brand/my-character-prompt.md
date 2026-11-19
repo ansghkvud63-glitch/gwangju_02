@@ -3,7 +3,6 @@
 - 작성: 진솔 · 2026-11-19
 - 함께 보는 파일: `brand/character-guide.md` (설이 가이드), `brand/team-world-bible.md` (팀 세계관)
 - 이미지는 모두 AI(제미나이)로 만들었다. 장면과 '어디서 왔나'는 모두 (상상)이다
-- 이 파일의 예전 이름은 `two-shot-prompts.md`다
 
 > **지킬 것**
 > - 차 신선은 허백련 선생 본인이 아니다. 얼굴은 특정 인물이 아니라 전형적인 산신령으로 만든다 (`brand/brand-skill.md` 5장)
