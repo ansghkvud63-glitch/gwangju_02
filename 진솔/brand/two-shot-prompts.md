@@ -170,3 +170,55 @@ Scene: a terraced green tea field on a mountainside in early spring, with traces
 ```
 Make Seoli's tail look exactly like a giant calligraphy brush with a dark brown wooden band at the base, as in the reference sheet.
 ```
+
+## 2차 결과 남은 점 고치기
+
+**첨부 순서**: 고칠 이미지 → 설이 시트(`brand/character-sheet.png`). ④ `two-shot-4-teapot.png`는 그대로 쓴다.
+
+| 파일 | 고칠 점 |
+|---|---|
+| `two-shot-1-tearoom.png` | 낙관 2개(가슴·발), 꼬리가 너무 큼 |
+| `two-shot-3-teafield.png` | 꼬리가 너무 큼 |
+| `two-shot-5-porch.png` | 낙관이 스승 옷에 찍힘, 설이 이마 먹줄 |
+| `sage-sheet.png` | 키 비교 컷의 설이 꼬리 |
+
+### ① 다실 (`two-shot-1-tearoom.png`)
+
+```
+Edit the first attached image. Keep the scene, the sage, the table, the background, the lighting, and Seoli's pose and face exactly the same. Only fix these two things on Seoli:
+- remove the red seal from Seoli's foot; keep only one small red square seal in the center of the chest
+- make the calligraphy-brush tail much smaller, about the same size as Seoli's body, like in the second attached character sheet. Keep the white bristles, black ink tip, and dark brown wooden band.
+```
+
+### ③ 차밭 (`two-shot-3-teafield.png`)
+
+```
+Edit the first attached image. Keep the scene, the sage, the tea field, the lighting, and Seoli's pose and face exactly the same. Only fix Seoli's tail:
+- make the calligraphy-brush tail much smaller, about the same size as Seoli's body, curving up behind its back like in the second attached character sheet
+- keep the white bristles, black ink tip, and dark brown wooden band
+```
+
+### ⑤ 툇마루 (`two-shot-5-porch.png`)
+
+```
+Edit the first attached image. Keep the scene, both characters' poses, the mountain sunset, and the lighting exactly the same. Only fix these things:
+- remove the red seal stamp from the sage's robe completely; the sage has no red seal anywhere
+- Seoli is curled up asleep; add one small red square seal on Seoli's chest only if the chest is visible, otherwise no seal
+- add three bold black ink brush strokes on Seoli's forehead, matching the second attached character sheet
+```
+
+### 차 신선 시트 (`sage-sheet.png`)
+
+```
+Edit the first attached image. Keep every panel exactly the same. Only fix Seoli in the bottom-right height comparison panel so it matches the second attached character sheet:
+- the tail is a calligraphy brush: white bristles fading to a black ink tip, with a dark brown wooden band at the base, curving up behind its back, about the same size as its body
+- one small red square seal in the center of the chest only
+- keep Seoli's height, pose, and position the same
+```
+
+### 잘 안 바뀔 때
+
+| 문제 | 이어서 보낼 문장 |
+|---|---|
+| 꼬리가 여전히 큼 | `Make Seoli's tail even smaller, no taller than Seoli's head and body combined.` |
+| 낙관이 엉뚱한 곳에 다시 생김 | `There must be exactly one red seal in the whole image, only on Seoli's chest.` |
