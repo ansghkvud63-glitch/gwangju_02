@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>춘설차 패키지 시안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;500;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --hanji:#F1ECE0; --hanji2:#E6E0D1; --moss:#2F4637; --pine:#3E5B45; --tea:#6F8B5B;
+  --sage:#A7B58A; --sprout:#C9D3A8; --ink:#2A2B27; --seal:#B03A2E; --muted:#6B6A60;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--hanji);color:var(--ink);font-family:'Noto Sans KR',sans-serif;font-weight:300;line-height:1.7}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header{background:var(--moss);color:var(--hanji);padding:72px 0 64px;position:relative;overflow:hidden}
+header .k{font-size:12px;letter-spacing:.4em;color:var(--sprout)}
+header h1{font-family:'Noto Serif KR',serif;font-weight:500;font-size:clamp(30px,5vw,48px);margin:10px 0 8px;letter-spacing:.04em}
+header p{max-width:620px;color:#D9DCCB;margin:0}
+header svg{position:absolute;right:0;bottom:0;width:min(560px,70%);opacity:.9}
+h2{font-family:'Noto Serif KR',serif;font-weight:500;font-size:26px;margin:0 0 6px}
+.no{font-family:'Noto Serif KR',serif;color:var(--tea);font-size:14px;letter-spacing:.2em}
+section{padding:64px 0;border-bottom:1px solid #D8D1BF}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:24px}
+.motif{background:#fff8;border:1px solid #DDD6C4;padding:18px}
+.motif svg{width:100%;height:110px;display:block;margin-bottom:10px}
+.motif b{font-family:'Noto Serif KR',serif;font-weight:500}
+.motif p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{width:120px;font-size:12px}
+.chip i{display:block;height:64px;border:1px solid #0001;margin-bottom:6px}
+.scene{width:100%;display:block;margin:24px 0 20px;border-radius:2px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-top:1px solid #D8D1BF}
+th{width:110px;font-weight:500;color:var(--pine);white-space:nowrap}
+.lead{color:var(--muted);margin:0;max-width:720px}
+.note{font-size:13px;color:var(--muted)}
+ul.todo{padding-left:18px}
+footer{padding:40px 0 60px;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="k">CHUNSEOL TEA · PACKAGE</div>
+    <h1>春雪茶, 봄눈 내린 무등산 차밭</h1>
+    <p>이름 그대로 '봄눈 속 첫 잎'을 상자에 옮겼습니다. 둥근 무등산 능선, 산을 감는 차밭 이랑, 흩어진 봄눈 세 가지를 민엠보와 연한 숲색으로만 그려 조용하고 고급스럽게 보이게 했습니다. 빨강은 낙관 한 점에만 씁니다.</p>
+  </div>
+  <svg id="heroHills" viewBox="0 0 560 200" preserveAspectRatio="xMaxYMax meet"></svg>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="no">DESIGN SYSTEM</div>
+    <h2>네 가지 무늬와 색</h2>
+    <p class="lead">모든 패키지에 같은 무늬를 크기와 색만 바꿔 씁니다. 그래서 큰 선물세트부터 티백 3입까지 한 브랜드로 보입니다.</p>
+    <div class="grid" id="motifs"></div>
+    <div class="chips" id="chips"></div>
+    <p class="note" style="margin-top:18px">글꼴: 한자 「春雪茶」와 제목은 얇은 명조, 설명은 가는 고딕, 영문은 자간을 넓게. 글자는 최소로 두고 여백을 크게 남깁니다.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="no">01 · LARGE</div>
+    <h2>춘설 선물세트 (대)</h2>
+    <p class="lead">짙은 숲색 상자에 미색 한지 띠지를 두른 가로형 선물 상자. 밤의 무등산 위로 봄눈 달이 뜬 장면입니다.</p>
+    <svg class="scene" id="sceneA" viewBox="0 0 760 470"></svg>
+    <table>
+      <tr><th>크기 (가안)</th><td>가로 300 × 세로 180 × 높이 90 mm, 뚜껑 + 띠지</td></tr>
+      <tr><th>구성</th><td>춘설녹차 잎차 40g 1캔 · 춘설발효차 잎차 40g 1캔 · 설이의 쉼표 티백 3입 1합 · 이야기 카드 1장</td></tr>
+      <tr><th>앞면</th><td>왼쪽 위 세로 「春雪茶」 미색 글자, 오른쪽에 봄눈 달(민엠보), 아래로 무등산 세 겹 능선과 차밭 이랑(가는 형압)</td></tr>
+      <tr><th>띠지</th><td>미색 한지 띠지에 세로로 '무등산 차밭의 봄눈', 하얀 끝 찻잎 마크, 낙관 한 점</td></tr>
+      <tr><th>종이·마감</th><td>상자: 짙은 숲색 무광 색지(벨벳 촉감) / 글자: 미색 실크 인쇄 또는 무광 백박 / 산·달: 민엠보 / 띠지: 한지 질감 미색지</td></tr>
+      <tr><th>함께 쓸 것</th><td>명절용으로 연한 연두 오간자 보자기를 씌우고 띠지 위에 한지 택을 다는 버전</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="no">02 · SMALL</div>
+    <h2>춘설 잎차 단품 (소) · 녹차 / 발효차</h2>
+    <p class="lead">세로로 긴 단품 상자 두 종. 위는 한지 여백, 아래는 산입니다. 녹차는 새순 연두, 발효차는 깊은 숲색으로만 나눕니다.</p>
+    <svg class="scene" id="sceneB" viewBox="0 0 760 470"></svg>
+    <table>
+      <tr><th>크기 (가안)</th><td>가로 70 × 세로 70 × 높이 190 mm, 속에 40g 캔 1개</td></tr>
+      <tr><th>구분</th><td>춘설녹차: 연두 · 세이지 · 찻잎색 산 / 춘설발효차: 회녹 · 솔잎 · 짙은 숲색 산과 호박색 가는 선 하나</td></tr>
+      <tr><th>앞면</th><td>왼쪽 위 「春雪茶」 + 「綠茶」 또는 「醱酵茶」, 뒤로 큰 원(민엠보), 산 위 봄눈 점(엠보), 아래 영문·국문 이름</td></tr>
+      <tr><th>종이·마감</th><td>한지 질감 미색 무광지 / 산: 별색 인쇄 + 형압 / 원·눈: 민엠보</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="no">03 · TRIO</div>
+    <h2>설이의 쉼표 · 티백 3입 합</h2>
+    <p class="lead">손바닥만 한 상자 앞에 둥근 창을 뚫어 속 파우치의 초록이 비치게 했습니다. 다실 계산대 옆에서 그 자리에서 집어 가는 첫 구매용입니다.</p>
+    <svg class="scene" id="sceneC" viewBox="0 0 760 470"></svg>
+    <table>
+      <tr><th>크기 (가안)</th><td>가로 90 × 세로 70 × 깊이 70 mm, 밀어서 여는 슬리브 상자</td></tr>
+      <tr><th>구성</th><td>개별 파우치 3개 (녹차 2 + 발효차 1, 미정) · 하얀 끝 찻잎 카드 1장</td></tr>
+      <tr><th>앞면</th><td>둥근 다이컷 창 안으로 무등산과 차밭 이랑이 보임. 세로 「春雪茶」, 아래 '설이의 쉼표 · 티백 3입'</td></tr>
+      <tr><th>파우치</th><td>녹차는 세이지, 발효차는 짙은 숲색. 앞에 「春雪茶」과 차 이름만</td></tr>
+      <tr><th>카드</th><td>앞면 하얀 끝 찻잎과 설이 한마디 "오늘은 내 손님이여라." (오늘은 내 손님이에요.) / 뒷면 우리는 법 "티백 하나에 3분. 3분 동안은 아무것도 안 해도 돼요."</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="no">04 · TEA SET</div>
+    <h2>춘설 다선 세트 · 가루녹차 · 다완 · 차선 · 차시</h2>
+    <p class="lead">뚜껑을 열면 짙은 숲색 속지에 도구 자리가 하나씩 파여 있습니다. 뚜껑은 먹이 번진 듯한 숲색에 미색 「春雪茶」.</p>
+    <svg class="scene" id="sceneD" viewBox="0 0 760 470"></svg>
+    <table>
+      <tr><th>크기 (가안)</th><td>가로 280 × 세로 190 × 높이 80 mm, 뚜껑형 상자</td></tr>
+      <tr><th>구성</th><td>春雪茶 가루녹차 30g 캔 · 다완 1 · 차선(대나무 거품솔) 1 · 차시(대나무 숟가락) 1</td></tr>
+      <tr><th>뚜껑</th><td>번진 먹 질감의 숲색 위에 큰 명조 「春雪茶」(미색, 자간 넓게), 구성 표기는 작게. 뚜껑 안쪽에 설이 한마디</td></tr>
+      <tr><th>속지</th><td>짙은 숲색 무광 속지, 도구 모양대로 홈. 다완은 미색 바탕에 철점이 박힌 분청 느낌</td></tr>
+      <tr><th>확인할 것</th><td>지금 춘설차는 가루녹차를 팔지 않습니다(미확인). 가루차를 만들 수 있는지, 안 되면 잎차 캔 + 다관 + 잔 구성으로 바꿉니다</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="no">NEXT</div>
+    <h2>정할 것</h2>
+    <ul class="todo">
+      <li>크기는 모두 가안. 캔·티백·도구 실제 치수를 받아 상자 크기 확정</li>
+      <li>후가공(민엠보·형압·백박) 단가를 보고 상자별로 1~2가지만 남기기</li>
+      <li>3입 티백 녹차 3 / 녹차 2 + 발효차 1 결정</li>
+      <li>가루녹차 생산 가능 여부 (다선 세트)</li>
+      <li>설이 그림을 카드 밖에 쓸지 (지금은 상자에는 하얀 끝 찻잎만, 설이는 카드 안에만)</li>
+    </ul>
+  </div>
+</section>
+
+<footer><div class="wrap">진솔 · 춘설차 패키지 시안 · 2026-11-20 · 그림은 방향을 보여 주는 시안이며 실제 인쇄 데이터가 아닙니다.</div></footer>
+
+<!-- shared defs -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="emb" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="0.7" result="b"/>
+      <feOffset in="b" dx="-1" dy="-1" result="o1"/>
+      <feFlood flood-color="#fff" flood-opacity=".55" result="f1"/>
+      <feComposite in="f1" in2="o1" operator="in" result="hl"/>
+      <feOffset in="b" dx="1.1" dy="1.1" result="o2"/>
+      <feFlood flood-color="#000" flood-opacity=".22" result="f2"/>
+      <feComposite in="f2" in2="o2" operator="in" result="sh"/>
+      <feMerge><feMergeNode in="sh"/><feMergeNode in="hl"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="deb" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="0.6" result="b"/>
+      <feOffset in="b" dx="1" dy="1" result="o1"/>
+      <feFlood flood-color="#fff" flood-opacity=".35" result="f1"/>
+      <feComposite in="f1" in2="o1" operator="in" result="hl"/>
+      <feOffset in="b" dx="-.8" dy="-.8" result="o2"/>
+      <feFlood flood-color="#000" flood-opacity=".3" result="f2"/>
+      <feComposite in="f2" in2="o2" operator="in" result="sh"/>
+      <feMerge><feMergeNode in="sh"/><feMergeNode in="hl"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="noise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer>
+    </filter>
+    <filter id="cloud" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="4" seed="7"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 .78  0 0 0 0 .84  0 0 0 0 .70  0 0 0 -2.2 1.25"/>
+    </filter>
+    <filter id="soft" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="10"/></filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+    <linearGradient id="leafG" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#6F8B5B"/><stop offset=".62" stop-color="#8FA86C"/>
+      <stop offset=".66" stop-color="#F4F1E6"/><stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="bamboo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E7C98F"/><stop offset=".5" stop-color="#D2A866"/><stop offset="1" stop-color="#A97E42"/>
+    </linearGradient>
+    <radialGradient id="bowlIn" cx=".45" cy=".42" r=".6">
+      <stop offset="0" stop-color="#EFE7D6"/><stop offset=".75" stop-color="#DCD1BB"/><stop offset="1" stop-color="#BFB39B"/>
+    </radialGradient>
+    <linearGradient id="sideShade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity=".30"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<script>
+const C={hanji:'#F1ECE0',hanji2:'#E6E0D1',moss:'#2F4637',deep:'#24372B',pine:'#3E5B45',tea:'#6F8B5B',sage:'#A7B58A',sprout:'#C9D3A8',grey:'#8E9C76',ink:'#2A2B27',seal:'#B03A2E',amber:'#B98A4E'};
+const SERIF="'Noto Serif KR',serif", SANS="'Noto Sans KR',sans-serif";
+let uid=0; const id=p=>p+(++uid);
+function rng(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
+
+// 무등산 능선 (0~100 정규 좌표)
+const HILL={
+  far:'M0 60 C10 55 18 50 28 47 C38 44 45 37 55 35 C64 33 71 39 79 43 C87 47 94 49 100 52 L100 100 L0 100Z',
+  mid:'M0 72 C10 68 19 62 29 57 C37 53 45 50 53 51 C61 52 69 57 77 62 C85 67 93 69 100 71 L100 100 L0 100Z',
+  near:'M0 86 C14 82 27 78 41 79 C55 80 66 84 80 83 C88 82 95 80 100 79 L100 100 L0 100Z'
+};
+function stripes(clip,from,to,step,color,op,curve){
+  let s='';for(let y=from;y<to;y+=step){s+=`<path d="M-2 ${y} Q50 ${y-curve} 102 ${y+1.5}" fill="none" stroke="${color}" stroke-opacity="${op}" stroke-width=".7" vector-effect="non-scaling-stroke"/>`}
+  return `<g clip-path="url(#${clip})">${s}</g>`;
+}
+// 산 세 겹 + 차밭 이랑
+function hills(x,y,w,h,col,opt={}){
+  const cid=id('hc');
+  return `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 100 100" preserveAspectRatio="none" overflow="visible">
+    <defs><clipPath id="${cid}"><path d="${HILL.mid}"/></clipPath></defs>
+    <path d="${HILL.far}" fill="${col[0]}" ${opt.embFar?'filter="url(#emb)"':''}/>
+    <path d="${HILL.mid}" fill="${col[1]}" filter="url(#emb)"/>
+    ${stripes(cid,50,100,2.6,opt.stripe||'#fff',opt.stripeOp??.28,7)}
+    ${opt.line?`<path d="${HILL.mid.split(' L100')[0]}" fill="none" stroke="${opt.line}" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`:''}
+    <path d="${HILL.near}" fill="${col[2]}" filter="url(#emb)"/>
+  </svg>`;
+}
+function snow(x,y,w,h,n,color,seed,op=.85,emb=false){
+  const r=rng(seed);let s='';
+  for(let i=0;i<n;i++){s+=`<circle cx="${(x+r()*w).toFixed(1)}" cy="${(y+r()*h).toFixed(1)}" r="${(.5+r()*1.3).toFixed(2)}" fill="${color}" opacity="${(op*(.5+r()*.5)).toFixed(2)}"/>`}
+  return `<g ${emb?'filter="url(#emb)"':''}>${s}</g>`;
+}
+function vtext(x,y,str,size,fill,font=SERIF,weight=500,gap=1.12,extra=''){
+  return [...str].map((c,i)=>`<text x="${x}" y="${y+i*size*gap}" font-size="${size}" fill="${fill}" font-family="${font}" font-weight="${weight}" text-anchor="middle" ${extra}>${c}</text>`).join('');
+}
+function txt(x,y,s,size,fill,o={}){
+  return `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" font-family="${o.font||SANS}" font-weight="${o.w||400}" letter-spacing="${o.ls||0}" text-anchor="${o.anchor||'start'}" ${o.extra||''}>${s}</text>`;
+}
+// 하얀 끝 찻잎 마크
+function leaf(x,y,s=1,rot=-20){
+  return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">
+    <path d="M0 0 C4 -9 14 -19 28 -24 C26 -11 15 -2 0 0Z" fill="url(#leafG)" stroke="#5B744B" stroke-width=".5"/>
+    <path d="M0 0 C9 -7 18 -15 27 -23" fill="none" stroke="#5B744B" stroke-width=".6" opacity=".7"/>
+    <path d="M-3 3 L1 -1" stroke="#5B744B" stroke-width="1"/>
+  </g>`;
+}
+function seal(x,y,s=8,txtc='春'){
+  return `<g><rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${s*.12}" fill="${C.seal}"/>
+  <text x="${x+s/2}" y="${y+s*.74}" font-size="${s*.66}" fill="#F6E9E2" font-family="${SERIF}" font-weight="700" text-anchor="middle">${txtc}</text></g>`;
+}
+function paper(w,h){return `<rect width="${w}" height="${h}" filter="url(#noise)" style="mix-blend-mode:multiply"/>`}
+
+// 상자 (정면 + 오른쪽 옆면 + 윗면)
+function box(o){
+  const {x,y,w,h,d}=o, dx=d*.62, dy=d*.36;
+  const sideM=`matrix(${dx/d} ${-dy/d} 0 1 ${x+w} ${y})`;
+  const topM=`matrix(1 0 ${dx/d} ${-dy/d} ${x} ${y})`;
+  const fc=id('fc'),sc=id('sc'),tc=id('tc');
+  return `
+  <ellipse cx="${x+w/2+dx/2}" cy="${y+h+4}" rx="${w*.62+dx/2}" ry="${Math.max(10,d*.14)}" fill="#000" opacity="${o.shadow??.38}" filter="url(#soft)"/>
+  <g transform="${topM}"><defs><clipPath id="${tc}"><rect width="${w}" height="${d}"/></clipPath></defs>
+    <g clip-path="url(#${tc})"><rect width="${w}" height="${d}" fill="${o.topFill}"/>${o.top||''}${paper(w,d)}<rect width="${w}" height="${d}" fill="#fff" opacity=".08"/></g></g>
+  <g transform="${sideM}"><defs><clipPath id="${sc}"><rect width="${d}" height="${h}"/></clipPath></defs>
+    <g clip-path="url(#${sc})"><rect width="${d}" height="${h}" fill="${o.sideFill}"/>${o.side||''}${paper(d,h)}<rect width="${d}" height="${h}" fill="url(#sideShade)"/></g></g>
+  <svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" overflow="hidden">${o.front}${paper(w,h)}
+    <rect width="${w}" height="${h}" fill="none" stroke="#000" stroke-opacity=".08"/></svg>
+  <path d="M${x} ${y} L${x+dx} ${y-dy} L${x+w+dx} ${y-dy} L${x+w+dx} ${y+h-dy} L${x+w} ${y+h}" fill="none" stroke="#fff" stroke-opacity=".10"/>`;
+}
+function bg(svgW,svgH,c1,c2,floor,fl1,fl2){
+  const g=id('bg'),f=id('fl');
+  return `<defs><radialGradient id="${g}" cx=".45" cy=".35" r=".85"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient>
+  <linearGradient id="${f}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${fl1}"/><stop offset="1" stop-color="${fl2}"/></linearGradient></defs>
+  <rect width="${svgW}" height="${svgH}" fill="url(#${g})"/><rect y="${floor}" width="${svgW}" height="${svgH-floor}" fill="url(#${f})"/>
+  <rect width="${svgW}" height="${svgH}" filter="url(#noise)" opacity=".6" style="mix-blend-mode:multiply"/>`;
+}
+const $=s=>document.querySelector(s);
+
+/* ---------- hero ---------- */
+$('#heroHills').innerHTML = `<circle cx="400" cy="70" r="46" fill="#3B5443" filter="url(#emb)"/>`+
+  hills(0,0,560,200,['#38513F','#4A6A52','#5E7D60'],{stripeOp:.18})+snow(160,10,380,110,60,'#F1ECE0',3,.7)+leaf(470,40,1.3,-15);
+
+/* ---------- motifs ---------- */
+const motifs=[
+  ['무등산 능선','뾰족하지 않고 둥근 무등산을 세 겹 산으로. 가까울수록 짙은 초록.',
+    hills(0,0,220,110,[C.sprout,C.sage,C.tea],{stripeOp:0})],
+  ['차밭 이랑','산을 감고 도는 가는 줄. 인쇄 대신 형압으로 눌러 손끝으로 느끼게.',
+    hills(0,0,220,110,[C.hanji2,C.tea,C.pine],{stripeOp:.45})],
+  ['봄눈','이름 春雪에서. 흰 점과 둥근 달을 민엠보로 찍어 빛에 따라 보이게.',
+    `<rect width="220" height="110" fill="${C.hanji}"/><circle cx="140" cy="52" r="36" fill="${C.hanji}" filter="url(#emb)"/>`+snow(10,10,200,90,46,C.hanji,9,1,true)],
+  ['하얀 끝 찻잎','설이의 상징을 브랜드 마크로. 끝 1/3만 하얀 잎(상상 설정). 낙관 빨강은 한 점만.',
+    `<rect width="220" height="110" fill="${C.hanji}"/>${leaf(88,80,2.2,-18)}${seal(150,40,16)}`]
+];
+$('#motifs').innerHTML=motifs.map(m=>`<div class="motif"><svg viewBox="0 0 220 110" preserveAspectRatio="xMidYMid slice">${m[2]}</svg><b>${m[0]}</b><p>${m[1]}</p></div>`).join('');
+const chips=[['한지 미색','#F1ECE0'],['새순 연두','#C9D3A8'],['세이지','#A7B58A'],['찻잎','#6F8B5B'],['솔잎','#3E5B45'],['무등 숲','#2F4637'],['먹','#2A2B27'],['낙관 (한 점만)','#B03A2E']];
+$('#chips').innerHTML=chips.map(c=>`<div class="chip"><i style="background:${c[1]}"></i>${c[0]}<br><span style="color:#8a877b">${c[1]}</span></div>`).join('');
+
+/* ---------- A. 선물세트 (대) ---------- */
+(function(){
+  const w=400,h=230,d=150, bx=x=>x;
+  const front=`<rect width="${w}" height="${h}" fill="${C.moss}"/>
+    <circle cx="${w*.6}" cy="${h*.36}" r="${h*.24}" fill="#3A5444" filter="url(#emb)"/>
+    ${hills(0,h*.12,w,h*.88,['#365040','#4B6B52','#6F8B5B'],{stripeOp:.22})}
+    ${snow(90,16,w*.7,h*.45,70,C.hanji,11,.8)}
+    ${vtext(42,50,'春雪茶',30,C.hanji,SERIF,500,1.15)}
+    
+    ${seal(37,164,10)}
+    ${txt(22,h-16,'CHUNSEOL TEA  ·  無等山  ·  GIFT SET',7,C.hanji,{ls:2.6})}
+    <rect x="${w*.79}" width="${w*.12}" height="${h}" fill="${C.hanji}"/>
+    <rect x="${w*.79}" width="${w*.12}" height="${h}" fill="none" stroke="#0002"/>
+    ${leaf(w*.835,40,.95,-35)}
+    ${vtext(w*.85,62,'무등산차밭의봄눈',9.5,C.pine,SERIF,500,1.35)}
+    ${seal(w*.85-5,h-26,10)}`;
+  const top=`<rect x="${w*.79}" width="${w*.12}" height="${d}" fill="${C.hanji}"/>${snow(0,0,w*.78,d,50,C.hanji,5,.4)}`;
+  const side=`<rect y="${h*.70}" width="${d}" height="${h*.30}" fill="#6F8B5B" opacity=".9"/>
+    ${txt(d/2,h*.52,'春雪茶 · GIFT',8,C.hanji,{anchor:'middle',ls:2})}`;
+  $('#sceneA').innerHTML = bg(760,470,'#3A4A3D','#1C251F',400,'#2A352C','#161D18')+
+    box({x:150,y:165,w,h,d,front,top,side,topFill:'#34503F',sideFill:C.moss,shadow:.6});
+})();
+
+/* ---------- B. 단품 (소) 녹차 / 발효차 ---------- */
+(function(){
+  const w=140,h=320,d=70;
+  function f(kind){
+    const green=kind==='g';
+    const col=green?[C.sprout,C.sage,C.tea]:[C.grey,C.pine,C.moss];
+    return `<rect width="${w}" height="${h}" fill="${C.hanji}"/>
+      <circle cx="${w*.66}" cy="${h*.47}" r="${w*.36}" fill="${C.hanji}" filter="url(#emb)"/>
+      ${hills(0,h*.34,w,h*.66,col,{stripeOp:green?.35:.18,line:green?null:C.amber})}
+      ${snow(10,h*.32,w-20,h*.2,26,C.hanji,green?21:23,1,true)}
+      ${vtext(28,44,'春雪茶',23,green?C.tea:C.moss,SERIF,500,1.15)}
+      ${vtext(28,140,green?'綠茶':'醱酵茶',11,green?C.tea:C.moss,SERIF,500,1.2)}
+      ${leaf(w-36,40,.75,-25)}
+      ${seal(w-28,56,8)}
+      ${txt(14,h-38,green?'CHUNSEOL GREEN TEA':'CHUNSEOL FERMENTED TEA',6.4,C.hanji,{ls:1.6})}
+      ${txt(14,h-24,green?'春雪綠茶 · 잎차 40g':'春雪醱酵茶 · 잎차 40g',7.4,C.hanji,{ls:.6})}`;
+  }
+  function s(kind){const green=kind==='g';return `<rect y="${h*.80}" width="${d}" height="${h*.2}" fill="${green?C.tea:C.moss}"/>
+    ${vtext(d/2,40,'無等山春雪茶',8,green?C.tea:C.moss,SERIF,500,1.4)}`}
+  $('#sceneB').innerHTML = bg(760,470,'#D8CDB6','#B6A98E',405,'#CFC3AA','#BCAF93')+
+    box({x:205,y:100,w,h,d,front:f('g'),side:s('g'),topFill:C.hanji,sideFill:C.hanji,shadow:.32})+
+    box({x:415,y:100,w,h,d,front:f('f'),side:s('f'),topFill:C.hanji,sideFill:C.hanji,shadow:.32});
+})();
+
+/* ---------- C. 설이의 쉼표 3입 ---------- */
+(function(){
+  const w=200,h=150,d=130;
+  const win=id('win');
+  const front=`<rect width="${w}" height="${h}" fill="${C.hanji}"/>
+    <defs><clipPath id="${win}"><circle cx="122" cy="68" r="46"/></clipPath></defs>
+    <g clip-path="url(#${win})"><rect x="70" y="18" width="110" height="100" fill="${C.sage}"/>
+      ${hills(70,24,110,100,[C.sprout,C.tea,C.pine],{stripeOp:.35})}${snow(76,22,100,40,18,C.hanji,31,.9)}</g>
+    <circle cx="122" cy="68" r="46" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="1.6" filter="url(#deb)"/>
+    ${leaf(150,30,.8,-30)}
+    ${vtext(30,32,'春雪茶',19,C.tea,SERIF,500,1.12)}
+    ${seal(26,100,8)}
+    ${txt(22,h-20,'설이의 쉼표  ·  티백 3입',8.5,C.pine,{font:SERIF,w:500,ls:1})}
+    ${txt(22,h-9,'걸어서 닿는 한 잔, 집에서도',6.2,C.muted||'#6B6A60',{ls:.5})}`;
+  const side=`<rect width="${d}" height="${h}" fill="${C.sage}"/>${hills(0,h*.45,d,h*.55,[C.sprout,C.tea,C.pine],{stripeOp:.3})}`;
+  function pouch(x,y,rot,col,name){
+    return `<g transform="translate(${x} ${y}) rotate(${rot})">
+      <ellipse cx="38" cy="112" rx="40" ry="6" fill="#000" opacity=".25" filter="url(#soft2)"/>
+      <path d="M0 6 L0 110 L76 110 L76 6 L70 0 L6 0Z" fill="${col}"/>
+      <rect y="12" width="76" height="2" fill="#000" opacity=".12"/>
+      <path d="M0 18 L5 22 L0 26" fill="none" stroke="#0003"/>
+      ${vtext(18,36,'春雪茶',11,col===C.moss?C.hanji:C.moss,SERIF,500,1.15)}
+      ${vtext(18,84,name,7,col===C.moss?C.sprout:C.pine,SERIF,500,1.2)}
+      ${leaf(46,92,.55,-25)}
+      <rect width="76" height="110" filter="url(#noise)" style="mix-blend-mode:multiply" y="0"/>
+    </g>`;
+  }
+  const card=`<g transform="translate(600 300) rotate(4)">
+    <ellipse cx="55" cy="96" rx="58" ry="6" fill="#000" opacity=".22" filter="url(#soft2)"/>
+    <rect width="110" height="92" fill="#FAF7EF"/>${leaf(36,62,1.2,-20)}
+    ${txt(55,80,'오늘은 내 손님이여라.',6.6,C.pine,{anchor:'middle',font:SERIF,w:500})}
+    <rect width="110" height="92" fill="none" stroke="#0001"/></g>`;
+  $('#sceneC').innerHTML = bg(760,470,'#DDE2CF','#B8C1A5',398,'#C9D0B8','#AEB79C')+
+    box({x:80,y:250,w,h,d,front,side,topFill:C.hanji,sideFill:C.sage,shadow:.3})+
+    pouch(395,282,-4,C.sage,'綠茶')+pouch(470,286,2,C.sage,'綠茶')+pouch(545,290,7,C.moss,'醱酵茶')+card;
+})();
+
+/* ---------- D. 다선 세트 ---------- */
+(function(){
+  const L=id('lid');
+  const lid=`<g transform="translate(330 30) rotate(-5)">
+    <rect x="6" y="10" width="400" height="270" fill="#000" opacity=".5" filter="url(#soft)"/>
+    <defs><clipPath id="${L}"><rect width="400" height="270"/></clipPath></defs>
+    <g clip-path="url(#${L})"><rect width="400" height="270" fill="#2F6B43"/>
+      <rect width="400" height="270" filter="url(#cloud)" opacity=".55"/>
+      <rect width="400" height="270" filter="url(#noise)" style="mix-blend-mode:multiply"/>
+      ${txt(262,140,'春雪茶',58,C.hanji,{anchor:'middle',font:SERIF,w:500,ls:14})}
+      ${txt(262,172,'無等山 春雪茶',10,C.sprout,{anchor:'middle',font:SERIF,ls:8})}
+      ${txt(340,214,'春雪茶 茶禪 SET',9,C.hanji,{ls:3,font:SERIF,anchor:'end'})}
+      ${txt(340,232,'가루녹차 · 다완 · 차선 · 차시',8,C.sprout,{ls:1,anchor:'end'})}
+      ${seal(352,226,16)}
+    </g></g>`;
+  // tray
+  const tx=60,ty=150,tw=470,th=290;
+  let tray=`<rect x="${tx+8}" y="${ty+14}" width="${tw}" height="${th}" fill="#000" opacity=".55" filter="url(#soft)"/>
+    <rect x="${tx}" y="${ty}" width="${tw}" height="${th}" fill="${C.hanji}"/>
+    <rect x="${tx}" y="${ty}" width="${tw}" height="${th}" filter="url(#noise)" style="mix-blend-mode:multiply"/>
+    <rect x="${tx+14}" y="${ty+14}" width="${tw-28}" height="${th-28}" fill="${C.moss}"/>
+    <rect x="${tx+14}" y="${ty+14}" width="${tw-28}" height="${th-28}" filter="url(#noise)" style="mix-blend-mode:multiply"/>
+    <path d="M${tx+14} ${ty+14} h${tw-28} l-6 6 h${-(tw-40)} v${th-40} l-6 6Z" fill="#000" opacity=".25"/>`;
+  // 차선 (세워 놓은 모습 대신 누운 모습)
+  const whisk=(()=>{let s='';const cx=0;for(let i=0;i<46;i++){const a=(i/45-.5);s+=`<path d="M0 ${a*16} C40 ${a*30} 80 ${a*78} 112 ${a*58}" fill="none" stroke="${i%2?'#E3C690':'#C9A262'}" stroke-width="1.1"/>`}
+    return `<g transform="translate(${tx+60} ${ty+95}) rotate(0)">
+      <path d="M-6 -36 h132 a40 44 0 0 1 0 88 h-132Z" fill="#1F3127" transform="translate(-4 -6)"/>
+      ${s}<path d="M96 -26 C108 -18 112 18 98 30" fill="none" stroke="#B88E50" stroke-width="2"/>
+      <rect x="-70" y="-11" width="72" height="22" rx="3" fill="url(#bamboo)"/>
+      <rect x="-40" y="-11" width="3" height="22" fill="#8C6533" opacity=".7"/>
+      <rect x="-4" y="-12" width="6" height="24" fill="#3A2E22"/></g>`})();
+  // 차시
+  const scoop=`<g transform="translate(${tx+40} ${ty+225})"><path d="M-6 6 h176 v-10 h-176Z" fill="#1F3127" transform="translate(-2 2)"/>
+    <path d="M0 0 C40 -2 120 -2 150 -1 C160 -2 166 -6 168 -10 C166 -2 160 4 150 4 C120 5 40 5 0 4Z" fill="url(#bamboo)"/>
+    <rect x="70" y="-1" width="2" height="6" fill="#8C6533"/></g>`;
+  // 가루녹차 캔 (위에서)
+  const tin=`<g transform="translate(${tx+290} ${ty+90})">
+    <circle r="54" fill="#1F3127" cx="2" cy="4"/>
+    <circle r="48" fill="#C9CCC4"/><circle r="45" fill="${C.hanji}"/>
+    <circle r="45" filter="url(#noise)" style="mix-blend-mode:multiply"/>
+    ${vtext(-12,-18,'春雪茶',11,C.moss,SERIF,500,1.12)}
+    ${vtext(10,-14,'抹茶',8,C.tea,SERIF,500,1.2)}
+    ${leaf(10,26,.6,-25)}
+    ${txt(0,36,'30g',6.5,C.pine,{anchor:'middle',ls:1})}</g>`;
+  // 다완
+  const r=rng(77);let dots='';for(let i=0;i<70;i++){const a=r()*6.28,rr=Math.sqrt(r())*58;dots+=`<circle cx="${(Math.cos(a)*rr).toFixed(1)}" cy="${(Math.sin(a)*rr).toFixed(1)}" r="${(.4+r()*.9).toFixed(2)}" fill="#6B5A44" opacity=".7"/>`}
+  const bowl=`<g transform="translate(${tx+380} ${ty+192})">
+    <circle r="72" fill="#1F3127" cx="3" cy="5"/>
+    <circle r="66" fill="#D7CDB8"/><circle r="60" fill="url(#bowlIn)"/>
+    <circle r="22" fill="#CFC4AC" opacity=".6"/>${dots}
+    <circle r="66" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/></g>`;
+  $('#sceneD').innerHTML = `<rect width="760" height="470" fill="#151B17"/>
+    <rect width="760" height="470" filter="url(#noise)" opacity=".8"/>`+lid+tray+whisk+scoop+tin+bowl;
+})();
+</script>
+</body>
+</html>
