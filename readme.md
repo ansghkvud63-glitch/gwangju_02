@@ -88,4 +88,4 @@
 
 ## 최종 캐릭터 시안
 
-![설이 최종 캐릭터 시안](문화평/brand/sheets/seori-sheet-3d.webp)
+![설이 최종 캐릭터 시안](진솔/brand/seoli-final-turnaround.jpg)
