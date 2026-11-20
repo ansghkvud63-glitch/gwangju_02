@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>춘설차 · 쉬었茶 가랑께</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* 색: 진솔/design/package/춘설차_패키지_시안.pdf 디자인 시스템 */
+  :root{
+    --hanji:#F1ECE0; --hanji2:#E6E0D1; --paper:#F7F4EC;
+    --sprout:#C9D3A8; --sage:#A7B58A; --tea:#6F8B5B; --pine:#3E5B45; --moss:#2F4637; --deep:#24372B;
+    --ink:#2A2B27; --muted:#6B6A60; --line:#D8D1BF; --seal:#B03A2E;
+    --serif:"Noto Serif KR",serif; --sans:"Noto Sans KR",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--hanji);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.85;font-size:16px}
+  img,svg{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+
+  /* 상단 */
+  .bar{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:26px 40px;color:var(--hanji)}
+  .brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-weight:400;font-size:17px;letter-spacing:.3em}
+  .brand small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.34em;opacity:.65}
+  .sealmark{width:18px;height:18px;background:var(--seal);color:#F6E9E2;font-family:var(--serif);font-weight:500;font-size:11px;display:grid;place-items:center;border-radius:2px;letter-spacing:0}
+  .bar nav a{font-size:13px;letter-spacing:.1em;margin-left:30px;opacity:.85}
+  .bar nav a:hover{opacity:1}
+
+  /* 1. 첫 화면: 숲 + 차밭 */
+  .forest{position:relative;height:100vh;min-height:620px;max-height:1000px;overflow:hidden;color:var(--hanji);background:#1E2A1F}
+  .forest > svg{position:absolute;inset:0;width:100%;height:100%}
+  .f-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+  .f-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,20,15,.45) 0%,rgba(14,20,15,.18) 35%,rgba(14,20,15,.22) 60%,rgba(14,20,15,.7) 100%)}
+  .f-center{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);text-align:center}
+  .f-kana{font-family:var(--serif);font-size:13px;letter-spacing:.6em;opacity:.85;margin-bottom:22px;padding-left:.6em}
+  .f-word{position:relative;display:inline-block;font-family:var(--serif);font-weight:300;font-size:clamp(76px,10vw,140px);line-height:1;letter-spacing:.08em;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+  .f-anno{position:absolute;left:100%;top:30%;white-space:nowrap;margin-left:26px;font-family:var(--serif);font-size:14px;letter-spacing:.06em;opacity:.85;text-shadow:none}
+  .f-read{margin-top:30px;font-size:15px;letter-spacing:.42em;opacity:.8}
+  .f-foot{position:absolute;left:0;right:0;bottom:56px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:end;padding:0 64px;font-family:var(--serif);font-weight:300;font-size:clamp(17px,1.6vw,22px);line-height:1.4}
+  .f-foot hr{border:0;border-top:1px solid rgba(241,236,224,.7);margin:0 0 .45em}
+  .f-foot .r{text-align:right}
+  .f-sub{position:absolute;right:64px;top:110px;writing-mode:vertical-rl;font-family:var(--serif);font-size:13px;letter-spacing:.5em;opacity:.7}
+
+  /* 2. 찻자리 도구 + 프로그램 */
+  .ritual{position:relative;min-height:100vh;max-height:1040px;overflow:hidden;color:var(--hanji);background:#3A3022}
+  .ritual > svg{position:absolute;inset:0;width:100%;height:100%}
+  .ritual{background:#1E1A14}
+  .ritual > svg{display:none}
+  .r-photo{position:absolute;right:0;top:0;width:62%;height:100%;object-fit:cover;object-position:58% 50%}
+  .ritual::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1E1A14 0%,#1E1A14 36%,rgba(30,26,20,.5) 42%,rgba(30,26,20,0) 50%),linear-gradient(0deg,rgba(30,26,20,.35),rgba(30,26,20,0) 30%)}
+  .r-in{position:relative;z-index:1;max-width:none;margin:0;padding:110px 64px 90px;min-height:100vh;max-height:1040px;display:flex;flex-direction:column;justify-content:space-between}
+  .r-top{display:flex;justify-content:space-between;gap:30px;align-items:flex-start}
+  .r-top .t{font-family:var(--serif);font-weight:400;font-size:13px;letter-spacing:.34em;color:var(--sprout)}
+  .r-top .s{text-align:right;font-size:12px;letter-spacing:.16em;opacity:.75;line-height:1.7}
+  .r-list{max-width:min(420px,30vw);margin:60px 0 40px}
+  .r-list h2{margin-bottom:34px}
+  .r-item{display:grid;grid-template-columns:44px 1fr;gap:6px 18px;padding:16px 0;border-top:1px solid rgba(241,236,224,.22)}
+  .r-item:last-child{border-bottom:1px solid rgba(241,236,224,.22)}
+  .r-item .k{font-family:var(--serif);font-size:26px;font-weight:300;line-height:1.2;color:var(--sprout);grid-row:span 2}
+  .r-item b{font-family:var(--serif);font-weight:400;font-size:17px;letter-spacing:.02em}
+  .r-item span{font-size:13.5px;opacity:.75}
+  .r-bot{font-size:12px;letter-spacing:.08em;opacity:.7}
+  .r-bot b{display:block;font-family:var(--serif);font-weight:400;font-size:14px;letter-spacing:.3em;opacity:1;margin-bottom:6px;color:var(--sprout)}
+
+  .hero{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;max-height:980px}
+  .hero-l{background:var(--moss);color:var(--hanji);position:relative;display:flex;align-items:flex-end;padding:120px 64px 72px;overflow:hidden}
+  .hero-l .hills{position:absolute;right:0;bottom:0;width:100%;height:46%;opacity:.95}
+  .hanja{position:absolute;top:110px;left:58px;font-family:var(--serif);font-weight:300;font-size:clamp(70px,8.4vw,118px);line-height:1.08;writing-mode:vertical-rl;letter-spacing:.04em;color:rgba(241,236,224,.94)}
+  .vert{position:absolute;top:118px;right:60px;writing-mode:vertical-rl;font-family:var(--serif);font-weight:300;font-size:14px;letter-spacing:.55em;opacity:.7}
+  .hero-copy{position:relative;z-index:1;max-width:430px;background:linear-gradient(0deg,rgba(47,70,55,.0),rgba(47,70,55,0))}
+  .eyebrow{font-size:12px;letter-spacing:.3em;color:var(--sprout);margin-bottom:18px}
+  .hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(27px,3vw,38px);line-height:1.5;margin:0 0 16px}
+  .hero p{margin:0 0 28px;color:#D9DCCB;font-size:15px}
+  .line-btn{display:inline-flex;align-items:center;gap:14px;font-size:13px;letter-spacing:.14em;padding-bottom:6px;border-bottom:1px solid currentColor}
+  .line-btn::after{content:"→"}
+  .hero-r{position:relative;background:#C9BDA3;overflow:hidden}
+  .hero-r svg{position:absolute;inset:0;width:100%;height:100%}
+  .cap{position:absolute;left:28px;bottom:24px;font-size:11px;letter-spacing:.24em;color:var(--muted);background:rgba(241,236,224,.85);padding:4px 10px}
+
+  /* 공통 */
+  section{padding:140px 0}
+  .label{font-family:var(--serif);font-size:12px;letter-spacing:.34em;color:var(--tea);display:flex;align-items:center;gap:14px;margin-bottom:24px}
+  .label::before{content:"";width:28px;height:1px;background:var(--tea)}
+  h2{font-family:var(--serif);font-weight:300;font-size:clamp(26px,3vw,38px);line-height:1.5;margin:0 0 22px}
+  .muted{color:var(--muted)}
+
+  /* 2. 이야기 */
+  .story{display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:center}
+  .story figure{margin:0;position:relative}
+  .story figure img{aspect-ratio:4/5;object-fit:cover;object-position:34% 50%;width:100%}
+  .story .vlabel{position:absolute;top:-28px;right:-28px;background:var(--paper);writing-mode:vertical-rl;font-family:var(--serif);padding:22px 14px;letter-spacing:.4em;font-size:14px;border:1px solid var(--line)}
+  .facts{margin:40px 0 0;border-top:1px solid var(--line)}
+  .facts div{display:grid;grid-template-columns:120px 1fr;padding:16px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .facts dt{font-family:var(--serif);font-weight:400}
+  .facts dd{margin:0}
+
+  /* 무늬 띠 */
+  .motifs{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .motif{padding:30px 28px;border-right:1px solid var(--line)}
+  .motif:last-child{border-right:0}
+  .motif svg{width:100%;height:84px;margin-bottom:14px}
+  .motif b{font-family:var(--serif);font-weight:400;font-size:16px}
+  .motif p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+
+  /* 3. 기획전 */
+  .program{background:var(--paper)}
+  .prog-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:64px}
+  .prog-head p{max-width:420px;margin:0}
+  .progs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+  .prog{padding:34px 26px 40px 0;border-right:1px solid var(--line)}
+  .prog + .prog{padding-left:26px}
+  .prog:last-child{border-right:0}
+  .prog .n{font-family:var(--serif);font-size:13px;color:var(--muted);letter-spacing:.2em}
+  .prog .k{font-family:var(--serif);font-size:44px;font-weight:300;margin:18px 0 6px;color:var(--moss)}
+  .prog h3{font-family:var(--serif);font-weight:400;font-size:19px;margin:0 0 12px}
+  .prog p{font-size:14px;margin:0;color:var(--muted)}
+  .note{margin-top:40px;font-size:12.5px;color:var(--muted)}
+
+  /* 4. 쉼 한 줄 */
+  .pause{position:relative;height:78vh;min-height:520px;max-height:760px;overflow:hidden;color:var(--hanji)}
+  .pause img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 45%}
+  .pause::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,38,31,.72) 0%,rgba(28,38,31,.25) 55%,rgba(28,38,31,0) 100%)}
+  .pause .q{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 32px;height:100%;display:flex;flex-direction:column;justify-content:center}
+  .pause blockquote{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(24px,3vw,36px);line-height:1.6;max-width:520px}
+  .pause cite{font-style:normal;font-size:12px;letter-spacing:.24em;opacity:.75;margin-top:22px}
+
+  /* 5. 패키지 */
+  .pk-head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:56px}
+  .pk-head p{margin:0}
+  .badge{display:inline-block;font-size:11px;letter-spacing:.14em;border:1px solid var(--muted);color:var(--muted);padding:2px 10px;margin-left:12px;vertical-align:middle;font-family:var(--sans);font-weight:400}
+  .pkgs{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .pkg{margin:0;background:var(--paper)}
+  .pkg svg{width:100%;height:auto;aspect-ratio:760/470}
+  .pkg.wide{grid-column:1 / -1}
+  .pkg.wide svg{aspect-ratio:760/400}
+  .pkg figcaption{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;padding:22px 26px 26px}
+  .pkg .no{font-family:var(--serif);font-size:12px;letter-spacing:.24em;color:var(--tea);grid-row:span 2;padding-top:4px}
+  .pkg b{font-family:var(--serif);font-weight:400;font-size:19px}
+  .pkg span{font-size:14px;color:var(--muted)}
+
+  /* 6. 집에서 */
+  .now{background:var(--moss);color:var(--hanji)}
+  .now .label{color:var(--sprout)} .now .label::before{background:var(--sprout)}
+  .now-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:80px}
+  .list{border-top:1px solid rgba(241,236,224,.35)}
+  .item{display:grid;grid-template-columns:1fr auto;gap:20px;padding:24px 0;border-bottom:1px solid rgba(241,236,224,.2)}
+  .item b{font-family:var(--serif);font-weight:400;font-size:18px;display:block}
+  .item span{font-size:13.5px;opacity:.7}
+  .item .r{text-align:right;font-size:13.5px;opacity:.85;white-space:nowrap}
+  .item .r a{display:block;margin-top:6px;font-size:12px;letter-spacing:.14em;border-bottom:1px solid rgba(241,236,224,.5)}
+  .ship{font-size:12.5px;opacity:.6;margin-top:18px}
+
+  /* 7. 오시는 길 */
+  .visit{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .visit img{aspect-ratio:3/2;object-fit:cover;width:100%}
+  .walk{display:flex;align-items:baseline;gap:14px;margin:26px 0 8px}
+  .walk strong{font-family:var(--serif);font-weight:300;font-size:64px;line-height:1;color:var(--moss)}
+  .bubble{margin-top:30px;padding:20px 24px;border-left:2px solid var(--moss);background:var(--paper);font-family:var(--serif);font-size:16px}
+  .bubble small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.24em;color:var(--muted);margin-bottom:6px}
+
+  footer{border-top:1px solid var(--line);padding:46px 0 70px;font-size:12.5px;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+  footer .brand{color:var(--ink);font-size:15px}
+
+  @media (max-width:900px){
+    .bar{padding:20px}
+    .bar nav{display:none}
+    .f-sub{display:none}
+    .f-anno{position:static;display:block;margin:14px 0 0;font-size:12px}
+    .f-foot{padding:0 22px;bottom:36px;gap:14px;font-size:15px}
+    .ritual{max-height:none}
+    .r-photo{top:auto;bottom:0;width:100%;height:44vh;object-position:40% 50%}
+    .ritual::after{background:linear-gradient(180deg,#1E1A14 0%,#1E1A14 calc(100% - 46vh),rgba(30,26,20,0) calc(100% - 34vh))}
+    .r-in{padding:96px 20px calc(44vh + 30px);max-height:none}
+    .r-list{max-width:none}
+    .r-top{flex-direction:column}
+    .r-top .s{text-align:left}
+    .hero{grid-template-columns:1fr;max-height:none}
+    .hero-l{min-height:88vh;padding:110px 24px 56px}
+    .hanja{left:20px;top:92px}
+    .vert{right:22px;top:100px}
+    .hero-r{height:66vw;min-height:300px}
+    section{padding:96px 0}
+    .wrap{padding:0 20px}
+    .story,.pk-head,.now-grid,.visit{grid-template-columns:1fr;gap:44px}
+    .story .vlabel{right:-8px;top:-18px}
+    .motifs{grid-template-columns:1fr 1fr}
+    .motif:nth-child(2){border-right:0}
+    .motif:nth-child(n+3){border-top:1px solid var(--line)}
+    .prog-head{flex-direction:column;align-items:flex-start}
+    .progs{grid-template-columns:1fr 1fr}
+    .prog{padding:28px 18px 30px 0}
+    .prog:nth-child(2){border-right:0}
+    .prog:nth-child(3){padding-left:0}
+    .prog:nth-child(n+3){border-top:1px solid var(--line)}
+    .pkgs{grid-template-columns:1fr}
+    .pkg.wide svg{aspect-ratio:760/470}
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="#"><span class="sealmark">春</span><span>春雪茶<small>MUDEUNGSAN CHUNSEOL TEA</small></span></a>
+  <nav>
+    <a href="#story">춘설차 이야기</a>
+    <a href="#program">K-웰니스 기획전</a>
+    <a href="#package">패키지</a>
+    <a href="#visit">오시는 길</a>
+  </nav>
+</header>
+
+<!-- 1. 첫 화면: 무등산 숲과 춘설차 차밭 -->
+<div class="forest">
+  <svg id="forestScene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="짙은 나무 숲 아래로 이랑이 겹겹이 이어지는 무등산 춘설차 차밭, 그 사이로 엷은 안개"></svg>
+  <img class="f-photo" src="{{hero_field}}" alt="아침 안개가 걸린 산자락 아래로 차나무 이랑이 곡선을 그리며 이어지는 차밭">
+  <div class="f-shade"></div>
+  <div class="f-sub">무등산 의재미술관 · 쉬었茶 가랑께</div>
+  <div class="f-center">
+    <div class="f-kana">춘 설</div>
+    <div class="f-word">春雪<span class="f-anno">「春」 + 「雪」</span></div>
+    <div class="f-read">[ chun · seol ]</div>
+  </div>
+  <div class="f-foot">
+    <div>봄눈 속 첫 잎,<br>걷는 걸음과</div>
+    <hr>
+    <div class="r">멈춘 숨 사이.</div>
+  </div>
+</div>
+
+<!-- 2. 찻자리 도구 위에 K-웰니스 프로그램 -->
+<div class="ritual" id="program">
+  <svg id="ritualScene" viewBox="0 0 1600 1000" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"></svg>
+  <img class="r-photo" src="{{ritual_photo}}" alt="햇빛이 드는 다다미 위 짙은 나무 쟁반에 놓인 다완 속 초록 차, 대나무 차선, 검은 차통, 잎 위의 다과">
+  <div class="r-in">
+    <div class="r-top">
+      <div class="t">K-WELLNESS PROGRAM</div>
+      <div class="s">춘설차 다실 · 준비 중<br>일정은 이곳에 먼저 알려 드려요</div>
+    </div>
+    <div class="r-list">
+      <h2>걷고, 마시고, 듣고,<br>아무것도 하지 않는 시간</h2>
+      <div class="r-item"><div class="k">步</div><b>걸어서 닿는 한 잔</b><span>설이의 발자국을 따라 숲길 20분, 다실에서 춘설차 한 잔</span></div>
+      <div class="r-item"><div class="k">茶</div><b>묻지 않는 찻자리</b><span>이름도 하는 일도 묻지 않는 조용한 시간대의 한 잔</span></div>
+      <div class="r-item"><div class="k">聽</div><b>숲의 소리, 국악 한 자락</b><span>찻물 끓는 소리와 숲 바람 사이 국악 사운드 배스</span></div>
+      <div class="r-item"><div class="k">樂</div><b>찻잎 스탬프 길</b><span>아이와 정원을 돌며 찻잎 스탬프를 찾는 짧은 산책</span></div>
+    </div>
+    <div class="r-bot"><b>TAKE HOME</b>하얀 끝 찻잎 카드 · 설이의 쉼표 티백 3입 (준비 중)</div>
+  </div>
+</div>
+
+<main>
+  <!-- 2. 춘설차 이야기 -->
+  <section id="story">
+    <div class="wrap story">
+      <figure>
+        <img src="{{seol_field}}" alt="봄눈 내린 차밭 길에서 찻잎을 물고 손을 흔드는 다람쥐 설이">
+        <div class="vlabel">봄눈 속 첫 잎</div>
+      </figure>
+      <div>
+        <div class="label">STORY</div>
+        <h2>봄눈이 채 녹기 전에 돋은<br>여린 잎, 그래서 춘설차</h2>
+        <p class="muted">무등산 증심사 길, 통일신라 때 스님들이 심은 차밭에서 시작된 차예요. 1946년 의재 허백련 선생이 버려진 다원을 되살렸고, 지금도 봄이면 사람 손으로 한 잎씩 따요.</p>
+        <dl class="facts">
+          <div><dt>따는 때</dt><dd>4월 하순 ~ 5월 초순, 손으로</dd></div>
+          <div><dt>차밭</dt><dd>무등산 증심사 길 춘설다원</dd></div>
+          <div><dt>이름</dt><dd>광주광역시 특산품 제1호</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 무늬 띠 -->
+  <div class="wrap">
+    <div class="motifs" id="motifs"></div>
+  </div>
+
+  <!-- 4. 쉼 한 줄 -->
+  <div class="pause">
+    <img src="{{porch}}" alt="해 질 녘 다실 툇마루, 찻잔을 든 차 신선 어르신 곁에서 설이가 잠들어 있다">
+    <div class="q">
+      <blockquote>“어이, 거기 바쁜 양반.<br>쪼까 앉었다 가랑께.”</blockquote>
+      <cite>무등산 차 신선 어르신 · 춘설차 다실에서</cite>
+    </div>
+  </div>
+
+  <!-- 5. 패키지 -->
+  <section id="package">
+    <div class="wrap">
+      <div class="pk-head">
+        <div>
+          <div class="label">PACKAGE</div>
+          <h2>봄눈 내린 무등산 차밭을<br>상자에 옮겼어요<span class="badge">디자인 시안</span></h2>
+        </div>
+        <p class="muted">둥근 무등산 능선, 산을 감는 차밭 이랑, 흩어진 봄눈. 세 가지 무늬를 연한 숲색과 민엠보로만 그렸어요. 빨강은 낙관 한 점에만 써요.</p>
+      </div>
+      <div class="pkgs">
+        <figure class="pkg wide">
+          <svg data-scene="A" viewBox="0 0 760 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="짙은 숲색 가로형 선물 상자, 세로 春雪茶 글자와 봄눈 달, 미색 한지 띠지"></svg>
+          <figcaption><span class="no">01</span><b>춘설 선물세트</b><span>밤의 무등산 위로 봄눈 달이 뜬 상자에 미색 한지 띠지를 둘렀어요.</span></figcaption>
+        </figure>
+        <figure class="pkg">
+          <svg data-scene="B" viewBox="0 0 760 470" role="img" aria-label="녹차와 발효차 세로형 단품 상자"></svg>
+          <figcaption><span class="no">02</span><b>춘설 잎차 단품 · 녹차 / 발효차</b><span>위는 한지 여백, 아래는 산. 녹차는 새순 연두, 발효차는 깊은 숲색.</span></figcaption>
+        </figure>
+        <figure class="pkg">
+          <svg data-scene="C" viewBox="0 0 760 470" role="img" aria-label="둥근 창이 뚫린 작은 상자와 파우치 세 개, 하얀 끝 찻잎 카드"></svg>
+          <figcaption><span class="no">03</span><b>설이의 쉼표 · 티백 3입</b><span>둥근 창 너머로 차밭이 보이는 작은 상자. 카드에는 설이 한마디.</span></figcaption>
+        </figure>
+        <figure class="pkg wide">
+          <svg data-scene="D" viewBox="0 0 760 470" preserveAspectRatio="xMidYMid slice" role="img" aria-label="숲색 뚜껑과 찻자리 도구가 든 상자"></svg>
+          <figcaption><span class="no">04</span><b>춘설 다선 세트</b><span>뚜껑을 열면 숲색 속지에 다완과 차선, 차시 자리가 하나씩. 구성은 검토 중이에요.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 집에서 -->
+  <section class="now">
+    <div class="wrap now-grid">
+      <div>
+        <div class="label">AT HOME</div>
+        <h2>다실에서 마신 춘설차를<br>집에서도</h2>
+        <p style="opacity:.75">지금은 의재미술관 아트샵에서 티백으로 만날 수 있어요.</p>
+      </div>
+      <div>
+        <div class="list">
+          <div class="item"><div><b>춘설녹차 티백 묘품</b><span>24g (1.2g x 20개) · 처음 마셔 보는 한 잔으로</span></div><div class="r">18,000원<a href="https://smartstore.naver.com/uijaemuseum/products/5569813982" target="_blank" rel="noopener">자세히</a></div></div>
+          <div class="item"><div><b>춘설발효차 티백</b><span>24g (1.2g x 20개) · 깊고 부드러워 저녁 한 잔으로</span></div><div class="r">18,000원<a href="https://smartstore.naver.com/uijaemuseum/products/5569823766" target="_blank" rel="noopener">자세히</a></div></div>
+          <div class="item"><div><b>춘설차 티백 선물세트</b><span>녹차 24g + 발효차 24g · 애쓴 사람에게 건네는 쉼</span></div><div class="r">39,000원<a href="https://smartstore.naver.com/uijaemuseum/products/5569861297" target="_blank" rel="noopener">자세히</a></div></div>
+        </div>
+        <p class="ship">배송비 3,000원, 10만 원 이상 무료 · 2026년 11월 20일 판매 페이지 기준</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 오시는 길 -->
+  <section id="visit">
+    <div class="wrap visit">
+      <img src="{{tearoom}}" alt="다실 찻상에서 차 신선이 춘설차를 따르고, 설이가 찻잎을 물고 기다린다">
+      <div>
+        <div class="label">VISIT</div>
+        <h2>숲길 끝에서 기다릴게요</h2>
+        <div class="walk"><strong>20</strong><span class="muted">분 · 등산로를 따라 걸어서</span></div>
+        <p class="muted">무등산 증심사 길, 의재미술관 다실. 관람 시간과 요금은 의재미술관 공식 안내를 따라요.</p>
+        <div class="bubble"><small>차 신선 어르신</small>들렀다 가도 좋고, 그냥 지나가도 좋네. 춘설차는 여그 있당께, 양반.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><span class="sealmark">春</span>春雪茶 · 춘설차</div>
+    <div>팀 기획 예시 시안이에요. 실제 기획전 페이지가 아니며, 패키지는 디자인 시안이고 프로그램은 준비 중인 기획안이에요.<br>차 신선과 설이는 기획전 캐릭터예요. 하얀 끝 찻잎은 설이 이야기 속 설정이에요.</div>
+  </div>
+</footer>
+
+<!-- 패키지 그림 공용 정의: 진솔/design/package/chunseol-package.html 에서 가져옴 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="emb" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="0.7" result="b"/>
+      <feOffset in="b" dx="-1" dy="-1" result="o1"/><feFlood flood-color="#fff" flood-opacity=".55" result="f1"/>
+      <feComposite in="f1" in2="o1" operator="in" result="hl"/>
+      <feOffset in="b" dx="1.1" dy="1.1" result="o2"/><feFlood flood-color="#000" flood-opacity=".22" result="f2"/>
+      <feComposite in="f2" in2="o2" operator="in" result="sh"/>
+      <feMerge><feMergeNode in="sh"/><feMergeNode in="hl"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="deb" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="0.6" result="b"/>
+      <feOffset in="b" dx="1" dy="1" result="o1"/><feFlood flood-color="#fff" flood-opacity=".35" result="f1"/>
+      <feComposite in="f1" in2="o1" operator="in" result="hl"/>
+      <feOffset in="b" dx="-.8" dy="-.8" result="o2"/><feFlood flood-color="#000" flood-opacity=".3" result="f2"/>
+      <feComposite in="f2" in2="o2" operator="in" result="sh"/>
+      <feMerge><feMergeNode in="sh"/><feMergeNode in="hl"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="noise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer>
+    </filter>
+    <filter id="cloud" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="4" seed="7"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 .78  0 0 0 0 .84  0 0 0 0 .70  0 0 0 -2.2 1.25"/>
+    </filter>
+    <filter id="soft" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="10"/></filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+    <linearGradient id="leafG" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#6F8B5B"/><stop offset=".62" stop-color="#8FA86C"/>
+      <stop offset=".66" stop-color="#F4F1E6"/><stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="bamboo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E7C98F"/><stop offset=".5" stop-color="#D2A866"/><stop offset="1" stop-color="#A97E42"/>
+    </linearGradient>
+    <radialGradient id="bowlIn" cx=".45" cy=".42" r=".6">
+      <stop offset="0" stop-color="#EFE7D6"/><stop offset=".75" stop-color="#DCD1BB"/><stop offset="1" stop-color="#BFB39B"/>
+    </radialGradient>
+    <linearGradient id="sideShade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity=".30"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<script>
+const C={hanji:'#F1ECE0',hanji2:'#E6E0D1',moss:'#2F4637',deep:'#24372B',pine:'#3E5B45',tea:'#6F8B5B',sage:'#A7B58A',sprout:'#C9D3A8',grey:'#8E9C76',ink:'#2A2B27',seal:'#B03A2E',amber:'#B98A4E',muted:'#6B6A60'};
+const SERIF="'Noto Serif KR',serif", SANS="'Noto Sans KR',sans-serif";
+let uid=0; const id=p=>p+(++uid);
+function rng(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
+const HILL={
+  far:'M0 60 C10 55 18 50 28 47 C38 44 45 37 55 35 C64 33 71 39 79 43 C87 47 94 49 100 52 L100 100 L0 100Z',
+  mid:'M0 72 C10 68 19 62 29 57 C37 53 45 50 53 51 C61 52 69 57 77 62 C85 67 93 69 100 71 L100 100 L0 100Z',
+  near:'M0 86 C14 82 27 78 41 79 C55 80 66 84 80 83 C88 82 95 80 100 79 L100 100 L0 100Z'
+};
+function stripes(clip,from,to,step,color,op,curve){let s='';for(let y=from;y<to;y+=step){s+=`<path d="M-2 ${y} Q50 ${y-curve} 102 ${y+1.5}" fill="none" stroke="${color}" stroke-opacity="${op}" stroke-width=".7" vector-effect="non-scaling-stroke"/>`}return `<g clip-path="url(#${clip})">${s}</g>`}
+function hills(x,y,w,h,col,opt={}){const cid=id('hc');return `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 100 100" preserveAspectRatio="none" overflow="visible">
+  <defs><clipPath id="${cid}"><path d="${HILL.mid}"/></clipPath></defs>
+  <path d="${HILL.far}" fill="${col[0]}"/><path d="${HILL.mid}" fill="${col[1]}" filter="url(#emb)"/>
+  ${stripes(cid,50,100,2.6,opt.stripe||'#fff',opt.stripeOp??.28,7)}
+  ${opt.line?`<path d="${HILL.mid.split(' L100')[0]}" fill="none" stroke="${opt.line}" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`:''}
+  <path d="${HILL.near}" fill="${col[2]}" filter="url(#emb)"/></svg>`}
+function snow(x,y,w,h,n,color,seed,op=.85,emb=false){const r=rng(seed);let s='';for(let i=0;i<n;i++){s+=`<circle cx="${(x+r()*w).toFixed(1)}" cy="${(y+r()*h).toFixed(1)}" r="${(.5+r()*1.3).toFixed(2)}" fill="${color}" opacity="${(op*(.5+r()*.5)).toFixed(2)}"/>`}return `<g ${emb?'filter="url(#emb)"':''}>${s}</g>`}
+function vtext(x,y,str,size,fill,font=SERIF,weight=500,gap=1.12){return [...str].map((c,i)=>`<text x="${x}" y="${y+i*size*gap}" font-size="${size}" fill="${fill}" font-family="${font}" font-weight="${weight}" text-anchor="middle">${c}</text>`).join('')}
+function txt(x,y,s,size,fill,o={}){return `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" font-family="${o.font||SANS}" font-weight="${o.w||400}" letter-spacing="${o.ls||0}" text-anchor="${o.anchor||'start'}">${s}</text>`}
+function leaf(x,y,s=1,rot=-20){return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">
+  <path d="M0 0 C4 -9 14 -19 28 -24 C26 -11 15 -2 0 0Z" fill="url(#leafG)" stroke="#5B744B" stroke-width=".5"/>
+  <path d="M0 0 C9 -7 18 -15 27 -23" fill="none" stroke="#5B744B" stroke-width=".6" opacity=".7"/>
+  <path d="M-3 3 L1 -1" stroke="#5B744B" stroke-width="1"/></g>`}
+function seal(x,y,s=8,t='春'){return `<g><rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${s*.12}" fill="${C.seal}"/><text x="${x+s/2}" y="${y+s*.74}" font-size="${s*.66}" fill="#F6E9E2" font-family="${SERIF}" font-weight="700" text-anchor="middle">${t}</text></g>`}
+function paper(w,h){return `<rect width="${w}" height="${h}" filter="url(#noise)" style="mix-blend-mode:multiply"/>`}
+function box(o){const {x,y,w,h,d}=o,dx=d*.62,dy=d*.36;const sideM=`matrix(${dx/d} ${-dy/d} 0 1 ${x+w} ${y})`,topM=`matrix(1 0 ${dx/d} ${-dy/d} ${x} ${y})`;const sc=id('sc'),tc=id('tc');
+  return `<ellipse cx="${x+w/2+dx/2}" cy="${y+h+4}" rx="${w*.62+dx/2}" ry="${Math.max(10,d*.14)}" fill="#000" opacity="${o.shadow??.38}" filter="url(#soft)"/>
+  <g transform="${topM}"><defs><clipPath id="${tc}"><rect width="${w}" height="${d}"/></clipPath></defs><g clip-path="url(#${tc})"><rect width="${w}" height="${d}" fill="${o.topFill}"/>${o.top||''}${paper(w,d)}<rect width="${w}" height="${d}" fill="#fff" opacity=".08"/></g></g>
+  <g transform="${sideM}"><defs><clipPath id="${sc}"><rect width="${d}" height="${h}"/></clipPath></defs><g clip-path="url(#${sc})"><rect width="${d}" height="${h}" fill="${o.sideFill}"/>${o.side||''}${paper(d,h)}<rect width="${d}" height="${h}" fill="url(#sideShade)"/></g></g>
+  <svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" overflow="hidden">${o.front}${paper(w,h)}<rect width="${w}" height="${h}" fill="none" stroke="#000" stroke-opacity=".08"/></svg>
+  <path d="M${x} ${y} L${x+dx} ${y-dy} L${x+w+dx} ${y-dy} L${x+w+dx} ${y+h-dy} L${x+w} ${y+h}" fill="none" stroke="#fff" stroke-opacity=".10"/>`}
+function bg(W,H,c1,c2,floor,fl1,fl2){const g=id('bg'),f=id('fl');return `<defs><radialGradient id="${g}" cx=".45" cy=".35" r=".85"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient>
+  <linearGradient id="${f}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${fl1}"/><stop offset="1" stop-color="${fl2}"/></linearGradient></defs>
+  <rect x="-200" y="-200" width="${W+400}" height="${H+400}" fill="url(#${g})"/><rect x="-200" y="${floor}" width="${W+400}" height="${H-floor+200}" fill="url(#${f})"/>
+  <rect width="${W}" height="${H}" filter="url(#noise)" opacity=".6" style="mix-blend-mode:multiply"/>`}
+
+const SCENES={
+  A(){const w=400,h=230,d=150;
+    const front=`<rect width="${w}" height="${h}" fill="${C.moss}"/><circle cx="${w*.6}" cy="${h*.36}" r="${h*.24}" fill="#3A5444" filter="url(#emb)"/>
+      ${hills(0,h*.12,w,h*.88,['#365040','#4B6B52','#6F8B5B'],{stripeOp:.22})}${snow(90,16,w*.7,h*.45,70,C.hanji,11,.8)}
+      ${vtext(42,50,'春雪茶',30,C.hanji,SERIF,500,1.15)}${seal(37,164,10)}
+      ${txt(22,h-16,'CHUNSEOL TEA  ·  無等山  ·  GIFT SET',7,C.hanji,{ls:2.6})}
+      <rect x="${w*.79}" width="${w*.12}" height="${h}" fill="${C.hanji}"/><rect x="${w*.79}" width="${w*.12}" height="${h}" fill="none" stroke="#0002"/>
+      ${leaf(w*.835,40,.95,-35)}${vtext(w*.85,62,'무등산차밭의봄눈',9.5,C.pine,SERIF,500,1.35)}${seal(w*.85-5,h-26,10)}`;
+    const top=`<rect x="${w*.79}" width="${w*.12}" height="${d}" fill="${C.hanji}"/>${snow(0,0,w*.78,d,50,C.hanji,5,.4)}`;
+    const side=`<rect y="${h*.70}" width="${d}" height="${h*.30}" fill="#6F8B5B" opacity=".9"/>${txt(d/2,h*.52,'春雪茶 · GIFT',8,C.hanji,{anchor:'middle',ls:2})}`;
+    return bg(760,470,'#3A4A3D','#1C251F',400,'#2A352C','#161D18')+box({x:150,y:165,w,h,d,front,top,side,topFill:'#34503F',sideFill:C.moss,shadow:.6});},
+  B(){const w=140,h=320,d=70;
+    const f=k=>{const g=k==='g',col=g?[C.sprout,C.sage,C.tea]:[C.grey,C.pine,C.moss];
+      return `<rect width="${w}" height="${h}" fill="${C.hanji}"/><circle cx="${w*.66}" cy="${h*.47}" r="${w*.36}" fill="${C.hanji}" filter="url(#emb)"/>
+      ${hills(0,h*.34,w,h*.66,col,{stripeOp:g?.35:.18,line:g?null:C.amber})}${snow(10,h*.32,w-20,h*.2,26,C.hanji,g?21:23,1,true)}
+      ${vtext(28,44,'春雪茶',23,g?C.tea:C.moss,SERIF,500,1.15)}${vtext(28,140,g?'綠茶':'醱酵茶',11,g?C.tea:C.moss,SERIF,500,1.2)}
+      ${leaf(w-36,40,.75,-25)}${seal(w-28,56,8)}
+      ${txt(14,h-38,g?'CHUNSEOL GREEN TEA':'CHUNSEOL FERMENTED TEA',6.4,C.hanji,{ls:1.6})}${txt(14,h-24,g?'春雪綠茶 · 잎차 40g':'春雪醱酵茶 · 잎차 40g',7.4,C.hanji,{ls:.6})}`};
+    const s=k=>{const g=k==='g';return `<rect y="${h*.80}" width="${d}" height="${h*.2}" fill="${g?C.tea:C.moss}"/>${vtext(d/2,40,'無等山春雪茶',8,g?C.tea:C.moss,SERIF,500,1.4)}`};
+    return bg(760,470,'#D8CDB6','#B6A98E',405,'#CFC3AA','#BCAF93')+box({x:205,y:100,w,h,d,front:f('g'),side:s('g'),topFill:C.hanji,sideFill:C.hanji,shadow:.32})+box({x:415,y:100,w,h,d,front:f('f'),side:s('f'),topFill:C.hanji,sideFill:C.hanji,shadow:.32});},
+  C(){const w=200,h=150,d=130,win=id('win');
+    const front=`<rect width="${w}" height="${h}" fill="${C.hanji}"/><defs><clipPath id="${win}"><circle cx="122" cy="68" r="46"/></clipPath></defs>
+      <g clip-path="url(#${win})"><rect x="70" y="18" width="110" height="100" fill="${C.sage}"/>${hills(70,24,110,100,[C.sprout,C.tea,C.pine],{stripeOp:.35})}${snow(76,22,100,40,18,C.hanji,31,.9)}</g>
+      <circle cx="122" cy="68" r="46" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="1.6" filter="url(#deb)"/>
+      ${leaf(150,30,.8,-30)}${vtext(30,32,'春雪茶',19,C.tea,SERIF,500,1.12)}${seal(26,100,8)}
+      ${txt(22,h-20,'설이의 쉼표  ·  티백 3입',8.5,C.pine,{font:SERIF,w:500,ls:1})}${txt(22,h-9,'걸어서 닿는 한 잔, 집에서도',6.2,C.muted,{ls:.5})}`;
+    const side=`<rect width="${d}" height="${h}" fill="${C.sage}"/>${hills(0,h*.45,d,h*.55,[C.sprout,C.tea,C.pine],{stripeOp:.3})}`;
+    const pouch=(x,y,rot,col,name)=>`<g transform="translate(${x} ${y}) rotate(${rot})"><ellipse cx="38" cy="112" rx="40" ry="6" fill="#000" opacity=".25" filter="url(#soft2)"/>
+      <path d="M0 6 L0 110 L76 110 L76 6 L70 0 L6 0Z" fill="${col}"/><rect y="12" width="76" height="2" fill="#000" opacity=".12"/><path d="M0 18 L5 22 L0 26" fill="none" stroke="#0003"/>
+      ${vtext(18,36,'春雪茶',11,col===C.moss?C.hanji:C.moss,SERIF,500,1.15)}${vtext(18,84,name,7,col===C.moss?C.sprout:C.pine,SERIF,500,1.2)}${leaf(46,92,.55,-25)}
+      <rect width="76" height="110" filter="url(#noise)" style="mix-blend-mode:multiply"/></g>`;
+    const card=`<g transform="translate(600 300) rotate(4)"><ellipse cx="55" cy="96" rx="58" ry="6" fill="#000" opacity=".22" filter="url(#soft2)"/>
+      <rect width="110" height="92" fill="#FAF7EF"/>${leaf(36,62,1.2,-20)}${txt(55,80,'오늘은 내 손님이여라.',6.6,C.pine,{anchor:'middle',font:SERIF,w:500})}<rect width="110" height="92" fill="none" stroke="#0001"/></g>`;
+    return bg(760,470,'#DDE2CF','#B8C1A5',398,'#C9D0B8','#AEB79C')+box({x:80,y:250,w,h,d,front,side,topFill:C.hanji,sideFill:C.sage,shadow:.3})+pouch(395,282,-4,C.sage,'綠茶')+pouch(470,286,2,C.sage,'綠茶')+pouch(545,290,7,C.moss,'醱酵茶')+card;},
+  D(){const L=id('lid');
+    const lid=`<g transform="translate(330 30) rotate(-5)"><rect x="6" y="10" width="400" height="270" fill="#000" opacity=".5" filter="url(#soft)"/>
+      <defs><clipPath id="${L}"><rect width="400" height="270"/></clipPath></defs><g clip-path="url(#${L})"><rect width="400" height="270" fill="#2F6B43"/>
+      <rect width="400" height="270" filter="url(#cloud)" opacity=".55"/><rect width="400" height="270" filter="url(#noise)" style="mix-blend-mode:multiply"/>
+      ${txt(262,140,'春雪茶',58,C.hanji,{anchor:'middle',font:SERIF,w:500,ls:14})}${txt(262,172,'無等山 春雪茶',10,C.sprout,{anchor:'middle',font:SERIF,ls:8})}
+      ${txt(340,214,'春雪茶 茶禪 SET',9,C.hanji,{ls:3,font:SERIF,anchor:'end'})}${txt(340,232,'다완 · 차선 · 차시',8,C.sprout,{ls:1,anchor:'end'})}${seal(352,226,16)}</g></g>`;
+    const tx=60,ty=150,tw=470,th=290;
+    const tray=`<rect x="${tx+8}" y="${ty+14}" width="${tw}" height="${th}" fill="#000" opacity=".55" filter="url(#soft)"/><rect x="${tx}" y="${ty}" width="${tw}" height="${th}" fill="${C.hanji}"/>
+      <rect x="${tx}" y="${ty}" width="${tw}" height="${th}" filter="url(#noise)" style="mix-blend-mode:multiply"/><rect x="${tx+14}" y="${ty+14}" width="${tw-28}" height="${th-28}" fill="${C.moss}"/>
+      <rect x="${tx+14}" y="${ty+14}" width="${tw-28}" height="${th-28}" filter="url(#noise)" style="mix-blend-mode:multiply"/><path d="M${tx+14} ${ty+14} h${tw-28} l-6 6 h${-(tw-40)} v${th-40} l-6 6Z" fill="#000" opacity=".25"/>`;
+    let ws='';for(let i=0;i<46;i++){const a=(i/45-.5);ws+=`<path d="M0 ${a*16} C40 ${a*30} 80 ${a*78} 112 ${a*58}" fill="none" stroke="${i%2?'#E3C690':'#C9A262'}" stroke-width="1.1"/>`}
+    const whisk=`<g transform="translate(${tx+60} ${ty+95})"><path d="M-6 -36 h132 a40 44 0 0 1 0 88 h-132Z" fill="#1F3127" transform="translate(-4 -6)"/>${ws}
+      <path d="M96 -26 C108 -18 112 18 98 30" fill="none" stroke="#B88E50" stroke-width="2"/><rect x="-70" y="-11" width="72" height="22" rx="3" fill="url(#bamboo)"/>
+      <rect x="-40" y="-11" width="3" height="22" fill="#8C6533" opacity=".7"/><rect x="-4" y="-12" width="6" height="24" fill="#3A2E22"/></g>`;
+    const scoop=`<g transform="translate(${tx+40} ${ty+225})"><path d="M-6 6 h176 v-10 h-176Z" fill="#1F3127" transform="translate(-2 2)"/>
+      <path d="M0 0 C40 -2 120 -2 150 -1 C160 -2 166 -6 168 -10 C166 -2 160 4 150 4 C120 5 40 5 0 4Z" fill="url(#bamboo)"/><rect x="70" y="-1" width="2" height="6" fill="#8C6533"/></g>`;
+    const tin=`<g transform="translate(${tx+290} ${ty+90})"><circle r="54" fill="#1F3127" cx="2" cy="4"/><circle r="48" fill="#C9CCC4"/><circle r="45" fill="${C.hanji}"/>
+      <circle r="45" filter="url(#noise)" style="mix-blend-mode:multiply"/>${vtext(0,-18,'春雪茶',11,C.moss,SERIF,500,1.12)}${leaf(10,26,.6,-25)}</g>`;
+    const r=rng(77);let dots='';for(let i=0;i<70;i++){const a=r()*6.28,rr=Math.sqrt(r())*58;dots+=`<circle cx="${(Math.cos(a)*rr).toFixed(1)}" cy="${(Math.sin(a)*rr).toFixed(1)}" r="${(.4+r()*.9).toFixed(2)}" fill="#6B5A44" opacity=".7"/>`}
+    const bowl=`<g transform="translate(${tx+380} ${ty+192})"><circle r="72" fill="#1F3127" cx="3" cy="5"/><circle r="66" fill="#D7CDB8"/><circle r="60" fill="url(#bowlIn)"/>
+      <circle r="22" fill="#CFC4AC" opacity=".6"/>${dots}<circle r="66" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/></g>`;
+    return `<rect x="-200" y="-200" width="1160" height="870" fill="#151B17"/><rect width="760" height="470" filter="url(#noise)" opacity=".8"/>`+lid+tray+whisk+scoop+tin+bowl;}
+};
+document.querySelectorAll('[data-scene]').forEach(el=>{el.innerHTML=SCENES[el.dataset.scene]()});
+
+/* ---------- 첫 화면: 무등산 숲 + 춘설차 차밭 ---------- */
+(function(){
+  const W=1600,H=1000,R=rng(42);
+  // 숲 윗선 (둥근 나무 머리)
+  let crown='M0 0 H1600 V600';
+  for(let x=1600;x>0;){const w=60+R()*90,y=600+Math.sin(x/170)*22+R()*30;crown+=` Q${x-w/2} ${y-40-R()*40} ${x-w} ${y}`;x-=w}
+  crown+=' V0Z';
+  // 차밭 이랑
+  let rows='';let y=615;
+  for(let i=0;i<17;i++){
+    const t=i/16,gap=7+i*i*1.05,hgt=5+i*2.4,bump=44+i*15;y+=gap;
+    const c=(a,b)=>Math.round(a+(b-a)*t);
+    const top=`rgb(${c(134,92)},${c(160,130)},${c(92,54)})`,bot=`rgb(${c(62,30)},${c(88,54)},${c(46,24)})`;
+    const gid=id('rg');
+    let d=`M-60 ${y}`;
+    for(let x=-60;x<W+60;x+=bump){const yy=y+Math.sin(x/380+i*.35)*(6+i*1.6);d+=` Q${x+bump/2} ${yy-hgt*1.25} ${x+bump} ${yy}`}
+    d+=` L${W+80} ${y+hgt*1.6+40} L-60 ${y+hgt*1.6+40}Z`;
+    rows+=`<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset=".55" stop-color="${bot}"/><stop offset="1" stop-color="#1B2617"/></linearGradient></defs>
+      <path d="${d}" fill="url(#${gid})"/>`;
+  }
+  // 잎 덩어리: 아래·가장자리는 짙게, 위 가운데는 빛을 받아 밝게
+  let clusters='';
+  const greens=[[22,40,22],[30,52,28],[40,66,32],[52,82,38],[66,98,44],[86,118,52],[112,140,64]];
+  for(let i=0;i<1400;i++){
+    const x=R()*W, yy=R()*700, rr=8+R()*46;
+    const light=Math.max(0,1-Math.hypot((x-780)/900,(yy-140)/520));
+    const k=Math.min(6,Math.floor(R()*3+light*5.2));
+    const g=greens[k];
+    clusters+=`<circle cx="${x.toFixed(0)}" cy="${yy.toFixed(0)}" r="${rr.toFixed(0)}" fill="rgb(${g[0]},${g[1]},${g[2]})" opacity="${(.55+R()*.45).toFixed(2)}"/>`;
+  }
+  // 나무 줄기·가지
+  let trunks='';
+  [[1180,6],[1250,9],[1330,5],[210,7],[90,10]].forEach(([x,w],k)=>{trunks+=`<path d="M${x} 640 C${x-6} 470 ${x+10} 300 ${x-4+k*3} 40" stroke="#B9B39C" stroke-opacity="${.35+k*.05}" stroke-width="${w}" fill="none"/>`});
+  let branches='';
+  for(let i=0;i<14;i++){const x=R()*W,yy=R()*260;branches+=`<path d="M${x} ${yy} C${x+80} ${yy+40+R()*60} ${x+200} ${yy+20} ${x+300+R()*200} ${yy+90+R()*80}" stroke="#0D150E" stroke-opacity=".55" stroke-width="${1+R()*2.4}" fill="none"/>`}
+  document.getElementById('forestScene').innerHTML=`<defs>
+    <filter id="canopy" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".0065 .0095" numOctaves="6" seed="4" result="t"/>
+      <feColorMatrix type="matrix" values=".55 0 0 0 -.14  1.2 0 0 0 -.33  .48 0 0 0 -.13  0 0 0 0 1"/>
+    </filter>
+    <filter id="leaves" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".045 .06" numOctaves="3" seed="9"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 .70  0 0 0 0 .86  0 0 0 0 .48  2.4 0 0 0 -1.15"/>
+    </filter>
+    <filter id="blurL"><feGaussianBlur stdDeviation="30"/></filter>
+    <filter id="leafy" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <clipPath id="crownClip"><path d="${crown}"/></clipPath>
+    <radialGradient id="sun" cx=".48" cy=".18" r=".55"><stop offset="0" stop-color="#E9E7B8" stop-opacity=".26"/><stop offset="1" stop-color="#E9E7B8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8ECDD" stop-opacity="0"/><stop offset=".5" stop-color="#E8ECDD" stop-opacity=".26"/><stop offset="1" stop-color="#E8ECDD" stop-opacity="0"/></linearGradient>
+    <radialGradient id="vig" cx=".5" cy=".46" r=".78"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".62"/></radialGradient>
+  </defs>
+  <rect width="${W}" height="${H}" fill="#24331F"/>
+  <rect y="520" width="${W}" height="200" fill="#7E8E6A" filter="url(#blurL)" opacity=".7"/>
+  ${rows}
+  <rect y="540" width="${W}" height="190" fill="url(#mist)"/>
+  <g clip-path="url(#crownClip)">
+    <rect width="${W}" height="720" fill="#142015"/>
+    <g filter="url(#leafy)">${clusters}</g>
+    <rect width="${W}" height="720" filter="url(#leaves)" opacity=".1" style="mix-blend-mode:screen"/>
+    ${trunks}${branches}
+    <rect width="${W}" height="720" fill="url(#sun)" style="mix-blend-mode:screen"/>
+  </g>
+  <rect width="${W}" height="${H}" fill="#0C130D" opacity=".28"/>
+  <rect width="${W}" height="${H}" fill="url(#vig)"/>
+  <rect width="${W}" height="${H}" filter="url(#noise)" opacity=".5" style="mix-blend-mode:multiply"/>`;
+})();
+
+/* ---------- 찻자리 도구: 다완 · 차선 · 차시 ---------- */
+(function(){
+  const W=1600,H=1000,R=rng(5);
+  // 다다미 결
+  let weave='';for(let yy=0;yy<H;yy+=7){weave+=`<rect y="${yy}" width="${W}" height="3.2" fill="#000" opacity="${.05+R()*.05}"/>`}
+  // 다완 철점
+  let dots='';for(let i=0;i<120;i++){const a=R()*6.28,rr=168+R()*30;dots+=`<circle cx="${(Math.cos(a)*rr).toFixed(1)}" cy="${(Math.sin(a)*rr).toFixed(1)}" r="${(.8+R()*1.8).toFixed(2)}" fill="#6B5A44" opacity="${(.4+R()*.4).toFixed(2)}"/>`}
+  // 차선 살
+  let tines='';for(let i=0;i<70;i++){const a=(i/69-.5);tines+=`<path d="M0 ${a*34} C70 ${a*70} 160 ${a*170} 230 ${a*128}" fill="none" stroke="${i%2?'#EAD3A0':'#C9A262'}" stroke-width="1.6"/>`}
+  // 나무결 쟁반
+  let grain='';for(let k=1;k<14;k++){grain+=`<ellipse rx="${560-k*36+R()*8}" ry="${430-k*28+R()*6}" fill="none" stroke="#8C6234" stroke-opacity="${.10+R()*.08}" stroke-width="${1+R()}"/>`}
+  document.getElementById('ritualScene').innerHTML=`<defs>
+    <linearGradient id="tatami" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9C8962"/><stop offset="1" stop-color="#6F5F40"/></linearGradient>
+    <radialGradient id="wood" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#D8B886"/><stop offset=".7" stop-color="#BF955F"/><stop offset="1" stop-color="#94693C"/></radialGradient>
+    <radialGradient id="glaze" cx=".4" cy=".36" r=".7"><stop offset="0" stop-color="#EFE7D6"/><stop offset=".8" stop-color="#D9CDB4"/><stop offset="1" stop-color="#B8AB90"/></radialGradient>
+    <radialGradient id="matcha" cx=".42" cy=".38" r=".66"><stop offset="0" stop-color="#86B235"/><stop offset=".7" stop-color="#5B8A22"/><stop offset="1" stop-color="#3B5A14"/></radialGradient>
+    <filter id="froth" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="3" seed="12"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 .80  0 0 0 0 .90  0 0 0 0 .55  2.6 0 0 0 -1.3"/>
+    </filter>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter>
+    <filter id="lightB"><feGaussianBlur stdDeviation="26"/></filter>
+    <clipPath id="teaClip"><circle r="150"/></clipPath>
+  </defs>
+  <rect width="${W}" height="${H}" fill="url(#tatami)"/>${weave}
+  <rect width="${W}" height="${H}" filter="url(#noise)" opacity=".9" style="mix-blend-mode:multiply"/>
+  <g transform="translate(1340 -40) rotate(28)"><rect width="90" height="900" fill="#D8BE95"/><rect width="90" height="900" filter="url(#noise)" style="mix-blend-mode:multiply"/><rect x="88" width="22" height="900" fill="#000" opacity=".25"/></g>
+  <g transform="translate(1080 620)">
+    <ellipse cx="40" cy="40" rx="560" ry="430" fill="#000" opacity=".35" filter="url(#sh)"/>
+    <ellipse rx="560" ry="430" fill="url(#wood)"/>${grain}
+    <ellipse rx="560" ry="430" fill="none" stroke="#8C6234" stroke-opacity=".5" stroke-width="10"/>
+    <ellipse rx="540" ry="412" fill="none" stroke="#F3DEB8" stroke-opacity=".35" stroke-width="3"/>
+    <ellipse rx="560" ry="430" filter="url(#noise)" style="mix-blend-mode:multiply"/>
+  </g>
+  <g transform="translate(980 560)">
+    <circle cx="34" cy="38" r="210" fill="#000" opacity=".45" filter="url(#sh)"/>
+    <circle r="205" fill="url(#glaze)"/>${dots}
+    <circle r="205" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="3"/>
+    <circle r="160" fill="#BFB297"/>
+    <circle r="150" fill="url(#matcha)"/>
+    <g clip-path="url(#teaClip)"><rect x="-150" y="-150" width="300" height="300" filter="url(#froth)" opacity=".3"/>
+      <ellipse cx="-50" cy="-60" rx="70" ry="38" fill="#fff" opacity=".18" transform="rotate(-30)"/></g>
+  </g>
+  <g transform="translate(1290 360) rotate(-24) scale(1.15)">
+    <path d="M-10 -66 h250 a76 84 0 0 1 0 168 h-250Z" fill="#000" opacity=".28" filter="url(#sh)" transform="translate(16 26)"/>
+    ${tines}
+    <path d="M200 -50 C226 -34 232 36 204 58" fill="none" stroke="#B88E50" stroke-width="3"/>
+    <rect x="-150" y="-22" width="152" height="44" rx="6" fill="url(#bamboo)"/>
+    <rect x="-96" y="-22" width="5" height="44" fill="#8C6533" opacity=".7"/>
+    <rect x="-8" y="-24" width="11" height="48" fill="#2E241A"/>
+  </g>
+  <g transform="translate(700 900) rotate(-8)">
+    <path d="M0 10 h420 v-6 h-420Z" fill="#000" opacity=".3" filter="url(#sh)" transform="translate(10 18)"/>
+    <path d="M0 0 C110 -4 320 -4 380 -2 C404 -4 418 -14 424 -26 C418 -6 404 10 380 10 C320 12 110 12 0 10Z" fill="url(#bamboo)"/>
+    <rect x="170" y="-2" width="4" height="12" fill="#8C6533"/>
+    <ellipse cx="402" cy="-12" rx="24" ry="9" fill="#7FA83A"/><ellipse cx="398" cy="-15" rx="14" ry="5" fill="#A6C860" opacity=".8"/>
+  </g>
+  <g style="mix-blend-mode:soft-light" opacity=".75" filter="url(#lightB)">
+    <polygon points="520,0 900,0 1500,1000 1060,1000" fill="#FFF0CF"/>
+    <polygon points="1000,0 1120,0 1700,1000 1560,1000" fill="#FFF0CF" opacity=".7"/>
+  </g>
+  <rect width="${W}" height="${H}" fill="#2A2116" opacity=".22"/>`;
+})();
+/* 무늬 띠 */
+const M=[
+  ['무등산 능선','뾰족하지 않고 둥근 산, 세 겹.',hills(0,0,220,110,[C.sprout,C.sage,C.tea],{stripeOp:0})],
+  ['차밭 이랑','산을 감고 도는 가는 줄.',hills(0,0,220,110,[C.hanji2,C.tea,C.pine],{stripeOp:.45})],
+  ['봄눈','이름 春雪에서 온 흰 점과 둥근 달.',`<rect width="220" height="110" fill="${C.hanji}"/><circle cx="140" cy="52" r="36" fill="${C.hanji}" filter="url(#emb)"/>`+snow(10,10,200,90,46,C.hanji,9,1,true)],
+  ['하얀 끝 찻잎','설이가 건네는 초대장. 낙관은 한 점만.',`<rect width="220" height="110" fill="${C.hanji}"/>${leaf(88,80,2.2,-18)}${seal(150,40,16)}`]
+];
+document.getElementById('motifs').innerHTML=M.map(m=>`<div class="motif"><svg viewBox="0 0 220 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${m[2]}</svg><b>${m[0]}</b><p>${m[1]}</p></div>`).join('');
+</script>
+</body>
+</html>
