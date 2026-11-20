@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쉬었茶 가랑께 — 무등산 춘설차</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+KR:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* v3 — 고급화: 먹빛 첫 화면, 석회빛 바탕, 놋쇠 포인트. 캐릭터는 아래에서 등장 */
+:root{
+  --stone:#F6F4EF;      /* 기본 바탕: 차가운 석회빛 흰색 */
+  --stone-2:#ECE8E0;
+  --ink:#16171A;        /* 먹 */
+  --ink-2:#2A2C2E;
+  --mist:#8D8F8C;       /* 보조 글자 */
+  --brass:#A88B5C;      /* 놋쇠 포인트 */
+  --forest:#1E2B24;     /* 깊은 숲 */
+  --line:rgba(22,23,26,.12);
+  --serif:"Noto Serif KR",serif;
+  --latin:"Cormorant Garamond",serif;
+  --sans:"Noto Sans KR",system-ui,sans-serif;
+  --wrap:1280px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--stone);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.75;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 40px}
+.en{font-family:var(--latin);font-style:italic;letter-spacing:.02em}
+.kicker{font-family:var(--latin);font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.3;letter-spacing:-.01em}
+.h2{font-size:clamp(30px,3.6vw,50px)}
+.rule{width:40px;height:1px;background:var(--brass);margin:24px 0}
+.btn{display:inline-flex;align-items:center;gap:14px;border:1px solid currentColor;padding:14px 28px;font-size:13px;letter-spacing:.12em;transition:background .3s,color .3s}
+.btn:hover{background:var(--ink);color:var(--stone);border-color:var(--ink)}
+.btn.light:hover{background:var(--stone);color:var(--ink);border-color:var(--stone)}
+.btn .arr{font-family:var(--latin);font-size:18px;line-height:1}
+.link{font-size:13px;letter-spacing:.12em;border-bottom:1px solid currentColor;padding-bottom:3px}
+.ph{background:linear-gradient(135deg,#d9d5cc,#c9c4b9);display:grid;place-items:center;color:rgba(22,23,26,.45);font-size:12px;letter-spacing:.1em;text-align:center}
+.ph.dark{background:linear-gradient(135deg,#2b2e2c,#1b1d1c);color:rgba(246,244,239,.4)}
+
+/* 스크롤하면 드러나기 */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1.1s ease,transform 1.1s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ── 헤더: 첫 화면 위에서는 투명, 내려가면 석회빛 ── */
+header{position:fixed;top:0;left:0;right:0;z-index:30;color:var(--stone);transition:background .4s,color .4s,border-color .4s;border-bottom:1px solid transparent}
+header.solid{background:rgba(246,244,239,.96);color:var(--ink);border-color:var(--line);backdrop-filter:blur(10px)}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px}
+.nav-l,.nav-r{display:flex;gap:32px;font-size:13px;letter-spacing:.1em}
+.nav-r{justify-content:flex-end;align-items:center}
+.logo{font-family:var(--serif);font-size:20px;font-weight:400;letter-spacing:.08em;text-align:center}
+.logo small{display:block;font-family:var(--latin);font-style:italic;font-size:12px;letter-spacing:.2em;opacity:.7;margin-top:-4px}
+.has-sub{position:relative}
+.sub{position:absolute;top:100%;left:-20px;padding-top:24px;display:none}
+.sub ul{list-style:none;background:var(--stone);color:var(--ink);border:1px solid var(--line);padding:14px 0;min-width:180px}
+.sub a{display:block;padding:8px 22px;font-size:14px;letter-spacing:.04em}
+.sub a:hover{color:var(--brass)}
+.has-sub:hover .sub,.has-sub:focus-within .sub{display:block}
+.reserve{border:1px solid currentColor;padding:9px 18px}
+.burger,.show-m{display:none}
+
+/* ── 첫 화면: 무등산 수묵 능선 (사진이 생기면 교체) ── */
+.hero{position:relative;height:100vh;min-height:640px;background:var(--ink);color:var(--stone);overflow:hidden}
+.hero svg.mtn{position:absolute;inset:0;width:100%;height:100%}
+.mist{animation:mist 28s ease-in-out infinite alternate}
+.mist.b{animation-duration:36s;animation-direction:alternate-reverse}
+@keyframes mist{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+.hero-copy{position:absolute;left:0;right:0;bottom:14vh;z-index:2}
+.hero h1{font-size:clamp(44px,7vw,104px);font-weight:300;letter-spacing:-.02em}
+.hero p.sub-copy{margin-top:18px;font-size:15px;letter-spacing:.06em;opacity:.8}
+.hero .meta{position:absolute;bottom:40px;left:0;right:0;z-index:2}
+.hero .meta .wrap{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.18em;opacity:.6}
+.photo-note{position:absolute;top:96px;right:40px;z-index:2;font-size:11px;letter-spacing:.08em;opacity:.45}
+
+/* ── 방문 정보 띠 ── */
+.info{border-bottom:1px solid var(--line)}
+.info .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.info div.cell{padding:34px 0}
+.info div.cell + div.cell{border-left:1px solid var(--line);padding-left:40px}
+.info .k{font-size:12px;letter-spacing:.16em;color:var(--mist)}
+.info .v{font-family:var(--serif);font-size:22px;margin-top:4px}
+
+section{padding:140px 0}
+
+/* ── 산 · 미술관 · 차 ── */
+.place{display:grid;grid-template-columns:5fr 6fr;gap:100px;align-items:center}
+.place .ph{aspect-ratio:4/5}
+.place p.body{color:#4b4c4e;max-width:440px}
+.triad{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:120px;border:1px solid var(--line)}
+.triad div{background:var(--stone);padding:44px 36px}
+.triad .num{font-family:var(--latin);font-size:42px;color:var(--brass);line-height:1}
+.triad h3{font-size:22px;margin-top:20px}
+.triad p{color:var(--mist);font-size:14px;margin-top:6px}
+
+/* ── 컬렉션 (Shopping) ── */
+.collection-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:56px;gap:24px;flex-wrap:wrap}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.cat{display:block;color:var(--ink)}
+.cat .frame{aspect-ratio:3/4;overflow:hidden;position:relative}
+.cat .frame > *{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.cat:hover .frame > *{transform:scale(1.05)}
+.cat .cap{display:flex;justify-content:space-between;align-items:baseline;margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.cat h3{font-size:24px}
+.cat .en{color:var(--mist);font-size:17px}
+.cat p{color:var(--mist);font-size:14px;margin-top:4px}
+
+/* 카테고리 따로 보기 — 각자 다른 톤 */
+.view{display:none}
+.view.on{display:block;animation:fade .6s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.v-set{background:#E9E3D8}
+.v-tea{background:var(--forest);color:var(--stone)}
+.v-goods{background:#F1EEE8}
+.view-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:64px;flex-wrap:wrap}
+.lead{display:grid;grid-template-columns:7fr 5fr;gap:72px;align-items:center;margin-bottom:96px}
+.lead .ph{aspect-ratio:16/11}
+.lead h3{font-size:clamp(28px,3vw,40px)}
+.lead .price{font-family:var(--latin);font-size:26px;margin-top:14px}
+.lead .price small{font-family:var(--sans);font-size:12px;letter-spacing:.08em;opacity:.6;margin-left:8px}
+.lead p{opacity:.75;margin-top:14px;max-width:380px}
+.items{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.item .ph,.item img{aspect-ratio:1/1;width:100%;object-fit:cover}
+.item h4{font-family:var(--serif);font-weight:400;font-size:18px;margin-top:16px}
+.item span{font-size:13px;opacity:.6}
+
+/* 목테일 9: 글 대신 색 */
+.menu9{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(246,244,239,.18)}
+.m{display:flex;align-items:center;gap:20px;padding:22px 4px;border-bottom:1px solid rgba(246,244,239,.18)}
+.m i{width:14px;height:44px;border-radius:2px;flex:none}
+.m b{font-family:var(--serif);font-weight:400;font-size:17px;display:block}
+.m span{font-size:12px;opacity:.55;letter-spacing:.06em}
+.m .p{margin-left:auto;font-family:var(--latin);font-size:18px;opacity:.85;padding-right:18px}
+
+/* ── 캐릭터: 스크롤하면 등장 ── */
+.guides{background:var(--stone-2)}
+.guides .grid{display:grid;grid-template-columns:6fr 5fr;gap:90px;align-items:center}
+.guides img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.guide{padding:22px 0;border-top:1px solid var(--line)}
+.guide h3{font-size:22px}
+.guide .role{font-size:12px;letter-spacing:.14em;color:var(--brass);margin-left:10px}
+.guide q{display:block;color:#55565a;margin-top:6px;font-family:var(--serif);font-size:15px}
+
+/* ── 방문 ── */
+.visit .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px}
+.visit .ph{aspect-ratio:4/3}
+.visit h3{font-size:20px;margin-top:20px}
+.visit p{color:var(--mist);font-size:14px}
+
+/* ── 소식 ── */
+.letter{background:var(--ink);color:var(--stone);text-align:center}
+.letter h2{font-size:clamp(28px,3.2vw,42px)}
+.letter form{margin:44px auto 0;max-width:480px;display:flex;border-bottom:1px solid rgba(246,244,239,.4)}
+.letter input{flex:1;background:none;border:0;color:var(--stone);font:inherit;padding:14px 2px;outline:0;letter-spacing:.04em}
+.letter input::placeholder{color:rgba(246,244,239,.45)}
+
+footer{background:var(--ink);color:rgba(246,244,239,.6);padding:0 0 48px;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(246,244,239,.12);padding-top:32px}
+
+/* ── 프로그램: 우리가 제안하는 쉼 ── */
+.program{background:var(--ink);color:var(--stone)}
+.program .kicker{color:#cbb487}
+.prog-head{display:grid;grid-template-columns:5fr 6fr;gap:80px;align-items:end;margin-bottom:72px}
+.prog-head p{opacity:.65;max-width:420px}
+.day{display:grid;grid-template-columns:64px 1.7fr 1.5fr 140px 150px;gap:24px;font-size:12px;letter-spacing:.18em;opacity:.45;padding-bottom:14px;border-bottom:1px solid rgba(246,244,239,.18)}
+.prog{display:grid;grid-template-columns:64px 1.7fr 1.5fr 140px 150px;gap:24px;align-items:center;padding:30px 0;border-bottom:1px solid rgba(246,244,239,.18);transition:background .3s,padding .3s}
+.prog:hover{background:rgba(246,244,239,.04);padding-left:12px}
+.prog .no{font-family:var(--latin);font-size:34px;color:#cbb487;line-height:1}
+.prog h3{font-size:22px;word-break:keep-all}
+.prog h3 .en{display:block;font-size:15px;opacity:.5;margin-top:2px}
+.prog .what{opacity:.7;font-size:15px}
+.prog .when{font-size:13px;letter-spacing:.06em;opacity:.8}
+.prog .fee{font-family:var(--latin);font-size:19px;text-align:right}
+.prog .fee small{display:block;font-family:var(--sans);font-size:11px;opacity:.5;letter-spacing:.08em}
+.prog.main .no::after{content:"대표";display:block;font-family:var(--sans);font-size:10px;letter-spacing:.14em;margin-top:8px;color:var(--stone);opacity:.6}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);margin-top:72px;border:1px solid rgba(246,244,239,.18)}
+.flow div{padding:26px 24px}
+.flow div + div{border-left:1px solid rgba(246,244,239,.18)}
+.flow b{font-family:var(--serif);font-weight:400;font-size:20px;display:block}
+.flow span{font-size:13px;opacity:.55}
+
+/* 러닝 코스 지도 */
+.route{background:var(--stone-2)}
+.route .grid{display:grid;grid-template-columns:8fr 4fr;gap:64px;align-items:start}
+.map{background:var(--stone);border:1px solid var(--line)}
+.map svg{width:100%;height:auto;display:block}
+.courses{list-style:none;display:grid;gap:0;margin-top:28px}
+.courses li{display:grid;grid-template-columns:28px 1fr auto;gap:14px;align-items:center;padding:20px 0;border-top:1px solid var(--line)}
+.courses li:last-child{border-bottom:1px solid var(--line)}
+.courses i{width:28px;height:3px;display:block}
+.courses b{font-family:var(--serif);font-weight:400;font-size:18px;display:block}
+.courses span{font-size:13px;color:var(--mist)}
+.courses .km{font-family:var(--latin);font-size:24px}
+.note{font-size:12px;color:var(--mist);margin-top:20px;line-height:1.7}
+
+@media (max-width:900px){
+  .prog-head,.route .grid{grid-template-columns:1fr;gap:28px}
+  .prog{grid-template-columns:56px 1fr;gap:6px 16px;padding:24px 0}
+  .prog .no{grid-row:span 4}
+  .prog .fee{text-align:left}
+  .day{display:none}
+  .flow{grid-template-columns:1fr 1fr}
+  .flow div:nth-child(3){border-left:0}
+  .flow div:nth-child(n+3){border-top:1px solid rgba(246,244,239,.18)}
+}
+@media (max-width:900px){
+  .wrap{padding:0 20px}
+  section{padding:88px 0}
+  .nav{grid-template-columns:auto 1fr auto}
+  .nav-l{display:none}
+  .nav-r .hide-m{display:none}
+  .nav-r .show-m{display:inline}
+  .nav-r{gap:12px;font-size:12px;letter-spacing:.04em}
+  .nav-r a{white-space:nowrap}
+  .reserve{padding:7px 12px}
+  .logo{font-size:16px;letter-spacing:.04em}
+  .logo small{font-size:10px}
+  .logo{text-align:left}
+  .info .wrap,.place,.triad,.cols3,.lead,.items,.menu9,.guides .grid,.visit .grid{grid-template-columns:1fr}
+  .info div.cell + div.cell{border-left:0;border-top:1px solid var(--line);padding-left:0}
+  .info div.cell{padding:22px 0}
+  .place{gap:48px}.lead{gap:36px}.guides .grid{gap:48px}
+  .triad{margin-top:72px}
+  .photo-note{right:20px}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr"><div class="wrap nav">
+  <nav class="nav-l">
+    <a href="#place">소개</a>
+    <a href="#program">프로그램</a>
+    <span class="has-sub"><a href="#collection">컬렉션</a>
+      <span class="sub"><ul>
+        <li><a href="#shop/tea-set">애프터눈티</a></li>
+        <li><a href="#shop/tea">차</a></li>
+        <li><a href="#shop/goods">캐릭터 굿즈</a></li>
+      </ul></span>
+    </span>
+    <a href="#visit">방문</a>
+  </nav>
+  <a class="logo" href="#top">쉬었茶 가랑께<small>Mudeungsan Tea Salon</small></a>
+  <div class="nav-r"><span class="hide-m">KR / EN</span><a class="show-m" href="#program">프로그램</a><a class="show-m" href="#collection">컬렉션</a><a class="reserve" href="#shop/tea-set">예약</a></div>
+</div></header>
+
+<!-- 1. 첫 화면: 무등산 -->
+<section class="hero" id="top" style="padding:0">
+  <svg class="mtn" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-label="안개 낀 무등산 능선">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101113"/><stop offset=".55" stop-color="#2a2d2e"/><stop offset="1" stop-color="#3b3e3c"/></linearGradient>
+      <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d625f"/><stop offset="1" stop-color="#3a3d3b" stop-opacity="0"/></linearGradient>
+      <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f3c"/><stop offset="1" stop-color="#1d201f"/></linearGradient>
+      <linearGradient id="m3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1f1d"/><stop offset="1" stop-color="#0f1011"/></linearGradient>
+      <filter id="blur"><feGaussianBlur stdDeviation="18"/></filter>
+    </defs>
+    <rect width="1600" height="900" fill="url(#sky)"/>
+    <circle cx="1180" cy="250" r="56" fill="#d9d3c4" opacity=".07"/>
+    <!-- 먼 능선: 완만하게 누운 무등산 -->
+    <path d="M0 520 C180 470 320 430 520 400 C700 372 820 330 960 318 C1100 306 1220 350 1360 392 C1460 420 1540 440 1600 450 V900 H0Z" fill="url(#m1)" opacity=".9"/>
+    <g class="mist"><ellipse cx="700" cy="520" rx="760" ry="60" fill="#c9c6bd" opacity=".12" filter="url(#blur)"/></g>
+    <path d="M0 610 C150 560 300 540 470 548 C640 556 760 500 900 488 C1060 474 1200 530 1350 560 C1460 582 1540 590 1600 594 V900 H0Z" fill="url(#m2)"/>
+    <g class="mist b"><ellipse cx="900" cy="640" rx="820" ry="70" fill="#d6d2c7" opacity=".1" filter="url(#blur)"/></g>
+    <path d="M0 730 C200 690 360 676 520 690 C700 706 860 660 1040 668 C1220 676 1380 720 1600 708 V900 H0Z" fill="url(#m3)"/>
+  </svg>
+  <span class="photo-note">무등산 · 의재미술관 사진 자리</span>
+  <div class="hero-copy"><div class="wrap">
+    <p class="kicker" style="color:#cbb487">Mudeungsan · Uijae · Chunseol</p>
+    <h1 style="margin-top:18px">걷고, 마시고,<br>쉬었茶.</h1>
+    <p class="sub-copy">무등산 숲길 끝, 춘설차 한 잔</p>
+  </div></div>
+  <div class="meta"><div class="wrap"><span>SCROLL</span><span>GWANGJU, KOREA</span></div></div>
+</section>
+
+<!-- 2. 방문 정보 -->
+<div class="info"><div class="wrap">
+  <div class="cell"><p class="k">LOCATION</p><p class="v">의재미술관 다실</p></div>
+  <div class="cell"><p class="k">WALK</p><p class="v">숲길 걸어서 20분 · 오르막</p></div>
+  <div class="cell"><p class="k">TEA SALON</p><p class="v">한 상 35,000원 <span style="font-size:13px;color:var(--mist)">가안</span></p></div>
+</div></div>
+
+<!-- 3. 산 · 미술관 · 차 -->
+<section id="place"><div class="wrap">
+  <div class="place">
+    <div class="ph reveal">의재미술관 사진 자리</div>
+    <div class="reveal">
+      <p class="kicker">The Place</p>
+      <h2 class="h2" style="margin-top:16px">산과 그림과<br>차가 만나는 곳</h2>
+      <div class="rule"></div>
+      <p class="body">통창 너머로 무등산 숲이 보이는 미술관. 그 옆 차밭에서 난 춘설차를 한 잔 내어 드립니다.</p>
+    </div>
+  </div>
+  <div class="triad reveal">
+    <div><span class="num">I</span><h3>무등산</h3><p>숲길을 걸어 오르는 길</p></div>
+    <div><span class="num">II</span><h3>의재미술관</h3><p>창 너머 숲을 보는 자리</p></div>
+    <div><span class="num">III</span><h3>춘설차</h3><p>무등산 차밭의 한 잔</p></div>
+  </div>
+</div></section>
+
+<!-- 3-1. 프로그램: 우리가 제안하는 쉼 -->
+<section class="program" id="program"><div class="wrap">
+  <div class="prog-head reveal">
+    <div><p class="kicker">Program</p><h2 class="h2" style="margin-top:16px">우리가 제안하는 쉼</h2></div>
+    <p>해 질 녘부터 다음 날 아침까지. 어느 시간에 와도 끝은 춘설차 한 잔입니다.</p>
+  </div>
+  <div class="day"><span>NO.</span><span>PROGRAM</span><span></span><span>TIME</span><span style="text-align:right">FEE · 가안</span></div>
+  <div class="prog main reveal">
+    <span class="no">I</span>
+    <h3>사일런트 디스코<span class="en">Dusk Tea Disco</span></h3>
+    <p class="what">헤드폰 속 음악, 마지막 1분은 산의 소리</p>
+    <span class="when">해 질 녘 · 17:30–20:30</span>
+    <span class="fee">₩25,000–35,000<small>목테일 1잔 포함</small></span>
+  </div>
+  <div class="prog main reveal">
+    <span class="no">II</span>
+    <h3>모닝 레이브<span class="en">Morning Rave</span></h3>
+    <p class="what">술 없는 아침 파티, 춘설차로 마무리</p>
+    <span class="when">아침 · 06:40–07:40</span>
+    <span class="fee">₩15,000–25,000<small>춘설차 · 족욕 포함</small></span>
+  </div>
+  <div class="prog reveal">
+    <span class="no">III</span>
+    <h3>트레일 러닝 + 명상<span class="en">Trail Run</span></h3>
+    <p class="what">숲길을 달리고 차밭에서 10분 멈추기</p>
+    <span class="when">새벽 · 3–5km</span>
+    <span class="fee">미정<small>콜드브루 춘설 1병</small></span>
+  </div>
+  <div class="prog reveal">
+    <span class="no">IV</span>
+    <h3>무등 찻자리<span class="en">Mudeung Tea Seat</span></h3>
+    <p class="what">이름도 직업도 묻지 않는 산 위의 한 잔</p>
+    <span class="when">오전 · 약 3시간</span>
+    <span class="fee">미정<small>&nbsp;</small></span>
+  </div>
+  <div class="prog reveal">
+    <span class="no">V</span>
+    <h3>다도익선<span class="en">Tea × Museum</span></h3>
+    <p class="what">찻물로 그리고, 찻잎 스탬프를 찾는 미술관 프로그램</p>
+    <span class="when">낮 · 가족</span>
+    <span class="fee">미정<small>&nbsp;</small></span>
+  </div>
+  <div class="prog reveal">
+    <span class="no">VI</span>
+    <h3>춘설 족욕<span class="en">Tea Foot Bath</span></h3>
+    <p class="what">찻잎 우린 따뜻한 물에 발을 담그는 15분</p>
+    <span class="when">오후 · 15분</span>
+    <span class="fee">미정<small>&nbsp;</small></span>
+  </div>
+  <div class="flow reveal">
+    <div><span>1일차 17:30</span><b>해 질 녘 디스코</b></div>
+    <div><span>도심에서 하룻밤</span><b>동명동</b></div>
+    <div><span>2일차 06:40</span><b>레이브 · 러닝</b></div>
+    <div><span>2일차 07:45</span><b>춘설차 · 족욕</b></div>
+  </div>
+</div></section>
+
+<!-- 3-2. 러닝 코스 지도 -->
+<section class="route" id="route"><div class="wrap grid">
+  <div class="map reveal">
+    <svg viewBox="0 0 680 500" role="img" aria-label="증심사 버스종점에서 출발하는 러닝 코스 세 개의 개념도">
+      <rect width="680" height="500" fill="#F6F4EF"/>
+      <path d="M0 470 C160 440 240 470 360 450 S560 420 680 440" fill="none" stroke="#E2DED5" stroke-width="1"/>
+      <path d="M0 60 C140 30 260 90 380 40 S580 20 680 50" fill="none" stroke="#E2DED5" stroke-width="1"/>
+      <path d="M0 250 C120 230 200 280 330 240 S560 200 680 230" fill="none" stroke="#E9E6DE" stroke-width="1"/>
+      <path d="M115 418 L245 348 L335 268" fill="none" stroke="#16171A" stroke-width="3" stroke-linecap="round"/>
+      <path d="M335 268 Q440 250 540 288" fill="none" stroke="#7E9A6B" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>
+      <path d="M335 268 Q220 230 155 138" fill="none" stroke="#A88B5C" stroke-width="3" stroke-linecap="round"/>
+      <path d="M155 138 Q290 50 455 68" fill="none" stroke="#9E4B36" stroke-width="3" stroke-linecap="round"/>
+      <path d="M455 68 Q460 200 335 268" fill="none" stroke="#9E4B36" stroke-width="3" stroke-linecap="round"/>
+      <g font-family="Cormorant Garamond, serif" font-style="italic" font-size="17" fill="#8D8F8C">
+        <text x="296" y="334">0.7 km</text><text x="150" y="234">1.2 km</text><text x="282" y="50">1.1 km</text><text x="462" y="196">1.7 km</text>
+      </g>
+      <g font-family="Noto Sans KR, sans-serif" font-size="13" fill="#16171A">
+        <circle cx="115" cy="418" r="7" fill="#16171A"/><text x="60" y="450">증심사 버스종점 · 출발</text>
+        <circle cx="245" cy="348" r="5" fill="#F6F4EF" stroke="#16171A" stroke-width="2"/><text x="258" y="372">의재미술관</text>
+        <circle cx="335" cy="268" r="5" fill="#F6F4EF" stroke="#16171A" stroke-width="2"/><text x="292" y="296">증심교</text>
+        <circle cx="540" cy="288" r="5" fill="#F6F4EF" stroke="#7E9A6B" stroke-width="2"/><text x="508" y="316">증심사 · 차밭</text>
+        <circle cx="155" cy="138" r="5" fill="#F6F4EF" stroke="#A88B5C" stroke-width="2"/><text x="100" y="124">토끼등</text>
+        <circle cx="455" cy="68" r="5" fill="#F6F4EF" stroke="#9E4B36" stroke-width="2"/><text x="474" y="72">바람재</text>
+      </g>
+      <g font-family="Cormorant Garamond, serif" font-size="13" letter-spacing="2" fill="#8D8F8C"><text x="604" y="480">N ↑</text></g>
+    </svg>
+  </div>
+  <div class="reveal">
+    <p class="kicker">Trail Running</p>
+    <h2 class="h2" style="margin-top:16px">러닝 코스</h2>
+    <ul class="courses">
+      <li><i style="background:#7E9A6B"></i><div><b>A 차밭 왕복</b><span>초급 · 같은 길로 돌아오기</span></div><span class="km">3 km</span></li>
+      <li><i style="background:#A88B5C"></i><div><b>B 토끼등 왕복</b><span>중급 · 증심교부터 오르막</span></div><span class="km">3.8 km</span></li>
+      <li><i style="background:#9E4B36"></i><div><b>C 바람재 순환</b><span>중상급 · 토끼등 → 바람재</span></div><span class="km">5.4 km</span></li>
+    </ul>
+    <p class="note">개념도이며 실제 축척과 다릅니다. 거리는 약이며, A 코스와 입산 가능 시간은 확인 중입니다.</p>
+  </div>
+</div></section>
+
+<!-- 4. 컬렉션 -->
+<section id="collection" style="padding-top:0"><div class="wrap">
+  <div class="collection-head reveal">
+    <div><p class="kicker">Collection</p><h2 class="h2" style="margin-top:16px">가져가는 쉼</h2></div>
+    <a class="link" href="#shop/tea-set">전체 보기</a>
+  </div>
+  <div class="cols3">
+    <a class="cat reveal" href="#shop/tea-set"><div class="frame"><div class="ph">티 살롱 한 상</div></div>
+      <div class="cap"><h3>애프터눈티</h3><span class="en">Tea Salon</span></div><p>보자기를 풀면 차려지는 한 상</p></a>
+    <a class="cat reveal" href="#shop/tea"><div class="frame"><div class="ph dark">춘설 목테일</div></div>
+      <div class="cap"><h3>차</h3><span class="en">Tea &amp; Mocktail</span></div><p>춘설 목테일과 미니 팩</p></a>
+    <a class="cat reveal" href="#shop/goods"><div class="frame"><img src="../../../문화평/design/seori-keyring.webp" alt="설이 키링 시안"></div>
+      <div class="cap"><h3>캐릭터 굿즈</h3><span class="en">Objects</span></div><p>다실의 안내자를 데려가기</p></a>
+  </div>
+</div></section>
+
+<!-- 4-1 애프터눈티 -->
+<section class="view v-set" id="view-tea-set"><div class="wrap">
+  <div class="view-head"><div><p class="kicker">Collection · I</p><h2 class="h2" style="margin-top:12px">애프터눈티</h2></div><a class="link" href="#collection">← 컬렉션</a></div>
+  <div class="lead">
+    <div class="ph">보자기를 푸는 장면 · 영상 자리</div>
+    <div><h3>의재 티 살롱 한 상</h3><p class="price">₩35,000<small>1인 · 가안</small></p><p>춘설 녹차와 발효차, 곶감·약과·한과·엿. 한 사람에게 한 상을 냅니다.</p><a class="btn" style="margin-top:32px" href="#">예약하기 <span class="arr">→</span></a></div>
+  </div>
+  <div class="items">
+    <div class="item"><div class="ph">곶감 서석대</div><h4>곶감</h4><span>Persimmon</span></div>
+    <div class="item"><div class="ph">약과 · 한과</div><h4>약과 · 한과</h4><span>Yakgwa &amp; Hangwa</span></div>
+    <div class="item"><div class="ph">첫 잔</div><h4>녹차 · 발효차</h4><span>Green &amp; Fermented</span></div>
+  </div>
+</div></section>
+
+<!-- 4-2 차 -->
+<section class="view v-tea" id="view-tea"><div class="wrap">
+  <div class="view-head"><div><p class="kicker">Collection · II</p><h2 class="h2" style="margin-top:12px">차</h2></div><a class="link" href="#collection">← 컬렉션</a></div>
+  <div class="lead">
+    <div class="ph dark">춘설 미니 팩 사진 자리</div>
+    <div><h3>춘설 미니 팩</h3><p class="price">₩5,000<small>안팎 · 가안</small></p><p>티백 셋과 냉침 카드. 집에서 내리는 한 잔.</p><a class="btn light" style="margin-top:32px" href="#">담기 <span class="arr">→</span></a></div>
+  </div>
+  <p class="kicker" style="margin-bottom:20px">Chunseol Mocktail · 9</p>
+  <div class="menu9" id="menu9"></div>
+</div></section>
+
+<!-- 4-3 굿즈 -->
+<section class="view v-goods" id="view-goods"><div class="wrap">
+  <div class="view-head"><div><p class="kicker">Collection · III</p><h2 class="h2" style="margin-top:12px">캐릭터 굿즈</h2></div><a class="link" href="#collection">← 컬렉션</a></div>
+  <div class="items">
+    <div class="item"><img src="../../../문화평/design/seori-keyring.webp" alt="설이 키링 시안"><h4>설이 키링</h4><span>가격 미정</span></div>
+    <div class="item"><div class="ph">설이 인형</div><h4>설이 인형</h4><span>가격 미정</span></div>
+    <div class="item"><img src="../../../문화평/design/seori-tea-goods-nostamp.webp" alt="설이 다도 굿즈 시안" style="object-position:top"><h4>설이 다도 세트</h4><span>가격 미정</span></div>
+  </div>
+</div></section>
+
+<!-- 5. 캐릭터: 여기서 처음 등장 -->
+<section class="guides" id="guides"><div class="wrap grid">
+  <img class="reveal" src="../../../진솔/brand/two-shot-1-tearoom.png" alt="다실의 차 신선과 설이">
+  <div class="reveal">
+    <p class="kicker">Your Hosts</p>
+    <h2 class="h2" style="margin-top:16px">다실에서<br>기다리는 둘</h2>
+    <div class="rule"></div>
+    <div class="guide"><h3>설이<span class="role">GUIDE</span></h3><q>쪼까(조금)만 더 가믄 스승님 다실이에요.</q></div>
+    <div class="guide"><h3>차 신선<span class="role">HOST</span></h3><q>천천히 드시게. 차는 안 도망가네.</q></div>
+  </div>
+</div></section>
+
+<!-- 6. 방문 -->
+<section class="visit" id="visit"><div class="wrap">
+  <div class="reveal"><p class="kicker">Visit</p><h2 class="h2" style="margin-top:16px">방문</h2></div>
+  <div class="grid">
+    <div class="reveal"><div class="ph">지도 자리</div><h3>오시는 길</h3><p>증심사 종점에서 숲길 20분</p></div>
+    <div class="reveal"><div class="ph">다실 창가 사진 자리</div><h3>다실</h3><p>창 너머 무등산 숲</p></div>
+    <div class="reveal"><div class="ph">포토부스 사진 자리</div><h3>포토부스</h3><p>쉰 날을 한 장에</p></div>
+  </div>
+</div></section>
+
+<!-- 7. 소식 -->
+<section class="letter"><div class="wrap">
+  <p class="kicker">Newsletter</p>
+  <h2 style="margin-top:16px">계절이 바뀌면 찻자리 소식을 보내드립니다</h2>
+  <form onsubmit="return false"><input type="email" placeholder="이메일 주소" aria-label="이메일 주소"><button class="link" style="color:var(--stone)">구독</button></form>
+</div></section>
+
+<footer><div class="wrap">
+  <span>쉬었茶 가랑께 · 무등산 춘설차 기획전</span>
+  <span>의재미술관 · 증심사 · 무등산</span>
+  <span>가격은 모두 가안입니다</span>
+</div></footer>
+
+<script>
+// 헤더: 첫 화면을 지나면 바탕색
+const hdr = document.getElementById("hdr"), hero = document.getElementById("top");
+const onScroll = () => hdr.classList.toggle("solid", scrollY > hero.offsetHeight - 80);
+addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+// 스크롤하면 드러나기
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.15});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+// 목테일 9
+const menu = [["춘설 토닉","#cfe3a6",9000,"Signature"],["무등 수박 쿨러","#e8908a",11000,"Summer"],["남도 유자 하이볼","#e9c45e",10000,"Autumn–Winter"],
+  ["봄눈","#efe9dc",10000,"Winter–Spring"],["콜드브루 춘설","#a9c97a",7000,"Bottle"],["0% 카페인","#c9a874",8000,"Caffeine free"],
+  ["봄 무등","#9cc56a",10000,"Spring"],["시원허다","#dfe3d3",10000,"Dongchimi cooler"],["남도 블러디","#b5503f",11000,"Test"]];
+document.getElementById("menu9").innerHTML = menu.map(([n,c,p,t]) =>
+  `<div class="m"><i style="background:${c}"></i><div><b>${n}</b><span>${t}</span></div><span class="p">₩${p.toLocaleString()}</span></div>`).join("");
+
+// 컬렉션: #shop/이름 으로 하나씩
+function route(){
+  const m = location.hash.match(/^#shop\/(tea-set|tea|goods)$/);
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", !!m && v.id === "view-" + m[1]));
+  if (m) document.getElementById("view-" + m[1]).scrollIntoView();
+}
+addEventListener("hashchange", route); addEventListener("load", route);
+</script>
+</body>
+</html>

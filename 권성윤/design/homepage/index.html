@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쉬었茶 가랑께</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ── 테마: 한지 · 먹 · 새순 연두 · 낙관 붉은색 ── */
+:root{
+  --hanji:#F3EEE3;      /* 바탕 */
+  --hanji-deep:#E6DCC6; /* 카드·구획 */
+  --ink:#222222;        /* 글자 */
+  --ink-soft:#5a564e;
+  --leaf:#7CB342;       /* 포인트 */
+  --seal:#B8322A;       /* 버튼·도장, 아주 조금만 */
+  --line:rgba(34,34,34,.14);
+  --serif:"Gowun Batang",serif;
+  --sans:"Noto Sans KR",system-ui,sans-serif;
+  --wrap:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--hanji);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+section{padding:96px 0;scroll-margin-top:68px}
+.eyebrow{font-size:13px;letter-spacing:.2em;color:var(--leaf);font-weight:700;margin-bottom:12px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.25}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:40px}
+
+/* 낙관 도장 */
+.seal{display:inline-grid;place-items:center;width:38px;height:38px;background:var(--seal);color:#fff;
+  font-family:var(--serif);font-size:13px;line-height:1.05;text-align:center;border-radius:4px;transform:rotate(-4deg)}
+
+/* 사진·영상 자리 */
+.slot{background:var(--hanji-deep);border:1.5px dashed rgba(34,34,34,.3);display:grid;place-items:center;
+  color:var(--ink-soft);font-size:14px;text-align:center;gap:6px;aspect-ratio:4/3;border-radius:14px}
+.slot svg{width:40px;height:40px;opacity:.55}
+
+/* ── 상단 메뉴 ── */
+header{position:sticky;top:0;z-index:20;background:rgba(243,238,227,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:20px;font-weight:700}
+.menu{display:flex;gap:28px;font-size:15px;font-weight:500;list-style:none}
+.menu a:hover{color:var(--leaf)}
+.has-sub{position:relative}
+.sub{position:absolute;top:100%;left:50%;transform:translateX(-50%);padding-top:14px;display:none}
+.sub ul{list-style:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;min-width:150px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.sub a{display:block;padding:9px 14px;border-radius:8px}
+.sub a:hover{background:var(--hanji)}
+.has-sub:hover .sub,.has-sub:focus-within .sub{display:block}
+.burger{display:none;background:none;border:0;font-size:24px;cursor:pointer}
+
+/* ── 첫 화면 ── */
+.hero{position:relative;height:min(88vh,760px);overflow:hidden;padding:0;color:#fff}
+.hero img{width:100%;height:100%;object-fit:cover;animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.1) translateX(-1.5%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.55))}
+.hero-text{position:absolute;left:0;right:0;bottom:64px;z-index:2}
+.hero h1{font-size:clamp(40px,7vw,76px);letter-spacing:-.01em}
+.hero p{margin-top:12px;font-size:clamp(15px,2vw,18px);opacity:.92}
+.play{margin-top:28px;display:inline-flex;align-items:center;gap:10px;border:1.5px solid #fff;border-radius:999px;padding:10px 20px;font-size:14px;background:rgba(255,255,255,.08)}
+.play b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--ink);font-size:11px}
+
+/* ── 걷고 · 마시고 · 쉬고 ── */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{text-align:center}
+.step .ico{width:120px;height:120px;margin:0 auto 18px;border-radius:50%;background:var(--hanji-deep);display:grid;place-items:center}
+.step .ico svg{width:58px;height:58px}
+.step h3{font-size:26px}
+.step p{color:var(--ink-soft);font-size:14px;margin-top:4px}
+.arrow{color:var(--leaf)}
+
+/* ── 캐릭터 ── */
+.chars{background:var(--hanji-deep)}
+.char-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
+.char-grid img{border-radius:18px}
+.who{display:grid;gap:22px}
+.who div{background:var(--hanji);border-radius:14px;padding:20px 22px}
+.who h3{font-size:22px;display:flex;align-items:center;gap:10px}
+.who small{font-family:var(--sans);font-size:12px;font-weight:500;color:var(--leaf)}
+.who q{display:block;margin-top:8px;color:var(--ink-soft);font-size:15px}
+
+/* ── Shopping ── */
+.tabs{display:flex;gap:8px;margin-bottom:36px;flex-wrap:wrap}
+.tab{border:1.5px solid var(--ink);background:none;border-radius:999px;padding:10px 22px;font:500 15px var(--sans);cursor:pointer;color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--hanji)}
+.panel{display:none}
+.panel.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.card .slot,.card img{border-radius:0;border:0;aspect-ratio:4/3;width:100%;object-fit:cover}
+.card .slot{border-bottom:1.5px dashed rgba(34,34,34,.2)}
+.card-body{padding:16px 18px 20px}
+.card h3{font-size:19px}
+.price{margin-top:6px;font-weight:700}
+.price small{font-weight:400;color:var(--ink-soft);font-size:12px;margin-left:4px}
+.feature{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;margin-bottom:28px}
+.feature h3{font-size:28px}
+.feature .price{font-size:20px}
+.feature p{color:var(--ink-soft);margin-top:10px}
+.btn{display:inline-block;margin-top:20px;background:var(--seal);color:#fff;border-radius:999px;padding:12px 26px;font-weight:700;font-size:15px}
+
+/* 목테일 9종: 글 대신 잔 그림 */
+.glasses{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;margin-top:8px}
+.glass{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 12px 14px;text-align:center}
+.glass svg{width:56px;height:76px;margin:0 auto 8px}
+.glass b{display:block;font-family:var(--serif);font-size:16px}
+.glass span{font-size:13px;color:var(--ink-soft)}
+.tag{display:inline-block;font-size:11px;border-radius:999px;padding:2px 8px;margin-top:6px;background:var(--hanji)}
+.tag.nocaf{background:var(--leaf);color:#fff}
+.sub-h{font-family:var(--serif);font-size:22px;margin:48px 0 16px}
+
+/* ── 오시는 길 ── */
+.visit .grid{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center}
+.visit .slot{aspect-ratio:16/10}
+.route{list-style:none;display:grid;gap:14px}
+.route li{display:flex;gap:14px;align-items:center;font-size:16px}
+.route i{font-style:normal;display:grid;place-items:center;min-width:44px;height:44px;border-radius:50%;background:var(--hanji-deep);font-size:20px}
+
+footer{border-top:1px solid var(--line);padding:36px 0;font-size:13px;color:var(--ink-soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* ── 휴대폰 ── */
+@media (max-width:820px){
+  section{padding:64px 0}
+  .wrap{padding:0 16px}
+  .menu{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--hanji);border-bottom:1px solid var(--line);padding:8px 16px}
+  .menu.open{display:flex}
+  .menu>li>a{display:block;padding:12px 0}
+  .sub{position:static;transform:none;display:block;padding:0 0 8px 12px}
+  .sub ul{border:0;box-shadow:none;background:none;padding:0}
+  .burger{display:block}
+  .steps,.cards,.char-grid,.feature,.visit .grid{grid-template-columns:1fr}
+  .steps{gap:36px}
+  .hero-text{bottom:40px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="seal">쉬었<br>茶</span>쉬었茶 가랑께</a>
+    <button class="burger" aria-label="메뉴 열기" onclick="document.querySelector('.menu').classList.toggle('open')">☰</button>
+    <ul class="menu">
+      <li><a href="#walk">소개</a></li>
+      <li><a href="#chars">캐릭터</a></li>
+      <li class="has-sub"><a href="#shop">Shopping ▾</a>
+        <div class="sub"><ul>
+          <li><a href="#shop-tea-set" data-tab="tea-set">애프터눈티</a></li>
+          <li><a href="#shop-tea" data-tab="tea">차</a></li>
+          <li><a href="#shop-goods" data-tab="goods">캐릭터 굿즈</a></li>
+        </ul></div>
+      </li>
+      <li><a href="#visit">오시는 길</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- 첫 화면: 큰 그림 + 슬로건 한 줄 -->
+<section class="hero" id="top">
+  <img src="../../../진솔/brand/two-shot-3-teafield.png" alt="눈 내린 차밭에서 차 신선과 설이가 찻잎을 따는 모습">
+  <div class="hero-text"><div class="wrap">
+    <h1>걷고, 마시고, 쉬었茶.</h1>
+    <p>무등산 숲길 끝, 춘설차 한 잔</p>
+    <a class="play" href="#walk"><b>▶</b>30초 영상 보기 <small>(영상 자리)</small></a>
+  </div></div>
+</section>
+
+<!-- 소개: 글 대신 그림 세 개 -->
+<section id="walk">
+  <div class="wrap">
+    <p class="eyebrow">HOW TO REST</p>
+    <h2>세 걸음이면 충분해요</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="#222" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 54c10-4 14-16 26-18s16-14 26-26"/><circle cx="24" cy="18" r="5"/><path d="M24 23v12l-6 10M24 35l6 8M18 29l12-2"/></svg></div>
+        <h3>걷고</h3>
+        <p>숲길 걸어서 20분 · 오르막 있어요</p>
+      </div>
+      <div class="step">
+        <div class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="#222" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 28h34v8a17 17 0 0 1-34 0z"/><path d="M46 31h4a6 6 0 0 1 0 12h-6"/><path d="M24 12c-3 4 3 6 0 10M33 10c-3 4 3 6 0 10" stroke="#7CB342"/></svg></div>
+        <h3>마시고</h3>
+        <p>춘설차 한 잔</p>
+      </div>
+      <div class="step">
+        <div class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="#222" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 12a20 20 0 1 0 12 30A16 16 0 0 1 40 12z"/><path d="M46 14l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z" stroke="#7CB342"/></svg></div>
+        <h3>쉬었茶</h3>
+        <p>창 너머 숲을 보며 쉬어요</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 캐릭터: 그림 한 장 + 한마디 -->
+<section class="chars" id="chars">
+  <div class="wrap char-grid">
+    <img src="../../../진솔/brand/two-shot-1-tearoom.png" alt="다실에서 차 신선이 차를 따르고 설이가 찻잎을 물고 앉아 있는 모습">
+    <div>
+      <p class="eyebrow">CHARACTERS</p>
+      <h2 style="margin-bottom:24px">다실에서 기다려요</h2>
+      <div class="who">
+        <div><h3>설이 <small>데려오는 다람쥐</small></h3><q>지쳤지라? 쪼까(조금)만 더 가믄 스승님 다실이에요!</q></div>
+        <div><h3>차 신선 <small>차를 건네는 스승님</small></h3><q>천천히 드시게. 차는 안 도망가네.</q></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Shopping: 탭 세 개를 따로 보기 -->
+<section id="shop">
+  <div class="wrap">
+    <p class="eyebrow">SHOPPING</p>
+    <h2>가져가는 쉼</h2>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="tea-set" aria-selected="true">애프터눈티</button>
+      <button class="tab" role="tab" data-tab="tea" aria-selected="false">차</button>
+      <button class="tab" role="tab" data-tab="goods" aria-selected="false">캐릭터 굿즈</button>
+    </div>
+
+    <!-- 1. 애프터눈티 -->
+    <div class="panel on" id="panel-tea-set" role="tabpanel">
+      <div class="feature">
+        <div class="slot" style="aspect-ratio:16/10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="8 5 19 12 8 19"/></svg>보자기를 푸는 장면 영상 자리</div>
+        <div>
+          <h3>의재 티 살롱 한 상</h3>
+          <p class="price">35,000원 <small>1인 · 가안</small></p>
+          <p>보자기를 풀면 춘설차와 다과 한 상이 나와요.</p>
+          <a class="btn" href="#">예약하기</a>
+        </div>
+      </div>
+      <div class="cards">
+        <div class="card"><div class="slot">곶감 서석대<br>사진 자리</div><div class="card-body"><h3>곶감</h3></div></div>
+        <div class="card"><div class="slot">약과 · 한과<br>사진 자리</div><div class="card-body"><h3>약과 · 한과</h3></div></div>
+        <div class="card"><div class="slot">춘설차 첫 잔<br>사진 자리</div><div class="card-body"><h3>녹차 · 발효차</h3></div></div>
+      </div>
+    </div>
+
+    <!-- 2. 차 (목테일 + 미니 팩) -->
+    <div class="panel" id="panel-tea" role="tabpanel">
+      <div class="feature">
+        <div class="slot" style="aspect-ratio:16/10">춘설 미니 팩<br>사진 자리</div>
+        <div>
+          <h3>춘설 미니 팩</h3>
+          <p class="price">5,000원 안팎 <small>가안</small></p>
+          <p>티백 셋과 냉침 카드. 집에서도 한 잔.</p>
+          <a class="btn" href="#">담기</a>
+        </div>
+      </div>
+      <h3 class="sub-h">춘설 목테일 9</h3>
+      <div class="glasses" id="glasses"></div>
+    </div>
+
+    <!-- 3. 캐릭터 굿즈 -->
+    <div class="panel" id="panel-goods" role="tabpanel">
+      <div class="cards">
+        <div class="card"><img src="../../../문화평/design/seori-keyring.webp" alt="설이 아크릴 키링 시안"><div class="card-body"><h3>설이 키링</h3><p class="price">가격 미정</p></div></div>
+        <div class="card"><div class="slot">설이 인형<br>사진 자리</div><div class="card-body"><h3>설이 인형</h3><p class="price">가격 미정</p></div></div>
+        <div class="card"><img src="../../../문화평/design/seori-tea-goods-nostamp.webp" alt="설이 다도 종이모형·엽서·키링 시안" style="object-position:top"><div class="card-body"><h3>설이 다도 세트</h3><p class="price">가격 미정</p></div></div>
+        <div class="card"><div class="slot">설이 · 차 신선<br>포토부스 사진 자리</div><div class="card-body"><h3>포토부스 사진</h3><p class="price">가격 미정</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 오시는 길 -->
+<section class="visit" id="visit" style="background:var(--hanji-deep)">
+  <div class="wrap grid">
+    <div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>지도 자리</div>
+    <div>
+      <p class="eyebrow">VISIT</p>
+      <h2 style="margin-bottom:24px">오시는 길</h2>
+      <ul class="route">
+        <li><i>🚌</i>증심사 버스 종점</li>
+        <li><i>🌲</i>숲길 걸어서 20분 · 오르막</li>
+        <li><i>🍵</i>의재미술관 다실</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>쉬었茶 가랑께 · 무등산 춘설차 기획전</span>
+    <span>가격은 모두 가안이에요</span>
+  </div>
+</footer>
+
+<script>
+// 목테일 9종: 이름·색·가격만, 잔 그림으로
+const menu = [
+  ["춘설 토닉","#cfe3a6",9000,"시그니처"],
+  ["무등 수박 쿨러","#f2a3a0",11000,"여름"],
+  ["남도 유자 하이볼","#f4cf6b",10000,"가을~겨울"],
+  ["봄눈","#efe6d2",10000,"겨울~봄"],
+  ["콜드브루 춘설","#a9c97a",7000,"병"],
+  ["0% 카페인","#d9b98a",8000,"카페인 없음"],
+  ["봄 무등","#9cc56a",10000,"봄"],
+  ["시원허다","#e9ecdf",10000,"동치미 쿨러"],
+  ["남도 블러디","#c25a4c",11000,"테스트"]
+];
+document.getElementById("glasses").innerHTML = menu.map(([n,c,p,t]) => `
+  <div class="glass">
+    <svg viewBox="0 0 56 76"><path d="M10 6h36l-5 62a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4z" fill="#fff" stroke="#222" stroke-width="2"/>
+    <path d="M13 26h30l-3.4 41.6a3 3 0 0 1-3 2.4H19.4a3 3 0 0 1-3-2.4z" fill="${c}"/>
+    <circle cx="23" cy="44" r="2" fill="#fff" opacity=".8"/><circle cx="32" cy="54" r="1.6" fill="#fff" opacity=".8"/>
+    <path d="M38 4c4 2 6 6 4 12" stroke="#7CB342" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+    <b>${n}</b><span>${p.toLocaleString()}원</span><br>
+    <span class="tag ${t==="카페인 없음"?"nocaf":""}">${t}</span>
+  </div>`).join("");
+
+// Shopping 탭: 메뉴의 세 링크(#shop-…)로 각각 따로 열림
+function openTab(id){
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", b.dataset.tab===id));
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.id==="panel-"+id));
+}
+document.querySelectorAll("[data-tab]").forEach(el => el.addEventListener("click", e => {
+  openTab(el.dataset.tab);
+  if (el.tagName === "A") { e.preventDefault(); document.getElementById("shop").scrollIntoView(); history.replaceState(null,"","#shop-"+el.dataset.tab); document.querySelector(".menu").classList.remove("open"); }
+}));
+const h = location.hash.replace("#shop-","");
+if (["tea-set","tea","goods"].includes(h)) { openTab(h); addEventListener("load", () => document.getElementById("shop").scrollIntoView()); }
+</script>
+</body>
+</html>
