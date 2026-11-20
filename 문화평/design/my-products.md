@@ -51,9 +51,11 @@
 
 ## 묶음 4 — 설이 다도 굿즈 — 직접 구성(기획 상품)
 
-![설이 다도 굿즈 제작 시안](seori-tea-goods.webp)
+| 원본 | 각인 제거본 |
+|---|---|
+| ![설이 다도 굿즈 제작 시안 원본](seori-tea-goods.webp) | ![설이 다도 굿즈 제작 시안 각인 제거본](seori-tea-goods-nostamp.webp) |
 
-- 시안 이미지: `seori-tea-goods.webp` (AI 생성 시안, 실제 상품 사진 아님)
+- 시안 이미지: `seori-tea-goods.webp` (원본), `seori-tea-goods-nostamp.webp` (배의 각인 4곳을 지운 것) — 둘 다 AI 생성 시안, 실제 상품 사진 아님
 - 모두 아직 만들지 않은 상품이다. 판매처·판매 페이지는 없고, 가격은 확인 필요
 
 | 번호 | 이름 | 구성 | 가격 |
