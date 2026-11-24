@@ -6,48 +6,30 @@
 <title>쉬었茶 가랑께 밸류체인 지도</title>
 <style>
   :root {
-    --bg: #faf8f3;
-    --paper: #ffffff;
-    --ink: #2b2a27;
-    --muted: #6b6860;
-    --line: #dcd7cb;
-    --stage: #f1f6ea;
-    --stage-edge: #7cb342;
-    --money: #8a5a14;
-    --money-bg: #fbf3e4;
-    --data: #2f5d8a;
-    --data-bg: #eaf1f8;
-    --neck: #c0392b;
-    --neck-bg: #fbe9e7;
-    --cost: #b9770e;
-    --cost-bg: #fdf2dc;
-    --chance: #2e7d32;
-    --chance-bg: #e7f4e8;
-    --ok: #2e7d32;
-    --plan: #8a6d14;
-    --none: #8a8a8a;
+    --bg: #faf8f3; --paper: #ffffff; --ink: #2b2a27; --muted: #6b6860; --line: #dcd7cb;
+    --stage: #f1f6ea; --stage-edge: #7cb342;
+    --money: #8a5a14; --money-bg: #fbf3e4;
+    --data: #2f5d8a; --data-bg: #eaf1f8;
+    --neck: #c0392b; --neck-bg: #fbe9e7;
+    --cost: #b9770e; --cost-bg: #fdf2dc;
+    --chance: #2e7d32; --chance-bg: #e7f4e8;
+    --ok: #2e7d32; --plan: #8a6d14; --none: #8a8a8a;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --bg: #1c1b19; --paper: #252421; --ink: #ecebe6; --muted: #a8a49a; --line: #3d3b36;
       --stage: #26301f; --stage-edge: #8bc34a;
-      --money: #e0b26a; --money-bg: #2f2718;
-      --data: #8fb8e0; --data-bg: #1d2834;
-      --neck: #ef8a7e; --neck-bg: #3a2220;
-      --cost: #f0c060; --cost-bg: #352b16;
-      --chance: #8fd694; --chance-bg: #1f3221;
-      --ok: #8fd694; --plan: #e0c46a; --none: #9a9a9a;
+      --money: #e0b26a; --money-bg: #2f2718; --data: #8fb8e0; --data-bg: #1d2834;
+      --neck: #ef8a7e; --neck-bg: #3a2220; --cost: #f0c060; --cost-bg: #352b16;
+      --chance: #8fd694; --chance-bg: #1f3221; --ok: #8fd694; --plan: #e0c46a; --none: #9a9a9a;
     }
   }
   :root[data-theme="dark"] {
     --bg: #1c1b19; --paper: #252421; --ink: #ecebe6; --muted: #a8a49a; --line: #3d3b36;
     --stage: #26301f; --stage-edge: #8bc34a;
-    --money: #e0b26a; --money-bg: #2f2718;
-    --data: #8fb8e0; --data-bg: #1d2834;
-    --neck: #ef8a7e; --neck-bg: #3a2220;
-    --cost: #f0c060; --cost-bg: #352b16;
-    --chance: #8fd694; --chance-bg: #1f3221;
-    --ok: #8fd694; --plan: #e0c46a; --none: #9a9a9a;
+    --money: #e0b26a; --money-bg: #2f2718; --data: #8fb8e0; --data-bg: #1d2834;
+    --neck: #ef8a7e; --neck-bg: #3a2220; --cost: #f0c060; --cost-bg: #352b16;
+    --chance: #8fd694; --chance-bg: #1f3221; --ok: #8fd694; --plan: #e0c46a; --none: #9a9a9a;
   }
   * { box-sizing: border-box; }
   body {
@@ -73,10 +55,8 @@
 
   .wrap { overflow-x: auto; padding: 8px 16px 24px; }
   .map {
-    display: grid;
-    grid-template-columns: 96px repeat(9, minmax(200px, 1fr));
-    gap: 10px 14px;
-    min-width: 2000px; max-width: 2300px; margin: 0 auto;
+    display: grid; grid-template-columns: 96px repeat(9, minmax(200px, 1fr));
+    gap: 10px 14px; min-width: 2000px; max-width: 2300px; margin: 0 auto;
   }
   .lane-label {
     font-weight: 800; font-size: 13px; display: flex; align-items: flex-start; padding-top: 10px;
@@ -84,32 +64,19 @@
   }
   .lane-label.money { color: var(--money); }
   .lane-label.data { color: var(--data); }
-
-  .stage {
-    background: var(--stage); border: 2px solid var(--stage-edge); border-radius: 10px;
-    padding: 10px 12px; position: relative;
-  }
-  .stage:not(.last)::after {
-    content: "▶"; position: absolute; right: -14px; top: 18px; color: var(--stage-edge); font-size: 12px;
-  }
+  .stage { background: var(--stage); border: 2px solid var(--stage-edge); border-radius: 10px; padding: 10px 12px; position: relative; }
+  .stage:not(.last)::after { content: "▶"; position: absolute; right: -14px; top: 18px; color: var(--stage-edge); font-size: 12px; }
   .stage .no { font-size: 12px; color: var(--muted); font-weight: 700; }
   .stage h2 { font-size: 17px; margin: 0 0 6px; }
   .stage dl { margin: 0; }
   .stage dt { font-size: 11px; font-weight: 800; color: var(--muted); margin-top: 6px; }
   .stage dd { margin: 0; }
-
-  .tags { display: flex; flex-direction: column; gap: 6px; }
+  .tags, .flow { display: flex; flex-direction: column; gap: 6px; }
   .tag { border-left: 4px solid; border-radius: 6px; padding: 6px 8px; font-size: 12.5px; }
   .tag b { display: block; font-size: 11px; }
-  .tag.neck { background: var(--neck-bg); border-color: var(--neck); }
-  .tag.neck b { color: var(--neck); }
-  .tag.cost { background: var(--cost-bg); border-color: var(--cost); }
-  .tag.cost b { color: var(--cost); }
-  .tag.chance { background: var(--chance-bg); border-color: var(--chance); }
-  .tag.chance b { color: var(--chance); }
-  .empty { color: var(--muted); font-size: 12px; padding: 6px 2px; }
-
-  .flow { display: flex; flex-direction: column; gap: 6px; }
+  .tag.neck { background: var(--neck-bg); border-color: var(--neck); } .tag.neck b { color: var(--neck); }
+  .tag.cost { background: var(--cost-bg); border-color: var(--cost); } .tag.cost b { color: var(--cost); }
+  .tag.chance { background: var(--chance-bg); border-color: var(--chance); } .tag.chance b { color: var(--chance); }
   .f { border-radius: 6px; padding: 6px 8px; font-size: 12.5px; border: 1px dashed; }
   .f.money { background: var(--money-bg); border-color: var(--money); }
   .f.data { background: var(--data-bg); border-color: var(--data); }
@@ -117,22 +84,18 @@
   .f.money .who { color: var(--money); }
   .f.data .who { color: var(--data); font-family: Consolas, "D2Coding", monospace; font-size: 12px; }
   .src { color: var(--muted); font-size: 11px; white-space: nowrap; }
-
   footer { max-width: 1800px; margin: 0 auto; padding: 0 16px 32px; color: var(--muted); font-size: 12.5px; }
   footer table { border-collapse: collapse; margin-top: 6px; }
   footer td { padding: 2px 10px 2px 0; vertical-align: top; }
   code { font-family: Consolas, "D2Coding", monospace; font-size: 12px; }
-  @media print {
-    .wrap { overflow: visible; }
-    .map { min-width: 0; grid-template-columns: 70px repeat(9, 1fr); font-size: 10px; }
-  }
+  @media print { .wrap { overflow: visible; } .map { min-width: 0; grid-template-columns: 70px repeat(9, 1fr); font-size: 10px; } }
 </style>
 </head>
 <body>
 <header>
   <h1>쉬었茶 가랑께 밸류체인 지도</h1>
-  <p class="sub">무등산 춘설차 · 팀 저장소 <code>valuechain/chain.md</code>와 세 사람의 밸류체인 파일에 적힌 것만 옮겼다 · 2026-11-24</p>
-  <p class="sub">단계 이름·누가·무엇을·데이터는 [권] 9단계 기준이다. 팀 표준 단계는 아직 토론 중이다 (chain.md 2절 #1).</p>
+  <p class="sub">무등산 춘설차 · <code>valuechain/chain.md</code>(11/24 오후 최신: 문화평 최종안 원가 재계산 · 권성윤 가격 변경 반영)에 적힌 것만 옮겼다</p>
+  <p class="sub">단계 이름·누가·무엇을·데이터줄은 [권] 9단계 기준이다. 팀 표준 단계는 아직 토론 중이다 (chain.md 2절 #1).</p>
   <div class="legend">
     <span><i class="sw neck"></i>병목 (막히면 다음 단계로 못 감)</span>
     <span><i class="sw cost"></i>비용 (팀이 돈·시간을 씀)</span>
@@ -148,7 +111,7 @@
 <div class="wrap">
 <div class="map">
 
-  <!-- ===== 단계 ===== -->
+  <!-- 단계 -->
   <div class="lane-label">단계</div>
 
   <section class="stage">
@@ -160,7 +123,7 @@
   <section class="stage">
     <div class="no">2</div><h2>이미 파는 곳</h2>
     <dl><dt>누가</dt><dd>의재미술관 아트샵(스마트스토어) · 위기브 · 의재미술관 현장</dd>
-    <dt>무엇을</dt><dd>춘설차 티백·선물세트를 판다. 미술관은 전시 + 춘설차 + 춘설빵 차세트를 판다</dd></dl>
+    <dt>무엇을</dt><dd>춘설차 티백·선물세트를 판다. 미술관은 전시 + 춘설차 + 춘설빵 차세트(C-1)를 판다</dd></dl>
   </section>
 
   <section class="stage">
@@ -178,7 +141,7 @@
   <section class="stage">
     <div class="no">5</div><h2>예약 · 결제</h2>
     <dl><dt>누가</dt><dd>손님이 예약한다. 받는 곳은 미정 ([진]·[문]은 「우리」)</dd>
-    <dt>무엇을</dt><dd>프로그램·패키지 날짜와 인원을 고르고 돈을 낸다</dd></dl>
+    <dt>무엇을</dt><dd>최종안 프로그램 ②~⑥·⑪, 패키지 A-1·A-2·B-1·B-2의 날짜와 인원을 고르고 돈을 낸다</dd></dl>
   </section>
 
   <section class="stage">
@@ -189,14 +152,14 @@
 
   <section class="stage">
     <div class="no">7</div><h2>체험하기</h2>
-    <dl><dt>누가</dt><dd>진행: DJ·페이서·싱잉볼 진행자·동네 차인·걷기 가이드(섭외 전) · 장소: 의재미술관·상가지구 카페 · 안내: 설이·차 신선</dd>
-    <dt>무엇을</dt><dd>모닝 레이브·러닝+싱잉볼·무등 찻자리·다도익선 5종·족욕·무등산 걷기, 패키지 A-1·A-2·B-1·B-2·C-1</dd></dl>
+    <dl><dt>누가</dt><dd>진행: 가이드·동네 차인·페이서·싱잉볼 진행자·DJ(섭외 전) · 장소: 산 중턱·의재미술관·상가지구 카페 · 안내: 설이·차 신선</dd>
+    <dt>무엇을</dt><dd>② 모닝 레이브 · ③ 러닝+싱잉볼 · ④ 무등 찻자리 · ⑤ 다도익선 · ⑥ 족욕 · ⑪ 무등산 걷기, 패키지 A-1·A-2·B-1·B-2</dd></dl>
   </section>
 
   <section class="stage">
     <div class="no">8</div><h2>먹고 사기</h2>
     <dl><dt>누가</dt><dd>레시피 권성윤 · 굿즈 디자인 진솔·문화평 · 현장 운영자·제작 업체 미정</dd>
-    <dt>무엇을</dt><dd>음료 20종, 티 살롱 한상, 설이 굿즈 6종, 춘설차 다도세트(현장 메뉴·사 가는 상품, 11/24 추가)</dd></dl>
+    <dt>무엇을</dt><dd>음료 20종, 티 살롱 한상, 설이 굿즈, 미니 팩, 춘설차 다도세트(현장 메뉴·사 가는 상품)</dd></dl>
   </section>
 
   <section class="stage last">
@@ -205,11 +168,11 @@
     <dt>무엇을</dt><dd>'사러 가기'로 재구매, 찻통 라벨, 후기에 '춘설차' 이름 남기기(지금 0건), 계절 찻자리·뉴스레터(상상)</dd></dl>
   </section>
 
-  <!-- ===== 병목 · 비용 · 기회 ===== -->
+  <!-- 병목 · 비용 · 기회 -->
   <div class="lane-label">병목<br>비용<br>기회</div>
 
   <div class="tags">
-    <div class="tag neck"><b>병목 ② 원료 공급</b>원료값·공급가 미정 <span class="src">[권 1] [문단가 2]</span></div>
+    <div class="tag neck"><b>병목 ② 원료 공급</b>원료값·공급가 미정, 연 약 2,000kg <span class="src">[권 1] [문단가 2]</span></div>
     <div class="tag cost"><b>비용 · 원료값</b>공급가 = 판매가의 77% 추정 <span class="src">[문단가 2]</span></div>
   </div>
 
@@ -222,8 +185,8 @@
   </div>
 
   <div class="tags">
-    <div class="tag neck"><b>병목 ⑤ 고객 모집 채널</b>홍보 주체·채널 비어 있음. 회당 6명을 못 채우면 손해 <span class="src">[문 1절 8] [권 4]</span></div>
-    <div class="tag cost"><b>비용 · 월 공통비</b>홍보·도구·관리 월 300,000원 (가정) <span class="src">[진 4] [문 1절 9]</span></div>
+    <div class="tag neck"><b>병목 ⑤ 고객 모집 채널</b>홍보 주체·채널 비어 있음. 레이브 30명·찻자리 7명을 못 채우면 손해 <span class="src">[문 1절 8] [권 4]</span></div>
+    <div class="tag cost"><b>비용 · 월 공통비</b>홍보·도구·관리 월 300,000원 (가정) <span class="src">[문단가 5-1]</span></div>
     <div class="tag cost"><b>비용 · 시간</b>홈페이지·화면 설계, 수요 설문 / 시음 설문 <span class="src">[권 3·4]</span></div>
   </div>
 
@@ -238,10 +201,10 @@
   </div>
 
   <div class="tags">
-    <div class="tag neck"><b>병목 ① 의재미술관 다실·장소 사용</b>다실 사용료 확인 못 함 (회당 약 29,000원까지) <span class="src">[문 1절] [문단가 6]</span></div>
-    <div class="tag cost"><b>비용 · 회차 고정비</b>회당 100,000원 = 진행 50,000 + 보조 20,640 + 다실 최대 29,360 <span class="src">[문단가 3-1]</span></div>
-    <div class="tag cost"><b>비용 · 1인 변동비</b>6,800원 (단가 반영) / 8,000원 (기존 가정) <span class="src">[문단가 3-1] [진 5-1]</span></div>
-    <div class="tag cost"><b>비용 · 진행료·섭외</b>진행자 진행료·호스트 사례비 미정, 섭외 시간 <span class="src">[권 7]</span></div>
+    <div class="tag neck"><b>병목 ① 장소 사용료·한상 원가·DJ 비용</b>삼애헌·족욕·레이브 장소비 확인 못 함 · 한상 35,000원을 카페에 다 내면 A-1·A-2 손해 · DJ·음향 300,000원 확인 못 함 (산 중턱 찻자리는 장소비 0원) <span class="src">[문 1절] [문단가 6]</span></div>
+    <div class="tag cost"><b>비용 · 회차 고정비</b>찻자리 137,500 · 다도익선 52,980 · 족욕 10,320 + 장소비 · 레이브 330,960 (DJ·음향이 91%) · 러닝 62,500 · A-1 185,320 · A-2 166,280원 <span class="src">[문단가 3-0]</span></div>
+    <div class="tag cost"><b>비용 · 찻자리 1인 변동비</b>8,006원 + 찻통 <span class="src">[문단가 3-1]</span></div>
+    <div class="tag cost"><b>비용 · 시간</b>가이드·차인·페이서·DJ 섭외, 기관 협의 <span class="src">[권 7] [문단가 6]</span></div>
     <div class="tag chance"><b>기회 · 오설록</b>산지를 「가 보는 곳」으로 (매출총이익률 61.5%, 체험 공간 3곳) · 티코스 80분 60,000원 <span class="src">진솔 my-company-chain [문단가 1]</span></div>
   </div>
 
@@ -260,7 +223,7 @@
     <div class="tag chance"><b>기회 · 한국민속촌</b>계절마다 다시 올 이유 (입장매출 41.2%) <span class="src">company-compare</span></div>
   </div>
 
-  <!-- ===== 돈줄 ===== -->
+  <!-- 돈줄 -->
   <div class="lane-label money">돈줄</div>
 
   <div class="flow">
@@ -270,7 +233,7 @@
 
   <div class="flow">
     <div class="f money"><span class="who">손님 → 아트샵</span> 티백 18,000원 · 선물세트 39,000원 <span class="st ok">확인</span> <span class="src">[권 2]</span></div>
-    <div class="f money"><span class="who">손님 → 의재미술관</span> 차 한 잔(차세트) 5,000원 <span class="st plan">리뷰 기준</span> <span class="src">chain 2절 #13</span></div>
+    <div class="f money"><span class="who">손님 → 의재미술관</span> 차 한 잔(차세트) 5,000원, 우리 몫 0원 <span class="st plan">리뷰 기준</span> <span class="src">chain 2절 #13</span></div>
     <div class="f money"><span class="who">손님 → 의재미술관</span> 입장료 2,000원 <span class="st ok">확인</span> <span class="src">[진 4]</span></div>
     <div class="f money"><span class="who">기부자 → 광주 동구</span> 기부금 130,000원에 답례품 <span class="src">[권 2]</span></div>
     <div class="f money"><span class="who">아트샵 → 우리</span> 수수료 10~23% <span class="st none">미정</span> <span class="src">[문단가 2]</span></div>
@@ -281,14 +244,14 @@
   </div>
 
   <div class="flow">
-    <div class="f money"><span class="who">우리 → 홍보·도구</span> 월 300,000원 <span class="st plan">가정</span> <span class="src">[진 4]</span></div>
+    <div class="f money"><span class="who">우리 → 홍보·도구</span> 월 공통비 300,000원 <span class="st plan">가정</span> <span class="src">[문단가 5-1]</span></div>
     <div class="f money"><span class="who">우리 → 광고·홈페이지</span> 광고비·운영비 <span class="st none">미정</span> <span class="src">[권 4]</span></div>
   </div>
 
   <div class="flow">
-    <div class="f money"><span class="who">손님 → 우리 (받는 곳 미정)</span> 춘설 한 잔 30,000원 (결정안, 팀 확인 전) / 25,000원 <span class="st plan">가안</span> <span class="src">chain 6-2</span></div>
-    <div class="f money"><span class="who">손님 → 우리</span> 찻잎 탐험 2인 1가족 38,000원 <span class="st plan">가안</span> <span class="src">[문 1절 5]</span></div>
-    <div class="f money"><span class="who">손님 → (미정)</span> 프로그램 10,000~30,000원 · 패키지 15,000~59,000원 <span class="st plan">가안</span> <span class="src">[권 5]</span></div>
+    <div class="f money"><span class="who">손님 → 우리 (받는 곳 미정)</span> 무등 찻자리 30,000원 (조정안 35,000원) <span class="st plan">가안</span> <span class="src">chain 2절 #4</span></div>
+    <div class="f money"><span class="who">손님 → 우리</span> 다도익선 10,000원(아이 1명) · 족욕 10,000원 · 레이브 15,000~25,000원 · 러닝 20,000~25,000원 <span class="st plan">가안</span> <span class="src">[문 1절 5]</span></div>
+    <div class="f money"><span class="who">손님 → 우리</span> 반나절 패키지 A-1 59,000원 · A-2 55,000원 <span class="st plan">가안</span> <span class="src">[문 1절 5]</span></div>
   </div>
 
   <div class="flow">
@@ -297,27 +260,27 @@
   </div>
 
   <div class="flow">
-    <div class="f money"><span class="who">우리 → 진행자</span> 진행료·호스트 사례비 <span class="st none">미정</span> <span class="src">[권 7]</span></div>
-    <div class="f money"><span class="who">우리 → 의재미술관·카페</span> 장소 사용료 <span class="st none">미정</span> <span class="src">[권 7]</span></div>
-    <div class="f money"><span class="who">우리 → 진행·장소</span> 회차 고정비 100,000원 <span class="st plan">가정</span> <span class="src">[문단가 3-1]</span></div>
-    <div class="f money"><span class="who">손님 → 의재미술관</span> 차세트 5,000원 (C-1, 기존 상품) <span class="src">[권 7]</span></div>
+    <div class="f money"><span class="who">우리 → 카페</span> 패키지 안의 티 살롱 한상 35,000원 (카페 몫) <span class="st none">원가 확인 못 함</span> <span class="src">[문 1절 5] [문단가 6]</span></div>
+    <div class="f money"><span class="who">우리 → 진행자</span> 찻자리 회당 가이드 87,500원 + 동네 차인 50,000원 <span class="st plan">간접</span> <span class="src">[문단가 3-1]</span></div>
+    <div class="f money"><span class="who">우리 → DJ·음향</span> 300,000원 (기존 예시) <span class="st none">확인 못 함</span> <span class="src">[문단가 2·6]</span></div>
+    <div class="f money"><span class="who">우리 → 의재미술관·카페</span> 삼애헌·족욕·레이브 장소 사용료 <span class="st none">확인 못 함</span> <span class="src">[문 1절 4]</span></div>
   </div>
 
   <div class="flow">
     <div class="f money"><span class="who">손님 → 기획전 현장</span> 음료 4,000~11,000원 · 한상 35,000원 · 굿즈 3,000~25,000원 <span class="st plan">가안</span> <span class="src">[권 8]</span></div>
-    <div class="f money"><span class="who">손님 → 우리</span> 키링 8,000원 <span class="st plan">가정</span> · 미니 팩 7,000원 <span class="st plan">제안</span> <span class="src">[문 1절 6] chain 6-2</span></div>
+    <div class="f money"><span class="who">손님 → 우리</span> 키링 8,000원 (조정안 10,000원) · 엽서 3,000원 <span class="st plan">가안</span> <span class="src">[문단가 4·5-2]</span></div>
+    <div class="f money"><span class="who">손님 → 우리</span> 미니 팩 5,000원 (A-2 포함) / 쉼표 티백과 합쳐 7,000원 <span class="st plan">제안</span> <span class="src">chain 2절 #8</span></div>
     <div class="f money"><span class="who">손님 → (미정)</span> 춘설차 다도세트 <span class="st none">가격 미정</span> <span class="src">chain 2-1</span></div>
     <div class="f money"><span class="who">우리 → 제작 업체</span> 굿즈 제작비 <span class="st none">미정</span> <span class="src">[권 8]</span></div>
-    <div class="f money"><span class="who">우리 → 삼애다원</span> 원료 (1단계와 같음) <span class="st none">미정</span> <span class="src">[권 8]</span></div>
   </div>
 
   <div class="flow">
     <div class="f money"><span class="who">손님 → 아트샵</span> 재구매 <span class="st ok">경로 있음</span> <span class="src">[권 9]</span></div>
-    <div class="f money"><span class="who">아트샵 → 우리</span> 온라인 수수료, 추적 안 되면 0원 <span class="st plan">가정</span> <span class="src">[진 7]</span></div>
+    <div class="f money"><span class="who">아트샵 → 우리</span> 온라인 수수료, 추적 안 되면 0원 <span class="st plan">가정</span> <span class="src">[진 7] [문단가 5-1]</span></div>
     <div class="f money"><span class="who">손님 → 우리</span> 재방문 프로그램비 · 정기배송 <span class="st none">미정</span> <span class="src">[권 9]</span></div>
   </div>
 
-  <!-- ===== 데이터줄 ===== -->
+  <!-- 데이터줄 -->
   <div class="lane-label data">데이터줄</div>
 
   <div class="flow">
@@ -372,7 +335,7 @@
     <tr><td>[진]</td><td><code>진솔/valuechain/my-chain.md</code></td></tr>
     <tr><td>[권]</td><td><code>권성윤/valuechain/my-chain.md</code> (단계·누가·무엇을·데이터줄의 바탕)</td></tr>
     <tr><td>[문]</td><td><code>문화평/valuechain/my-company-chain.md</code></td></tr>
-    <tr><td>[문단가]</td><td><code>문화평/valuechain/my-chain.md</code> (단가)</td></tr>
+    <tr><td>[문단가]</td><td><code>문화평/valuechain/my-chain.md</code> (권성윤 최종안 원가, 11/24 재계산)</td></tr>
     <tr><td>chain</td><td><code>valuechain/chain.md</code> (팀 합본) · 병목 번호는 chain.md 3절 순서</td></tr>
     <tr><td>기회</td><td><code>진솔/valuechain/my-company-chain.md</code> (오설록), <code>권성윤/valuechain/my-company-chain.md</code> (테라로사), <code>진솔/research/company-compare.md</code></td></tr>
   </table>
