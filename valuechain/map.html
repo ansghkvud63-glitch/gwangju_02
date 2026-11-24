@@ -7,11 +7,13 @@
 <style>
   html, body { margin: 0; background: #f6f5f1; }
   body { font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
-  #map { display: block; width: 100%; height: auto; }
+  /* 화면에 맞춰 줄이지 않고 실제 크기로 보여 준다 → 글자가 작아지지 않는다. 넓으면 옆으로 넘겨 본다 */
+  .scroll { overflow-x: auto; }
+  #map { display: block; max-width: none; }
 </style>
 </head>
 <body>
-<svg id="map" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="쉬었茶 가랑께 팀 밸류체인 지도"></svg>
+<div class="scroll"><svg id="map" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="쉬었茶 가랑께 팀 밸류체인 지도"></svg></div>
 
 <script>
 /* =====================================================================
@@ -39,44 +41,20 @@ const STAGES = [
   { n: 7, name: "다녀간 뒤",       who: "손님 · 의재미술관 아트샵",    what: "다시 사고 다시 오기",      status: "수수료 미정", nine: "⑨ 다녀간 뒤" },
 ];
 
-// 병목 · 비용 · 기회 (chain.md 3 · 4 · 5절, chain-team.md 1 · 6 · 8절)
+// 병목 — 막히면 다음 단계로 못 가는 곳 (chain.md 3절, chain-team.md 6절)
+// 2026-11-24 권성윤: 지도를 읽기 쉽게 병목만 남김. 비용은 chain.md 4절 · chain-team.md 3절, 기회는 chain.md 5절 · chain-team.md 8절에서 본다.
+// title = 상자에 크게 보일 말, text = 한 줄 설명
 const MARKS = [
-  { s: 1, type: "병목", text: "춘설차 원료 공급 — 원료값·공급가 미정", src: "chain 3" },
-  { s: 1, type: "비용", text: "원료값: 공급가 = 판매가의 77% 추정 → 찻잎 1g 770원, 티백 1개 693원", src: "chain 4-1 · 팀 1" },
-  { s: 1, type: "기회", text: "오설록 — 농장에서 사 오고 매출원가 38.5%", src: "팀 1" },
-
-  { s: 2, type: "병목", text: "캐릭터·허백련 콘텐츠 사용 허락 — 의재미술관·의재문화재단과 협의 전", src: "chain 3" },
-  { s: 2, type: "비용", text: "종이모형 디자인 770,000원 (1회)", src: "chain 4-1" },
-  { s: 2, type: "기회", text: "꿈돌이 — 지역 업체가 만들고 캐릭터가 팔리게 (라면 110만 개, 6개월 23억 원)", src: "chain 5" },
-
-  { s: 3, type: "병목", text: "고객 모집 채널 — 홍보 주체·채널 비어 있음. 레이브 15명이면 회당 −64,560원", src: "chain 3" },
-  { s: 3, type: "비용", text: "월 공통비 (홍보·도구·관리) 300,000원 (가정)", src: "chain 4-1" },
-  { s: 3, type: "비용", text: "시간: 홈페이지·화면 설계, 수요 설문 / 시음 설문", src: "chain 4-2" },
-  { s: 3, type: "기회", text: "수원이 — SNS 운영", src: "팀 1" },
-
-  { s: 4, type: "병목", text: "예약·결제 받는 주체 — 받는 곳·결제 방법 미정", src: "chain 3" },
-  { s: 4, type: "비용", text: "결제 수수료: 온라인 3% (추정) · 현장 카드 0.4%", src: "팀 1" },
-  { s: 4, type: "비용", text: "시간: 사전결제금·환불·정산 장부", src: "chain 4-2" },
-
-  { s: 5, type: "병목", text: "장소 사용료 — 삼애헌·족욕·레이브 확인 못 함 (산 중턱 찻자리는 0원)", src: "chain 3" },
-  { s: 5, type: "병목", text: "DJ·음향 300,000원 = 레이브 고정비의 91%, 확인 못 함", src: "chain 3 · 4-1" },
-  { s: 5, type: "병목", text: "진행자 단가 — 시간당 25,000원은 빌린 값", src: "팀 6" },
-  { s: 5, type: "비용", text: "회차 고정비: 찻자리 137,500 · 다도익선 52,980 · 족욕 10,320 + 장소비 · 레이브 330,960 · 러닝 62,500 · A-1 185,320 · A-2 166,280원", src: "chain 4-1" },
-  { s: 5, type: "비용", text: "찻자리 1인 변동비 8,006원 + 찻통", src: "chain 4-1" },
-  { s: 5, type: "비용", text: "셔틀 (1박 2일) 미정 · 시간: 가이드·차인·페이서·DJ 섭외", src: "chain 4" },
-  { s: 5, type: "기회", text: "오설록 — 산지를 「가 보는 곳」으로 (매출총이익률 61.5%) · 티코스 80분 60,000원 → 찻자리 35,000원 근거", src: "chain 5" },
-  { s: 5, type: "기회", text: "테라로사 — 공간은 빌려 기간을 정해 엶", src: "chain 5" },
-
-  { s: 6, type: "병목", text: "티 살롱 한상 원가 — 35,000원을 카페에 다 내면 A-1·A-2 손해, 28,000원이면 10명부터 남음", src: "chain 3 · 팀 6" },
-  { s: 6, type: "병목", text: "티백 소분 재판매 허가 — 미니 팩·쉼표 티백, 확인 못 함", src: "chain 3" },
-  { s: 6, type: "비용", text: "키링 선주문 50개 143,880원 / 100개 275,440원", src: "chain 4-1" },
-  { s: 6, type: "비용", text: "시간: 굿즈 디자인 (설이 키링 시안)", src: "chain 4-2" },
-  { s: 6, type: "기회", text: "뚜비 — 지역에서 만든 굿즈로 작게 시작 (18개월 2억 원). 우리 키링은 그 1.4%", src: "chain 5" },
-
-  { s: 7, type: "병목", text: "차 판매 수수료 추적·정산 — 추적 안 되면 0원", src: "chain 3" },
-  { s: 7, type: "기회", text: "오설록 햇차 사전예약 (우전 사전예약 매출 약 85%↑)", src: "chain 5" },
-  { s: 7, type: "기회", text: "테라로사 정기배송 3종·도매 (정기배송은 삼애다원 협의 먼저)", src: "chain 5" },
-  { s: 7, type: "기회", text: "한국민속촌 — 계절마다 다시 올 이유 (입장매출 41.2%)", src: "chain 5" },
+  { s: 1, title: "원료 공급", text: "춘설차를 어디서, 얼마에 받나 — 원료값 · 공급가 미정", src: "chain 3" },
+  { s: 2, title: "사용 허락", text: "설이 · 허백련 이야기를 써도 되나 — 의재미술관 · 의재문화재단과 협의 전", src: "chain 3" },
+  { s: 3, title: "고객 모집", text: "홍보 주체 · 채널이 비어 있음. 레이브 15명이면 회당 −64,560원", src: "chain 3" },
+  { s: 4, title: "돈 받는 곳", text: "예약 · 결제를 누가 받나 — 받는 곳 · 결제 방법 미정", src: "chain 3" },
+  { s: 5, title: "장소 사용료", text: "삼애헌 · 족욕 · 레이브 장소 확인 못 함 (산 중턱 찻자리는 0원)", src: "chain 3" },
+  { s: 5, title: "DJ · 음향비", text: "300,000원 = 레이브 고정비의 91%, 확인 못 함", src: "chain 3 · 4-1" },
+  { s: 5, title: "진행자 단가", text: "시간당 25,000원은 다른 시세에서 빌린 값", src: "팀 6" },
+  { s: 6, title: "티 살롱 한상 원가", text: "35,000원을 카페에 다 내면 A-1 · A-2 손해, 28,000원이면 10명부터 남음", src: "chain 3 · 팀 6" },
+  { s: 6, title: "티백 소분 허가", text: "미니 팩 · 쉼표 티백을 팔 수 있나 — 확인 못 함", src: "chain 3" },
+  { s: 7, title: "수수료 정산", text: "차 판매 수수료를 추적 못 하면 0원", src: "chain 3" },
 ];
 
 // 돈 줄 — 누가 → 누구에게 (chain-team.md 1 · 2절, 진솔 지도 돈줄) · st: 상태
@@ -193,22 +171,25 @@ for (const [id, color] of [["arMoney", C.money], ["arData", C.data], ["arChain",
 
 /* ---------- 높이 계산 ---------- */
 const sLines = STAGES.map(s => ({
-  who: wrap("누가 · " + s.who, 12.5, INNER), what: wrap("무엇을 · " + s.what, 12.5, INNER), nine: wrap("9단계 · " + s.nine, 11.5, INNER),
+  who: wrap("누가 · " + s.who, 13.5, INNER), what: wrap("무엇을 · " + s.what, 13.5, INNER), nine: wrap("9단계 · " + s.nine, 11.5, INNER),
 }));
-const STAGE_H = Math.max(...sLines.map(l => 52 + (l.who.length + l.what.length) * 17 + l.nine.length * 15 + 40));
+const STAGE_H = Math.max(...sLines.map(l => 56 + (l.who.length + l.what.length) * 19 + l.nine.length * 15 + 42));
 
-const markLines = m => wrap(`${m.text} [${m.src}]`, 12, INNER - 52);
-const markColH = STAGES.map(s => MARKS.filter(m => m.s === s.n).reduce((h, m) => h + markLines(m).length * 16 + 14, 0));
+// 병목 카드: 제목 크게, 설명 한두 줄. 근거(src)는 표에만 두고 그림에는 안 그린다
+const markTitle = m => wrap(m.title, 15, INNER - 14, 700);
+const markLines = m => wrap(m.text, 12.5, INNER - 14);
+const markH = m => 16 + markTitle(m).length * 19 + markLines(m).length * 17 + 10;
+const markColH = STAGES.map(s => MARKS.filter(m => m.s === s.n).reduce((h, m) => h + markH(m) + 8, 0));
 const MARK_H = Math.max(60, ...markColH);
 
-const flowLabel = f => wrap(f.label, 12, INNER);
-const flowMeta = f => wrap([f.st, `[${f.src}]`].filter(Boolean).join(" · "), 11, INNER);
-const flowH = f => 30 + flowLabel(f).length * 16 + flowMeta(f).length * 14 + 14;
+const flowLabel = f => wrap(f.label, 13, INNER);
+const flowMeta = f => (f.st ? wrap(f.st, 11.5, INNER) : []);
+const flowH = f => 32 + flowLabel(f).length * 17 + flowMeta(f).length * 15 + 16;
 const MONEY_H = Math.max(70, ...STAGES.map(s => MONEY.filter(f => f.s === s.n).reduce((h, f) => h + flowH(f), 0)));
 
-const dataName = d => wrap(d.t, 12, INNER - 16, 600, true);
-const dataNote = d => wrap(`${d.note} [${d.src}]`, 11, INNER);
-const dataH = d => dataName(d).length * 16 + 12 + dataNote(d).length * 14 + 14;
+const dataName = d => wrap(d.t, 12.5, INNER - 16, 600, true);
+const dataNote = d => wrap(d.note, 11.5, INNER);
+const dataH = d => dataName(d).length * 17 + 12 + dataNote(d).length * 15 + 16;
 const DATA_H = Math.max(70, ...STAGES.map(s => DATA.filter(d => d.s === s.n).reduce((h, d) => h + dataH(d), 0)));
 
 const Y_TITLE = 44, Y_STAGE = 118;
@@ -218,12 +199,13 @@ const Y_DATA = Y_MONEY + MONEY_H + 44;
 const Y_LEGEND = Y_DATA + DATA_H + 40;
 const H = Y_LEGEND + 118;
 svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("width", W); svg.setAttribute("height", H);
 el("rect", { x: 0, y: 0, width: W, height: H, fill: C.bg });
 
 /* ---------- 제목 ---------- */
-text(28, Y_TITLE, "「쉬었茶 가랑께」 팀 밸류체인 지도 (종합)", 26, { weight: 700 });
-text(28, Y_TITLE + 26, "AX 크리에이티브 7팀 · 2026-11-24 · 세 지도(권성윤 팀 지도 · 진솔 지도 · 문화평 지도)를 팀 종합본 valuechain/chain-team.md 7단계로 합침", 13, { fill: C.sub });
-text(28, Y_TITLE + 46, "근거: chain-team.md 1절·데이터 표·6·8절, chain.md 3·4·5절 · 프로그램은 권성윤 최종안 기준 · 숫자는 모두 가안 · 가정 · 계산 (「확인」 표시 제외)", 13, { fill: C.sub });
+text(28, Y_TITLE, "「쉬었茶 가랑께」 팀 밸류체인 지도", 28, { weight: 700 });
+text(28, Y_TITLE + 28, "AX 크리에이티브 7팀 · 2026-11-24 · 위에서 아래로: 단계 → 병목 → 돈 줄 → 데이터 줄", 14, { fill: C.sub });
+text(28, Y_TITLE + 49, "숫자는 모두 가안 · 가정 · 계산이에요. 점선은 아직 정해지지 않은 것이에요.", 14, { fill: C.sub });
 
 /* ---------- 레인 ---------- */
 function lane(y, h, title, notes) {
@@ -232,7 +214,7 @@ function lane(y, h, title, notes) {
   (notes || []).forEach((n, i) => text(28, y + 28 + i * 16, n, 11.5, { fill: C.sub }));
 }
 lane(Y_STAGE, STAGE_H, "단계", ["이름 · 누가", "· 무엇을"]);
-lane(Y_MARK, MARK_H, "병목 · 비용", ["· 기회"]);
+lane(Y_MARK, MARK_H, "병목", ["막히면 다음", "단계로 못 감"]);
 lane(Y_MONEY, MONEY_H, "돈 줄", ["누가 → 누구에게"]);
 lane(Y_DATA, DATA_H, "데이터 줄", ["어느 표에", "담기나"]);
 
@@ -243,10 +225,10 @@ STAGES.forEach((s, i) => {
     stroke: open ? C.sub : C.ink, "stroke-width": 1.6, "stroke-dasharray": open ? "6 5" : "none" });
   el("circle", { cx: x + PAD + 13, cy: Y_STAGE + 24, r: 13, fill: C.ink });
   text(x + PAD + 13, Y_STAGE + 29, String(s.n), 13, { fill: "#fff", weight: 700, anchor: "middle" });
-  text(x + PAD + 34, Y_STAGE + 30, s.name, 17, { weight: 700 });
-  let y = Y_STAGE + 58;
-  L.who.forEach(l => { text(x + PAD, y, l, 12.5); y += 17; });
-  L.what.forEach(l => { text(x + PAD, y, l, 12.5, { fill: C.sub }); y += 17; });
+  text(x + PAD + 34, Y_STAGE + 30, s.name, 18, { weight: 700 });
+  let y = Y_STAGE + 60;
+  L.who.forEach(l => { text(x + PAD, y, l, 13.5); y += 19; });
+  L.what.forEach(l => { text(x + PAD, y, l, 13.5, { fill: C.sub }); y += 19; });
   y += 2; L.nine.forEach(l => { text(x + PAD, y, l, 11.5, { fill: C.faint }); y += 15; });
   const pw = measure(s.status, 11.5, 600) + 16;
   el("rect", { x: x + PAD, y: Y_STAGE + STAGE_H - 30, width: pw, height: 20, rx: 10,
@@ -257,16 +239,17 @@ STAGES.forEach((s, i) => {
       stroke: C.faint, "stroke-width": 2, "marker-end": "url(#arChain)" });
 });
 
-/* ---------- 병목 · 비용 · 기회 ---------- */
+/* ---------- 병목 ---------- */
 STAGES.forEach((s, i) => {
   const x = colX(i); let y = Y_MARK;
   for (const m of MARKS.filter(m => m.s === s.n)) {
-    const lines = markLines(m), h = lines.length * 16 + 8;
-    el("rect", { x, y, width: COL_W, height: h, rx: 8, fill: C.markBg[m.type] });
-    el("rect", { x, y, width: 4, height: h, rx: 2, fill: C.mark[m.type] });
-    text(x + 12, y + 17, m.type, 11.5, { fill: C.mark[m.type], weight: 700 });
-    lines.forEach((l, k) => text(x + 48, y + 17 + k * 16, l, 12));
-    y += h + 6;
+    const h = markH(m);
+    el("rect", { x, y, width: COL_W, height: h, rx: 8, fill: C.markBg["병목"] });
+    el("rect", { x, y, width: 5, height: h, rx: 2, fill: C.mark["병목"] });
+    let ty = y + 22;
+    markTitle(m).forEach(l => { text(x + 14, ty, l, 15, { fill: C.mark["병목"], weight: 700 }); ty += 19; });
+    markLines(m).forEach(l => { text(x + 14, ty, l, 12.5); ty += 17; });
+    y += h + 8;
   }
 });
 
@@ -287,9 +270,9 @@ STAGES.forEach((s, i) => {
     chip(x + COL_W - wt, y, f.to, C.actor[f.to] || "#6e7781");
     el("line", { x1: x + wf + 4, y1: y + 11, x2: x + COL_W - wt - 4, y2: y + 11, stroke: C.money, "stroke-width": 2,
       "stroke-dasharray": f.open ? "6 4" : "none", "marker-end": "url(#arMoney)" });
-    let ly = y + 40;
-    flowLabel(f).forEach(l => { text(x + 4, ly, l, 12, { fill: f.open ? C.sub : C.ink }); ly += 16; });
-    flowMeta(f).forEach(l => { text(x + 4, ly, l, 11, { fill: C.faint }); ly += 14; });
+    let ly = y + 42;
+    flowLabel(f).forEach(l => { text(x + 4, ly, l, 13, { fill: f.open ? C.sub : C.ink }); ly += 17; });
+    flowMeta(f).forEach(l => { text(x + 4, ly, l, 11.5, { fill: C.faint }); ly += 15; });
     y += flowH(f);
   }
 });
@@ -299,12 +282,12 @@ STAGES.forEach((s, i) => {
   const x = colX(i); let y = Y_DATA;
   el("line", { x1: x + COL_W / 2, y1: Y_DATA - 34, x2: x + COL_W / 2, y2: Y_DATA - 4, stroke: C.data, "stroke-width": 2, "marker-end": "url(#arData)" });
   for (const d of DATA.filter(d => d.s === s.n)) {
-    const nl = dataName(d), bh = nl.length * 16 + 10;
+    const nl = dataName(d), bh = nl.length * 17 + 10;
     el("rect", { x, y, width: COL_W, height: bh, rx: 6, fill: d.open ? "#fff" : C.dataBg, stroke: C.data, "stroke-width": 1.4,
       "stroke-dasharray": d.open ? "5 3" : "none" });
-    nl.forEach((l, k) => text(x + 8, y + 17 + k * 16, l, 12, { mono: true, weight: 600, fill: d.open ? C.sub : C.data }));
-    let ly = y + bh + 14;
-    dataNote(d).forEach(l => { text(x + 4, ly, l, 11, { fill: C.sub }); ly += 14; });
+    nl.forEach((l, k) => text(x + 8, y + 18 + k * 17, l, 12.5, { mono: true, weight: 600, fill: d.open ? C.sub : C.data }));
+    let ly = y + bh + 15;
+    dataNote(d).forEach(l => { text(x + 4, ly, l, 11.5, { fill: C.sub }); ly += 15; });
     y += dataH(d);
   }
 });
@@ -320,15 +303,13 @@ function legendLine(label, color, dashed, marker) {
 legendLine("돈 줄 (누가 → 누구에게)", C.money, false, "arMoney");
 legendLine("데이터 줄 (어느 표에 담기나)", C.data, false, "arData");
 legendLine("점선 = 미정 · (상상) · 확인 못 함 · 값 없음 · 표 없음", C.sub, true, "arChain");
-for (const t of ["병목", "비용", "기회"]) {
-  el("rect", { x: lx, y: ly - 13, width: 14, height: 14, rx: 3, fill: C.markBg[t], stroke: C.mark[t] });
-  text(lx + 20, ly, t, 12.5, { fill: C.mark[t], weight: 700 }); lx += 20 + measure(t, 12.5, 700) + 22;
-}
+el("rect", { x: lx, y: ly - 13, width: 14, height: 14, rx: 3, fill: C.markBg["병목"], stroke: C.mark["병목"] });
+text(lx + 20, ly, "병목", 12.5, { fill: C.mark["병목"], weight: 700 });
 const foot = [
-  "근거 표시: 팀 = valuechain/chain-team.md · chain = valuechain/chain.md · 진 = 진솔/valuechain/my-chain.md · 권 = 권성윤/valuechain/my-chain.md · 문단가 = 문화평/valuechain/my-chain.md",
-  "병목 = chain.md 3절 · 비용 = chain.md 4절과 chain-team.md 1절 · 기회 = chain.md 5절과 chain-team.md 1·8절. 단계 상자가 점선이면 상태에 「미정」이 있다. 「9단계」는 진솔·권성윤 지도의 단계 이름이다.",
-  "합친 지도: 이전 valuechain/map.html(권성윤) · 진솔/valuechain/map.html · 문화평/valuechain/map.html. 겹치는 항목은 하나로 줄이고, 숫자는 11/24 최신값(권성윤 최종안 원가 재계산)으로 맞췄다.",
-  "고칠 때는 이 파일 안의 표(STAGES · MARKS · MONEY · DATA)를 고치고 새로고침한다. 표의 원본인 chain-team.md · chain.md를 먼저 고친다. 표에 없는 것은 그리지 않는다.",
+  "병목 = chain.md 3절 · chain-team.md 6절. 비용은 chain.md 4절 · chain-team.md 3절, 기회는 chain.md 5절 · chain-team.md 8절에서 봐요 (지도를 읽기 쉽게 병목만 남겼어요).",
+  "단계 상자가 점선이면 상태에 「미정」이 있어요. 「9단계」는 진솔 · 권성윤 지도의 단계 이름이에요. 칸마다 근거(src)는 이 파일 안의 표에 적혀 있어요.",
+  "합친 지도: 이전 valuechain/map.html(권성윤) · 진솔/valuechain/map.html · 문화평/valuechain/map.html. 숫자는 11/24 최신값(권성윤 최종안 원가 재계산)이에요.",
+  "고칠 때는 이 파일 안의 표(STAGES · MARKS · MONEY · DATA)를 고치고 새로고침해요. 표의 원본인 chain-team.md · chain.md를 먼저 고쳐요. 표에 없는 것은 그리지 않아요.",
 ];
 foot.forEach((l, k) => text(28, ly + 28 + k * 20, l, 12, { fill: C.sub }));
 </script>
