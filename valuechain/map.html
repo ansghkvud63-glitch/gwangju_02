@@ -57,38 +57,46 @@ const MARKS = [
   { s: 7, title: "수수료 정산", text: "차 판매 수수료를 추적 못 하면 0원", src: "chain 3" },
 ];
 
-// 돈 줄 — 누가 → 누구에게 (chain-team.md 1 · 2절, 진솔 지도 돈줄) · st: 상태
+// 돈 줄 — 누가 → 누구에게 (chain-team.md 1 · 2절, 진솔 지도 돈줄)
+// 2026-11-24 권성윤: 단계별로 늘어놓으면 복잡해서, g(묶음)로 주제마다 모아 그린다. 단계 번호(s)는 카드에 작게 남긴다.
+// g: in = 손님 → 우리 · museum = 손님 → 의재미술관 · 아트샵 · out = 우리 → 파트너 · back = 아트샵 → 우리 · etc = 우리와 상관없이 오가는 돈
+// st: 상태 · open: true → 점선
+const MONEY_GROUPS = [
+  { g: "in",     title: "손님 → 우리",               sub: "우리가 받는 돈" },
+  { g: "out",    title: "우리 → 파트너",             sub: "우리가 내는 돈" },
+  { g: "museum", title: "손님 → 의재미술관 · 아트샵", sub: "미술관이 받는 돈 (우리 몫 0원)" },
+  { g: "back",   title: "아트샵 → 우리",             sub: "들어올 수 있는 돈" },
+  { g: "etc",    title: "우리와 상관없이 오가는 돈",   sub: "참고" },
+];
 const MONEY = [
-  { s: 1, from: "우리", to: "삼애다원", label: "원료값", st: "미정", src: "팀 1 · 권 1", open: true },
-  { s: 1, from: "의재미술관", to: "삼애다원", label: "판매할 차 매입", st: "확인 못 함", src: "진 4", open: true },
+  { g: "in", s: 4, to: "우리", label: "무등 찻자리 30,000원 (조정안 35,000원)", st: "가안 · 받는 곳 미정", src: "chain 2" },
+  { g: "in", s: 4, to: "우리", label: "다도익선 10,000원(아이 1명) · 족욕 10,000원 · 레이브 15,000~25,000원 · 러닝 22,000원", st: "가안", src: "팀 3" },
+  { g: "in", s: 4, to: "우리", label: "반나절 패키지 A-1 59,000원 · A-2 55,000원", st: "가안", src: "팀 3" },
+  { g: "in", s: 6, to: "우리", label: "음료 4,000~11,000원 · 키링 8,000원(조정안 10,000원) · 엽서 3,000원", st: "가안", src: "권 8 · 문단가 4" },
+  { g: "in", s: 6, to: "우리", label: "미니 팩 5,000원 / 쉼표 티백과 합쳐 7,000원", st: "제안", src: "chain 2" },
+  { g: "in", s: 6, to: "(미정)", label: "춘설차 다도세트 (현장 메뉴 · 사 가는 상품)", st: "가격 미정", src: "chain 2-1", open: true },
+  { g: "in", s: 7, to: "우리", label: "재방문 프로그램비 · 정기배송", st: "미정", src: "권 9", open: true },
 
-  { s: 2, from: "우리", to: "의재미술관·재단", label: "캐릭터·허백련 콘텐츠 사용 조건", st: "미정", src: "팀 1 · 권 3", open: true },
+  { g: "out", s: 1, to: "삼애다원", label: "원료값", st: "미정", src: "팀 1 · 권 1", open: true },
+  { g: "out", s: 2, to: "의재미술관·재단", label: "캐릭터 · 허백련 콘텐츠 사용 조건", st: "미정", src: "팀 1 · 권 3", open: true },
+  { g: "out", s: 3, to: "홍보·도구", label: "월 공통비 300,000원", st: "가정", src: "팀 1 · 문단가 5-1" },
+  { g: "out", s: 3, to: "광고·홈페이지", label: "광고비 · 운영비", st: "미정", src: "권 4", open: true },
+  { g: "out", s: 5, to: "진행자", label: "찻자리 회당 가이드 87,500원 + 동네 차인 50,000원", st: "간접", src: "문단가 3-1" },
+  { g: "out", s: 5, to: "DJ·음향", label: "300,000원 (기존 예시)", st: "확인 못 함", src: "문단가 2 · 6", open: true },
+  { g: "out", s: 5, to: "장소", label: "삼애헌 · 족욕 · 레이브 장소 사용료", st: "확인 못 함", src: "팀 1", open: true },
+  { g: "out", s: 5, to: "셔틀 업체", label: "1박 2일 셔틀 비용", st: "미정", src: "권 6", open: true },
+  { g: "out", s: 6, to: "카페", label: "패키지 안 티 살롱 한상 35,000원 (카페 몫)", st: "원가 확인 못 함", src: "팀 2", open: true },
+  { g: "out", s: 6, to: "제작 업체", label: "굿즈 제작비", st: "미정", src: "권 8", open: true },
 
-  { s: 3, from: "우리", to: "홍보·도구", label: "월 공통비 300,000원", st: "가정", src: "팀 1 · 문단가 5-1" },
-  { s: 3, from: "우리", to: "광고·홈페이지", label: "광고비·운영비", st: "미정", src: "권 4", open: true },
+  { g: "museum", s: 6, to: "의재미술관", label: "미술관 차세트 5,000원 · 입장료 2,000원", st: "차세트는 리뷰 기준 · 입장료 확인", src: "chain 2 · 진 4" },
+  { g: "museum", s: 6, to: "아트샵", label: "티백 18,000원 · 선물세트 39,000원", st: "확인", src: "권 2" },
+  { g: "museum", s: 7, to: "아트샵", label: "재구매", st: "경로 있음", src: "권 9" },
 
-  { s: 4, from: "손님", to: "우리", label: "무등 찻자리 30,000원 (조정안 35,000원)", st: "가안 · 받는 곳 미정", src: "chain 2" },
-  { s: 4, from: "손님", to: "우리", label: "다도익선 10,000원(아이 1명) · 족욕 10,000원 · 레이브 15,000~25,000원 · 러닝 22,000원", st: "가안", src: "팀 3" },
-  { s: 4, from: "손님", to: "우리", label: "반나절 패키지 A-1 59,000원 · A-2 55,000원", st: "가안", src: "팀 3" },
+  { g: "back", s: 7, to: "우리", label: "차 판매 수수료 10~23%, 추적 안 되면 0원", st: "미정", src: "팀 1 · 진 7", open: true },
 
-  { s: 5, from: "우리", to: "진행자", label: "찻자리 회당 가이드 87,500원 + 동네 차인 50,000원", st: "간접", src: "문단가 3-1" },
-  { s: 5, from: "우리", to: "DJ·음향", label: "300,000원 (기존 예시)", st: "확인 못 함", src: "문단가 2 · 6", open: true },
-  { s: 5, from: "우리", to: "장소", label: "삼애헌·족욕·레이브 장소 사용료", st: "확인 못 함", src: "팀 1", open: true },
-  { s: 5, from: "우리", to: "셔틀 업체", label: "1박 2일 셔틀 비용", st: "미정", src: "권 6", open: true },
-  { s: 5, from: "손님", to: "버스·숙소", label: "교통비·숙박비 (패키지와 별도)", st: "", src: "권 6" },
-
-  { s: 6, from: "손님", to: "우리", label: "음료 4,000~11,000원 · 키링 8,000원(조정안 10,000원) · 엽서 3,000원", st: "가안", src: "권 8 · 문단가 4" },
-  { s: 6, from: "손님", to: "우리", label: "미니 팩 5,000원 / 쉼표 티백과 합쳐 7,000원", st: "제안", src: "chain 2" },
-  { s: 6, from: "우리", to: "카페", label: "패키지 안 티 살롱 한상 35,000원 (카페 몫)", st: "원가 확인 못 함", src: "팀 2", open: true },
-  { s: 6, from: "우리", to: "제작 업체", label: "굿즈 제작비", st: "미정", src: "권 8", open: true },
-  { s: 6, from: "손님", to: "의재미술관", label: "미술관 차세트 5,000원 (우리 몫 0원) · 입장료 2,000원", st: "차세트는 리뷰 기준 · 입장료 확인", src: "chain 2 · 진 4" },
-  { s: 6, from: "손님", to: "아트샵", label: "티백 18,000원 · 선물세트 39,000원", st: "확인", src: "권 2" },
-  { s: 6, from: "손님", to: "(미정)", label: "춘설차 다도세트 (현장 메뉴 · 사 가는 상품)", st: "가격 미정", src: "chain 2-1", open: true },
-  { s: 6, from: "기부자", to: "광주 동구", label: "고향사랑 기부금 130,000원에 춘설차 답례품", st: "", src: "권 2" },
-
-  { s: 7, from: "손님", to: "아트샵", label: "재구매", st: "경로 있음", src: "권 9" },
-  { s: 7, from: "아트샵", to: "우리", label: "수수료 10~23%, 추적 안 되면 0원", st: "미정", src: "팀 1 · 진 7", open: true },
-  { s: 7, from: "손님", to: "우리", label: "재방문 프로그램비 · 정기배송", st: "미정", src: "권 9", open: true },
+  { g: "etc", s: 1, to: "의재미술관 → 삼애다원", label: "판매할 차 매입", st: "확인 못 함", src: "진 4", open: true },
+  { g: "etc", s: 5, to: "손님 → 버스·숙소", label: "교통비 · 숙박비 (패키지와 별도)", st: "", src: "권 6" },
+  { g: "etc", s: 6, to: "기부자 → 광주 동구", label: "고향사랑 기부금 130,000원에 춘설차 답례품", st: "", src: "권 2" },
 ];
 
 // 데이터 줄 — 단계마다 어느 표에 담기나 (chain-team.md 1절 「데이터」 표, 진솔 지도 데이터줄)
@@ -182,10 +190,20 @@ const markH = m => 16 + markTitle(m).length * 19 + markLines(m).length * 17 + 10
 const markColH = STAGES.map(s => MARKS.filter(m => m.s === s.n).reduce((h, m) => h + markH(m) + 8, 0));
 const MARK_H = Math.max(60, ...markColH);
 
-const flowLabel = f => wrap(f.label, 13, INNER);
-const flowMeta = f => (f.st ? wrap(f.st, 11.5, INNER) : []);
-const flowH = f => 32 + flowLabel(f).length * 17 + flowMeta(f).length * 15 + 16;
-const MONEY_H = Math.max(70, ...STAGES.map(s => MONEY.filter(f => f.s === s.n).reduce((h, f) => h + flowH(f), 0)));
+// 돈 줄: 묶음마다 한 줄(왼쪽 제목 + 오른쪽 카드 3열)
+const MG_HEAD = 230, MG_GAP = 14, MG_COLS = 3;
+const MG_X = LEFT, MG_CARDS_X = LEFT + MG_HEAD + 16;
+const MG_CW = (W - RIGHT - MG_CARDS_X - (MG_COLS - 1) * MG_GAP) / MG_COLS;
+const flowLabel = f => wrap(f.label, 13.5, MG_CW - 28);
+const flowMeta = f => (f.st ? wrap(f.st, 11.5, MG_CW - 28) : []);
+const flowH = f => 44 + flowLabel(f).length * 19 + flowMeta(f).length * 15 + 12;
+const MG_LAYOUT = MONEY_GROUPS.map(G => {
+  const items = MONEY.filter(f => f.g === G.g), rows = [];
+  for (let k = 0; k < items.length; k += MG_COLS) { const r = items.slice(k, k + MG_COLS); rows.push({ items: r, h: Math.max(...r.map(flowH)) }); }
+  const h = Math.max(64, rows.reduce((a, r) => a + r.h, 0) + (rows.length - 1) * 10);
+  return { G, rows, h };
+}).filter(L => L.rows.length);
+const MONEY_H = MG_LAYOUT.reduce((a, L) => a + L.h, 0) + (MG_LAYOUT.length - 1) * 18;
 
 const dataName = d => wrap(d.t, 12.5, INNER - 16, 600, true);
 const dataNote = d => wrap(d.note, 11.5, INNER);
@@ -215,7 +233,7 @@ function lane(y, h, title, notes) {
 }
 lane(Y_STAGE, STAGE_H, "단계", ["이름 · 누가", "· 무엇을"]);
 lane(Y_MARK, MARK_H, "병목", ["막히면 다음", "단계로 못 감"]);
-lane(Y_MONEY, MONEY_H, "돈 줄", ["누가 → 누구에게"]);
+lane(Y_MONEY, MONEY_H, "돈 줄", ["누가 →", "누구에게"]);
 lane(Y_DATA, DATA_H, "데이터 줄", ["어느 표에", "담기나"]);
 
 /* ---------- 단계 상자 ---------- */
@@ -262,20 +280,36 @@ function chip(x, y, label, color) {
   return w;
 }
 const chipW = label => { let size = 12; while (measure(label, size, 600) + 14 > 104 && size > 9.5) size -= 0.5; return Math.min(measure(label, size, 600) + 14, 104); };
-STAGES.forEach((s, i) => {
-  const x = colX(i); let y = Y_MONEY;
-  for (const f of MONEY.filter(f => f.s === s.n)) {
-    const wf = chip(x, y, f.from, C.actor[f.from] || "#6e7781");
-    const wt = chipW(f.to);
-    chip(x + COL_W - wt, y, f.to, C.actor[f.to] || "#6e7781");
-    el("line", { x1: x + wf + 4, y1: y + 11, x2: x + COL_W - wt - 4, y2: y + 11, stroke: C.money, "stroke-width": 2,
-      "stroke-dasharray": f.open ? "6 4" : "none", "marker-end": "url(#arMoney)" });
-    let ly = y + 42;
-    flowLabel(f).forEach(l => { text(x + 4, ly, l, 13, { fill: f.open ? C.sub : C.ink }); ly += 17; });
-    flowMeta(f).forEach(l => { text(x + 4, ly, l, 11.5, { fill: C.faint }); ly += 15; });
-    y += flowH(f);
+const G_COLOR = { in: "#0f766e", out: C.money, museum: "#7c3aed", back: "#0f766e", etc: "#6e7781" };
+const CIRC = ["", "①", "②", "③", "④", "⑤", "⑥", "⑦"];
+{
+  let gy = Y_MONEY;
+  for (const L of MG_LAYOUT) {
+    const col = G_COLOR[L.G.g];
+    // 묶음 제목
+    el("rect", { x: MG_X, y: gy, width: MG_HEAD, height: L.h, rx: 10, fill: "#fff", stroke: col, "stroke-width": 1.6 });
+    el("rect", { x: MG_X, y: gy, width: 6, height: L.h, rx: 3, fill: col });
+    wrap(L.G.title, 16, MG_HEAD - 30, 700).forEach((l, k) => text(MG_X + 18, gy + 28 + k * 20, l, 16, { fill: col, weight: 700 }));
+    text(MG_X + 18, gy + 28 + wrap(L.G.title, 16, MG_HEAD - 30, 700).length * 20 + 2, L.G.sub, 12.5, { fill: C.sub });
+    // 카드
+    let ry = gy;
+    for (const r of L.rows) {
+      r.items.forEach((f, k) => {
+        const cx = MG_CARDS_X + k * (MG_CW + MG_GAP);
+        el("rect", { x: cx, y: ry, width: MG_CW, height: r.h, rx: 8, fill: f.open ? "#fff" : "#fbf8f2",
+          stroke: f.open ? C.faint : C.line, "stroke-width": 1.3, "stroke-dasharray": f.open ? "6 4" : "none" });
+        // 위 줄: 단계 · 받는 쪽
+        text(cx + 14, ry + 22, `${CIRC[f.s]} ${STAGES[f.s - 1].name}`, 11.5, { fill: C.faint, weight: 600 });
+        if (f.to && f.to !== "우리") text(cx + MG_CW - 14, ry + 22, "→ " + f.to, 12, { fill: col, weight: 700, anchor: "end" });
+        let ly = ry + 44;
+        flowLabel(f).forEach(l => { text(cx + 14, ly, l, 13.5, { fill: f.open ? C.sub : C.ink }); ly += 19; });
+        flowMeta(f).forEach(l => { text(cx + 14, ly, l, 11.5, { fill: C.faint }); ly += 15; });
+      });
+      ry += r.h + 10;
+    }
+    gy += L.h + 18;
   }
-});
+}
 
 /* ---------- 데이터 줄 ---------- */
 STAGES.forEach((s, i) => {
