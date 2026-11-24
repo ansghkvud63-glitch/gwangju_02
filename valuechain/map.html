@@ -99,29 +99,7 @@ const MONEY = [
   { g: "etc", s: 6, to: "기부자 → 광주 동구", label: "고향사랑 기부금 130,000원에 춘설차 답례품", st: "", src: "권 2" },
 ];
 
-// 데이터 줄 — 단계마다 어느 표에 담기나 (chain-team.md 1절 「데이터」 표, 진솔 지도 데이터줄)
-const DATA = [
-  { s: 1, t: "seller_answers", note: "판매처 답 · 값 없음 (협의 전)", open: true, src: "팀 데이터 표" },
-  { s: 1, t: "shop_items.seller", note: "판매처", src: "권 1" },
-
-  { s: 2, t: "characters", note: "C1 차 신선 · C2 설이", src: "팀 데이터 표" },
-  { s: 2, t: "bundles", note: "캐릭터 한마디 (bundles.line)", src: "팀 데이터 표" },
-
-  { s: 3, t: "bundles · characters · shop_items · programs", note: "홈페이지 칸", src: "팀 데이터 표" },
-  { s: 3, t: "설문 응답", note: "표 없음 · 요일·시간대별 방문객 수도 표 없음", open: true, src: "팀 데이터 표 · 권 4" },
-
-  { s: 4, t: "bookings", note: "package_id · program_id · date · people · kids · status. 이름·연락처는 넣지 않음 · 값 없음 (예약 전)", open: true, src: "팀 데이터 표 · 권 5" },
-
-  { s: 5, t: "programs · packages · package_steps", note: "공통 표는 11-20 버전이라 최신 표로 바꿔야 함", src: "팀 데이터 표 · 권 7" },
-  { s: 5, t: "교통 · 숙소", note: "표 없음", open: true, src: "권 6" },
-
-  { s: 6, t: "shop_items · menu_items", note: "오리지널·동행자·어린이 메뉴는 권성윤/design 표에만 있음", src: "팀 데이터 표 · 권 8" },
-  { s: 6, t: "shop_items T01~T03", note: "판매처 상품 · status '연계 희망(협의 전)'", src: "권 2" },
-
-  { s: 7, t: "bookings", note: "재방문 · 값 없음 · 재방문 구분 열 미정", open: true, src: "팀 데이터 표 · 권 9" },
-  { s: 7, t: "seller_answers", note: "수수료 협의 · 값 없음", open: true, src: "팀 데이터 표" },
-  { s: 7, t: "후기", note: "공통 9개 표 밖 (진솔/all-reviews.csv)", open: true, src: "팀 데이터 표 · 권 9" },
-];
+// 데이터 줄 — 2026-11-24 권성윤: 발표용 지도에서 뺌. 어느 표에 담기나는 chain-team.md 1절 「데이터」 표에서 본다.
 
 /* =====================================================================
    그리기 — 아래는 고치지 않아도 된다
@@ -205,16 +183,10 @@ const MG_LAYOUT = MONEY_GROUPS.map(G => {
 }).filter(L => L.rows.length);
 const MONEY_H = MG_LAYOUT.reduce((a, L) => a + L.h, 0) + (MG_LAYOUT.length - 1) * 18;
 
-const dataName = d => wrap(d.t, 12.5, INNER - 16, 600, true);
-const dataNote = d => wrap(d.note, 11.5, INNER);
-const dataH = d => dataName(d).length * 17 + 12 + dataNote(d).length * 15 + 16;
-const DATA_H = Math.max(70, ...STAGES.map(s => DATA.filter(d => d.s === s.n).reduce((h, d) => h + dataH(d), 0)));
-
 const Y_TITLE = 44, Y_STAGE = 118;
 const Y_MARK = Y_STAGE + STAGE_H + 40;
 const Y_MONEY = Y_MARK + MARK_H + 44;
-const Y_DATA = Y_MONEY + MONEY_H + 44;
-const Y_LEGEND = Y_DATA + DATA_H + 40;
+const Y_LEGEND = Y_MONEY + MONEY_H + 40;
 const H = Y_LEGEND + 118;
 svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
 svg.setAttribute("width", W); svg.setAttribute("height", H);
@@ -222,7 +194,7 @@ el("rect", { x: 0, y: 0, width: W, height: H, fill: C.bg });
 
 /* ---------- 제목 ---------- */
 text(28, Y_TITLE, "「쉬었茶 가랑께」 팀 밸류체인 지도", 28, { weight: 700 });
-text(28, Y_TITLE + 28, "AX 크리에이티브 7팀 · 2026-11-24 · 위에서 아래로: 단계 → 병목 → 돈 줄 → 데이터 줄", 14, { fill: C.sub });
+text(28, Y_TITLE + 28, "AX 크리에이티브 7팀 · 2026-11-24 · 위에서 아래로: 단계 → 병목 → 돈 줄", 14, { fill: C.sub });
 text(28, Y_TITLE + 49, "숫자는 모두 가안 · 가정 · 계산이에요. 점선은 아직 정해지지 않은 것이에요.", 14, { fill: C.sub });
 
 /* ---------- 레인 ---------- */
@@ -234,7 +206,6 @@ function lane(y, h, title, notes) {
 lane(Y_STAGE, STAGE_H, "단계", ["이름 · 누가", "· 무엇을"]);
 lane(Y_MARK, MARK_H, "병목", ["막히면 다음", "단계로 못 감"]);
 lane(Y_MONEY, MONEY_H, "돈 줄", ["누가 →", "누구에게"]);
-lane(Y_DATA, DATA_H, "데이터 줄", ["어느 표에", "담기나"]);
 
 /* ---------- 단계 상자 ---------- */
 STAGES.forEach((s, i) => {
@@ -311,21 +282,6 @@ const CIRC = ["", "①", "②", "③", "④", "⑤", "⑥", "⑦"];
   }
 }
 
-/* ---------- 데이터 줄 ---------- */
-STAGES.forEach((s, i) => {
-  const x = colX(i); let y = Y_DATA;
-  el("line", { x1: x + COL_W / 2, y1: Y_DATA - 34, x2: x + COL_W / 2, y2: Y_DATA - 4, stroke: C.data, "stroke-width": 2, "marker-end": "url(#arData)" });
-  for (const d of DATA.filter(d => d.s === s.n)) {
-    const nl = dataName(d), bh = nl.length * 17 + 10;
-    el("rect", { x, y, width: COL_W, height: bh, rx: 6, fill: d.open ? "#fff" : C.dataBg, stroke: C.data, "stroke-width": 1.4,
-      "stroke-dasharray": d.open ? "5 3" : "none" });
-    nl.forEach((l, k) => text(x + 8, y + 18 + k * 17, l, 12.5, { mono: true, weight: 600, fill: d.open ? C.sub : C.data }));
-    let ly = y + bh + 15;
-    dataNote(d).forEach(l => { text(x + 4, ly, l, 11.5, { fill: C.sub }); ly += 15; });
-    y += dataH(d);
-  }
-});
-
 /* ---------- 범례 ---------- */
 let lx = 28; const ly = Y_LEGEND;
 text(lx, ly, "읽는 법", 14, { weight: 700 }); lx += 70;
@@ -335,15 +291,14 @@ function legendLine(label, color, dashed, marker) {
   text(lx + 52, ly, label, 12.5); lx += 60 + measure(label, 12.5) + 22;
 }
 legendLine("돈 줄 (누가 → 누구에게)", C.money, false, "arMoney");
-legendLine("데이터 줄 (어느 표에 담기나)", C.data, false, "arData");
-legendLine("점선 = 미정 · (상상) · 확인 못 함 · 값 없음 · 표 없음", C.sub, true, "arChain");
+legendLine("점선 = 미정 · (상상) · 확인 못 함", C.sub, true, "arChain");
 el("rect", { x: lx, y: ly - 13, width: 14, height: 14, rx: 3, fill: C.markBg["병목"], stroke: C.mark["병목"] });
 text(lx + 20, ly, "병목", 12.5, { fill: C.mark["병목"], weight: 700 });
 const foot = [
   "병목 = chain.md 3절 · chain-team.md 6절. 비용은 chain.md 4절 · chain-team.md 3절, 기회는 chain.md 5절 · chain-team.md 8절에서 봐요 (지도를 읽기 쉽게 병목만 남겼어요).",
   "단계 상자가 점선이면 상태에 「미정」이 있어요. 「9단계」는 진솔 · 권성윤 지도의 단계 이름이에요. 칸마다 근거(src)는 이 파일 안의 표에 적혀 있어요.",
   "합친 지도: 이전 valuechain/map.html(권성윤) · 진솔/valuechain/map.html · 문화평/valuechain/map.html. 숫자는 11/24 최신값(권성윤 최종안 원가 재계산)이에요.",
-  "고칠 때는 이 파일 안의 표(STAGES · MARKS · MONEY · DATA)를 고치고 새로고침해요. 표의 원본인 chain-team.md · chain.md를 먼저 고쳐요. 표에 없는 것은 그리지 않아요.",
+  "고칠 때는 이 파일 안의 표(STAGES · MARKS · MONEY)를 고치고 새로고침해요. 원본 chain-team.md · chain.md를 먼저 고쳐요. 데이터 줄은 chain-team.md 1절 「데이터」 표에서 봐요.",
 ];
 foot.forEach((l, k) => text(28, ly + 28 + k * 20, l, 12, { fill: C.sub }));
 </script>
