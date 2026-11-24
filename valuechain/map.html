@@ -23,7 +23,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Ap
 h1{margin:0;font-size:clamp(1.5rem,3vw,2.1rem)}
 .lead{margin:8px 0 0;font-size:clamp(1rem,1.8vw,1.25rem);color:var(--sub)}
 .lead b{color:var(--us)}
-.row-label{margin:26px 0 10px;font-size:.85rem;font-weight:700;color:var(--sub);letter-spacing:.06em}
+.key{margin:24px 0 10px;font-size:1.1rem;display:flex;align-items:center;gap:8px}
+.key span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--ink);color:var(--bg);font-size:.9rem}
+.cap{font-size:.78rem;color:var(--sub);font-weight:700;margin-bottom:2px}
+.mark.big{background:var(--red);color:#fff;border-left-color:var(--red)}
+.why{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:12px 16px;border-radius:12px;background:var(--card);border:2px solid var(--red);font-size:1rem}
+.why b{color:var(--red)} .why .go{color:var(--sub)} .why .ours{color:var(--us);font-weight:700}
 .scroll{overflow-x:auto}
 .grid7{display:grid;grid-template-columns:repeat(7,minmax(132px,1fr));gap:10px;min-width:960px}
 .stage{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:12px 12px 14px}
@@ -57,14 +62,15 @@ h1{margin:0;font-size:clamp(1.5rem,3vw,2.1rem)}
   <h1>「쉬었茶 가랑께」 밸류체인</h1>
   <p class="lead">우리는 원료를 사지 않고 <b>제안서</b>를 내요. 우리가 직접 버는 돈은 <b>프로그램 참가비</b>와 <b>캐릭터</b> 두 가지예요.</p>
 
-  <div class="row-label">단계</div>
+  <h2 class="key"><span>1</span>밸류체인 — 누가 무엇을 하나</h2>
   <div class="scroll"><div class="grid7" id="stages"></div></div>
 
-  <div class="row-label">병목 — 여기가 막히면 다음으로 못 가요</div>
-  <div class="scroll"><div class="grid7" id="marks"></div></div>
-
-  <div class="row-label">돈</div>
+  <h2 class="key"><span>2</span>돈 줄 — 누가 누구에게</h2>
   <div class="scroll"><div class="money" id="money"></div></div>
+
+  <h2 class="key"><span>3</span>병목 — 여기가 막히면 다음으로 못 가요</h2>
+  <div class="scroll"><div class="grid7" id="marks"></div></div>
+  <div class="why" id="why"></div>
 
   <div class="legend">
     <span class="l-red">병목</span>
@@ -76,13 +82,14 @@ h1{margin:0;font-size:clamp(1.5rem,3vw,2.1rem)}
 <script>
 // 단계 — chain-team.md 1절 (2026-11-24 제안서 모델 반영). open: true → 점선
 // marks — chain.md 3절 · chain-team.md 6절 병목 중 우리 몫만 (원료 공급 · 티백 소분 · 수수료 정산은 제안서 모델이라 뺌)
+// 패키징 — 팀 판단(11/24): 춘설차가 안 팔리는 이유 중 하나. 우리 제안은 권성윤/packaging-salon.md (설이를 넣은 틴 A안 · B안)
 const STAGES = [
   { name: "원료",          who: "삼애다원",              marks: [] },
   { name: "이야기 · 캐릭터", who: "우리 팀 · 제안서",      marks: ["제안 채택", "사용 허락"], open: true },
   { name: "알리기",         who: "우리 팀",              marks: ["고객 모집"] },
   { name: "예약 · 결제",     who: "손님 → 우리",          marks: ["돈 받는 곳"], open: true },
   { name: "체험",           who: "우리 + 의재미술관",     marks: ["장소 사용료", "DJ · 음향비", "진행자 단가"], open: true },
-  { name: "현장 판매",       who: "의재미술관 · 카페",     marks: ["티 살롱 한상 원가"] },
+  { name: "현장 판매",       who: "의재미술관 · 카페",     marks: ["패키징", "티 살롱 한상 원가"], big: "패키징" },
   { name: "다녀간 뒤",       who: "의재미술관 아트샵",     marks: [] },
 ];
 // 돈 — 세 덩어리. open: true → 점선(미정)
@@ -99,8 +106,9 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
 $("stages").innerHTML = STAGES.map((s, i) =>
   `<div class="stage${s.open ? " open" : ""}"><span class="num">${i + 1}</span><h3>${esc(s.name)}</h3><p>${esc(s.who)}</p></div>`).join("");
-$("marks").innerHTML = STAGES.map(s =>
-  `<div class="marks">${s.marks.length ? s.marks.map(m => `<div class="mark">${esc(m)}</div>`).join("") : `<div class="none">—</div>`}</div>`).join("");
+$("marks").innerHTML = STAGES.map((s, i) =>
+  `<div class="marks"><div class="cap">${i + 1} ${esc(s.name)}</div>${s.marks.length ? s.marks.map(m => `<div class="mark${m === s.big ? " big" : ""}">${esc(m)}</div>`).join("") : `<div class="none">—</div>`}</div>`).join("");
+$("why").innerHTML = `<b>춘설차가 안 팔리는 이유 중 하나 = 패키징</b><span class="go">→</span>우리 제안: 설이 캐릭터 패키지 리뉴얼<span class="go">→</span><span class="ours">캐릭터 사용료 = 우리 매출</span>`;
 $("money").innerHTML = MONEY.map((m, i) =>
   `<div class="box ${m.cls}"><h3>${esc(m.title)}</h3><p class="who">${esc(m.who)}</p><ul>${
     m.items.map(it => `<li${it.open ? ' class="open"' : ""}>${esc(it.t)}</li>`).join("")}</ul></div>` +
