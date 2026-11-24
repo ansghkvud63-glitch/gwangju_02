@@ -1,0 +1,144 @@
+<title>쉬었茶 가랑께 밸류체인</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 레이아웃: 한 칼럼 문서. 7단계는 세로 흐름(먹선으로 잇기), 돈은 두 갈래 띠, 숫자는 작은 표 */
+:root{
+  --paper:#F7F8F4; --ink:#1E2621; --muted:#5D6A61; --line:#D6DDD3;
+  --tea:#4E7A3E; --tea-soft:#E5EEDD; --warn:#A5531E; --warn-soft:#F6E6DA; --card:#FFFFFF;
+  --f-display:"Noto Serif KR","Nanum Myeongjo",serif;
+  --f-body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#151A17; --ink:#E7ECE6; --muted:#A3B0A6; --line:#2F3A33;
+  --tea:#8DBB78; --tea-soft:#223020; --warn:#E39A66; --warn-soft:#3A271B; --card:#1C231F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#151A17; --ink:#E7ECE6; --muted:#A3B0A6; --line:#2F3A33;
+  --tea:#8DBB78; --tea-soft:#223020; --warn:#E39A66; --warn-soft:#3A271B; --card:#1C231F; color-scheme:dark}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7}
+.wrap{max-width:760px;margin:0 auto;padding-block:40px 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:44px}
+h1,h2{font-family:var(--f-display);text-wrap:balance;margin:0}
+h1{font-size:clamp(1.9rem,5vw,2.6rem);line-height:1.25}
+h2{font-size:1.35rem;margin-bottom:14px}
+.eyebrow{font-size:.8rem;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
+.lead{font-size:1.15rem;margin:18px 0 0;max-width:62ch}
+.lead b{color:var(--tea)}
+.note{color:var(--muted);font-size:.85rem;margin:10px 0 0}
+section{min-width:0}
+/* 7단계 흐름 */
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.step{display:grid;grid-template-columns:36px 1fr;gap:14px;position:relative;padding-bottom:18px}
+.step:not(:last-child)::before{content:"";position:absolute;left:17px;top:36px;bottom:0;width:2px;background:var(--line)}
+.dot{width:36px;height:36px;border-radius:50%;background:var(--tea-soft);color:var(--tea);
+  font-weight:700;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.step h3{margin:4px 0 2px;font-size:1.05rem}
+.step p{margin:0;font-size:.93rem}
+.who{color:var(--muted)}
+.money{display:block;margin-top:2px}
+.tag{display:inline-block;font-size:.75rem;padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.tag.open{background:var(--warn-soft);color:var(--warn)}
+.tag.set{background:var(--tea-soft);color:var(--tea)}
+/* 돈 두 갈래 */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lane{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.lane h3{margin:0 0 6px;font-size:1rem}
+.lane p{margin:0;font-size:.93rem}
+.lane.us{border-top:4px solid var(--tea)}
+.lane.museum{border-top:4px solid var(--muted)}
+/* 표 */
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--muted);font-size:.8rem;letter-spacing:.04em}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.loss td{color:var(--warn)}
+.takeaway{margin:14px 0 0;padding:14px 16px;background:var(--tea-soft);border-radius:8px;font-size:.95rem}
+/* 막힌 곳 */
+.blocks{counter-reset:b;list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.blocks li{counter-increment:b;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.blocks li::before{content:counter(b);font-family:var(--f-display);font-weight:700;font-size:1.3rem;color:var(--warn)}
+.blocks b{display:block}
+.blocks span{color:var(--muted);font-size:.92rem}
+footer{color:var(--muted);font-size:.82rem;border-top:1px solid var(--line);padding-top:16px}
+footer code{font-size:.8rem}
+@media (max-width:520px){.split{grid-template-columns:1fr}}
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">AX 크리에이티브 7팀 · 2026-11-24</p>
+    <h1>쉬었茶 가랑께 밸류체인</h1>
+    <p class="lead">춘설차는 <b>삼애다원</b>이 만들고 <b>의재미술관</b>이 팔아요. 우리는 그 사이에서 ‘걸어서 닿는 한 잔’ 이야기와 체험을 만들어 손님을 데려와요.</p>
+    <p class="note">숫자는 모두 가안 · 가정 · 계산이에요. 실제 견적이나 실적이 아니에요.</p>
+  </header>
+
+  <section>
+    <h2>7단계</h2>
+    <ol class="steps">
+      <li class="step"><span class="dot">1</span><div><h3>원료 <span class="tag open">미정</span></h3><p><span class="who">삼애다원이 차를 기르고 만든다</span><span class="money">우리 → 삼애다원: 원료값</span></p></div></li>
+      <li class="step"><span class="dot">2</span><div><h3>이야기 · 캐릭터 <span class="tag open">미정</span></h3><p><span class="who">우리 팀 · 설이와 차 신선</span><span class="money">허백련 이야기 · 캐릭터 사용 허락을 의재미술관과 협의</span></p></div></li>
+      <li class="step"><span class="dot">3</span><div><h3>알리기 <span class="tag set">가정</span></h3><p><span class="who">우리 팀 · 홈페이지 · 수요 설문 · 숏츠</span><span class="money">우리 → 홍보 · 도구 · 관리: 월 30만 원</span></p></div></li>
+      <li class="step"><span class="dot">4</span><div><h3>예약 · 결제 <span class="tag open">방법 미정</span></h3><p><span class="who">손님이 예약하고 돈을 낸다</span><span class="money">손님 → 우리: 참가비</span></p></div></li>
+      <li class="step"><span class="dot">5</span><div><h3>체험 <span class="tag open">장소비 미정</span></h3><p><span class="who">걷고, 마시고, 쉬기 · 장소는 의재미술관</span><span class="money">우리 → 진행자 · 장소</span></p></div></li>
+      <li class="step"><span class="dot">6</span><div><h3>현장 판매 <span class="tag set">가안</span></h3><p><span class="who">음료 · 굿즈는 우리, 차 · 입장료는 의재미술관</span><span class="money">손님 → 우리 / 손님 → 의재미술관</span></p></div></li>
+      <li class="step"><span class="dot">7</span><div><h3>다녀간 뒤 <span class="tag open">수수료 미정</span></h3><p><span class="who">아트샵에서 다시 사고, 계절마다 다시 온다</span><span class="money">손님 → 의재미술관 아트샵 (우리는 수수료)</span></p></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>돈은 두 갈래</h2>
+    <div class="split">
+      <div class="lane us"><h3>우리에게</h3><p>참가비 · 음료 · 굿즈</p></div>
+      <div class="lane museum"><h3>의재미술관에게</h3><p>춘설차 · 입장료 · 미술관 차 한 잔 (우리는 수수료만, 협의 전)</p></div>
+    </div>
+    <p class="takeaway">한 달 시범(월 8회) 계산에서 우리 몫의 <b>약 80%가 프로그램 참가비</b>예요. 굿즈와 차는 같은 손님에게 덤으로 파는 돈이에요.</p>
+  </section>
+
+  <section>
+    <h2>손해 안 보는 인원</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>프로그램</th><th class="num">가격(가안)</th><th class="num">손익분기</th></tr></thead>
+        <tbody>
+          <tr><td>러닝 + 싱잉볼 명상</td><td class="num">22,500원</td><td class="num">4명</td></tr>
+          <tr><td>무등 찻자리</td><td class="num">30,000원</td><td class="num">7명</td></tr>
+          <tr><td>다도익선 (아이 1명)</td><td class="num">10,000원</td><td class="num">7명</td></tr>
+          <tr><td>모닝 레이브</td><td class="num">20,000원</td><td class="num">19명</td></tr>
+          <tr class="loss"><td>A-1 아침 출근 (정원 12명)</td><td class="num">59,000원</td><td class="num">15명</td></tr>
+          <tr class="loss"><td>A-2 오후 작업실 (정원 16명)</td><td class="num">55,000원</td><td class="num">16명</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="takeaway">가격보다 <b>인원</b>이 중요해요. 반나절 패키지는 지금 가격이면 손해이고, <b>티 살롱 한상 원가</b>(35,000원)를 28,000원으로 협의하면 손익분기가 10명으로 내려가요.</p>
+    <p class="note">문화평 단가 계산(11/24) 기준. 장소비 · 대표자 인건비 · 세금은 빼기 전이에요.</p>
+  </section>
+
+  <section>
+    <h2>막힌 곳 3개</h2>
+    <ol class="blocks">
+      <li><div><b>장소</b><span>의재미술관 다실을 쓸 수 있나, 사용료는 얼마인가</span></div></li>
+      <li><div><b>원료</b><span>춘설차를 어디서, 얼마에 받나 (삼애다원 / 의재미술관)</span></div></li>
+      <li><div><b>허락</b><span>설이 · 허백련 이야기를 사이트와 굿즈에 써도 되나</span></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>팀이 정할 것</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>정할 것</th><th>후보</th></tr></thead>
+        <tbody>
+          <tr><td>시범 운영 중심</td><td>가족(다도익선) / 무등 찻자리 / 모닝 레이브</td></tr>
+          <tr><td>반나절 패키지</td><td>가격 인상 / 한상 원가 협의</td></tr>
+          <tr><td>의재미술관 연락</td><td>장소 · 사용료를 누가, 언제 물어볼까</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    자세히: 팀 합본 <code>valuechain/chain.md</code> (진솔) · 단가 <code>문화평/valuechain/value-chain-applied.md</code> · 단계별 표 <code>권성윤/valuechain/my-chain.md</code> · 정리 권성윤
+  </footer>
+</div>
