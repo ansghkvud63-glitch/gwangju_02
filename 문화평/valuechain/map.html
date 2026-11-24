@@ -47,12 +47,20 @@ const MONEY = [
   { s: 7, from: "아트샵", to: "우리",       label: "수수료 10~23% — 협의 전, 추적 안 되면 0원", undecided: true },
 ];
 
-// 데이터 줄 — 정보가 누구에게서 누구에게 가나 (chain-team.md 1절 3·4·7단계, 5절)
+// 데이터 줄 — 단계마다 어느 표에 담기나 (chain-team.md 1절 「데이터」 표, 2026-11-24 권성윤 추가)
+// undecided: true → 값 없음 · 표 없음 → 점선
 const DATA = [
-  { s: 3, from: "우리", to: "손님",   label: "홈페이지 · 숏츠로 알린다" },
-  { s: 3, from: "손님", to: "우리",   label: "수요 설문 — 레이브 모객 확인 (C1-5 · D3 · H4)" },
-  { s: 4, from: "손님", to: "우리",   label: "예약 (결제 방법·플랫폼 미정)" },
-  { s: 7, from: "아트샵", to: "우리", label: "재구매 주문 추적 — 추적이 안 되면 수수료 0원", undecided: true },
+  { s: 1, t: "seller_answers", note: "값 없음, 협의 전", undecided: true },
+  { s: 2, t: "characters", note: "" },
+  { s: 2, t: "bundles", note: "캐릭터 한마디" },
+  { s: 3, t: "bundles · characters · shop_items · programs", note: "홈페이지 칸" },
+  { s: 3, t: "설문 응답", note: "표 없음", undecided: true },
+  { s: 4, t: "bookings", note: "값 없음, 예약 전", undecided: true },
+  { s: 5, t: "programs · packages · package_steps", note: "" },
+  { s: 6, t: "shop_items · menu_items", note: "" },
+  { s: 7, t: "bookings", note: "재방문, 값 없음", undecided: true },
+  { s: 7, t: "seller_answers", note: "수수료 협의, 값 없음", undecided: true },
+  { s: 7, t: "후기", note: "표 없음", undecided: true },
 ];
 
 // 병목 · 비용 · 기회 (병목 = 6절 막힌 곳, 비용 = 1절 기본 단가 · 4절, 기회 = 1절 참고 사례 · 8절)
@@ -157,7 +165,9 @@ const MARK_H = Math.max(60, ...markH) + 10;
 function flowH(f) { return 30 + wrap(f.label, 12, INNER).length * 16 + 12; }
 const moneyH = STAGES.map(s => MONEY.filter(f => f.s === s.n).reduce((h, f) => h + flowH(f), 0));
 const MONEY_H = Math.max(70, ...moneyH) + 10;
-const dataH = STAGES.map(s => DATA.filter(f => f.s === s.n).reduce((h, f) => h + flowH(f), 0));
+const dataBoxLines = d => wrap(d.t, 12, INNER - 16, 600);
+const dataItemH = d => dataBoxLines(d).length * 16 + 10 + (d.note ? 22 : 10);
+const dataH = STAGES.map(s => DATA.filter(d => d.s === s.n).reduce((h, d) => h + dataItemH(d), 0));
 const DATA_H = Math.max(70, ...dataH) + 10;
 
 const Y_TITLE = 44, Y_STAGE = 96;
@@ -182,7 +192,7 @@ function lane(y, h, title, note) {
 lane(Y_STAGE, STAGE_H, "단계", ["이름", "누가", "무엇을"]);
 lane(Y_MARK, MARK_H, "병목 · 비용", ["· 기회"]);
 lane(Y_MONEY, MONEY_H, "돈 줄", ["누가 → 누구에게"]);
-lane(Y_DATA, DATA_H, "데이터 줄", ["정보가 가는 길"]);
+lane(Y_DATA, DATA_H, "데이터 줄", ["어느 표에", "담기나"]);
 
 /* ---------- 단계 상자 ---------- */
 STAGES.forEach((s, i) => {
@@ -244,9 +254,17 @@ function drawFlows(list, top, color, marker) {
   });
 }
 drawFlows(MONEY, Y_MONEY, C.money, "arMoney");
-drawFlows(DATA, Y_DATA, C.data, "arData");
 STAGES.forEach((s, i) => {
-  if (!DATA.some(f => f.s === s.n)) text(colX(i) + COL_W / 2, Y_DATA + 30, "표에 없음", 12, { fill: C.faint, anchor: "middle" });
+  const x = colX(i); let y = Y_DATA;
+  el("line", { x1: x + COL_W / 2, y1: Y_DATA - 30, x2: x + COL_W / 2, y2: Y_DATA - 4, stroke: C.data, "stroke-width": 2, "marker-end": "url(#arData)" });
+  for (const d of DATA.filter(d => d.s === s.n)) {
+    const nl = dataBoxLines(d), bh = nl.length * 16 + 10;
+    el("rect", { x, y, width: COL_W, height: bh, rx: 6, fill: d.undecided ? "#fff" : "#eaf1f8", stroke: C.data, "stroke-width": 1.4,
+      "stroke-dasharray": d.undecided ? "5 3" : "none" });
+    nl.forEach((l, k) => text(x + 8, y + 17 + k * 16, l, 12, { fill: d.undecided ? C.sub : C.data, weight: 600 }));
+    if (d.note) text(x + 4, y + bh + 15, d.note, 11.5, { fill: C.sub });
+    y += dataItemH(d);
+  }
 });
 
 /* ---------- 범례 ---------- */
@@ -258,7 +276,7 @@ function legendLine(label, color, dashed) {
   text(lx + 52, ly, label, 12.5, { fill: C.ink }); lx += 60 + measure(label, 12.5) + 22;
 }
 legendLine("돈 줄", C.money, false);
-legendLine("데이터 줄", C.data, false);
+legendLine("데이터 줄 (어느 표에 담기나)", C.data, false);
 legendLine("미정 · (상상) · 협의 전 = 점선", C.sub, true);
 for (const t of ["병목", "비용", "기회"]) {
   el("rect", { x: lx, y: ly - 13, width: 14, height: 14, rx: 3, fill: C.markBg[t], stroke: C.mark[t] });
