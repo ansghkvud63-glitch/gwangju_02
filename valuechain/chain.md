@@ -7,13 +7,13 @@
 |---|---|---|
 | 진솔 | `진솔/valuechain/my-chain.md` | 8단계 (0~7) |
 | 권성윤 | `권성윤/valuechain/my-chain.md` | 9단계 |
-| 문화평 | `문화평/valuechain/my-company-chain.md` 1절 「우리 사업 밸류체인」 + `문화평/valuechain/value-chain-applied.md` (단가) | 9단계 |
+| 문화평 | `문화평/valuechain/my-company-chain.md` 1절 「우리 사업 밸류체인」 + `문화평/valuechain/my-chain.md` (단가) | 9단계 |
 
 - 문화평 폴더에는 `my-chain.md`가 없다. 우리 팀 밸류체인은 위 두 파일에 있어서 그것을 썼다.
 - 이 문서에 새 숫자는 넣지 않았다. 모든 칸에 근거 파일을 달았다. 파일 이름은 줄여 쓴다.
   - **[진]** = `진솔/valuechain/my-chain.md`
   - **[권]** = `권성윤/valuechain/my-chain.md`
-  - **[문]** = `문화평/valuechain/my-company-chain.md` · **[문단가]** = `문화평/valuechain/value-chain-applied.md`
+  - **[문]** = `문화평/valuechain/my-company-chain.md` · **[문단가]** = `문화평/valuechain/my-chain.md`
 
 ---
 
@@ -240,7 +240,7 @@
 | [진] | `진솔/valuechain/my-chain.md` | 진솔 |
 | [권] | `권성윤/valuechain/my-chain.md` | 권성윤 |
 | [문] | `문화평/valuechain/my-company-chain.md` | 문화평 |
-| [문단가] | `문화평/valuechain/value-chain-applied.md` | 문화평 |
+| [문단가] | `문화평/valuechain/my-chain.md` | 문화평 |
 | — | `진솔/valuechain/my-company-chain.md` (오설록) | 진솔 |
 | — | `권성윤/valuechain/my-company-chain.md` (테라로사) | 권성윤 |
 | — | `진솔/research/company-compare.md` (벤치마킹 3사 비교) | 진솔 |
