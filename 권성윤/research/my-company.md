@@ -178,7 +178,7 @@
 | 20 | 테라로사 세종점 · 청계광장점 방문 리뷰 | 다이닝코드 | 2026-11-23 열람 | https://www.diningcode.com/profile.php?rid=kcY9Jpiz16YU , https://www.diningcode.com/profile.php?rid=K4h9YyYdJoFE |
 | 21 | 테라로사 커피 문서 | 나무위키 (사용자 편집) | 2026-11-23 열람 | https://namu.wiki/w/테라로사%20커피 |
 | 22 | 코스트코 테라로사 올데이 블렌드 1.13kg 가격 추적 | 코코홀릭 | 2026-11-23 열람 | https://www.cocoholic.com/products/2300 |
-$l23
+| 23 | TERAROSA FRANCE (SIREN 949 742 530) 법인 기록 | Pappers (프랑스 기업등록부 · BODACC 정리) | 2026-11-23 열람 | https://www.pappers.fr/entreprise/terarosa-france-949742530 |
 | 24 | [박순욱의 기업인 탐방 41] 김용덕 테라로사 대표 "테라로사 점포당 매출, 스타벅스의 2배…" | 이코노미조선 | 2017-05-01 | https://economychosun.com/site/data/html_dir/2017/05/01/2017050100020.html |
 | 25 | "큰 회사가 아니라 좋은 회사가 목표" (김용덕 대표 인터뷰) | 이코노미인사이트 | 확인 못 함 | http://m.economyinsight.co.kr/news/articleView.html?idxno=3691 |
 
