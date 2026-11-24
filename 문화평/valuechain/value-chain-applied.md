@@ -1,8 +1,8 @@
 # 「쉬었茶 가랑께」 적용용 밸류체인 — 꼭 필요한 사례 3개 + 기본 단가
 
 - 작성일: 2026-11-24
-- 바탕: `value-chain/my-company-chain.md`(사례 18개 분석)에서 우리에게 바로 쓸 수 있는 사례만 남기고, 단계마다 원재료·제작·인력 단가를 붙였다.
-- 판매가 비교: `value-chain/price-benchmark.md`(팀 상품 23개 vs 시장 유사 상품, 2026-11-24 검색)의 결과를 3·4·5절에 반영했다.
+- 바탕: `valuechain/my-company-chain.md`(사례 18개 분석)에서 우리에게 바로 쓸 수 있는 사례만 남기고, 단계마다 원재료·제작·인력 단가를 붙였다.
+- 판매가 비교: `valuechain/price-benchmark.md`(팀 상품 23개 vs 시장 유사 상품, 2026-11-24 검색)의 결과를 3·4·5절에 반영했다.
 - 근거 등급
   - **[직접]** 실제 판매가·공공 기준을 확인한 값
   - **[간접]** 비슷한 사례나 다른 업계 값을 빌려 와 추측한 값
@@ -209,7 +209,7 @@
 - `문화평/research/company-and-character-cases.md` §4, §7 — 기존 가정, 꿈돌이·뚜비
 - `권성윤/chunseol-tea.md` C·인허가 표 — 삼애다원 생산량, 티백 가공 인허가
 - `권성윤/research-1-2-sales-mocktail.md` 3-1 — 찻잎 1g당 원가 감
-- `문화평/value-chain/price-benchmark.md` — 팀 상품 23개의 시장 가격 비교와 각 시장 가격의 출처 링크 (2026-11-24)
+- `문화평/valuechain/price-benchmark.md` — 팀 상품 23개의 시장 가격 비교와 각 시장 가격의 출처 링크 (2026-11-24)
 
 **외부 자료 (2026-11-24 검색)**
 - 2026 최저임금 시간급 10,320원 — [고용노동부](https://moel.go.kr/news/enews/report/enewsView.do?news_seq=19659), [비즈폼 정리](https://www.bizforms.co.kr/guide365/162)
