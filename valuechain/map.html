@@ -23,6 +23,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Ap
 h1{margin:0;font-size:clamp(1.5rem,3vw,2.1rem)}
 .lead{margin:8px 0 0;font-size:clamp(1rem,1.8vw,1.25rem);color:var(--sub)}
 .lead b{color:var(--us)}
+#marks{margin-top:-2px}
 .key{margin:24px 0 10px;font-size:1.1rem;display:flex;align-items:center;gap:8px}
 .key span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--ink);color:var(--bg);font-size:.9rem}
 .cap{font-size:.78rem;color:var(--sub);font-weight:700;margin-bottom:2px}
@@ -65,12 +66,12 @@ h1{margin:0;font-size:clamp(1.5rem,3vw,2.1rem)}
   <h2 class="key"><span>1</span>밸류체인 — 누가 무엇을 하나</h2>
   <div class="scroll"><div class="grid7" id="stages"></div></div>
 
-  <h2 class="key"><span>2</span>돈 줄 — 누가 누구에게</h2>
-  <div class="scroll"><div class="money" id="money"></div></div>
-
-  <h2 class="key"><span>3</span>병목 — 여기가 막히면 다음으로 못 가요</h2>
+  <h2 class="key"><span>2</span>병목 — 여기가 막히면 다음으로 못 가요</h2>
   <div class="scroll"><div class="grid7" id="marks"></div></div>
   <div class="why" id="why"></div>
+
+  <h2 class="key"><span>3</span>돈 줄 — 누가 누구에게</h2>
+  <div class="scroll"><div class="money" id="money"></div></div>
 
   <div class="legend">
     <span class="l-red">병목</span>
@@ -107,7 +108,7 @@ const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", 
 $("stages").innerHTML = STAGES.map((s, i) =>
   `<div class="stage${s.open ? " open" : ""}"><span class="num">${i + 1}</span><h3>${esc(s.name)}</h3><p>${esc(s.who)}</p></div>`).join("");
 $("marks").innerHTML = STAGES.map((s, i) =>
-  `<div class="marks"><div class="cap">${i + 1} ${esc(s.name)}</div>${s.marks.length ? s.marks.map(m => `<div class="mark${m === s.big ? " big" : ""}">${esc(m)}</div>`).join("") : `<div class="none">—</div>`}</div>`).join("");
+  `<div class="marks">${s.marks.length ? s.marks.map(m => `<div class="mark${m === s.big ? " big" : ""}">${esc(m)}</div>`).join("") : `<div class="none">—</div>`}</div>`).join("");
 $("why").innerHTML = `<b>패키징: 선물용 기존 고객에겐 통하지만, 젊은 층 · 처음 사는 사람 눈에는 안 띈다</b><span class="go">→</span>우리 제안: 설이 캐릭터 패키지 리뉴얼<span class="go">→</span><span class="ours">캐릭터 사용료 = 우리 매출</span>`;
 $("money").innerHTML = MONEY.map((m, i) =>
   `<div class="box ${m.cls}"><h3>${esc(m.title)}</h3><p class="who">${esc(m.who)}</p><ul>${
