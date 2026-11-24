@@ -82,7 +82,7 @@ h1{margin:0;font-size:clamp(1.5rem,3vw,2.1rem)}
 <script>
 // 단계 — chain-team.md 1절 (2026-11-24 제안서 모델 반영). open: true → 점선
 // marks — chain.md 3절 · chain-team.md 6절 병목 중 우리 몫만 (원료 공급 · 티백 소분 · 수수료 정산은 제안서 모델이라 뺌)
-// 패키징 — 팀 판단(11/24): 춘설차가 안 팔리는 이유 중 하나. 우리 제안은 권성윤/packaging-salon.md (설이를 넣은 틴 A안 · B안)
+// 패키징 — 팀 판단(11/24, 해석): 기존 선물 고객은 포장을 칭찬함(후기 #61 · #72), 젊은 층 · 첫 구매자에게 안 띈다는 것은 아직 확인 전. 우리 제안은 권성윤/packaging-salon.md (설이를 넣은 틴 A안 · B안)
 const STAGES = [
   { name: "원료",          who: "삼애다원",              marks: [] },
   { name: "이야기 · 캐릭터", who: "우리 팀 · 제안서",      marks: ["제안 채택", "사용 허락"], open: true },
@@ -108,7 +108,7 @@ $("stages").innerHTML = STAGES.map((s, i) =>
   `<div class="stage${s.open ? " open" : ""}"><span class="num">${i + 1}</span><h3>${esc(s.name)}</h3><p>${esc(s.who)}</p></div>`).join("");
 $("marks").innerHTML = STAGES.map((s, i) =>
   `<div class="marks"><div class="cap">${i + 1} ${esc(s.name)}</div>${s.marks.length ? s.marks.map(m => `<div class="mark${m === s.big ? " big" : ""}">${esc(m)}</div>`).join("") : `<div class="none">—</div>`}</div>`).join("");
-$("why").innerHTML = `<b>춘설차가 안 팔리는 이유 중 하나 = 패키징</b><span class="go">→</span>우리 제안: 설이 캐릭터 패키지 리뉴얼<span class="go">→</span><span class="ours">캐릭터 사용료 = 우리 매출</span>`;
+$("why").innerHTML = `<b>패키징: 선물용 기존 고객에겐 통하지만, 젊은 층 · 처음 사는 사람 눈에는 안 띈다</b><span class="go">→</span>우리 제안: 설이 캐릭터 패키지 리뉴얼<span class="go">→</span><span class="ours">캐릭터 사용료 = 우리 매출</span>`;
 $("money").innerHTML = MONEY.map((m, i) =>
   `<div class="box ${m.cls}"><h3>${esc(m.title)}</h3><p class="who">${esc(m.who)}</p><ul>${
     m.items.map(it => `<li${it.open ? ' class="open"' : ""}>${esc(it.t)}</li>`).join("")}</ul></div>` +
