@@ -52,27 +52,27 @@ svg text{font-family:inherit}
 
   <div class="card">
     <h2>단계별 기분</h2>
-    <p>진솔의 1~5점은 1~2 = 나쁨, 3 = 보통, 4~5 = 좋음으로 바꿨습니다(해석). 맨 아래 점선 줄은 그 단계를 쓰지 않았거나 확인 못 한 곳입니다. 겹치는 점은 위아래로 조금 비켜 그렸습니다.</p>
+    <p>진솔 님 고친 판(단계 0~7) 기준입니다. 맨 아래 점선 줄은 그 단계를 쓰지 않았거나 확인 못 한 곳입니다. 겹치는 점은 위아래로 조금 비켜 그렸습니다.</p>
     <svg id="mood" viewBox="0 0 1160 380" role="img" aria-label="단계별 기분 선 그래프"></svg>
   </div>
 
   <div class="grid2">
     <div class="card">
       <h2>불편한 점 — 누가 적었나</h2>
-      <p>셋 다 적은 불편은 7개입니다. 가장 많은 것은 가는 길이었습니다.</p>
-      <svg id="pain" viewBox="0 0 560 640" role="img" aria-label="불편한 점 표"></svg>
+      <p>불편 18개 중 셋 다 적은 것은 8개입니다. 쉬기 단계는 세 불편을 셋 다 적었습니다.</p>
+      <svg id="pain" viewBox="0 0 560 660" role="img" aria-label="불편한 점 표"></svg>
     </div>
     <div class="card">
       <h2>끝 건수 (방문 리뷰)</h2>
-      <p>한결(진솔)은 끝을 상품 리뷰로 셌습니다(선물 16 · 재구매 9). "다시 안 온다"고 직접 쓴 글은 0건입니다.</p>
-      <svg id="ends" viewBox="0 0 560 300" role="img" aria-label="끝 건수 막대 그래프"></svg>
+      <p>"다시 안 온다"고 직접 쓴 글은 셋 다 0건입니다. 그래서 가까운 글을 셌는데 기준이 다릅니다. 진솔은 별점 1~2점, 권성윤 · 문화평은 글 내용으로 골랐습니다.</p>
+      <svg id="ends" viewBox="0 0 560 350" role="img" aria-label="끝 건수 막대 그래프"></svg>
       <h2 style="margin-top:18px">정리 (해석)</h2>
       <ul class="take">
-        <li>셋 다 <b>가는 길</b>에서 가장 힘들고 <b>쉬기 · 마시기</b>에서 가장 좋다</li>
-        <li>쉬는 순간을 깨는 것도 같다: 소음 #19, 평범한 차 #98 #123</li>
-        <li>갈리는 곳은 <b>무엇을 사 가는지</b>와 <b>왜 다시 오는지</b>다</li>
-        <li>40대 가장에게 걷기는 문제가 아니다(#139). 길이 문제인 사람은 쉬러 온 한결과 짐을 든 20대 여행객이다</li>
-        <li>20대 여행객은 사고 싶어도 살 설이 굿즈가 아직 없다</li>
+        <li>셋 다 <b>가는 길</b>에서 가장 힘들고 <b>둘러보기 · 쉬기</b>에서 좋다</li>
+        <li>쉬는 순간을 깨는 것도 같다: 소음 #19, 평범한 차 #98 #123, 화장실 #105</li>
+        <li>셋 다 <b>권한다가 다시 온다보다 많거나 같다</b> — "한 번 들러 볼 곳"</li>
+        <li>40대 가장에게 걷기는 문제가 아니다(#139). 길이 힘든 사람은 쉬러 온 한결과 짐을 든 20대 여행객이다</li>
+        <li>#100 을 권성윤은 다시 온다, 진솔 · 문화평은 권한다로 셌다 → 팀에서 정하기</li>
       </ul>
     </div>
   </div>
@@ -87,36 +87,38 @@ const PEOPLE = [
   {key:"moon", name:"20대 여행객 · 인스타 (문화평)", color:"var(--s3)"},
 ];
 // 3 = 좋음, 2 = 보통, 1 = 나쁨, null = 단계 없음 · 확인 못 함
-const STAGES = ["알기 전","알게 됨","가는 길","둘러보기","쉬기 · 마시기","사기"];
+const STAGES = ["알기 전","알게 됨","알아봄","가는 길","둘러보기","쉬기 · 마시기","사기"];
+const I_ROAD = 3, I_LOOK = 4, I_REST = 5; // 강조할 단계 번호
 const MOOD = {
-  jin:  [1,2,1,null,3,3],
-  kwon: [1,2,2,3,3,2],
-  moon: [null,null,1,3,3,3],
+  jin:  [1,2,2,1,3,3,2],
+  kwon: [1,2,null,2,3,3,2],
+  moon: [null,null,null,1,3,3,3],
 };
-const NOTE = { "jin-2":"끝엔 좋음 (2→4)", "jin-3":"쉼 단계에 합침", "moon-0":"확인 못 함", "moon-1":"확인 못 함" };
-const PAIN = [
+const NOTE = { "jin-3":"다 걸으면 보통 (나쁨→보통)", "kwon-2":"단계 없음", "moon-0":"확인 못 함", "moon-1":"확인 못 함", "moon-2":"단계 없음" };
+const PAIN = [ // [단계, 불편, [한결, 40대, 20대]]
   ["가는 길","산길 · 차량 진입 · 주차",[1,1,1]],
   ["가는 길","더운 날 오르막",[1,1,1]],
   ["가는 길","짐이 무겁다",[1,1,0]],
+  ["가는 길","등산객 사이로 가기 민망하다",[1,0,0]],
   ["가는 길","몸이 불편하면 어렵다",[0,1,0]],
-  ["가는 길","휴관 중인 때가 있다",[1,0,1]],
-  ["알아봄","차량 정보가 리뷰마다 다르다",[1,0,0]],
+  ["알아봄","휴관 중인 때가 있다",[1,0,1]],
+  ["알아봄","차량 · 주차 정보가 다르다",[1,0,0]],
+  ["알아봄","단체 요금 안내가 헷갈린다",[1,0,0]],
+  ["알게 됨","무엇 하는 곳인지 · 덜 알려짐",[1,0,0]],
   ["둘러보기","볼 게 적다 · 전시실이 작다",[1,1,1]],
   ["둘러보기","다른 손님이 시끄럽다",[1,1,1]],
+  ["둘러보기","공사 중이었다",[1,0,0]],
   ["쉬기","차 · 빵이 평범하다",[1,1,1]],
-  ["쉬기","화장실 냄새 · 테이블 자국",[0,1,1]],
-  ["쉬기","휴게실에 바람이 안 통한다",[0,1,1]],
-  ["사기","컵 · 잎차가 비싸다",[1,1,1]],
-  ["사기","어디서 사야 진짜인지 모른다",[1,0,0]],
-  ["사기","카카오톡 선물하기가 없다",[0,0,1]],
-  ["사기","티백마다 양이 다르다",[0,0,1]],
-  ["다녀온 뒤","춘설차 이름을 잊는다",[1,0,0]],
-  ["다녀온 뒤","다시 갈 계기가 없다",[1,0,1]],
+  ["쉬기","화장실 냄새 · 테이블 자국",[1,1,1]],
+  ["쉬기","휴게실에 바람이 안 통한다",[1,1,1]],
+  ["사기","도예 컵이 너무 비싸다",[1,1,1]],
+  ["사기","카카오톡 선물하기가 없다",[1,0,1]],
+  ["사기","티백마다 양이 다르다",[1,0,1]],
 ];
-const ENDS = [ // [kwon, moon]
-  ["다시 온다",[6,5]],
-  ["권한다",[6,7]],
-  ["다시 안 온다에 가까움",[3,4]],
+const ENDS = [ // [한결, 40대, 20대] 방문 리뷰 건수
+  ["다시 온다",[5,6,5]],
+  ["권한다",[8,6,7]],
+  ["다시 안 온다에 가까움",[6,3,4]],
 ];
 
 const NS="http://www.w3.org/2000/svg";
@@ -139,13 +141,13 @@ PEOPLE.forEach(p=>{const s=document.createElement("span");s.innerHTML=`<i style=
   el("line",{x1:L,x2:R,y1:rowY[0],y2:rowY[0],stroke:"var(--axis)","stroke-width":1,"stroke-dasharray":"4 4"},svg);
   el("text",{x:L-14,y:rowY[0]+5,"text-anchor":"end","font-size":13,fill:"var(--text-muted)"},svg,"없음 · 확인 못 함");
   STAGES.forEach((s,i)=>{
-    el("text",{x:x(i),y:355,"text-anchor":"middle","font-size":15,fill:"var(--text-primary)","font-weight":(i==2||i==4)?700:400},svg,s);
+    el("text",{x:x(i),y:355,"text-anchor":"middle","font-size":15,fill:"var(--text-primary)","font-weight":(i==I_ROAD||i==I_LOOK||i==I_REST)?700:400},svg,s);
   });
   // 강조 띠
-  el("rect",{x:x(2)-60,y:T,width:120,height:205,rx:8,fill:"var(--s2)",opacity:0.06},svg);
-  el("text",{x:x(2),y:T+4,"text-anchor":"middle","font-size":12,fill:"var(--text-secondary)"},svg,"가장 힘든 곳");
-  el("rect",{x:x(4)-60,y:T,width:120,height:205,rx:8,fill:"var(--s3)",opacity:0.08},svg);
-  el("text",{x:x(4),y:T+4,"text-anchor":"middle","font-size":12,fill:"var(--text-secondary)"},svg,"셋 다 가장 좋은 곳");
+  el("rect",{x:x(I_ROAD)-60,y:T,width:120,height:205,rx:8,fill:"var(--s2)",opacity:0.06},svg);
+  el("text",{x:x(I_ROAD),y:T+4,"text-anchor":"middle","font-size":12,fill:"var(--text-secondary)"},svg,"가장 힘든 곳");
+  el("rect",{x:x(I_LOOK)-60,y:T,width:x(I_REST)-x(I_LOOK)+120,height:205,rx:8,fill:"var(--s3)",opacity:0.08},svg);
+  el("text",{x:(x(I_LOOK)+x(I_REST))/2,y:T+4,"text-anchor":"middle","font-size":12,fill:"var(--text-secondary)"},svg,"셋 다 좋은 곳");
 
   PEOPLE.forEach(p=>{
     const vals=MOOD[p.key];
@@ -163,11 +165,11 @@ PEOPLE.forEach(p=>{const s=document.createElement("span");s.innerHTML=`<i style=
       el("title",{},c,`${p.name} — ${STAGES[i]}: ${lab}${NOTE[p.key+"-"+i]?" ("+NOTE[p.key+"-"+i]+")":""}`);
     });
   });
-  // 한결 가는 길 2→4 화살표
-  const ax=x(2)+16, ay1=rowY[1]-9, ay2=rowY[3]+4;
+  // 한결 가는 길 나쁨→보통 화살표
+  const ax=x(I_ROAD)+16, ay1=rowY[1]-9, ay2=rowY[2]+4;
   el("line",{x1:ax,y1:ay1-8,x2:ax,y2:ay2+10,stroke:"var(--s1)","stroke-width":2,"stroke-dasharray":"4 3"},svg);
   el("path",{d:`M${ax-5},${ay2+14} L${ax},${ay2+4} L${ax+5},${ay2+14} Z`,fill:"var(--s1)"},svg);
-  el("text",{x:x(2),y:rowY[1]+34,"text-anchor":"middle","font-size":12,fill:"var(--text-secondary)"},svg,"한결: 다 걷고 나면 좋음 ↑");
+  el("text",{x:x(I_ROAD),y:rowY[1]+34,"text-anchor":"middle","font-size":12,fill:"var(--text-secondary)"},svg,"한결: 다 걷고 나면 보통 ↑");
 })();
 
 // ── 불편한 점 표 ──
@@ -200,18 +202,18 @@ PEOPLE.forEach(p=>{const s=document.createElement("span");s.innerHTML=`<i style=
 // ── 끝 건수 막대 ──
 (function(){
   const svg=document.getElementById("ends");
-  const L=170,R=520,max=8,bh=22;
+  const L=170,R=510,max=8,bh=20;
   const sx=v=>L+(R-L)*v/max;
   for(let v=0;v<=max;v+=2){
-    el("line",{x1:sx(v),x2:sx(v),y1:16,y2:250,stroke:"var(--grid)"},svg);
-    el("text",{x:sx(v),y:270,"text-anchor":"middle","font-size":12,fill:"var(--text-muted)"},svg,v);
+    el("line",{x1:sx(v),x2:sx(v),y1:16,y2:300,stroke:"var(--grid)"},svg);
+    el("text",{x:sx(v),y:320,"text-anchor":"middle","font-size":12,fill:"var(--text-muted)"},svg,v);
   }
-  el("text",{x:R,y:290,"text-anchor":"end","font-size":12,fill:"var(--text-muted)"},svg,"건수");
+  el("text",{x:R,y:340,"text-anchor":"end","font-size":12,fill:"var(--text-muted)"},svg,"건수");
   ENDS.forEach((e,i)=>{
-    const y0=24+i*78;
-    el("text",{x:L-12,y:y0+bh+6,"text-anchor":"end","font-size":14,fill:"var(--text-primary)"},svg,e[0]);
+    const y0=24+i*94;
+    el("text",{x:L-12,y:y0+bh*1.5+8,"text-anchor":"end","font-size":14,fill:"var(--text-primary)"},svg,e[0]);
     e[1].forEach((v,k)=>{
-      const p=PEOPLE[k+1], y=y0+k*(bh+2);
+      const p=PEOPLE[k], y=y0+k*(bh+2);
       const w=sx(v)-L;
       const b=el("path",{d:`M${L},${y} h${w-4} a4,4 0 0 1 4,4 v${bh-8} a4,4 0 0 1 -4,4 h${-(w-4)} Z`,fill:p.color},svg);
       el("title",{},b,`${p.name} — ${e[0]}: ${v}건`);
