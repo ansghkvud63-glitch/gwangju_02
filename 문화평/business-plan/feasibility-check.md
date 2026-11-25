@@ -1,7 +1,7 @@
 # 프로그램 실현 가능성 점검 — 확정 전에 무엇을 누구에게 물어야 하나
 
 > 2026-11-25 · 문화평 (AI 정리, 팀 확인 전)
-> 바탕: `권성윤/final/programs.md` · `packages.md` (최종안), `문화평/research/gap-research.md` (외부 조사), `권성윤/contact/proposal-checklist.md`
+> 바탕: `권성윤/final/programs.md` · `packages.md` (최종안), `문화평/business-plan/gap-research.md` (외부 조사), `권성윤/contact/proposal-checklist.md`
 > 목적: 프로그램을 확정하기 전에 **현실적으로 할 수 있는지**를 프로그램마다 가른다. 그리고 **어느 기관에 무엇을 물으면 몇 개 프로그램이 풀리는지** 정리한다.
 
 **표시** — [직접] 공식 · 실제 자료 / [간접] 다른 곳 · 다른 해 · 업체 자료 / [추정] 근거 없음 / (해석) AI 판단 / 확인 못 함
