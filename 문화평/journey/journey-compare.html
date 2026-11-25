@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세 사람 고객 여정</title>
+<style>
+:root{
+  --surface:#ffffff; --surface-2:#f6f5f2; --grid:#e4e2dc; --axis:#b9b6ad;
+  --text-primary:#1f1e1b; --text-secondary:#5c5a53; --text-muted:#8a877e;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --surface:#1a1a19; --surface-2:#242422; --grid:#34332f; --axis:#55534d;
+    --text-primary:#f0efec; --text-secondary:#c3c2b7; --text-muted:#8f8d85;
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70;
+  }
+}
+:root[data-theme="dark"]{
+  --surface:#1a1a19; --surface-2:#242422; --grid:#34332f; --axis:#55534d;
+  --text-primary:#f0efec; --text-secondary:#c3c2b7; --text-muted:#8f8d85;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--text-primary);
+  font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;}
+.wrap{max-width:1200px;margin:0 auto;padding:32px 16px 40px}
+h1{font-size:28px;margin:0 0 6px}
+.sub{color:var(--text-secondary);font-size:14px;margin:0 0 24px;line-height:1.6}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin:0 0 20px;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.card{background:var(--surface-2);border-radius:12px;padding:20px 20px 12px;margin-bottom:20px}
+.card h2{font-size:18px;margin:0 0 4px}
+.card p{font-size:13px;color:var(--text-secondary);margin:0 0 12px;line-height:1.5}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:inherit}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.foot{font-size:12px;color:var(--text-muted);line-height:1.6}
+.take{font-size:15px;line-height:1.7;margin:0;padding-left:18px}
+.take b{font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>세 사람 고객 여정 비교</h1>
+  <p class="sub">진솔 · 권성윤 · 문화평이 각자 그린 고객 한 명씩을 같은 단계에 맞춰 놓았습니다. 리뷰 번호는 모두 <b>진솔/all-reviews.csv</b>(148건) 기준입니다.
+  「쉬었다가랑께」 행사 리뷰는 아직 없어서, 의재미술관 · 춘설차 리뷰를 근거로 했습니다.</p>
+  <div class="legend" id="legend"></div>
+
+  <div class="card">
+    <h2>단계별 기분</h2>
+    <p>진솔의 1~5점은 1~2 = 나쁨, 3 = 보통, 4~5 = 좋음으로 바꿨습니다(해석). 맨 아래 점선 줄은 그 단계를 쓰지 않았거나 확인 못 한 곳입니다. 겹치는 점은 위아래로 조금 비켜 그렸습니다.</p>
+    <svg id="mood" viewBox="0 0 1160 380" role="img" aria-label="단계별 기분 선 그래프"></svg>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>불편한 점 — 누가 적었나</h2>
+      <p>셋 다 적은 불편은 7개입니다. 가장 많은 것은 가는 길이었습니다.</p>
+      <svg id="pain" viewBox="0 0 560 640" role="img" aria-label="불편한 점 표"></svg>
+    </div>
+    <div class="card">
+      <h2>끝 건수 (방문 리뷰)</h2>
+      <p>한결(진솔)은 끝을 상품 리뷰로 셌습니다(선물 16 · 재구매 9). "다시 안 온다"고 직접 쓴 글은 0건입니다.</p>
+      <svg id="ends" viewBox="0 0 560 300" role="img" aria-label="끝 건수 막대 그래프"></svg>
+      <h2 style="margin-top:18px">정리 (해석)</h2>
+      <ul class="take">
+        <li>셋 다 <b>가는 길</b>에서 가장 힘들고 <b>쉬기 · 마시기</b>에서 가장 좋다</li>
+        <li>쉬는 순간을 깨는 것도 같다: 소음 #19, 평범한 차 #98 #123</li>
+        <li>갈리는 곳은 <b>무엇을 사 가는지</b>와 <b>왜 다시 오는지</b>다</li>
+        <li>40대 가장에게 걷기는 문제가 아니다(#139). 길이 문제인 사람은 쉬러 온 한결과 짐을 든 20대 여행객이다</li>
+        <li>20대 여행객은 사고 싶어도 살 설이 굿즈가 아직 없다</li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot">출처: 진솔/journey/my-journey.md · 권성윤/journey/my-journey.md · 문화평/journey/instagram-20s-traveler.md · 비교 문서 문화평/journey/journey-compare.md · 2026-11-25 문화평</p>
+</div>
+
+<script>
+// ── 데이터 표: 그림은 이 표에서만 그린다 ──
+const PEOPLE = [
+  {key:"jin", name:"한결 · 지친 직장인 (진솔)", color:"var(--s1)"},
+  {key:"kwon", name:"40대 가장 · 혼자 산행 (권성윤)", color:"var(--s2)"},
+  {key:"moon", name:"20대 여행객 · 인스타 (문화평)", color:"var(--s3)"},
+];
+// 3 = 좋음, 2 = 보통, 1 = 나쁨, null = 단계 없음 · 확인 못 함
+const STAGES = ["알기 전","알게 됨","가는 길","둘러보기","쉬기 · 마시기","사기"];
+const MOOD = {
+  jin:  [1,2,1,null,3,3],
+  kwon: [1,2,2,3,3,2],
+  moon: [null,null,1,3,3,3],
+};
+const NOTE = { "jin-2":"끝엔 좋음 (2→4)", "jin-3":"쉼 단계에 합침", "moon-0":"확인 못 함", "moon-1":"확인 못 함" };
+const PAIN = [
+  ["가는 길","산길 · 차량 진입 · 주차",[1,1,1]],
+  ["가는 길","더운 날 오르막",[1,1,1]],
+  ["가는 길","짐이 무겁다",[1,1,0]],
+  ["가는 길","몸이 불편하면 어렵다",[0,1,0]],
+  ["가는 길","휴관 중인 때가 있다",[1,0,1]],
+  ["알아봄","차량 정보가 리뷰마다 다르다",[1,0,0]],
+  ["둘러보기","볼 게 적다 · 전시실이 작다",[1,1,1]],
+  ["둘러보기","다른 손님이 시끄럽다",[1,1,1]],
+  ["쉬기","차 · 빵이 평범하다",[1,1,1]],
+  ["쉬기","화장실 냄새 · 테이블 자국",[0,1,1]],
+  ["쉬기","휴게실에 바람이 안 통한다",[0,1,1]],
+  ["사기","컵 · 잎차가 비싸다",[1,1,1]],
+  ["사기","어디서 사야 진짜인지 모른다",[1,0,0]],
+  ["사기","카카오톡 선물하기가 없다",[0,0,1]],
+  ["사기","티백마다 양이 다르다",[0,0,1]],
+  ["다녀온 뒤","춘설차 이름을 잊는다",[1,0,0]],
+  ["다녀온 뒤","다시 갈 계기가 없다",[1,0,1]],
+];
+const ENDS = [ // [kwon, moon]
+  ["다시 온다",[6,5]],
+  ["권한다",[6,7]],
+  ["다시 안 온다에 가까움",[3,4]],
+];
+
+const NS="http://www.w3.org/2000/svg";
+function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;parent&&parent.appendChild(e);return e;}
+
+// 범례
+const lg=document.getElementById("legend");
+PEOPLE.forEach(p=>{const s=document.createElement("span");s.innerHTML=`<i style="background:${p.color}"></i>${p.name}`;lg.appendChild(s);});
+
+// ── 기분 선 그래프 ──
+(function(){
+  const svg=document.getElementById("mood");
+  const L=160,R=1130,T=30,rowY={3:60,2:140,1:220,0:310};
+  const x=i=>L+ (R-L)*(i+0.5)/STAGES.length;
+  const off={jin:-9,kwon:0,moon:9};
+  [[3,"좋음"],[2,"보통"],[1,"나쁨"]].forEach(([v,t])=>{
+    el("line",{x1:L,x2:R,y1:rowY[v],y2:rowY[v],stroke:"var(--grid)","stroke-width":1},svg);
+    el("text",{x:L-14,y:rowY[v]+5,"text-anchor":"end","font-size":15,fill:"var(--text-secondary)"},svg,t);
+  });
+  el("line",{x1:L,x2:R,y1:rowY[0],y2:rowY[0],stroke:"var(--axis)","stroke-width":1,"stroke-dasharray":"4 4"},svg);
+  el("text",{x:L-14,y:rowY[0]+5,"text-anchor":"end","font-size":13,fill:"var(--text-muted)"},svg,"없음 · 확인 못 함");
+  STAGES.forEach((s,i)=>{
+    el("text",{x:x(i),y:355,"text-anchor":"middle","font-size":15,fill:"var(--text-primary)","font-weight":(i==2||i==4)?700:400},svg,s);
+  });
+  // 강조 띠
+  el("rect",{x:x(2)-60,y:T,width:120,height:205,rx:8,fill:"var(--s2)",opacity:0.06},svg);
+  el("text",{x:x(2),y:T+4,"text-anchor":"middle","font-size":12,fill:"var(--text-secondary)"},svg,"가장 힘든 곳");
+  el("rect",{x:x(4)-60,y:T,width:120,height:205,rx:8,fill:"var(--s3)",opacity:0.08},svg);
+  el("text",{x:x(4),y:T+4,"text-anchor":"middle","font-size":12,fill:"var(--text-secondary)"},svg,"셋 다 가장 좋은 곳");
+
+  PEOPLE.forEach(p=>{
+    const vals=MOOD[p.key];
+    // 선: 이어진 구간만
+    let seg=[];
+    const flush=()=>{if(seg.length>1)el("polyline",{points:seg.join(" "),fill:"none",stroke:p.color,"stroke-width":2.5,"stroke-linejoin":"round"},svg);seg=[];};
+    vals.forEach((v,i)=>{ if(v==null){flush();return;} seg.push(`${x(i)},${rowY[v]+off[p.key]}`); });
+    flush();
+    vals.forEach((v,i)=>{
+      const cy=(v==null?rowY[0]:rowY[v])+off[p.key];
+      const c=v==null
+        ? el("circle",{cx:x(i),cy,r:6,fill:"var(--surface-2)",stroke:p.color,"stroke-width":2,"stroke-dasharray":"3 2"},svg)
+        : el("circle",{cx:x(i),cy,r:6,fill:p.color,stroke:"var(--surface-2)","stroke-width":2},svg);
+      const lab=["","나쁨","보통","좋음"][v||0]||"없음 · 확인 못 함";
+      el("title",{},c,`${p.name} — ${STAGES[i]}: ${lab}${NOTE[p.key+"-"+i]?" ("+NOTE[p.key+"-"+i]+")":""}`);
+    });
+  });
+  // 한결 가는 길 2→4 화살표
+  const ax=x(2)+16, ay1=rowY[1]-9, ay2=rowY[3]+4;
+  el("line",{x1:ax,y1:ay1-8,x2:ax,y2:ay2+10,stroke:"var(--s1)","stroke-width":2,"stroke-dasharray":"4 3"},svg);
+  el("path",{d:`M${ax-5},${ay2+14} L${ax},${ay2+4} L${ax+5},${ay2+14} Z`,fill:"var(--s1)"},svg);
+  el("text",{x:x(2),y:rowY[1]+34,"text-anchor":"middle","font-size":12,fill:"var(--text-secondary)"},svg,"한결: 다 걷고 나면 좋음 ↑");
+})();
+
+// ── 불편한 점 표 ──
+(function(){
+  const svg=document.getElementById("pain");
+  const colX=[370,440,510], top=48, rh=33;
+  ["한결","40대","20대"].forEach((t,i)=>{
+    el("circle",{cx:colX[i]-22,cy:22,r:5,fill:PEOPLE[i].color},svg);
+    el("text",{x:colX[i]-12,y:27,"font-size":13,fill:"var(--text-primary)"},svg,t);
+  });
+  let prev="";
+  PAIN.forEach((r,j)=>{
+    const y=top+j*rh;
+    const all=r[2].every(v=>v);
+    if(r[0]!==prev){
+      if(j>0) el("line",{x1:0,x2:545,y1:y-4,y2:y-4,stroke:"var(--grid)"},svg);
+      el("text",{x:0,y:y+17,"font-size":12,fill:"var(--text-muted)"},svg,r[0]); prev=r[0];
+    }
+    el("text",{x:72,y:y+17,"font-size":13.5,fill:"var(--text-primary)","font-weight":all?700:400},svg,r[1]);
+    r[2].forEach((v,i)=>{
+      const c=v
+        ? el("rect",{x:colX[i]-12,y:y+3,width:24,height:20,rx:4,fill:PEOPLE[i].color},svg)
+        : el("rect",{x:colX[i]-12,y:y+3,width:24,height:20,rx:4,fill:"none",stroke:"var(--grid)","stroke-width":1.5},svg);
+      el("title",{},c,`${PEOPLE[i].name} — ${r[1]}: ${v?"적음":"적지 않음"}`);
+    });
+  });
+  el("text",{x:0,y:top+PAIN.length*rh+14,"font-size":12,fill:"var(--text-muted)"},svg,"굵은 글씨 = 셋 다 적은 불편 · 빈 칸 = 그 사람 여정에 없음");
+})();
+
+// ── 끝 건수 막대 ──
+(function(){
+  const svg=document.getElementById("ends");
+  const L=170,R=520,max=8,bh=22;
+  const sx=v=>L+(R-L)*v/max;
+  for(let v=0;v<=max;v+=2){
+    el("line",{x1:sx(v),x2:sx(v),y1:16,y2:250,stroke:"var(--grid)"},svg);
+    el("text",{x:sx(v),y:270,"text-anchor":"middle","font-size":12,fill:"var(--text-muted)"},svg,v);
+  }
+  el("text",{x:R,y:290,"text-anchor":"end","font-size":12,fill:"var(--text-muted)"},svg,"건수");
+  ENDS.forEach((e,i)=>{
+    const y0=24+i*78;
+    el("text",{x:L-12,y:y0+bh+6,"text-anchor":"end","font-size":14,fill:"var(--text-primary)"},svg,e[0]);
+    e[1].forEach((v,k)=>{
+      const p=PEOPLE[k+1], y=y0+k*(bh+2);
+      const w=sx(v)-L;
+      const b=el("path",{d:`M${L},${y} h${w-4} a4,4 0 0 1 4,4 v${bh-8} a4,4 0 0 1 -4,4 h${-(w-4)} Z`,fill:p.color},svg);
+      el("title",{},b,`${p.name} — ${e[0]}: ${v}건`);
+      el("text",{x:sx(v)+6,y:y+bh-6,"font-size":13,fill:"var(--text-primary)"},svg,v+"건");
+    });
+  });
+})();
+</script>
+</body>
+</html>
