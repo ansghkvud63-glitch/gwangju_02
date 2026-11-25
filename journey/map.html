@@ -36,7 +36,7 @@
     position: absolute; left: 0; top: 0; width: 1600px; height: 900px;
     transform-origin: 0 0; transform: scale(var(--s, 1));
     background: var(--slide); padding: 30px 40px 22px;
-    display: grid; grid-template-rows: auto auto auto auto auto 1fr auto; gap: 0;
+    display: grid; grid-template-rows: auto auto auto auto auto auto 1fr auto; gap: 0;
     font-size: 13px;
   }
   header { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
@@ -69,7 +69,16 @@
   .imag { color: var(--muted); }
 
   .mood { background: var(--paper); border: 1px solid var(--line); border-radius: 9px; }
-  .mood svg { display: block; width: 100%; height: 132px; }
+  .mood svg { display: block; width: 100%; height: 104px; }
+  .moodtxt { margin-top: 5px; }
+  .moodtxt .cell { display: flex; flex-direction: column; gap: 1px; font-size: 11.5px; padding: 3px 4px; }
+  .moodtxt .who { display: flex; align-items: center; gap: 5px; }
+  .moodtxt .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .moodtxt .nm { color: var(--muted); width: 3.2em; flex: none; }
+  .moodtxt .v { font-weight: 700; }
+  .moodtxt .v.good { color: var(--jin); }
+  .moodtxt .v.bad { color: var(--red); }
+  .moodtxt .v.none { color: var(--muted); font-weight: 400; }
 
   .pains { display: flex; flex-direction: column; gap: 7px; }
   .pain { background: var(--red-soft); border: 1.5px solid var(--red); border-radius: 8px; padding: 7px 9px; display: flex; flex-direction: column; gap: 4px; }
@@ -122,8 +131,9 @@
   <div class="label">단계</div>
   <div class="row" id="stages"></div>
 
-  <div class="label">기분 <small>위 = 좋음 · 가운데 = 보통 · 아래 = 나쁨</small></div>
+  <div class="label">기분 <small>위 = 좋음 · 가운데 = 보통 · 아래 = 나쁨 — 2. 가는 길(산길)에서 가장 낮고, 3~4. 둘러보기·쉬기에서는 세 사람 모두 좋음</small></div>
   <div class="mood"><svg id="mood" role="img" aria-label="세 사람의 단계별 기분 선 그래프"></svg></div>
+  <div class="row moodtxt" id="moodtxt"></div>
 
   <div>
     <div class="label">불편한 점 <small>리뷰 = 빈도 · 괄호 = 글·영상 수(더하지 않음) · P번호는 journey.md 그대로</small></div>
@@ -153,7 +163,7 @@
       where: "의재미술관 전시실, 해설사 · 전시장 직원" },
     { n: "4", name: "쉬기·마시기", doing: "차세트(춘설차 + 춘설빵)로 숨을 고른다",
       where: "휴게실(작은 찻집), 차세트 입장권, 찻집 직원" },
-    { n: "5", name: "체험하기", unknown: true, doing: "행사 프로그램에 참여한다 (문화평 여정에만 있음)",
+    { n: "5", name: "체험하기", unknown: true, doing: "행사 프로그램에 참여한다",
       where: "의재정원 · 춘설차밭 · 삼애헌, 해설사 · 걷기 가이드", whereImag: true, note: "확인 못 함: 행사가 아직 열리지 않음" },
     { n: "6", name: "사기", doing: "내려가기 전 기념품샵을 둘러본다",
       where: "기념품샵(엽서 · 춘설차빵세트 · 도자기잔), 스마트스토어", note: "확인 못 함: 현장에서 티백을 샀는지" },
@@ -174,8 +184,8 @@
 
   // ---------- 기분 선 ----------
   // 2 = 좋음, 1 = 보통, 0 = 나쁨, null = 확인 못 함 / 그 단계 없음. [0,1] = 나쁨 → 보통
-  var W = 1520, H = 132, GAP = 10, COL = (W - GAP * 7) / 8;
-  var top = 22, bottom = 112;
+  var W = 1520, H = 104, GAP = 10, COL = (W - GAP * 7) / 8;
+  var top = 16, bottom = 88;
   function x(i) { return i * (COL + GAP) + COL / 2; }
   function y(v) { return bottom - (bottom - top) * v / 2; }
   var people = [
@@ -220,6 +230,25 @@
       if (pt) el("circle", { cx: pt.x, cy: pt.y, r: 5, fill: p.color, stroke: "var(--paper)", "stroke-width": 1.5 });
     });
   });
+
+  // ---------- 기분 글자 (단계마다 세 사람) ----------
+  var names = ["진솔", "권성윤", "문화평"];
+  var word = ["나쁨", "보통", "좋음"];
+  var mEl = document.getElementById("moodtxt");
+  for (var m = 0; m < 8; m++) {
+    var cell = document.createElement("div");
+    cell.className = "cell";
+    people.forEach(function (p, k) {
+      var v = p.v[m], txt, cls = "";
+      if (m === 7) { txt = "–"; cls = "none"; }
+      else if (v === null) { txt = (m === 5 && k < 2) ? "단계 없음" : "확인 못 함"; cls = "none"; }
+      else if (Array.isArray(v)) { txt = word[v[0]] + " → " + word[v[1]]; cls = v[0] === 0 ? "bad" : ""; }
+      else { txt = word[v]; cls = v === 2 ? "good" : (v === 0 ? "bad" : ""); }
+      cell.innerHTML += '<div class="who"><i class="dot" style="background:' + p.color + '"></i><span class="nm">' + names[k] +
+        '</span><span class="v ' + cls + '">' + txt + '</span></div>';
+    });
+    mEl.appendChild(cell);
+  }
 
   // ---------- 불편한 점 (팀 의견 반영 후 6개) ----------
   var pains = [
