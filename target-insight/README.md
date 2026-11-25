@@ -8,7 +8,7 @@
 | 구분 | 파일 | 무엇 |
 |---|---|---|
 | 내부 | `journey/map.html` · `journey/journey.md` · `journey/pain-top3.md` · `journey/persona.md` | 우리 리뷰의 불편 P1\~P18, Top 3, 페르소나 (한결 · 가족 · 여행객) |
-| 외부 | `문화평/research/target-demand-research.md` | 타겟 3군 블로그 150편 분석, 공공통계, 연령별 표, 프로그램 수요 신호 |
+| 외부 | `문화평/business-plan/target-demand-research.md` | 타겟 3군 블로그 150편 분석, 공공통계, 연령별 표, 프로그램 수요 신호 |
 | 외부 그림 | `문화평/research/target-demand-map.html` | 활동 공통분모 · 좋아함 · 싫어함 · 연령 표 시각화 |
 | 외부 데이터 | `문화평/research/target-counts.csv` · `target-quotes.csv` · `target-posts.csv` | 묶음별 건수, 대표 문장, 수집 글 목록 |
 

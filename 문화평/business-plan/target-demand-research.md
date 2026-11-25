@@ -1,7 +1,7 @@
 # 타겟 고객 3군 수요 조사 — 무엇을 하며 쉬고 노는가, 무엇을 좋아하고 싫어하는가
 
 > 정리 2026-11-25 · 문화평 · 수집 도구: ego-browser (네이버 블로그 · 유튜브 · 공공통계 원문)
-> 시각화: [target-demand-map.html](target-demand-map.html) · 데이터: [target-counts.csv](target-counts.csv) · [target-quotes.csv](target-quotes.csv) · [target-posts.csv](target-posts.csv)
+> 시각화: [target-demand-map.html](../research/target-demand-map.html) · 데이터: [target-counts.csv](../research/target-counts.csv) · [target-quotes.csv](../research/target-quotes.csv) · [target-posts.csv](../research/target-posts.csv)
 > 프로그램 기준: `권성윤/final/programs.md` · `packages.md` (②\~⑥ · ⑪, A-1 · A-2 · B-1 · B-2 · C-1)
 
 ## 0. 읽는 법
@@ -377,7 +377,7 @@
 - 우리문화신문 「국민이 누린 2025년 문화·여가 활동 만족도는?」 — https://koya-culture.com/mobile/article.html?no=150893
 - 데이터솜 「장년 원하는 휴가는 관광 71%…실제 여가는 영상·휴식 74%」 — https://www.datasom.co.kr/news/articleView.html?idxno=210052
 - 반론보도닷컴 「2030은 자연, 5060은 문화 즐긴다」 (한경협 설문) — https://www.banronbodo.com/news/articleView.html?idxno=30631
-- 블로그 150 + 96개 글 목록 — [target-posts.csv](target-posts.csv) (넓은 검색 150개), 프로그램 인접 96개는 인용마다 아래 URL
+- 블로그 150 + 96개 글 목록 — [target-posts.csv](../research/target-posts.csv) (넓은 검색 150개), 프로그램 인접 96개는 인용마다 아래 URL
   - 용연사 템플스테이 https://m.blog.naver.com/woolhann/224480147075 · 문수암 https://m.blog.naver.com/nou_velle_/224488390528 · 대승사 https://m.blog.naver.com/wndghk202/224488108340
   - 백운산 치유의숲 족욕 https://m.blog.naver.com/chaos7942/224461654218 · 국립산림치유원 https://m.blog.naver.com/mydailylogbook/224486400253
   - 무등산 증심사 코스 https://m.blog.naver.com/mybasketdays/224336114766 · 양천가족거리축제 https://m.blog.naver.com/2son2sun/224476889160 · 원주 매운맛축제 https://m.blog.naver.com/harupickyo/224478216450
