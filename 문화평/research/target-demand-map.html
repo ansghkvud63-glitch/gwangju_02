@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>타겟 수요 지도</title>
+<style>
+:root{
+  color-scheme: light;
+  --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
+  --grid:#e1e0d9; --axis:#c3c2b7; --ring:rgba(11,11,11,.10);
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a;
+  --q100:#cde2fb; --q250:#86b6ef; --q400:#3987e5; --q550:#1c5cab; --q700:#0d366b;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme: dark;
+    --page:#0d0d0d; --surface:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --axis:#383835; --ring:rgba(255,255,255,.10);
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --page:#0d0d0d; --surface:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --muted:#898781;
+  --grid:#2c2c2a; --axis:#383835; --ring:rgba(255,255,255,.10);
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.55 system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:24px;margin:0 0 4px}
+h2{font-size:18px;margin:0 0 4px}
+.sub{color:var(--ink2);margin:0 0 20px}
+.note{color:var(--muted);font-size:12px}
+section.card{background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:20px;margin:0 0 18px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0 12px;color:var(--ink2);font-size:13px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tabs{display:flex;gap:6px;margin:10px 0 4px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:13px;border:1px solid var(--ring);background:transparent;color:var(--ink2);border-radius:999px;padding:4px 12px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:14px 16px}
+.kpi b{display:block;font-size:26px;line-height:1.2}
+.kpi span{color:var(--ink2);font-size:13px}
+/* heat table */
+table{border-collapse:collapse;width:100%}
+th,td{padding:6px 8px;text-align:left;border-bottom:1px solid var(--grid);font-size:13px}
+th{color:var(--ink2);font-weight:600}
+td.num{text-align:center;font-variant-numeric:tabular-nums;font-weight:600;border-radius:4px}
+.heat td.num{border:2px solid var(--surface)}
+.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid var(--axis);color:var(--ink2);white-space:nowrap}
+.tag.all{border-color:var(--ink);color:var(--ink);font-weight:700}
+.scroll{overflow-x:auto}
+/* bars */
+svg text{fill:var(--ink2);font-size:12px}
+svg .lbl{fill:var(--ink);font-size:12.5px}
+svg .val{fill:var(--ink2);font-size:11px;font-variant-numeric:tabular-nums}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--surface);font-size:12px;padding:6px 9px;border-radius:6px;opacity:0;transition:opacity .1s;z-index:9;max-width:280px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.quote{border-left:3px solid var(--axis);padding:4px 0 4px 10px;margin:8px 0;color:var(--ink);font-size:13px}
+.quote small{display:block;color:var(--muted)}
+.qhead{display:flex;align-items:center;gap:8px;font-weight:700;margin-top:4px}
+.qhead i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.sig{font-weight:700}
+.sig.strong{color:var(--ink)} .sig.mid{color:var(--ink2)} .sig.weak{color:var(--muted)}
+.bar-sig{display:inline-block;height:8px;border-radius:4px;background:var(--q400);vertical-align:middle;margin-right:6px}
+details summary{cursor:pointer;color:var(--ink2);font-size:13px;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>타겟 고객 3군 수요 지도</h1>
+<p class="sub">무엇을 하며 쉬고 노는지, 무엇을 좋아하고 싫어하는지 · 네이버 블로그 150개 글(타겟별 50) + 공공통계 · 2026-11-25 문화평<br>
+<span class="note">모든 그림은 이 파일 아래 <code>DATA</code> 표에서 그려요. 수치를 고칠 때는 표를 고치세요. 블로그 비율 = 그 주제를 언급한 글 수 ÷ 50 (계산). 자세한 근거는 target-demand-research.md</span></p>
+
+<div class="kpis" id="kpis"></div>
+
+<section class="card">
+  <h2>1. 무엇을 하는가 — 활동 · 행사 공통분모</h2>
+  <p class="note">칸이 진할수록 그 타겟 후기에서 자주 나온 활동이에요. "셋 다"는 세 타겟 모두 20% 이상인 활동이에요.</p>
+  <div class="scroll"><table class="heat" id="heat"></table></div>
+</section>
+
+<section class="card">
+  <h2>2. 좋아하는 것 · 싫어하는 것 (비슷한 후기 묶음)</h2>
+  <div class="legend" id="legend"></div>
+  <div class="tabs" role="group" aria-label="묶음 선택">
+    <button data-k="like" aria-pressed="true">좋아함</button>
+    <button data-k="dislike" aria-pressed="false">싫어함</button>
+  </div>
+  <div id="bars"></div>
+  <p class="note">블로그는 칭찬 쪽으로 기울어 있어 불만 수치가 작게 나와요. 크기보다 타겟 간 차이를 보세요.</p>
+</section>
+
+<section class="card">
+  <h2>3. 대표 후기</h2>
+  <div class="grid3" id="quotes"></div>
+</section>
+
+<section class="card">
+  <h2>4. 공공통계 — 2025 국민여행조사 여행지 활동 · 동반자</h2>
+  <div class="grid3">
+    <div><div class="note">여행지 활동 (중복응답, %)</div><div id="pub1"></div></div>
+    <div><div class="note">동반자 유형 (중복응답, %)</div><div id="pub2"></div></div>
+  </div>
+  <p class="note">출처: 문체부 · 한국문화관광연구원 「2025년 국민여행조사」 정보그림 (2026.6.30) [직접]. 연령별 표는 2024 통계편에서 가져옴 → 5번 표.</p>
+</section>
+
+<section class="card">
+  <h2>5. 연령대별 여행 선호 — 우리 타겟과 연결</h2>
+  <div class="scroll"><table id="age"></table></div>
+  <p class="note">출처: 한경협 「여행 선호도」 설문 (2025.6, 만 18세 이상 1,000명) · 2025 사회조사 (40~64세) · 2024 국민여행조사 보고서 통계편 표 15-1 · 14-2-1 [직접]. 연결은 (해석).</p>
+</section>
+
+<section class="card">
+  <h2>6. 우리 프로그램 수요 신호 (해석)</h2>
+  <div class="scroll"><table id="prog"></table></div>
+</section>
+
+<details><summary>데이터 표 보기 (그림의 원본)</summary><pre id="raw" style="white-space:pre-wrap;font-size:12px;color:var(--ink2)"></pre></details>
+</main>
+<div class="tip" id="tip"></div>
+
+<script>
+/* ===== DATA: 그림은 모두 이 표에서 그려요 ===== */
+const DATA = {
+  n: 50,
+  targets: [
+    { key: "rest", name: "휴식 · 힐링이 필요한 사람", short: "휴식", color: "--s1" },
+    { key: "tour", name: "여행 · 지역행사에 적극적인 관광객", short: "관광객", color: "--s2" },
+    { key: "fam",  name: "어린 아이와 온 가족", short: "가족", color: "--s3" },
+  ],
+  // 후기 50개 중 언급 글 수 [rest, tour, fam]
+  activities: [
+    ["카페 · 디저트 (쉬어 가는 자리)", 29, 22, 17],
+    ["만들기 · 원데이클래스 · 공방", 10, 23, 20],
+    ["바다 · 호수 물가 풍경", 11, 13, 11],
+    ["걷기 · 산책 · 등산", 19, 26, 7],
+    ["맛집 · 지역 음식 · 시장", 19, 18, 7],
+    ["전시 · 미술관 · 박물관", 6, 21, 25],
+    ["축제 · 공연 · 행사", 9, 27, 15],
+    ["사진 · 포토존", 3, 12, 12],
+    ["야간 · 야경 · 별 보기", 14, 10, 3],
+    ["차 · 다도", 10, 7, 5],
+    ["온천 · 스파 · 족욕 · 찜질", 10, 3, 1],
+    ["명상 · 요가 · 싱잉볼", 10, 3, 2],
+    ["숙소에서 쉬기 (호캉스 · 스테이)", 6, 1, 1],
+    ["키즈시설 · 놀이터", 4, 1, 22],
+    ["농촌 · 동물 · 생태 체험", 5, 9, 20],
+    ["레저 (러닝 · 자전거 · 카트)", 6, 8, 3],
+    ["스탬프 · 미션 · 보물찾기", 2, 5, 5],
+    ["디지털 디톡스", 1, 0, 0],
+  ],
+  like: [
+    ["자연 · 풍경 · 공기", 11, 4, 7],
+    ["아무것도 안 해도 되는 쉼", 8, 4, 5],
+    ["조용함 · 한적함", 5, 0, 2],
+    ["맛있는 음식 · 차", 7, 2, 2],
+    ["직접 해보는 체험 · 결과물", 5, 13, 15],
+    ["사진이 잘 나옴", 0, 5, 4],
+    ["아이가 몰입 · 즐거워함", 1, 2, 17],
+    ["가족 · 일행과 함께한 시간", 3, 5, 11],
+    ["무료 · 가성비", 6, 3, 10],
+  ],
+  dislike: [
+    ["혼잡 · 대기 줄", 11, 6, 2],
+    ["주차 · 교통 · 접근", 2, 3, 3],
+    ["예약 어려움 · 선착순 마감", 1, 1, 6],
+    ["날씨 (추위 · 비)", 3, 2, 3],
+    ["가격 부담", 3, 1, 2],
+    ["동선 · 안내 부족", 0, 2, 0],
+    ["체험 · 볼거리 부족", 1, 1, 1],
+    ["체력 부담", 0, 2, 0],
+    ["아이가 지루해함 (검수 후)", 0, 0, 1],
+  ],
+  quotes: {
+    rest: { like: ["사람이 많이 붐비지 않아 더 좋았던 것 같다", "아무것도 하지 않고 편안하게 쉴 수 있다는 게 좋았습니다", "조용한 산속에서 불멍과 차 한 잔"],
+            dislike: ["빨간날이라 길만 걸어도 사람이 많아서 그냥 얼른 튐", "겨울 산이라 진짜 너무 추웠어요", "땅에서 한기가 올라와 마지막 즈음엔 상당히 추웠다"] },
+    tour: { like: ["정말 쉽고 빠르게 뚝딱 끝나는 체험이었는데 완성도가 높아서 대만족", "어디를 찍어도 사진이 예쁘게 나오더라구요"],
+            dislike: ["줄 서느라 힘들었던 광화문 빵축제", "복잡했던 진입로와 아쉬운 주차 상황", "우회 안내판이 부족해서 도로 위가 한동안 아수라장"] },
+    fam:  { like: ["체험 내내 배운다기보다 논다는 느낌이라 더 좋았어요", "스탬프 투어 덕분에 아이들이 지루해하지 않아요", "3대가 함께해서 더 즐거웠던 하루"],
+            dislike: ["이미 선착순 마감이라 예약을 못 했거든요", "아이랑 오래 앉아 있기에는 불편했던 실내 카페 공간", "체험 요소가 조금 부족하게 느껴질 수 있을 것 같아요"] },
+  },
+  publicActivity: [["자연 · 풍경 감상", 77.4], ["음식관광", 65.6], ["휴식 · 휴양", 55.5], ["가족 · 친지 · 친구 방문", 12.8], ["역사 유적지 방문", 10.7]],
+  publicCompanion: [["가족", 60.9], ["친구 · 연인", 35.7], ["친목 단체 · 모임", 4.4], ["직장 동료", 1.6]],
+  kpis: [
+    ["58.8%", "국내여행 중 당일여행 (2025 국민여행조사)"],
+    ["23.5%", "여가 목적이 '마음의 안정과 휴식' (+1.7%p)"],
+    ["71.1% → 24.3%", "40\~64세: 하고 싶은 여가 '관광' vs 실제 주말 관광"],
+    ["29.6%", "국내여행 단점 '혼잡함' (한경협 설문)"],
+  ],
+  age: [
+    ["20대", "이국적인 경험 12.4% · 국내 선호 83.2% / 동반자 친구 · 연인 80.9% · 여행지 휴식 · 휴양 60.8% (2024 통계편)", "관광객", "② 모닝 레이브 · B-1"],
+    ["30대", "미식 여행 16.3% / 자녀 동반 36.0%, 그중 미취학 74.6% · 테마파크 · 놀이 12.3% (2024 통계편)", "관광객 · 가족(부모)", "티 살롱 한상 · 춘설빵 · A-2 · ⑤ 미취학 회차"],
+    ["40대", "휴식 · 힐링 15.1% (연령 중 최고) / 자녀 동반 59.8%, 그중 초등 45.7% · 휴식 · 휴양 60.4% (2024 통계편)", "휴식 · 가족(부모)", "A-1 · ④ 찻자리 · ⑥ 족욕 · ⑤ 초등 회차"],
+    ["50대", "역사 · 문화 35.4%", "휴식 · 관광객", "의재미술관 해설 · ④ · A-1"],
+    ["40\~64세", "주말 여가 휴식 73.9% · 희망 여가 관광 71.1%", "휴식", "집 근처 반나절 쉼 (C-1 · ⑥)"],
+  ],
+  programs: [
+    ["C-1 차세트 · 끝은 춘설차 한 잔", "셋 다", 3, "카페 58 · 44 · 34%"],
+    ["④ 무등 찻자리 · A-1", "휴식", 3, "조용함 · 쉼 선호, 혼잡 불만 22%"],
+    ["⑥ 춘설 족욕", "휴식", 3, "족욕 · 온천 20% (휴식만)"],
+    ["⑪ 무등산 걷기", "휴식 · 관광객", 3, "걷기 38 · 52% (가족 14%)"],
+    ["⑤ 다도익선", "가족", 3, "미술관 50 · 만들기 40 · 아이 몰입 34%"],
+    ["A-2 오후 작업실", "관광객 · 가족", 3, "만들기 46 · 40%, 미술관 42 · 50%"],
+    ["③ 러닝 + 싱잉볼", "휴식 · 관광객", 2, "명상 20% · 레저 16%로 수요가 나뉨"],
+    ["⑤-4 스탬프 보물찾기", "가족 · 관광객", 2, "언급 10%, 효과 평은 좋음"],
+    ["⑤-5 달빛 찻길", "휴식 · 관광객", 2, "야간 28 · 20 · 가족 6%"],
+    ["B-1 1박 2일", "관광객", 2, "축제 54%, 단 당일 여행 58.8%"],
+    ["② 모닝 레이브 · B-2", "관광객", 1, "국내 후기 거의 없음 → 시범 회차로 확인"],
+  ],
+};
+
+/* ===== 그리기 ===== */
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const pct = (x) => Math.round((x / DATA.n) * 100);
+const tip = document.getElementById("tip");
+function showTip(e, html){ tip.innerHTML = html; tip.style.opacity = 1; tip.style.left = Math.min(e.clientX + 12, innerWidth - 290) + "px"; tip.style.top = (e.clientY + 12) + "px"; }
+function hideTip(){ tip.style.opacity = 0; }
+const T = DATA.targets;
+
+// KPI
+document.getElementById("kpis").innerHTML = DATA.kpis.map(([v, l]) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join("");
+
+// legend
+document.getElementById("legend").innerHTML = T.map((t) => `<span><i style="background:var(${t.color})"></i>${t.name}</span>`).join("");
+
+// heat table (sequential blue, one hue)
+function heatColor(p){ const steps = [[0,"transparent"],[10,"--q100"],[20,"--q250"],[35,"--q400"],[50,"--q550"]]; let c = "transparent"; for (const [th, v] of steps) if (p >= th) c = v; return c; }
+function heatInk(p){ return p >= 35 ? "#ffffff" : "var(--ink)"; }
+(function(){
+  const rows = DATA.activities.map(([name, ...v]) => {
+    const ps = v.map(pct); const all = ps.every((p) => p >= 20); const two = ps.filter((p) => p >= 20).length === 2;
+    const cells = ps.map((p, i) => { const c = heatColor(p); return `<td class="num" style="background:${c.startsWith("--") ? `var(${c})` : c};color:${heatInk(p)}" data-tip="${T[i].short} · ${name}: ${v[i]}/${DATA.n}개 글 (${p}%)">${p}%</td>`; }).join("");
+    return `<tr><td>${name}</td>${cells}<td>${all ? '<span class="tag all">셋 다</span>' : two ? '<span class="tag">둘</span>' : ""}</td></tr>`;
+  }).join("");
+  const el = document.getElementById("heat");
+  el.innerHTML = `<thead><tr><th>활동 · 행사</th>${T.map((t) => `<th style="text-align:center"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(${t.color});margin-right:4px"></i>${t.short}</th>`).join("")}<th>공통</th></tr></thead><tbody>${rows}</tbody>`;
+  el.querySelectorAll("[data-tip]").forEach((td) => { td.addEventListener("mousemove", (e) => showTip(e, td.dataset.tip)); td.addEventListener("mouseleave", hideTip); });
+})();
+
+// grouped horizontal bars
+function bars(container, rows, opts = {}){
+  const W = Math.max(320, container.clientWidth || 700), labelW = Math.min(230, W * 0.36), barH = 9, gap = 2, groupGap = 14;
+  const max = opts.max || 100, unit = opts.unit || "%", series = opts.series || T.map((t) => t.color);
+  const plotW = W - labelW - 46;
+  const groupH = series.length * barH + (series.length - 1) * gap;
+  const H = rows.length * (groupH + groupGap) + 22;
+  const x = (v) => (v / max) * plotW;
+  let s = `<svg width="${W}" height="${H}" role="img">`;
+  [0, 25, 50, 75, 100].filter((t) => t <= max).forEach((t) => { s += `<line x1="${labelW + x(t)}" x2="${labelW + x(t)}" y1="0" y2="${H - 18}" stroke="${css("--grid")}" stroke-width="1"/><text x="${labelW + x(t)}" y="${H - 4}" text-anchor="middle">${t}${unit}</text>`; });
+  rows.forEach((r, gi) => {
+    const y0 = gi * (groupH + groupGap) + 4;
+    s += `<text class="lbl" x="${labelW - 10}" y="${y0 + groupH / 2 + 4}" text-anchor="end">${r.label}</text>`;
+    r.values.forEach((v, si) => {
+      const y = y0 + si * (barH + gap), w = Math.max(v > 0 ? 3 : 0, x(v));
+      const col = css(series[si]);
+      s += `<g class="hit" data-tip="${r.tips ? r.tips[si] : v + unit}"><rect x="${labelW}" y="${y - 2}" width="${plotW}" height="${barH + 4}" fill="transparent"/>`;
+      if (w > 0) s += `<path d="M${labelW},${y} h${Math.max(0, w - 4)} a4,4 0 0 1 4,4 v${barH - 8} a4,4 0 0 1 -4,4 h-${Math.max(0, w - 4)} z" fill="${col}"/>`;
+      s += `<text class="val" x="${labelW + w + 5}" y="${y + barH - 1}">${v}${unit}</text></g>`;
+    });
+  });
+  s += `<line x1="${labelW}" x2="${labelW}" y1="0" y2="${H - 18}" stroke="${css("--axis")}"/></svg>`;
+  container.innerHTML = s;
+  container.querySelectorAll(".hit").forEach((g) => { g.addEventListener("mousemove", (e) => showTip(e, g.dataset.tip)); g.addEventListener("mouseleave", hideTip); });
+}
+let mode = "like";
+function drawBars(){
+  const rows = DATA[mode].map(([label, ...v]) => ({ label, values: v.map(pct), tips: v.map((n, i) => `${T[i].short} · ${label}: ${n}/${DATA.n}개 글 (${pct(n)}%)`) }));
+  bars(document.getElementById("bars"), rows, { max: mode === "like" ? 40 : 25 });
+}
+document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => { mode = b.dataset.k; document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-pressed", x === b)); drawBars(); }));
+
+// quotes
+document.getElementById("quotes").innerHTML = T.map((t) => {
+  const q = DATA.quotes[t.key];
+  return `<div><div class="qhead"><i style="background:var(${t.color})"></i>${t.name}</div>
+    <div class="note" style="margin-top:8px">좋아함</div>${q.like.map((s) => `<div class="quote">“${s}”</div>`).join("")}
+    <div class="note" style="margin-top:8px">싫어함</div>${q.dislike.map((s) => `<div class="quote" style="border-left-style:dashed">“${s}”</div>`).join("")}</div>`;
+}).join("");
+
+// public stats (single series → one color, no legend)
+function drawPublic(){
+  bars(document.getElementById("pub1"), DATA.publicActivity.map(([l, v]) => ({ label: l, values: [v], tips: [`${l}: ${v}%`] })), { series: ["--s1"] });
+  bars(document.getElementById("pub2"), DATA.publicCompanion.map(([l, v]) => ({ label: l, values: [v], tips: [`${l}: ${v}%`] })), { series: ["--s1"] });
+}
+
+// age table
+document.getElementById("age").innerHTML = `<thead><tr><th>연령</th><th>두드러진 선호</th><th>맞는 타겟</th><th>연결되는 프로그램</th></tr></thead><tbody>` +
+  DATA.age.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("") + `</tbody>`;
+
+// program signal
+const SIG = { 3: ["강함", "strong"], 2: ["중간", "mid"], 1: ["약함 · 미확인", "weak"] };
+document.getElementById("prog").innerHTML = `<thead><tr><th>프로그램 · 패키지</th><th>맞는 타겟</th><th>수요 신호</th><th>근거</th></tr></thead><tbody>` +
+  DATA.programs.map(([p, t, s, why]) => `<tr><td>${p}</td><td>${t}</td><td><span class="bar-sig" style="width:${s * 18}px;opacity:${0.4 + s * 0.2}"></span><span class="sig ${SIG[s][1]}">${SIG[s][0]}</span></td><td>${why}</td></tr>`).join("") + `</tbody>`;
+
+document.getElementById("raw").textContent = JSON.stringify(DATA, null, 1);
+
+function drawAll(){ drawBars(); drawPublic(); }
+drawAll();
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawAll, 150); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawAll);
+</script>
+</body>
+</html>

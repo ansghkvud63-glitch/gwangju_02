@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>불편과 수요 한 장</title>
+<style>
+  :root{
+    --bg:#faf8f3; --paper:#fff; --ink:#2b2b2b; --muted:#6b6b6b; --line:#e3ddcf;
+    --red:#c0392b; --red-bg:#fdecea; --red-strong:#8e1f14;
+    --ok:#2f6b3a; --ok-bg:#eaf3e6;
+    --t1:#2a78d6; --t2:#eb6834; --t3:#1baf7a;
+    --t1-bg:#eaf2fc; --t2-bg:#fdf0ea; --t3-bg:#e8f7f1;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.5 "Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+  .page{max-width:1440px;margin:0 auto;padding:22px 22px 26px}
+  header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:14px}
+  h1{margin:0;font-size:23px;letter-spacing:-.3px}
+  h1 small{font-size:14px;color:var(--muted);font-weight:500;margin-left:6px}
+  .src{color:var(--muted);font-size:11.5px;margin:4px 0 0}
+  .keys{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+  .keys span{display:inline-flex;align-items:center;gap:5px}
+  .chip{display:inline-block;width:12px;height:12px;border-radius:3px}
+  .in{background:var(--red-bg);border:1.5px solid var(--red)}
+  .out{background:var(--ok-bg);border:1.5px solid var(--ok)}
+  h2{font-size:14px;margin:0 0 8px;border-left:4px solid var(--ink);padding-left:8px}
+  section{margin-bottom:14px}
+
+  /* 결론 띠 */
+  .verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .v{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .v b{display:block;font-size:15px;margin-bottom:2px}
+  .v p{margin:0;color:var(--muted);font-size:12px}
+
+  /* 타겟 3열 */
+  .targets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .tg{background:var(--paper);border:1px solid var(--line);border-top:5px solid;border-radius:10px;padding:10px 12px}
+  .tg h3{margin:0;font-size:15px}
+  .tg .who{color:var(--muted);font-size:11.5px;margin:1px 0 8px}
+  .tg dl{margin:0;display:grid;grid-template-columns:64px 1fr;gap:4px 8px}
+  .tg dt{font-weight:700;font-size:11.5px;color:var(--muted);padding-top:1px}
+  .tg dd{margin:0}
+  .bar{display:flex;align-items:center;gap:6px;margin:1px 0}
+  .bar i{display:block;height:7px;border-radius:4px}
+  .bar em{font-style:normal;font-size:11px;color:var(--muted);min-width:30px}
+  .bar span{font-size:12px}
+  .pill{display:inline-block;font-size:11px;border-radius:999px;padding:0 7px;margin:1px 2px 1px 0;border:1px solid}
+  .pill.in{color:var(--red-strong);border-color:var(--red);background:var(--red-bg)}
+  .pill.prog{color:var(--ink);border-color:#bdb6a5;background:#f6f3ec}
+
+  /* 여정 */
+  .journey{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+  .st{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .st .hd{background:var(--ink);color:#fff;border-radius:6px;padding:5px 7px;font-weight:700;font-size:12.5px}
+  .st .hd small{display:block;font-weight:400;opacity:.75;font-size:10.5px}
+  .st.unknown .hd{background:#8a8577}
+  .box{border-radius:6px;padding:6px 7px;font-size:11.5px;line-height:1.4}
+  .box.in{background:var(--red-bg);border:1.5px solid var(--red)}
+  .box.in.strong{border-width:3px;border-color:var(--red-strong)}
+  .box.out{background:var(--ok-bg);border:1.5px solid var(--ok)}
+  .box b{display:block;font-size:11px;margin-bottom:2px}
+  .box.in b{color:var(--red-strong)}
+  .box.out b{color:var(--ok)}
+  .box .n{font-weight:700}
+  .top{display:inline-block;background:var(--red-strong);color:#fff;border-radius:999px;padding:0 6px;font-size:10.5px;font-weight:700;margin-right:3px}
+  .box.empty{border:1.5px dotted #a9a395;color:var(--muted);background:#fbfaf6}
+
+  /* Top3 × 해결 */
+  .fix{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .fx{background:var(--paper);border:3px solid var(--red-strong);border-radius:10px;padding:10px 12px}
+  .fx h3{margin:0 0 6px;font-size:14px}
+  .fx .row{display:grid;grid-template-columns:52px 1fr;gap:6px;margin:3px 0;font-size:12px}
+  .fx .row span:first-child{font-weight:700;color:var(--muted);font-size:11.5px}
+
+  /* 수요 신호 */
+  .sig{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 14px}
+  .sg{display:flex;justify-content:space-between;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12px}
+  .sg .lv{font-weight:700;white-space:nowrap}
+  .lv.s3{color:var(--ok)} .lv.s2{color:#9a6a12} .lv.s1{color:var(--red)}
+  footer{color:var(--muted);font-size:11px;line-height:1.5;border-top:1px solid var(--line);padding-top:8px}
+  footer p{margin:2px 0}
+  @media (max-width:1100px){ .journey{grid-template-columns:repeat(4,1fr)} .sig{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:760px){ .targets,.verdict,.fix{grid-template-columns:1fr} .journey{grid-template-columns:repeat(2,1fr)} .sig{grid-template-columns:1fr} }
+  @media print{ @page{size:A3 landscape;margin:10mm} body{background:#fff} .page{max-width:none;padding:0} }
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <div>
+    <h1>쉬었茶 가랑께 — 우리 손님의 불편 × 바깥의 수요 <small>한 장 요약</small></h1>
+    <p class="src">내부: 팀 <code>journey/</code> (의재미술관 리뷰 148건 → 여정 8단계 · 불편한 점 18개 · Top 3, 진솔 정리) · 외부: <code>문화평/research/target-demand-research.md</code> (네이버 블로그 150편 · 2025 국민여행조사 · 2024 통계편 연령별 표 · 여가 · 사회조사 · 한경협 설문). 2026-11-25, 팀 확인 전</p>
+  </div>
+  <div class="keys">
+    <span><i class="chip in"></i>우리 리뷰에서 나온 불편 (P번호 = journey.md)</span>
+    <span><i class="chip out"></i>바깥 수요 · 통계 (블로그 % = 50편 중 언급 비율)</span>
+  </div>
+</header>
+
+<section>
+  <div class="verdict" id="verdict"></div>
+</section>
+
+<section>
+  <h2>1. 타겟 3군 — 누구이고, 무엇을 하고, 무엇을 좋아하고 싫어하나</h2>
+  <div class="targets" id="targets"></div>
+</section>
+
+<section>
+  <h2>2. 여정 단계별 — 우리 리뷰의 불편(빨강) 옆에 바깥 수요(초록)를 붙였어요</h2>
+  <div class="journey" id="journey"></div>
+</section>
+
+<section>
+  <h2>3. Top 3 불편 × 바깥 근거 × 우리 해법</h2>
+  <div class="fix" id="fix"></div>
+</section>
+
+<section>
+  <h2>4. 프로그램 수요 신호 (해석)</h2>
+  <div class="sig" id="sig"></div>
+</section>
+
+<footer>
+  <p>· 블로그 %는 "그 주제를 언급한 글 ÷ 50"이라 참여율이 아니에요. 협찬 글이 섞여 불만은 실제보다 작게 나와요. 축제 54%는 검색어 효과가 커요 (국민여행조사 축제 참가는 전 연령 3% 안팎).</p>
+  <p>· 연령별 수치는 2024 국민여행조사 보고서 통계편 표 15-1 · 14-2-1 (관광여행 경험자, 중복응답). 2025 연령별 표는 아직 공개 전이에요.</p>
+  <p>· 확인 못 함: 인스타그램 · 스레드 반응, 의재미술관 실제 관람객 나이 · 동행 통계, 모닝 레이브 국내 수요, 행사(체험 단계) 리뷰. 그림은 모두 이 파일의 <code>DATA</code> 표에서 그려요. 고칠 때는 표를 고치세요.</p>
+</footer>
+</div>
+
+<script>
+/* ===== DATA ===== */
+const DATA = {
+  verdict: [
+    ["끝은 춘설차 한 잔 — 세 타겟 공통", "카페 · 쉬어 가는 자리 언급이 휴식 58% · 관광객 44% · 가족 34%로 모두 상위. 우리 리뷰에서도 차 · 빵은 좋았다 23건. 단 Top 3 '차의 품격'을 함께 풀어야 해요."],
+    ["산길은 불편이자 상품 — 걷기 수요가 커요", "Top 1 산길(7건)이 가장 큰 불편이지만, 걷기 · 산책 언급은 휴식 38% · 관광객 52%. 혼자 걷게 두지 말고 '함께 걷는 프로그램'으로 바꾸면 수요가 있어요."],
+    ["볼 게 적다 → '하는 것'으로 채우기", "Top 2 볼거리 부족(7건, 평균 2.0점)과 바깥의 '국내여행 단점 1위 볼거리 제한 34.3%'가 같은 말. 만들기 · 체험 언급은 관광객 46% · 가족 40%예요."],
+  ],
+  targets: [
+    { name: "휴식 · 힐링이 필요한 사람", persona: "메인 한결 (걷다가 쉬어 가는 광주 사람)", color: "--t1",
+      who: "여행지에서 휴식 · 휴양을 하는 비율이 20대 60.8 · 30대 59.4 · 40대 60.4%로 가장 높고 70세+ 49.8%로 낮아요. 40대는 힐링 여행 선호 1위(15.1%).",
+      does: [["카페 · 디저트", 58], ["걷기 · 산책", 38], ["맛집", 38], ["밤 풍경 · 별", 28], ["족욕 · 온천", 20], ["명상 · 싱잉볼", 20]],
+      likes: "조용한 자연(22%), 아무것도 안 해도 되는 쉼(16%), 따뜻한 한 잔",
+      dislikes: "혼잡 · 사람 많음(22%), 추위",
+      internal: ["P3 산길", "P12 시끄러운 손님", "P13 차의 품격"],
+      progs: ["A-1 아침 출근", "④ 무등 찻자리", "⑥ 족욕", "C-1 차세트"] },
+    { name: "여행 · 지역행사에 적극적인 관광객", persona: "보조 2 (일부러 찾아오는 여행객)", color: "--t2",
+      who: "20대는 동반자 친구 · 연인 80.9%(연인 26.8%), 30대 42.4%. 20대는 이국적 경험, 30대는 미식 여행을 선호해요.",
+      does: [["축제 · 행사", 54], ["걷기 · 산책", 52], ["만들기 · 클래스", 46], ["카페", 44], ["전시 · 미술관", 42], ["사진 · 포토존", 24]],
+      likes: "직접 해 보고 남기는 결과물(26%), 사진이 잘 나옴(10%)",
+      dislikes: "줄 · 대기(12%), 주차 · 진입로, 동선 · 안내판, 체력",
+      internal: ["P3 산길", "P5 짐", "P11 볼 게 없다", "P13 차의 품격"],
+      progs: ["② 모닝 레이브", "③ 러닝", "⑪ 걷기", "B-1 1박 2일", "A-2 오후 작업실"] },
+    { name: "어린 아이와 온 가족", persona: "보조 1 (아이와 걷는 가족)", color: "--t3",
+      who: "40대의 79.8%가 가족과, 59.8%가 자녀와 여행해요. 자녀 나이: 30대 부모 → 미취학 74.6% · 40대 부모 → 초등 45.7%. 테마파크 · 놀이는 30대(12.3%)가 최고.",
+      does: [["미술관 · 박물관", 50], ["키즈시설 · 놀이터", 44], ["만들기 · 클래스", 40], ["농촌 · 동물 · 생태", 40], ["카페", 34], ["축제", 30]],
+      likes: "아이가 노는 것처럼 몰입(34%), 직접 체험(30%), 가족이 함께(22%), 무료 · 가성비(20%), '지루할 틈 없음'(스탬프 투어)",
+      dislikes: "예약 · 선착순 마감(12%), 아이가 지루함, 오래 앉기 힘든 카페, 주차",
+      internal: ["P3 산길 (아이와 더 힘듦)", "P12 소음 충돌", "긴 수업은 아이에게 길다"],
+      progs: ["⑤ 다도익선", "⑤-4 스탬프", "A-2 오후 작업실", "⑪ 가볍게"] },
+  ],
+  journey: [
+    { n: 0, name: "알기 전", unknown: true,
+      in: [],
+      inNote: "확인 못 함 — 어디서 무엇을 찾는지",
+      out: ["여가 목적 '마음의 안정과 휴식' 23.5% (+1.7%p)", "40–64세 하고 싶은 여가 관광 71.1% vs 실제 주말 관광 24.3%"] },
+    { n: 1, name: "알게 됨",
+      in: [["P1", "덜 알려져 있다", "2", "약"], ["P2", "입장료가 국립공원과 안 어울림", "1", "강"]],
+      out: ["방문지를 고르는 이유 1위는 지명도(18.6%)", "정보는 과거 방문 37.2% · 주변인 27.5% · 인터넷 16.8%", "우리 리뷰: SNS로 왔다는 글 0건"] },
+    { n: 2, name: "가는 길",
+      in: [["P3", "차로 못 올라가 산길을 걷는다", "7", "강", 1], ["P4", "더운 날 오르막", "2", "중"], ["P5–P10", "짐 · 접근 · 주차 · 통제 · 휴관 · 요금", "각 1", "약–중"]],
+      out: ["걷기 · 산책 언급: 휴식 38% · 관광객 52% · 가족 14%", "주차 · 교통 불만 4–6%, \"주차가 불편하면 시작부터 피곤\"(가족)", "국내여행 자가용 84.5%"] },
+    { n: 3, name: "둘러보기",
+      in: [["P11", "작품 · 전시실이 적다", "7", "강", 2], ["P12", "다른 손님이 시끄럽다", "1", "중"]],
+      out: ["국내여행 단점: 볼거리 제한 34.3% · 혼잡 29.6% (한경협)", "전시 · 미술관 언급: 관광객 42% · 가족 50%", "어린이 미술관 후기: \"체험 요소가 부족\""] },
+    { n: 4, name: "쉬기 · 마시기",
+      in: [["P13", "차 · 빵이 평범, 품격이 없다", "2", "강", 3], ["P14 · P15", "화장실 냄새 · 바람", "각 1", "약–중"]],
+      out: ["카페 · 쉬어 가는 자리: 휴식 58% · 관광객 44% · 가족 34% (공통 1위)", "국내여행 불만 이유 1위 관광지 물가 45.1%", "\"아이랑 오래 앉아 있기엔 불편한 카페\""] },
+    { n: 5, name: "체험하기", unknown: true,
+      in: [],
+      inNote: "확인 못 함 — 행사 리뷰 0건 (아직 안 열림)",
+      out: ["만들기 · 클래스: 휴식 20% · 관광객 46% · 가족 40%", "좋아함 '직접 해 보는 체험': 관광객 26% · 가족 30%", "가족 불만 1위 예약 · 선착순 마감 12%", "교육 · 체험 프로그램 참가는 30 · 40대 1.9%로 최고"] },
+    { n: 6, name: "사기",
+      in: [["P16", "도예가 컵이 너무 비싸다", "1", "중"], ["P17 · P18", "선물하기 없음 · 티백 양", "각 1", "약"]],
+      out: ["좋아함 '무료 · 가성비': 가족 20% · 휴식 12%", "결과물을 가져가는 체험이 만족을 끌어올려요 (라벨 찻통 · 엽서)"] },
+    { n: 7, name: "다녀온 뒤",
+      in: [["끝", "권한다 6–8건 > 다시 온다 5–6건", "", ""]],
+      out: ["국내여행 58.8%가 당일, 정보 1위는 '가 봤던 곳' 37.2%", "→ 다시 올 이유(계절 한 잔 · 스탬프 · 월 4회권)가 필요해요"] },
+  ],
+  fix: [
+    { top: 1, p: "P3", t: "차로 못 올라가 산길을 걷는다", inside: "리뷰 7건 · 평균 3.75점", outside: "걷기 언급 휴식 38% · 관광객 52%, 2030은 자연 선호. 가족은 14%로 낮음", how: "⑪ 걷기 · A-1처럼 '함께 걷는 한 잔'으로. 가족은 '가볍게' 코스 + 쉼표 지점. 차량 등록 안내(제안)" },
+    { top: 2, p: "P11", t: "작품 · 전시실이 적다, 볼 게 없다", inside: "리뷰 7건 · 평균 2.0점", outside: "국내여행 단점 1위 볼거리 제한 34.3%. 만들기 언급 관광객 46% · 가족 40%", how: "보는 것 → 하는 것: A-2 오후 작업실, ⑤ 다도익선(미취학 · 초등 회차 분리), ⑤-4 스탬프로 미술관 밖까지" },
+    { top: 3, p: "P13", t: "차 · 빵이 평범하다, 품격이 없다", inside: "리뷰 2건 · 평균 2.0점 (차 · 빵 칭찬은 23건)", outside: "쉬어 가는 한 잔은 세 타겟 공통 1위. 물가 불만 45.1% → 비싸면 더 실망", how: "C-1(5,000원)은 그대로 두고 한 단계 위: 티 살롱 한상 · 무등 찻자리. 잎차 한 잔 · 잔 바꾸기는 미술관과 협의(제안)" },
+  ],
+  sig: [
+    ["C-1 차세트 · 끝은 한 잔", 3], ["④ 무등 찻자리 · A-1", 3], ["⑥ 춘설 족욕 (휴식)", 3], ["⑪ 무등산 걷기", 3],
+    ["⑤ 다도익선 (가족)", 3], ["A-2 오후 작업실", 3], ["③ 러닝 + 싱잉볼", 2], ["⑤-4 스탬프 보물찾기", 2],
+    ["⑤-5 달빛 찻길 (가족 야간 6%)", 2], ["B-1 1박 2일", 2], ["② 모닝 레이브 · B-2", 1],
+  ],
+};
+
+/* ===== 그리기 ===== */
+const $ = (id) => document.getElementById(id);
+$("verdict").innerHTML = DATA.verdict.map(([b, p]) => `<div class="v"><b>${b}</b><p>${p}</p></div>`).join("");
+
+$("targets").innerHTML = DATA.targets.map((t) => {
+  const max = 60;
+  const bars = t.does.map(([k, v]) => `<div class="bar"><em>${v}%</em><i style="width:${(v / max) * 120}px;background:var(${t.color})"></i><span>${k}</span></div>`).join("");
+  return `<div class="tg" style="border-top-color:var(${t.color})">
+    <h3>${t.name}</h3><div class="who">우리 페르소나: ${t.persona}</div>
+    <dl>
+      <dt>누구</dt><dd>${t.who}</dd>
+      <dt>하는 것</dt><dd>${bars}</dd>
+      <dt>좋아함</dt><dd>${t.likes}</dd>
+      <dt>싫어함</dt><dd>${t.dislikes}</dd>
+      <dt>우리 불편</dt><dd>${t.internal.map((x) => `<span class="pill in">${x}</span>`).join("")}</dd>
+      <dt>맞는 상품</dt><dd>${t.progs.map((x) => `<span class="pill prog">${x}</span>`).join("")}</dd>
+    </dl></div>`;
+}).join("");
+
+$("journey").innerHTML = DATA.journey.map((s) => {
+  const ins = s.in.length
+    ? s.in.map(([p, t, f, k, top]) => `<div class="box in${k === "강" ? " strong" : ""}"><b>${top ? `<span class="top">TOP ${top}</span>` : ""}${p}${f ? ` · ${f}건 · 강도 ${k}` : ""}</b>${t}</div>`).join("")
+    : `<div class="box empty">${s.inNote}</div>`;
+  const outs = `<div class="box out"><b>바깥 수요</b>${s.out.map((x) => `· ${x}`).join("<br>")}</div>`;
+  return `<div class="st${s.unknown ? " unknown" : ""}"><div class="hd">${s.n}. ${s.name}${s.unknown ? "<small>점선 = 확인 못 함</small>" : ""}</div>${ins}${outs}</div>`;
+}).join("");
+
+$("fix").innerHTML = DATA.fix.map((f) => `<div class="fx"><h3><span class="top">TOP ${f.top}</span>${f.p} · ${f.t}</h3>
+  <div class="row"><span>우리 리뷰</span><span>${f.inside}</span></div>
+  <div class="row"><span>바깥</span><span>${f.outside}</span></div>
+  <div class="row"><span>해법</span><span>${f.how}</span></div></div>`).join("");
+
+const LV = { 3: "강함", 2: "중간", 1: "약함 · 미확인" };
+$("sig").innerHTML = DATA.sig.map(([p, s]) => `<div class="sg"><span>${p}</span><span class="lv s${s}">${LV[s]}</span></div>`).join("");
+</script>
+</body>
+</html>
