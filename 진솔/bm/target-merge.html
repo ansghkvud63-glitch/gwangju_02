@@ -1,0 +1,226 @@
+<title>세 사람 타겟 절충안</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: 한 장짜리 회의 자료. 위에서 아래로 "세 안 비교 → 절충 타겟 → 두 입구 → 만나는 점 → JTBD → 정할 것" */
+:root {
+  --bg: #f5f7f3;
+  --paper: #ffffff;
+  --ink: #1e2721;
+  --muted: #5b675f;
+  --line: #d8dfd6;
+  --leaf: #3d6a4c;
+  --leaf-soft: #e3ece4;
+  --p-jin: #3d6a4c;   /* 진솔 */
+  --p-kwon: #8a5a2b;  /* 권성윤 */
+  --p-moon: #3f5f86;  /* 문화평 */
+  --p-jin-bg: #e3ece4;
+  --p-kwon-bg: #f3e8dc;
+  --p-moon-bg: #e2e9f2;
+  --display: "Gowun Batang", "Nanum Myeongjo", serif;
+  --body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141a16; --paper: #1c241f; --ink: #e6ece7; --muted: #a3b0a7; --line: #2f3a33;
+    --leaf: #8fc4a0; --leaf-soft: #22332a;
+    --p-jin: #8fc4a0; --p-kwon: #e0b386; --p-moon: #9dbbe0;
+    --p-jin-bg: #22332a; --p-kwon-bg: #3a2d20; --p-moon-bg: #222e3d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141a16; --paper: #1c241f; --ink: #e6ece7; --muted: #a3b0a7; --line: #2f3a33;
+  --leaf: #8fc4a0; --leaf-soft: #22332a;
+  --p-jin: #8fc4a0; --p-kwon: #e0b386; --p-moon: #9dbbe0;
+  --p-jin-bg: #22332a; --p-kwon-bg: #3a2d20; --p-moon-bg: #222e3d;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.65; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 36px; }
+header { display: grid; gap: 6px; border-bottom: 1px solid var(--line); padding-bottom: 20px; }
+.eyebrow { font-size: 12px; letter-spacing: .08em; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(26px, 4vw, 36px); line-height: 1.25; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 21px; margin: 0 0 12px; text-wrap: balance; }
+p { margin: 0; }
+.meta { color: var(--muted); font-size: 13px; }
+section { display: grid; gap: 4px; }
+.lead { color: var(--muted); max-width: 65ch; margin-bottom: 8px; }
+
+.chip { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.c-jin { color: var(--p-jin); background: var(--p-jin-bg); }
+.c-kwon { color: var(--p-kwon); background: var(--p-kwon-bg); }
+.c-moon { color: var(--p-moon); background: var(--p-moon-bg); }
+.tag { font-size: 12px; color: var(--muted); }
+
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.person { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--pc); padding: 16px 16px 18px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.person h3 { margin: 0; font-size: 16px; color: var(--pc); }
+.person dl { margin: 0; display: grid; gap: 8px; }
+.person dt { font-size: 12px; color: var(--muted); }
+.person dd { margin: 0; }
+.p-jin { --pc: var(--p-jin); } .p-kwon { --pc: var(--p-kwon); } .p-moon { --pc: var(--p-moon); }
+.q { font-weight: 700; }
+
+.target { background: var(--leaf-soft); padding: 22px 22px 20px; display: grid; gap: 8px; }
+.target blockquote { margin: 0; font-family: var(--display); font-size: clamp(20px, 3vw, 26px); line-height: 1.45; font-weight: 700; text-wrap: balance; }
+.target .note { color: var(--muted); font-size: 13px; }
+
+.tbl { overflow-x: auto; background: var(--paper); border: 1px solid var(--line); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+thead th { font-size: 13px; color: var(--muted); font-weight: 500; background: var(--bg); }
+thead th.e1, thead th.e2 { color: var(--ink); font-weight: 700; font-size: 14px; }
+tbody th { font-weight: 500; color: var(--muted); width: 18%; white-space: nowrap; }
+tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+td .chip { margin-left: 4px; }
+
+.meet { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px; }
+.cup { background: var(--paper); border: 1px solid var(--line); padding: 18px; display: grid; gap: 8px; }
+.cup strong { font-family: var(--display); font-size: 22px; }
+.ev { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ev li { background: var(--paper); border: 1px solid var(--line); padding: 10px 12px; display: grid; gap: 2px; }
+.num { font-variant-numeric: tabular-nums; font-weight: 700; }
+
+.jtbd { border-left: 3px solid var(--leaf); padding: 6px 0 6px 16px; font-size: 17px; max-width: 70ch; }
+.jtbd mark { background: var(--leaf-soft); color: var(--ink); padding: 0 3px; }
+.diff { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+.vp { display: grid; gap: 10px; }
+.vp div { background: var(--paper); border: 1px solid var(--line); padding: 12px 14px; display: grid; gap: 2px; }
+.vp span { font-size: 12px; color: var(--muted); }
+
+.decide { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; counter-reset: d; }
+.decide li { counter-increment: d; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; background: var(--paper); border: 1px solid var(--line); padding: 12px 14px; }
+.decide li::before { content: counter(d); font-weight: 700; color: var(--leaf); font-variant-numeric: tabular-nums; }
+.decide small { display: block; color: var(--muted); font-size: 13px; }
+
+footer { border-top: 1px solid var(--line); padding-top: 16px; color: var(--muted); font-size: 12.5px; display: grid; gap: 4px; }
+footer code { font-size: 12px; }
+
+@media (max-width: 760px) {
+  .three, .meet { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">춘설차 기획전 · 팀 회의용 한 장</span>
+    <h1>세 사람 타겟 절충안</h1>
+    <p class="meta">2026-11-27 · 진솔 정리 · 팀 확인 전 · 문화평 님 <code>bm/my-value.md</code>는 아직 없어서 수요 조사·휴식 가설·증심사 조사로 대신함</p>
+  </header>
+
+  <section>
+    <h2>세 안은 서로 다른 칸을 채운다</h2>
+    <p class="lead">부딪히는 게 아니라 답하는 질문이 다르다. 셋을 합치면 "어디서·누가·몇 살"이 다 찬다.</p>
+    <div class="three">
+      <article class="person p-jin">
+        <h3>진솔</h3>
+        <dl>
+          <div><dt>답하는 질문</dt><dd class="q">어디서, 어떻게 오나</dd></div>
+          <div><dt>타겟</dt><dd>증심사·무등산 자락 나들이 + 쉼 (두 입구)</dd></div>
+          <div><dt>근거</dt><dd>우리 방문 리뷰 96건 — 들르는 사람 <span class="num">15</span>건, 찾아오는 사람 <span class="num">7</span>건, 쉼 <span class="num">8</span>건</dd></div>
+          <div><dt>약한 곳</dt><dd>무엇에 돈을 쓰는지, 몇 살인지 근거 없음</dd></div>
+        </dl>
+      </article>
+      <article class="person p-kwon">
+        <h3>권성윤</h3>
+        <dl>
+          <div><dt>답하는 질문</dt><dd class="q">어떤 사람이고, 무엇을 사나</dd></div>
+          <div><dt>타겟</dt><dd>평소 웰니스에 관심 있는 여성</dd></div>
+          <div><dt>근거</dt><dd>시음 설문 19명 — 족욕 <span class="num">11</span>, 찻자리 <span class="num">10</span>, 다도익선 <span class="num">9</span>, 체험 1만~2만 원 <span class="num">9</span>명</dd></div>
+          <div><dt>약한 곳</dt><dd>성별은 (상상). 걷기 프로그램 선호가 <span class="num">5</span>명으로 가장 낮음</dd></div>
+        </dl>
+      </article>
+      <article class="person p-moon">
+        <h3>문화평</h3>
+        <dl>
+          <div><dt>답하는 질문</dt><dd class="q">몇 살이고, 누구와 오나</dd></div>
+          <div><dt>타겟</dt><dd>휴식·힐링 / 적극 관광객 / 아이 동반 가족 3군</dd></div>
+          <div><dt>근거</dt><dd>블로그 150편 + 공공통계 — 휴식·휴양 20~40대 약 <span class="num">60%</span>, 40대 힐링 선호 최고 <span class="num">15.1%</span></dd></div>
+          <div><dt>약한 곳</dt><dd>바깥 자료라 의재미술관 현장과 대조를 못 함</dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>절충 타겟</h2>
+    <div class="target">
+      <blockquote>주말에 증심사·무등산 자락으로 나들이 나와, 나를 돌보는 쉼을 하나 하고 가고 싶은 사람</blockquote>
+      <p class="note">"나들이·자락" <span class="chip c-jin">진솔</span> + "나를 돌보는 쉼" <span class="chip c-kwon">권성윤</span> + 나이·동반은 통계로 근거만 단다 <span class="chip c-moon">문화평</span> · 성별은 문장에 쓰지 않는다 (팀 <code>brand-skill.md</code> 원칙)</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>두 입구에 세 사람 근거를 채운다</h2>
+    <div class="tbl">
+      <table>
+        <thead>
+          <tr><th></th><th class="e1">입구 1 · 지나가다 들르는 사람</th><th class="e2">입구 2 · 일부러 찾아오는 사람</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>누구</th><td>증심사·산책로에 가는 길의 나들이객 <span class="chip c-jin">진솔</span></td><td>평소 웰니스에 관심 있는 사람 <span class="chip c-kwon">권성윤</span></td></tr>
+          <tr><th>나이·동반 (가정)</th><td>40~50대, 가족 · 50대 역사·문화 선호 35.4% <span class="chip c-moon">문화평</span></td><td>20~40대 직장인 중심 · 20대는 친구·연인(80.9%), 30~40대는 아이와 <span class="chip c-moon">문화평</span></td></tr>
+          <tr><th>성별</th><td>정하지 않음</td><td>여성이 많을 것으로 가정만, 문장에는 쓰지 않음 <span class="chip c-kwon">권성윤</span></td></tr>
+          <tr><th>근거</th><td>리뷰 15건 <span class="chip c-jin">진솔</span> · "증심사 가는 길목" <span class="chip c-moon">문화평</span></td><td>리뷰 7건 <span class="chip c-jin">진솔</span> · 설문 19명 <span class="chip c-kwon">권성윤</span> · 휴식 20~40대 약 60% <span class="chip c-moon">문화평</span></td></tr>
+          <tr><th>쓰는 돈</th><td>차세트 5,000원 (냉차 6,000원)</td><td>체험 하나에 1만~2만 원 <span class="chip c-kwon">권성윤</span></td></tr>
+          <tr><th>데려오는 법</th><td>증심사 갈림길 설이 표지 (제안)</td><td>인스타·블로그, 예약 프로그램</td></tr>
+          <tr><th>핵심 상품</th><td>설이와 쉬어 가는 길, 쉬어 가는 한 상 <span class="chip c-jin">진솔</span></td><td>족욕·찻자리 1만 원대 단품, 녹차·발효차 비교 시음 <span class="chip c-kwon">권성윤</span></td></tr>
+          <tr><th>머무는 시간</th><td>30분</td><td>반나절</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>세 사람이 만나는 곳</h2>
+    <div class="meet">
+      <div class="cup">
+        <span class="eyebrow">두 입구 모두</span>
+        <strong>끝은 춘설차 한 잔</strong>
+        <p>지나가다 들른 사람도, 체험하러 온 사람도 마지막은 다실의 한 잔에 앉는다. 걷기는 파는 프로그램이 아니라 어차피 걷는 길이라, 설문에서 걷기 선호가 낮았던 문제도 여기서 풀린다.</p>
+      </div>
+      <ul class="ev">
+        <li><span><span class="chip c-jin">진솔</span> 차·빵 단계 리뷰</span><span class="num">23건</span></li>
+        <li><span><span class="chip c-kwon">권성윤</span> 차를 마시는 이유: 휴식·심신 안정</span><span class="num">9명 / 19명</span></li>
+        <li><span><span class="chip c-moon">문화평</span> "쉬어 가는 한 자리" — 휴식 · 관광객 · 가족</span><span class="num">58% · 44% · 34%</span></li>
+        <li><span><span class="chip c-moon">문화평</span> 긴장이 풀리는 계기: 따뜻한 차 (중립 검색 1위)</span><span class="num">40%</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>합친 JTBD</h2>
+    <p class="jtbd">주말에 집에만 있긴 아까워 나들이 나온 나는, 걷다가 마음에 드는 곳에 잠깐 앉아 <mark>차 한 잔과 나를 돌보는 쉼을 하나</mark> 하면서, 쉬어 간 하루를 남기고 싶다.</p>
+    <p class="diff">진솔 JTBD에 "나를 돌보는 쉼을 하나"만 더했다. 권성윤 안의 체험(족욕·찻자리)과 문화평 안의 "멀리 가지 않고, 짧게, 조용히, 따뜻하게"가 이 말에 함께 담긴다.</p>
+  </section>
+
+  <section>
+    <h2>가치 제안 후보</h2>
+    <div class="vp">
+      <div><span>문서용</span>증심사·무등산 자락으로 나들이 나온 사람에게, 설이가 "잠깐 쉬어 가요" 하고 불러 세워 숲속 차 한 잔과 함께 쉬어 간 하루를 남겨 준다.</div>
+      <div><span>예시 틀용 ("~던 것을, ~와 함께 ~하게 해 드려요")</span>집에서 흘려보내던 주말을, 설이와 함께 숲길을 걷고 차 한 잔으로 쉬어 간 하루로 남게 해 드려요.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>회의에서 정할 것</h2>
+    <ol class="decide">
+      <li><div>두 입구 틀을 쓰고, 입구 2를 "웰니스에 관심 있는 사람"으로 채울지<small>팀 <code>bm/value.md</code>는 지금 "웰니스 관심 여성" 하나로 되어 있음</small></div></li>
+      <li><div>성별은 문장에 쓰지 않고 홍보 가정으로만 둘지<small>권성윤 근거: 휴식 블로그 50편 중 제목으로 여성임이 보이는 글 6편 — 추측</small></div></li>
+      <li><div>나이는 문화평 공공통계로 "20~40대 중심(가정)"이라고 근거를 달지<small>2024 국민여행조사 연령별 표, 한경협 2025 설문</small></div></li>
+      <li><div>JTBD를 "차 한 잔과 나를 돌보는 쉼을 하나"로 합칠지<small>합치면 팀 <code>bm/value.md</code>의 J4 "오늘을 사진으로 남긴다"는 "쉬어 간 하루를 남긴다"로 바뀜</small></div></li>
+      <li><div>문화평 님 <code>my-value.md</code>가 올라오면 위 표의 문화평 칸을 그 내용으로 바꿀지</div></li>
+    </ol>
+  </section>
+
+  <footer>
+    <p>바탕 파일 · 진솔: <code>진솔/bm/my-value.md</code>, <code>진솔/all-reviews.csv</code> · 권성윤: <code>권성윤/bm/my-value.md</code>, <code>bm/value.md</code>, 시음 설문 · 문화평: <code>문화평/business-plan/target-demand-research.md</code>, <code>rest-relaxation-hypothesis.md</code>, <code>증심사_조사.md</code></p>
+    <p>나이·성별은 모두 가정이다. 의재미술관 방문객의 나이·성별 통계는 공개된 것이 없다.</p>
+  </footer>
+</div>
