@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쉬었茶 가랑께 비즈니스 모델</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f6f5f0; --paper: #ffffff; --ink: #1d1f1b; --muted: #5a5c55; --faint: #8a8c84;
+  --line: #d6d4ca; --tea: #2f6b4a; --tea-bg: #e8f2ec; --tea-line: #6fa585;
+  --tbd: #8a4b0c; --tbd-bg: #fbf1e3; --tbd-line: #d19a52;
+  --bar: #2a78d6; --neg: #c2410c; --grid: #e4e2da;
+  --serif: "Gowun Batang", "Nanum Myeongjo", serif;
+  --sans: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1a1b18; --paper: #242622; --ink: #ecebe5; --muted: #b8b7ae; --faint: #8f8e86;
+    --line: #3e403a; --tea: #8fd1a8; --tea-bg: #1f3a2b; --tea-line: #4e8a66;
+    --tbd: #f3c27a; --tbd-bg: #3a2a14; --tbd-line: #a87230;
+    --bar: #3987e5; --neg: #f08a5d; --grid: #34362f;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1a1b18; --paper: #242622; --ink: #ecebe5; --muted: #b8b7ae; --faint: #8f8e86;
+  --line: #3e403a; --tea: #8fd1a8; --tea-bg: #1f3a2b; --tea-line: #4e8a66;
+  --tbd: #f3c27a; --tbd-bg: #3a2a14; --tbd-line: #a87230;
+  --bar: #3987e5; --neg: #f08a5d; --grid: #34362f;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.55; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 28px 16px 48px; }
+h1 { font-family: var(--serif); font-size: 28px; margin: 0 0 4px; }
+h2 { font-family: var(--serif); font-size: 21px; margin: 40px 0 6px; }
+.meta, .lead { color: var(--muted); font-size: 13.5px; margin: 0; }
+.lead { margin-bottom: 14px; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--tbd-line); color: var(--tbd); background: var(--tbd-bg); margin-left: 4px; vertical-align: 1px; }
+.tag.ok { border-color: var(--tea-line); color: var(--tea); background: var(--tea-bg); }
+
+/* 캔버스 */
+.bmc { display: grid; gap: 8px; grid-template-columns: repeat(10, 1fr); grid-template-rows: auto auto auto; }
+.cell { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 12px; font-size: 13px; min-width: 0; }
+.cell h3 { margin: 0 0 6px; font-size: 13px; color: var(--muted); font-weight: 700; }
+.cell h3 i { font-style: normal; color: var(--faint); margin-right: 4px; }
+.cell ul { margin: 0; padding-left: 16px; }
+.cell li { margin: 2px 0; }
+.cell .tbd { margin-top: 8px; padding: 6px 8px; border-radius: 8px; background: var(--tbd-bg); color: var(--tbd); font-size: 12px; border: 1px dashed var(--tbd-line); }
+.cell.vp { background: var(--tea-bg); border-color: var(--tea-line); }
+.cell.vp .q { font-family: var(--serif); font-size: 15px; color: var(--tea); font-weight: 700; }
+.c8 { grid-column: 1 / 3; grid-row: 1 / 3; }
+.c7 { grid-column: 3 / 5; grid-row: 1; }
+.c6 { grid-column: 3 / 5; grid-row: 2; }
+.c2 { grid-column: 5 / 7; grid-row: 1 / 3; }
+.c4 { grid-column: 7 / 9; grid-row: 1; }
+.c3 { grid-column: 7 / 9; grid-row: 2; }
+.c1 { grid-column: 9 / 11; grid-row: 1 / 3; }
+.c9 { grid-column: 1 / 6; grid-row: 3; }
+.c5 { grid-column: 6 / 11; grid-row: 3; border-color: var(--tea-line); }
+.flow { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+/* 카드 */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px; font-size: 13.5px; }
+.card.pick { border: 2px solid var(--tea-line); }
+.card .n { font-size: 12px; color: var(--muted); }
+.card .t { font-size: 16px; font-weight: 700; margin: 2px 0 6px; }
+.card .amt { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.card .sub { color: var(--muted); font-size: 12.5px; }
+
+/* 표 */
+table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--paper); border-radius: 12px; overflow: hidden; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 700; font-size: 12.5px; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; }
+
+/* 차트 */
+.chart-box { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.chart-box h3 { margin: 0 0 2px; font-size: 15px; }
+.chart-box p { margin: 0 0 8px; font-size: 12.5px; color: var(--muted); }
+svg text { font-family: var(--sans); fill: var(--muted); font-size: 12px; }
+svg .val { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.hit:hover + .mark, .mark:hover { opacity: .8; }
+#tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 12px; padding: 6px 9px; border-radius: 8px; opacity: 0; transition: opacity .1s; max-width: 240px; }
+.two { display: grid; grid-template-columns: 3fr 2fr; gap: 10px; }
+.stat { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.stat .big { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat .lbl { font-size: 12.5px; color: var(--muted); }
+.stat + .stat { margin-top: 10px; }
+.note { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+footer { margin-top: 36px; font-size: 12px; color: var(--muted); }
+footer code { font-size: 11.5px; }
+
+@media (max-width: 760px) {
+  .bmc { grid-template-columns: 1fr; grid-template-rows: none; }
+  .bmc .cell { grid-column: auto !important; grid-row: auto !important; }
+  .c1 { order: 1 } .c2 { order: 2 } .c3 { order: 3 } .c4 { order: 4 } .c5 { order: 5 }
+  .c6 { order: 6 } .c7 { order: 7 } .c8 { order: 8 } .c9 { order: 9 }
+  .cards, .two { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>쉬었茶 가랑께 · 비즈니스 모델</h1>
+  <p class="meta">2026-11-27 · 권성윤 · 팀 합치기 전 · 숫자는 모두 가안 · 근거는 <code>권성윤/bm/my-canvas.md</code> · <code>my-revenue.md</code> · <code>revenue-benchmark.md</code></p>
+
+  <h2>1. 비즈니스 모델 캔버스</h2>
+  <p class="lead">번호는 캔버스 항목 순서(1 고객 → 9 비용 구조)예요. <span class="tag">미정</span>은 아직 정하지 않은 칸이고, 누가 정하는지 함께 적었어요.</p>
+
+  <div class="bmc">
+    <div class="cell c8"><h3><i>8</i>핵심 파트너</h3>
+      <ul><li>의재미술관 — 장소 · 차세트 · 다도익선 협력</li><li>상가지구 카페 1곳 — 족욕 자리 · 온수</li><li>삼애다원 — 춘설차</li><li>지역 차인회 · 다도 강사 — 진행</li><li>공원사무소 · 동구청 위생과 — 규정 확인</li></ul>
+      <div class="tbd">미정 · 모든 승낙 (아직 협의 0곳)<br>순서: 공원사무소 → 카페 → 미술관</div></div>
+    <div class="cell c7"><h3><i>7</i>핵심 활동</h3>
+      <ul><li>체험 진행 (차는 미술관 · 카페가 냄)</li><li>AI 에이전트로 콘텐츠 만들기</li><li>체험 뒤 재기</li><li>장소 협의</li></ul>
+      <div class="tbd">미정 · 팀 역할 나누기</div></div>
+    <div class="cell c6"><h3><i>6</i>핵심 자원</h3>
+      <ul><li>설이 · 차 신선 캐릭터</li><li>브랜드 규칙</li><li>리뷰 148건 · 설문 19명</li><li>프로그램 설계</li></ul>
+      <div class="tbd">미정 · 장소 · 춘설차 공급</div></div>
+    <div class="cell c2 vp"><h3><i>2</i>가치 제안</h3>
+      <p class="q">티백 한 잔이 아니라, 나를 위한 한 시간</p>
+      <p style="margin:4px 0 8px">무등산 길 끝에서 광주의 차 춘설을 배우고 마시는 1만 원대 웰니스 (후보 나)</p>
+      <ul><li>"그냥 녹차" → 녹차 · 발효차 비교 시음</li><li>돈 내고 실망할까 → 1만 원대 단품</li><li>금방 끝난다 → 걷기 · 족욕 · 찻자리 반나절</li></ul>
+      <div class="tbd">미정 · 팀 문장 (후보 가 ~ 마 투표 전)</div></div>
+    <div class="cell c4"><h3><i>4</i>고객 관계</h3>
+      <ul><li>1회 맛보기 → 3회 시즌 묶음</li><li>찻잎 도장 · 포토존</li><li>체험 뒤 설문 두 문항</li></ul>
+      <div class="tbd">미정 · 다시 오게 하는 법</div></div>
+    <div class="cell c3"><h3><i>3</i>채널</h3>
+      <ul><li>알리기: 설이 숏츠 · 이모티콘</li><li>예약 페이지 → 카페 · 미술관</li><li>다녀간 뒤: 선물 카드 QR</li></ul>
+      <div class="tbd">미정 · 예약 플랫폼 · 홍보 계정 운영자</div></div>
+    <div class="cell c1"><h3><i>1</i>고객</h3>
+      <p style="margin:0 0 6px"><b>평소 웰니스에 관심 있는 사람</b><br><span style="color:var(--muted);font-size:12px">여성은 팀 가정 · 성별 · 나이는 사실로 쓰지 않음</span></p>
+      <ul><li>끌리는 체험: 족욕 11 · 찻자리 10 · 다도익선 9명</li><li>쓰는 돈: 1만~2만 원 9명 · 무료만 9명</li></ul>
+      <p class="flow">시음 설문 19명</p>
+      <div class="tbd">미정 · 팀 타겟 (웰니스 관심 여성 vs 나들이객 두 입구)</div></div>
+    <div class="cell c9"><h3><i>9</i>비용 구조</h3>
+      <ul><li>진행자 시간당 25,000원 — 가장 큰 비용</li><li>찻잎 1g 770원 · 결제 수수료 3% (온라인)</li><li>공통비 월 30만 원 (가정)</li></ul>
+      <div class="tbd">미정 · 장소비 · 진행자 단가 · AI 도구비</div></div>
+    <div class="cell c5"><h3><i>5</i>수익원 <span class="tag ok">내가 고른 것</span></h3>
+      <p style="margin:0 0 6px"><b>웰니스 체험 참가비</b> — 매출의 약 93%</p>
+      <ul><li>춘설 족욕 10,000원 · 다도익선 10,000원 · 무등 찻자리 30,000원</li><li>세 사람 모두 참가비를 1순위로 골랐어요</li></ul>
+      <div class="tbd">미정 · 사업자 없이 받을 수 있는 범위 (강사님 확인)</div></div>
+  </div>
+
+  <h2>2. 돈 버는 방법 세 가지</h2>
+  <p class="lead">가장 가능성 높은 것은 1번이에요. 2번은 금액을 모르고, 3번은 돈 대신 장소 · 차를 받아요.</p>
+  <div class="cards">
+    <div class="card pick"><div class="n">후보 1 · 직접 판매 <span class="tag ok">가장 가능성 높음</span></div>
+      <div class="t">웰니스 체험 참가비</div>
+      <div class="amt">1만 ~ 3만 원</div>
+      <div class="sub">손님이 몸으로 하는 쉼 한 번에 낸다. 손해 안 보는 인원: 족욕 시간당 2명 · 찻자리 7명</div></div>
+    <div class="card"><div class="n">후보 2 · 수수료</div>
+      <div class="t">춘설차 판매 수수료</div>
+      <div class="amt">모름</div>
+      <div class="sub">데려온 손님이 산 차에서 받는다. 10%면 한 봉 1,800원 (가정) · 23%면 4,140원 (다른 곳 사례)</div></div>
+    <div class="card"><div class="n">후보 3 · 협찬 (현물)</div>
+      <div class="t">장소 · 차 현물 협찬</div>
+      <div class="amt">현금 0원</div>
+      <div class="sub">의재미술관이 장소, 삼애다원이 차를 내고, 우리는 숫자(몇 명 · 차 이름 기억 비율)로 돌려준다</div></div>
+  </div>
+
+  <h2>3. 벤치마킹에서 나온 숫자</h2>
+  <p class="lead">밑미(4주 리추얼)와 트레바리(4개월 시즌)에서 "한 번이 아니라 시즌으로 판다"를 가져왔어요. 아래는 3회 시즌(걷기 → 족욕 → 찻자리, 정원 8명)을 계산한 값이에요.</p>
+  <div class="two">
+    <div class="chart-box">
+      <h3>시즌 가격별, 8명이 다 찼을 때 남는 돈</h3>
+      <p>1인 변동비 11,732원 · 회차 고정비 합 172,820원 (<code>chain-team.md</code> 3절) · 공통비 빼기 전</p>
+      <svg id="season" viewBox="0 0 560 270" width="100%" role="img" aria-label="시즌 가격 30,000원은 -26,676원, 45,000원은 +93,324원, 60,000원은 +213,324원"></svg>
+      <div class="scroll"><table style="margin-top:8px">
+        <tr><th>시즌 가격</th><th class="num">1회로 치면</th><th class="num">손해 안 보는 인원</th><th class="num">8명 다 차면</th></tr>
+        <tr><td>30,000원</td><td class="num">10,000원</td><td class="num">10명 (정원 넘음)</td><td class="num">−26,676원</td></tr>
+        <tr><td><b>45,000원</b></td><td class="num">15,000원</td><td class="num"><b>6명</b></td><td class="num"><b>+93,324원</b></td></tr>
+        <tr><td>60,000원</td><td class="num">20,000원</td><td class="num">4명</td><td class="num">+213,324원</td></tr>
+      </table></div>
+      <p class="note">설문에서 1만~2만 원을 내겠다는 사람이 9명이에요. 그래서 회당 15,000원(시즌 45,000원)이 그 안에 들면서 6명부터 남아요.</p>
+    </div>
+    <div>
+      <div class="stat"><div class="lbl">하루 한 잔 춘설 리추얼 · 4주 온라인 · 20,000원 (가안)</div>
+        <div class="big">약 388,000원</div>
+        <div class="lbl">20명이 하면 남는 참가비 (결제 수수료 3% 뺀 값, 진행 인건비 빼기 전)</div></div>
+      <div class="stat"><div class="lbl">따라오는 춘설차 판매 수수료 (20명이 한 봉씩 사면)</div>
+        <div class="big">36,000 ~ 82,800원</div>
+        <div class="lbl">수수료 10% (가정) ~ 23% (다른 곳 사례)</div></div>
+      <div class="stat"><div class="lbl">참고 · 다른 곳 사례</div>
+        <div style="font-size:13px;margin-top:4px">트레바리 2025 매출 52억 원 · 영업손실 4.2억 원. 작을 때(2018)는 남겼어요.<br>밑미는 투자 없이 2021년 누적 매출 1억 원 남짓이에요.<br><b>→ 우리도 크게 키우지 않아요.</b> 공간은 빌리고, 콘텐츠는 AI로 만들어요.</div></div>
+    </div>
+  </div>
+
+  <h2>4. 미정 12개 — 누가 정하나</h2>
+  <p class="lead">팀이 정할 것이 7개, 밖에 물어봐야 할 것이 5개예요. 합칠 때 미정은 지우지 않아요.</p>
+  <div class="scroll"><table>
+    <tr><th>#</th><th>항목</th><th>미정</th><th>누가 정하나</th><th>물어볼 것</th></tr>
+    <tr><td>1</td><td>고객</td><td>팀 타겟</td><td>팀</td><td>입구 1(30분 손님)도 넣나?</td></tr>
+    <tr><td>2</td><td>가치 제안</td><td>팀 문장</td><td>팀</td><td>가 ~ 마 중 무엇?</td></tr>
+    <tr><td>3</td><td>채널</td><td>예약 플랫폼</td><td>팀 · 강사님</td><td>사업자 없이 결제받는 방법은?</td></tr>
+    <tr><td>4</td><td>채널</td><td>홍보 계정 운영자</td><td>팀</td><td>누가 운영하나?</td></tr>
+    <tr><td>5</td><td>고객 관계</td><td>다시 오게 하는 법</td><td>팀 · 손님</td><td>3회 시즌 45,000원을 내나?</td></tr>
+    <tr><td>6</td><td>수익원</td><td>사업자 없이 받는 범위</td><td>강사님 · 운영 기관</td><td>시범 재료비 수준은 되나?</td></tr>
+    <tr><td>7</td><td>수익원</td><td>찻자리 가격</td><td>팀</td><td>2만 원 선에 맞추나?</td></tr>
+    <tr><td>8</td><td>수익원</td><td>걷기 회차</td><td>팀</td><td>걷기는 무료 입구로 뺄까?</td></tr>
+    <tr><td>9</td><td>핵심 자원</td><td>장소 · 춘설차 공급</td><td>의재미술관 · 카페 · 삼애다원</td><td>쓸 수 있나, 얼마인가?</td></tr>
+    <tr><td>10</td><td>핵심 활동</td><td>팀 역할</td><td>팀</td><td>진행 · 콘텐츠 · 협의 담당은?</td></tr>
+    <tr><td>11</td><td>핵심 파트너</td><td>모든 승낙</td><td>각 파트너</td><td>공원사무소 → 카페 → 미술관 순서로</td></tr>
+    <tr><td>12</td><td>비용 구조</td><td>장소비 · 진행자 단가 · AI 도구비</td><td>미술관 · 카페 · 차인회 · 팀</td><td>대관료? 1명당 지급? 도구비?</td></tr>
+  </table></div>
+
+  <footer>출처: 시음 설문 19명 <code>권성윤/survey/tasting-survey.html</code> · 원가 <code>valuechain/chain-team.md</code> · 벤치마킹 출처는 <code>권성윤/bm/revenue-benchmark.md</code> 맨 아래. 다른 서비스 숫자는 모두 다른 곳 사례예요.</footer>
+</div>
+<div id="tip" role="tooltip"></div>
+<script>
+(function () {
+  var data = [
+    { p: '30,000원', v: -26676, be: '10명' },
+    { p: '45,000원', v: 93324, be: '6명' },
+    { p: '60,000원', v: 213324, be: '4명' }
+  ];
+  var svg = document.getElementById('season');
+  var NS = 'http://www.w3.org/2000/svg';
+  var L = 64, R = 540, T = 24, B = 230;
+  var min = -50000, max = 250000;
+  function y(v) { return T + (max - v) / (max - min) * (B - T); }
+  function el(n, a, txt) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; }
+  [-50000, 0, 50000, 100000, 150000, 200000, 250000].forEach(function (t) {
+    el('line', { x1: L, x2: R, y1: y(t), y2: y(t), stroke: t === 0 ? 'var(--faint)' : 'var(--grid)', 'stroke-width': 1 });
+    el('text', { x: L - 8, y: y(t) + 4, 'text-anchor': 'end' }, (t / 10000) + '만');
+  });
+  var tip = document.getElementById('tip');
+  var bw = 70, step = (R - L) / data.length;
+  data.forEach(function (d, i) {
+    var cx = L + step * i + step / 2, x = cx - bw / 2;
+    var y0 = y(0), y1 = y(d.v), top = Math.min(y0, y1), h = Math.abs(y1 - y0);
+    var r = 4, up = d.v >= 0;
+    var path = up
+      ? 'M' + x + ',' + y0 + 'V' + (top + r) + 'Q' + x + ',' + top + ' ' + (x + r) + ',' + top + 'H' + (x + bw - r) + 'Q' + (x + bw) + ',' + top + ' ' + (x + bw) + ',' + (top + r) + 'V' + y0 + 'Z'
+      : 'M' + x + ',' + y0 + 'V' + (top + h - r) + 'Q' + x + ',' + (top + h) + ' ' + (x + r) + ',' + (top + h) + 'H' + (x + bw - r) + 'Q' + (x + bw) + ',' + (top + h) + ' ' + (x + bw) + ',' + (top + h - r) + 'V' + y0 + 'Z';
+    el('path', { d: path, fill: up ? 'var(--bar)' : 'var(--neg)', class: 'mark' });
+    el('text', { x: cx, y: up ? top - 7 : top + h + 16, 'text-anchor': 'middle', class: 'val' }, (d.v > 0 ? '+' : '−') + Math.abs(d.v).toLocaleString('ko-KR') + '원');
+    el('text', { x: cx, y: B + 22, 'text-anchor': 'middle' }, '시즌 ' + d.p);
+    var hit = el('rect', { x: cx - step / 2 + 4, y: T, width: step - 8, height: B - T, fill: 'transparent' });
+    hit.addEventListener('mousemove', function (e) {
+      tip.innerHTML = '<b>시즌 ' + d.p + '</b><br>8명 다 차면 ' + (d.v > 0 ? '+' : '−') + Math.abs(d.v).toLocaleString('ko-KR') + '원<br>손해 안 보는 인원 ' + d.be;
+      tip.style.left = (e.clientX + 12) + 'px'; tip.style.top = (e.clientY + 12) + 'px'; tip.style.opacity = 1;
+    });
+    hit.addEventListener('mouseleave', function () { tip.style.opacity = 0; });
+  });
+})();
+</script>
+</body>
+</html>
