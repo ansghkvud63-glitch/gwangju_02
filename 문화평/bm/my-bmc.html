@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쉬었茶 가랑께 비즈니스 모델 캔버스</title>
+<style>
+:root {
+  --bg: #f7f6f2; --paper: #ffffff; --ink: #1f1f1d; --muted: #5f5e5a;
+  --line: #c9c7bd; --line-strong: #888780;
+  --accent: #185fa5; --accent-bg: #e6f1fb; --accent-line: #378add;
+  --warn: #854f0b; --warn-line: #ba7517; --danger: #a32d2d;
+  --serif: "Gowun Batang", "Nanum Myeongjo", serif;
+  --sans: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1c1a; --paper: #262624; --ink: #ecebe6; --muted: #b4b2a9;
+    --line: #444441; --line-strong: #888780;
+    --accent: #b5d4f4; --accent-bg: #0c447c; --accent-line: #85b7eb;
+    --warn: #fac775; --warn-line: #ef9f27; --danger: #f09595;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 28px 16px 40px; }
+header { margin-bottom: 16px; }
+h1 { font-family: var(--serif); font-weight: 700; font-size: 26px; margin: 0 0 4px; }
+.meta { color: var(--muted); font-size: 13px; margin: 0; }
+.top { display: grid; grid-template-columns: 2fr 3fr; gap: 10px; }
+.zone { border: 1px dashed var(--line-strong); border-radius: 12px; padding: 10px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.zone.r { border-color: var(--accent-line); }
+.zone.m { border-color: var(--warn-line); margin-top: 10px; }
+.zl { font-size: 13px; line-height: 1.45; color: var(--muted); }
+.zl strong { display: block; font-size: 14px; font-weight: 700; color: var(--ink); }
+.r .zl strong { color: var(--accent); }
+.m .zl strong { color: var(--warn); }
+.in { display: grid; gap: 8px; }
+.c { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--paper); font-size: 13px; line-height: 1.55; min-width: 0; }
+.c b { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+.v { background: var(--accent-bg); border-color: var(--accent-line); color: var(--accent); }
+.v b { color: var(--accent); }
+.k { font-size: 15px; font-weight: 700; }
+.q { font-family: var(--serif); line-height: 1.5; }
+.u { color: var(--warn); }
+.n { color: var(--danger); font-weight: 700; }
+footer { margin-top: 16px; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+footer code { font-size: 12px; }
+@media (max-width: 680px) {
+  .top, .in { grid-template-columns: 1fr !important; }
+  .c { grid-row: auto !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>쉬었茶 가랑께 비즈니스 모델 캔버스</h1>
+    <p class="meta">2026-11-27 · 문화평 · 후보 1 "카페 실내 1만 원대 쉼 체험" 중심 · 숫자는 모두 가안·추정</p>
+  </header>
+
+  <div class="top">
+    <section class="zone">
+      <div class="zl"><strong>왼쪽 ⑥ ~ ⑧ · 만드는 데 필요한 곳</strong>오른쪽에 적은 것을 해내려면 무엇이 있어야 하고, 누가 도와야 하나</div>
+      <div class="in" style="grid-template-columns:1fr 1fr">
+        <div class="c" style="grid-row:1/3"><b>⑧ 핵심 파트너</b><div class="k">상가지구 카페 1곳</div><div>동구청 위생과 · 국립공원사무소</div><div>의재미술관 · 의재문화재단</div><div>삼애다원 · 차인회·다도 강사</div></div>
+        <div class="c"><b>⑥ 핵심 자원</b><div>진행자 · 보조</div><div>대야 · 온수 설비 = 정원</div><div>설이 · 허백련 이야기</div></div>
+        <div class="c"><b>⑦ 핵심 활동</b><div>준비 → 진행 → 정리</div><div>예약 · 회차 편성 · 기관 협의</div></div>
+      </div>
+    </section>
+
+    <section class="zone r">
+      <div class="zl"><strong>오른쪽 ① ~ ⑤ · 고객과 만나는 곳</strong>누구에게 무엇을 주고, 어떻게 만나서 돈을 받나</div>
+      <div class="in" style="grid-template-columns:1fr 1fr 1fr">
+        <div class="c"><b>④ 고객 관계</b><div>오기 전: 주차 안내 문자</div><div>현장: 도장 · 숨은그림 카드</div></div>
+        <div class="c v" style="grid-row:1/3"><b>② 가치 제안</b><div class="k q">주말 나들이 길에 잠깐 들러, 차 한 잔과 쉼 하나로 쉬어 간 하루</div><div style="margin-top:6px">1만 원대 몸으로 하는 쉼 · 길은 무료, 끝은 춘설차</div></div>
+        <div class="c" style="grid-row:1/3"><b>① 고객 세그먼트</b><div class="k">찾아오는 웰니스 관심층</div><div>반나절</div><div style="margin-top:6px">+ 지나가다 들르는 나들이객</div><div>30분</div><div style="margin-top:6px;color:var(--muted)">나이 · 동반은 가정</div></div>
+        <div class="c"><b>③ 채널</b><div>인스타 · 블로그 · 숏츠</div><div>갈림길 설이 표지(제안) · 예약</div></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="zone m">
+    <div class="zl"><strong>아래 ⑨ · ⑤ · 돈</strong>오른쪽에서 수익이 들어오고 왼쪽에서 비용이 나간다. 수익이 비용보다 커야 계속할 수 있다</div>
+    <div class="in" style="grid-template-columns:2fr 3fr">
+      <div class="c"><b>⑨ 비용 구조 · 나가는 돈</b><div>1인 변동비 2,186원 · 보조 2시간 20,640원 · 진행자 1시간 25,000원</div><div class="u">카페 대관료 · 장비 초기비 · 홍보비: 모름</div><div style="color:var(--muted)">대표 인건비 · 4대보험 · 세금 제외</div></div>
+      <div class="c"><b>⑤ 수익원 · 들어오는 돈</b><div><span class="k">① 카페 실내 쉼 체험 10,000원</span> · ② 미술관 협력 운영 몫 <span class="u">모름</span> · ③ 엽서 3,000원 → 미니 팩 5,000원</div><div style="margin-top:4px">1시간 회차 잔여 (대관료 · 장비비 빼기 전): 대야 4개 · 8명 41,872원 · 대야 2개 · 4명 + 진행자 <span class="n">−14,384원</span></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <div>바탕 파일: <code>문화평/bm/my-revenue.md</code> · <code>문화평/bm/merge-value.md</code> · <code>문화평/valuechain/my-chain.md</code> 3-3 · <code>문화평/business-plan/feasibility-check.md</code></div>
+    <div>차세트 · 차 · 음료 매출은 미술관 · 카페 몫이라 ⑤에 넣지 않았다. 수용 인원(대야 개수)과 카페 대관료를 먼저 확인해야 한다.</div>
+  </footer>
+</div>
+</body>
+</html>
