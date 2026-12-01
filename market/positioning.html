@@ -11,18 +11,14 @@ h1{font-size:28px;line-height:1.35;margin:4px 0 8px}h2{font-size:20px;margin:36p
 .meta,.note{color:var(--sub);font-size:14px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:14px;overflow-x:auto}
 .legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin-bottom:8px}
-.map{display:grid;grid-template-columns:104px 1fr 1fr 1.15fr;min-width:820px;gap:6px}
-.map>div{border-radius:8px;padding:9px 10px}
-.cell{border:1px solid var(--line);min-height:108px;font-size:14px}
-.cell.goal{background:var(--zone);border:2px dashed var(--us)}
-.goalt{font-weight:700;display:block}.goals{color:var(--sub);font-size:13px;display:block;margin-bottom:4px}
-.yl{display:flex;flex-direction:column;justify-content:center;font-size:13px;color:var(--sub)}.yl b,.xl b{color:var(--ink);font-size:15px}
-.xl{text-align:center;font-size:13px;color:var(--sub)}
+#map{display:block;width:100%;min-width:860px;font-family:inherit}
+#map text{fill:var(--ink);font-size:14px;paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+#map .s{fill:var(--sub);font-size:13px}#map .b{font-weight:700}#map .ax{font-size:15px;font-weight:700}
 .it{display:flex;align-items:baseline;gap:7px;margin:2px 0;line-height:1.4}.it small{color:var(--sub);font-size:13px;white-space:nowrap}
 .m{flex:none;display:inline-block;width:11px;height:11px;position:relative;top:1px}
 .m.direct{background:var(--direct);border-radius:50%}.m.indirect{background:var(--indirect);border-radius:2px}
 .m.alt{background:var(--alt);transform:rotate(45deg) scale(.82)}
-.m.now,.m.prog{border:2.5px solid var(--us);border-radius:50%}.m.prog{border-radius:2px;border-style:dashed;border-width:2px}
+.m.now{background:var(--us);border-radius:50%}.m.prog{border:2.5px solid var(--us);border-radius:1px}
 .m.plan{width:auto;height:auto;top:0;color:var(--us);line-height:1}.m.plan::before{content:"☆";font-size:17px;font-weight:700}
 .ours{font-weight:700}.none{color:var(--sub);font-size:13px}
 table{border-collapse:collapse;width:100%;min-width:800px;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{color:var(--sub)}.c{text-align:center}td.n{white-space:nowrap}
@@ -33,9 +29,8 @@ table{border-collapse:collapse;width:100%;min-width:800px;font-size:14px}th,td{b
 <p>춘설차 기획전 「쉬었茶 가랑께」 포지셔닝맵. 축은 문화평 지도, 점은 진솔 지도처럼 하나씩 놓았다.</p>
 
 <div class="card"><div class="legend" id="legend"></div>
-<p class="map-title">↑ 차와 쉼을 제대로 하나 (0~3점)</p>
-<div class="map" id="map"></div>
-<p class="note">같은 칸 안에서는 순서나 위치에 뜻이 없다. 괄호 값은 한 사람이 쓰는 돈.</p></div>
+<svg id="map" viewBox="0 0 1000 800" role="img" aria-label="가로 부담 없이 들를 수 있나, 세로 차와 쉼을 제대로 하나의 포지셔닝맵. 같은 값은 아래 점수표에 있다."></svg>
+<p class="note">점수가 같은 곳은 겹치지 않게 위아래로 늘어놓았다. 한 묶음은 같은 좌표다. 점에 마우스를 올리면 값과 근거가 보인다.</p></div>
 
 <h2>축 읽는 법</h2>
 <ul>
@@ -49,8 +44,8 @@ table{border-collapse:collapse;width:100%;min-width:800px;font-size:14px}th,td{b
 <li><b>오른쪽 위가 비어 있다.</b> 두 지도의 같은 결론이다. 우리가 가려는 자리다.</li>
 <li><b>가장 가까운 것은 의재 차세트와 티 에디트다.</b> 차세트는 설명 · 체험이, 티 에디트는 1만 원 이하의 값이 모자란다.</li>
 <li><b>오른쪽 아래가 가장 붐빈다.</b> 카페와 "그냥 걷고 내려가기"다. 쉽게 들르지만 차가 아니다.</li>
-<li><b>우리 프로그램 5개는 모두 왼쪽이나 가운데다.</b> 신청을 받기 때문이다. 찻자리는 원데이클래스 · 차우린 티코스와 같은 왼쪽 열에 있다.</li>
-<li><b>빈자리에 가는 길은 프로그램보다 차세트 쪽이 짧다.</b> 차 3종의 이름 카드로 설명 한 칸을 채우면 닿는다. 쉬어 가는 길과 설이는 그 앞에서 멈추게 하는 역할이다 (점수에는 들어가지 않는다).</li>
+<li><b>우리 프로그램 5개는 모두 왼쪽이나 가운데다.</b> 신청을 받기 때문이다. 찻자리는 원데이클래스 · 차우린 티코스와 같은 왼쪽(가로 0점)에 있다.</li>
+<li><b>빈자리에 가는 길은 프로그램보다 차세트 쪽이 짧다.</b> 차 3종의 이름 카드로 설명 1점을 채우면 닿는다. 쉬어 가는 길과 설이는 그 앞에서 멈추게 하는 역할이다 (점수에는 들어가지 않는다).</li>
 </ol>
 
 <h2>아직 믿으면 안 되는 것</h2>
@@ -64,7 +59,7 @@ table{border-collapse:collapse;width:100%;min-width:800px;font-size:14px}th,td{b
 <h2>두 지도에서 다르던 것, 합친 방법</h2>
 <div class="card"><table><thead><tr><th>무엇</th><th>진솔</th><th>문화평</th><th>이 지도</th></tr></thead><tbody>
 <tr><td>축</td><td>값 × 쉼 경험 개수 (4점)</td><td>들르기 (2점) × 차와 쉼 (3점)</td><td>문화평 축</td></tr>
-<tr><td>점</td><td>하나씩</td><td>구분별 평균 4개</td><td>하나씩. 평균은 서로 먼 곳을 한 점으로 가린다</td></tr>
+<tr><td>점</td><td>하나씩</td><td>구분별 평균 4개</td><td>x·y 좌표에 하나씩. 평균은 서로 먼 곳을 한 점으로 가린다</td></tr>
 <tr><td>확인 안 된 계획</td><td>지금 · 계획을 나눔</td><td>0점</td><td>지금 · 계획을 나눔. 계획은 속이 빈 별</td></tr>
 <tr><td>"우리"</td><td>차세트 + 이름 카드 + 쉬어 가는 길</td><td>프로그램 5개</td><td><b>둘 다 놓음. 팀이 정할 것</b></td></tr>
 <tr><td>차세트 "쉬었다는 근거"</td><td>따로 세지 않음</td><td>0점</td><td><b>1점으로 바꿈.</b> 리뷰 #101(차를 마시며 "온전한 쉼표"), #142(발효차 · "편안한 안식처"). 문화평 확인 필요</td></tr>
@@ -73,14 +68,14 @@ table{border-collapse:collapse;width:100%;min-width:800px;font-size:14px}th,td{b
 <h2>팀에서 정할 것</h2>
 <ol>
 <li>"우리"는 차세트 쪽인가, 프로그램 5개인가, 둘 다인가</li>
-<li>차세트의 "쉬었다는 근거"를 1점으로 둘지. 0점이면 차세트와 계획이 한 칸씩 내려가고, 계획도 빈자리에 닿지 못한다</li>
+<li>차세트의 "쉬었다는 근거"를 1점으로 둘지. 0점이면 차세트와 계획이 1점씩 내려가고, 계획도 빈자리에 닿지 못한다</li>
 <li>예약 없이 들르는 1만 원 이하 차 한 잔을 대표로 둘지 (문화평 제안 ①, 진솔 "5,000원으로 가볍게"와 같은 방향)</li>
 <li>차우린카페에 물을 것: 차 한 잔은 예약 없이 되나</li>
 </ol>
 
 <h2>점수표</h2>
 <div class="card"><table><thead><tr><th>이름</th><th>구분</th><th>값</th><th class="c">예약 없이</th><th class="c">1만 원 이하</th><th class="c">가로</th><th class="c">차 중심</th><th class="c">우리기 · 설명</th><th class="c">쉬었다</th><th class="c">세로</th><th>근거</th></tr></thead><tbody id="rows"></tbody></table></div>
-<p class="note">● 근거 있음 · – 근거 없음(0점) · ? 확인 못 함(0점) · ○ 계획. 점수는 문화평 점수표를 따랐고, 바꾼 것은 차세트 한 칸이다. 오설록 차 상품과 사진 남기기는 들르는 곳이 아니라 뺐다.</p>
+<p class="note">● 근거 있음 · – 근거 없음(0점) · ? 확인 못 함(0점) · ○ 계획. 점수는 문화평 점수표를 따랐고, 바꾼 것은 차세트 1점이다. 오설록 차 상품과 사진 남기기는 들르는 곳이 아니라 뺐다.</p>
 
 <h2>출처</h2>
 <p class="note"><code>진솔/market/my-positioning.html</code> · <code>문화평/market/my-positioning.html</code> · <code>market/competitors.md</code>(W · CP 번호) · <code>spec/spec.md</code>(F1 · F6 · ④⑤⑥⑪ · P1) · <code>진솔/all-reviews.csv</code>(# 번호). 새로 조사하지 않았다. 값은 쓰기 전에 다시 확인한다.</p>
@@ -117,17 +112,32 @@ const $=id=>document.getElementById(id);
 const G={plan:"우리 (계획)",now:"우리 (지금)",prog:"우리 프로그램 (가안)",direct:"직접 경쟁",indirect:"간접 경쟁",alt:"대체재"};
 const x=d=>!!d[3]+!!d[4], y=d=>!!d[5]+!!d[6]+!!d[7], mk=g=>`<span class="m ${g}" aria-hidden="true"></span>`;
 $("legend").innerHTML=Object.keys(G).map(k=>`<span class="it">${mk(k)}${G[k]}</span>`).join("");
-let h="";
-for(let r=3;r>=0;r--){
-  h+=`<div class="yl"><b>${r}점</b>${r===3?"차와 쉼을 제대로":r===0?"차가 아님":""}</div>`;
-  for(let c=0;c<3;c++){
-    const it=D.filter(d=>x(d)===c&&y(d)===r), goal=c===2&&r===3;
-    h+=`<div class="cell${goal?" goal":""}" data-c="${c}" data-r="${r}">`+(goal?`<span class="goalt">고객의 일이 가리키는 자리</span><span class="goals">지금은 아무도 없다</span>`:"")
-      +(it.length?it.map(d=>`<div class="it${["plan","now","prog"].includes(d[1])?" ours":""}">${mk(d[1])}<span>${d[0]} <small>(${d[2]})</small></span></div>`).join(""):`<span class="none">없음</span>`)
-      +(c===2&&r===2?`<div class="none">↑ 차 이름 카드를 더하면 위 칸</div>`:"")+`</div>`;
-  }
+const W=1000,X=c=>110+c*320,Y=r=>675-r*190;
+function pt(g,a,b){
+  const f='stroke="var(--paper)" stroke-width="2" fill="var(--'+g+')"';
+  if(g==="direct")return `<circle cx="${a}" cy="${b}" r="8" ${f}/>`;
+  if(g==="indirect")return `<rect x="${a-7}" y="${b-7}" width="14" height="14" rx="2" ${f}/>`;
+  if(g==="alt")return `<path d="M${a} ${b-9}L${a+9} ${b}L${a} ${b+9}L${a-9} ${b}Z" ${f}/>`;
+  if(g==="now")return `<circle cx="${a}" cy="${b}" r="10" fill="var(--us)" stroke="var(--paper)" stroke-width="2"/>`;
+  if(g==="prog")return `<rect x="${a-7}" y="${b-7}" width="14" height="14" fill="var(--paper)" stroke="var(--us)" stroke-width="2.5"/>`;
+  let p="";for(let i=0;i<10;i++){const q=i%2?7:15,w=-Math.PI/2+i*Math.PI/5;p+=(i?"L":"M")+(a+q*Math.cos(w)).toFixed(1)+" "+(b+q*Math.sin(w)).toFixed(1);}
+  return `<path d="${p}Z" fill="var(--paper)" stroke="var(--us)" stroke-width="2.5" stroke-linejoin="round"/>`;
 }
-h+=`<div></div><div class="xl"><b>0점</b><br>예약 · 1만 원 넘음</div><div class="xl"><b>1점</b><br>둘 중 하나만</div><div class="xl"><b>2점</b><br>예약 없이 · 1만 원 이하</div><div></div><div class="xl" style="grid-column:2/5"><b>부담 없이 들를 수 있나 →</b></div>`;
+let h=`<rect x="${X(1.5)}" y="36" width="${980-X(1.5)}" height="${Y(2.5)-36}" rx="12" fill="var(--zone)" stroke="var(--us)" stroke-width="1.5" stroke-dasharray="6 5"/>`
+ +`<text class="b" x="${X(1.5)+14}" y="58">고객의 일이 가리키는 빈자리</text>`;
+// 사분면을 나누는 가운데 선 (가로 1점, 세로 1.5점)
+h+=`<line x1="${X(1)}" x2="${X(1)}" y1="36" y2="755" stroke="var(--line)" stroke-dasharray="4 4"/><line x1="70" x2="980" y1="${Y(1.5)}" y2="${Y(1.5)}" stroke="var(--line)" stroke-dasharray="4 4"/>`;
+h+=`<path d="M70 30V755H980M65 38L70 28L75 38M972 750L982 755L972 760" fill="none" stroke="var(--sub)" stroke-width="1.5"/>`;
+for(const c of [0,1,2])h+=`<line x1="${X(c)}" x2="${X(c)}" y1="751" y2="759" stroke="var(--sub)"/><text class="s" x="${X(c)}" y="774" text-anchor="middle">${c}</text>`;
+for(const r of [0,1,2,3])h+=`<line x1="66" x2="74" y1="${Y(r)}" y2="${Y(r)}" stroke="var(--sub)"/><text class="s" x="58" y="${Y(r)+5}" text-anchor="end">${r}</text>`;
+h+=`<text class="ax" x="12" y="20">Y 차와 쉼을 제대로 하나</text><text class="ax" x="980" y="795" text-anchor="end">X 부담 없이 들를 수 있나</text><text class="s" x="70" y="795">예약 · 1만 원 넘음</text>`;
+h+=`<path d="M${X(2)} ${Y(2)-16}V${Y(3)+22}M${X(2)-5} ${Y(3)+30}L${X(2)} ${Y(3)+20}L${X(2)+5} ${Y(3)+30}" fill="none" stroke="var(--us)" stroke-width="2" stroke-dasharray="5 4"/><text class="s" x="${X(2)+14}" y="${Y(2.5)+20}">+ 차 이름 카드</text>`;
+for(let r=0;r<=3;r++)for(let c=0;c<3;c++){
+  const it=D.filter(d=>x(d)===c&&y(d)===r);
+  if(it.length>1)h+=`<line x1="${X(c)}" x2="${X(c)}" y1="${Y(r)-(it.length-1)*11}" y2="${Y(r)+(it.length-1)*11}" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/>`;
+  it.forEach((d,i)=>{const b=Y(r)+(i-(it.length-1)/2)*22,us=["plan","now","prog"].includes(d[1]);
+    h+=`<g><title>${d[0]} · ${d[2]} · (${c}, ${r})\n${d[8]}</title>${pt(d[1],X(c),b)}<text x="${X(c)+18}" y="${b+5}"${us?' class="b"':""}>${d[0]}</text><circle cx="${X(c)}" cy="${b}" r="11" fill="transparent"/></g>`;});
+}
 $("map").innerHTML=h;
 const k=v=>v===2?"○":v===1?"●":v===0?"–":"?";
 $("rows").innerHTML=D.map(d=>`<tr><td><b>${d[0]}</b></td><td class="n">${G[d[1]]}</td><td>${d[2]}</td><td class="c">${k(d[3])}</td><td class="c">${k(d[4])}</td><td class="c"><b>${x(d)}</b></td><td class="c">${k(d[5])}</td><td class="c">${k(d[6])}</td><td class="c">${k(d[7])}</td><td class="c"><b>${y(d)}</b></td><td>${d[8]}</td></tr>`).join("");
