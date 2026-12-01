@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>포지셔닝맵 16:9 — 쉬었茶 가랑께</title>
+<style>
+@page{size:16in 9in;margin:0}
+html,body{margin:0;height:100%;background:#e6e9e3}
+body{display:grid;place-items:center;overflow:hidden}
+svg{display:block;width:min(100vw,177.778vh);aspect-ratio:16/9;background:#fcfcfb;font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+text{fill:#1e2721;font-size:19px}.s{fill:#56625a;font-size:17px}.b{font-weight:700}.ax{font-size:20px;font-weight:700}
+.h{font-size:40px;font-weight:700;letter-spacing:-.02em}.sub{font-size:21px;fill:#56625a}.t{font-size:24px;font-weight:700}.p{font-size:20px}
+@media print{html,body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<svg id="v" viewBox="0 0 1600 900" role="img" aria-label="포지셔닝맵. 가로 부담 없이 들를 수 있나, 세로 차와 쉼을 제대로 하나. 오른쪽 위가 비어 있다."></svg>
+<script>
+// 점수 · 구분은 market/positioning.html 점수표와 같다: [이름, 구분, 가로, 세로]
+const D=[["증심사 원데이클래스","direct",0,3],["티 에디트","direct",1,3],["우리 계획","plan",2,3],
+["④ 무등 찻자리","prog",0,2],["차우린카페 티코스","direct",0,2],["오설록 티코스 (제주)","direct",0,2],["휴식형 템플스테이","indirect",0,2],
+["⑤ 다도익선","prog",1,2],["의재 차세트 = 우리 지금","now",2,2],["카페지즈","indirect",2,1],
+["P1 걷고 · 숨 고르고 · 발 담그기","prog",0,0],["보리밥","alt",0,0],["만들기 클래스","alt",0,0],
+["⑥ 춘설 족욕","prog",1,0],["⑪ 걷기 + 싱잉볼","prog",1,0],["족욕 카페 (양동)","indirect",1,0],["바다 나들이","alt",1,0],
+["보암커피","indirect",2,0],["우제길미술관","indirect",2,0],["무등현대미술관","indirect",2,0],["걷고 내려가기","alt",2,0],["테이크아웃 커피","alt",2,0],["야경 · 축제","alt",2,0],["집에서 쉬기","alt",2,0]];
+const C={direct:"#2a78d6",indirect:"#1baf7a",alt:"#7d857f"},U="#eb6834",X=c=>145+c*345,Y=r=>[712,562,402,256][r];
+function m(g,a,b){
+  if(g==="direct")return `<circle cx="${a}" cy="${b}" r="9" fill="${C[g]}"/>`;
+  if(g==="indirect")return `<rect x="${a-8}" y="${b-8}" width="16" height="16" rx="2" fill="${C[g]}"/>`;
+  if(g==="alt")return `<path d="M${a} ${b-10}L${a+10} ${b}L${a} ${b+10}L${a-10} ${b}Z" fill="${C[g]}"/>`;
+  if(g==="now")return `<circle cx="${a}" cy="${b}" r="12" fill="${U}"/>`;
+  if(g==="prog")return `<rect x="${a-8}" y="${b-8}" width="16" height="16" fill="#fcfcfb" stroke="${U}" stroke-width="2.5"/>`;
+  let p="";for(let i=0;i<10;i++){const q=i%2?9:19,w=-Math.PI/2+i*Math.PI/5;p+=(i?"L":"M")+(a+q*Math.cos(w)).toFixed(1)+" "+(b+q*Math.sin(w)).toFixed(1);}
+  return `<path d="${p}Z" fill="#fcfcfb" stroke="${U}" stroke-width="3" stroke-linejoin="round"/>`;
+}
+const T=(x,y,c,s,a="")=>`<text x="${x}" y="${y}" class="${c}" ${a}>${s}</text>`;
+let h=T(50,72,"h","가볍게 들러, 차와 쉼을 제대로 하는 자리가 비어 있다")+T(50,112,"sub","춘설차 기획전 「쉬었茶 가랑께」 포지셔닝맵");
+// 범례
+let lx=520;for(const [g,n,w] of [["plan","우리 계획",128],["now","우리 지금",128],["prog","우리 프로그램",160],["direct","직접 경쟁",124],["indirect","간접 경쟁",124],["alt","대체재",80]]){h+=m(g,g==="plan"?lx-10:lx,145)+T(lx+20,151,"s",n);lx+=w;}
+// 지도
+h+=`<rect x="${X(1.5)}" y="180" width="${1140-X(1.5)}" height="150" rx="14" fill="#f8ebe2" stroke="${U}" stroke-width="2" stroke-dasharray="8 6"/>`+T(X(1.5)+18,212,"b","고객의 일이 가리키는 빈자리");
+h+=`<path d="M${X(1)} 180V815M95 ${Y(1.5)||482}H1140" stroke="#d5dbd2" stroke-width="1.5" stroke-dasharray="5 5"/>`;
+h+=`<path d="M95 176V815H1145M89 186L95 174L101 186M1135 809L1147 815L1135 821" fill="none" stroke="#56625a" stroke-width="2"/>`;
+h+=T(50,162,"ax","차와 쉼을 제대로 하나 ↑")+T(1140,872,"ax","부담 없이 들를 수 있나 →",'text-anchor="end"');
+[0,1,2].forEach(c=>h+=T(X(c),842,"s",c,'text-anchor="middle"'));[0,1,2,3].forEach(r=>h+=T(80,Y(r)+6,"s",r,'text-anchor="end"'));
+h+=T(95,872,"s","예약 필요 · 1만 원 넘음");
+h+=`<path d="M${X(2)} ${Y(2)-20}V${Y(3)+32}" stroke="${U}" stroke-width="3" stroke-dasharray="7 5"/><path d="M${X(2)-7} ${Y(3)+40}L${X(2)} ${Y(3)+27}L${X(2)+7} ${Y(3)+40}" fill="none" stroke="${U}" stroke-width="3"/>`+T(X(2)+18,362,"s","+ 차 이름 카드");
+for(let r=0;r<4;r++)for(let c=0;c<3;c++){
+  const it=D.filter(d=>d[2]===c&&d[3]===r),y=i=>Y(r)+(i-(it.length-1)/2)*27;
+  if(it.length>1)h+=`<line x1="${X(c)}" x2="${X(c)}" y1="${y(0)}" y2="${y(it.length-1)}" stroke="#e3e7e0" stroke-width="8" stroke-linecap="round"/>`;
+  it.forEach((d,i)=>h+=`<g>${m(d[1],X(c),y(i))}${T(X(c)+(d[1]==="plan"?28:22),y(i)+7,["plan","now","prog"].includes(d[1])?"b":"",d[0],'style="paint-order:stroke;stroke:'+(d[1]==="plan"?"#f8ebe2":"#fcfcfb")+';stroke-width:5px"')}</g>`);
+}
+// 오른쪽 설명
+const B=(y,t,l)=>T(1190,y,"t",t)+l.map((s,i)=>T(1190,y+38+i*31,"p",s)).join("");
+h+=`<line x1="1165" x2="1165" y1="180" y2="815" stroke="#d5dbd2" stroke-width="2"/>`;
+h+=B(206,"가장 가까운 두 곳",["의재 차세트 5,000원","설명 · 체험이 모자란다","티 에디트 춘설차 14,000원부터","만 원 이하의 값이 모자란다"]);
+h+=B(410,"우리가 더하는 것",["차 3종의 이름과 이야기 카드","쉬어 가는 길과 설이는 길에서","멈추게 하는 역할 (점수에 없음)"]);
+h+=B(583,"아직 확인할 것",["차세트는 의재미술관 것, 협의 전","설이가 사람을 멈추게 하는지","손님이 원하는지, 차우린카페 차 한 잔이","이 자리에 이미 있는지"]);
+h+=T(1190,842,"s","같은 묶음은 같은 점수 · 확인 못 한 것은 0점")+T(1190,872,"s","2026-12-01 · 팀 확인 전 · 진솔 · 문화평");
+document.getElementById("v").innerHTML=h;
+</script></body></html>
