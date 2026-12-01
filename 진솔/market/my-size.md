@@ -3,7 +3,7 @@
 ## TAM — 전체 시장
 
 - 전국 국립공원 연간 탐방객 수: **43,310,477명** (2025년, 23곳, 연인원)
-- 출처: 기후에너지환경부 · 국립공원공단 [보도자료](https://www.korea.kr/briefing/pressReleaseView.do?newsId=156745647) (2026-02-24, 4,331만 명). 문화평이 찾고 진솔이 본문 확인 (2026-12-01)
+- 출처: 기후에너지환경부 · 국립공원공단 [보도자료](https://www.korea.kr/briefing/pressReleaseView.do?newsId=156745647) (2026-02-24, 4,331만 명). 문화평이 찾음, 본문은 Claude가 확인 (2026-12-01), 진솔 직접 확인 전
 - 한 명 단위 숫자: 「국립공원기본통계」(KOSIS)를 옮긴 [통계 블로그](https://tonggye.com/%EA%B8%80/%EA%B5%AD%EB%A6%BD%EA%B3%B5%EC%9B%90-%ED%83%90%EB%B0%A9%EA%B0%9D-43,310,477%EB%AA%85,-1%EC%9C%84%EB%8A%94-%EB%B6%81%ED%95%9C%EC%82%B0-7,533,114%EB%AA%85/). KOSIS 원자료는 직접 확인 전
 
 ## SAM — 우리가 만날 수 있는 시장
