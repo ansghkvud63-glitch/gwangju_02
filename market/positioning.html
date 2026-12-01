@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>팀 포지셔닝맵 — 쉬었茶 가랑께</title>
+<style>
+:root{--bg:#f4f5f1;--paper:#fcfcfb;--ink:#1e2721;--sub:#56625a;--line:#d5dbd2;--zone:#f8ebe2;--us:#eb6834;--direct:#2a78d6;--indirect:#1baf7a;--alt:#7d857f;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#121412;--paper:#1a1a19;--ink:#e8ece8;--sub:#a9b3ab;--line:#3a3f3a;--zone:#2f241d;--us:#d95926;--direct:#3987e5;--indirect:#199e70;--alt:#8d958f;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+main{max-width:1080px;margin:auto;padding:32px 16px 56px}
+h1{font-size:28px;line-height:1.35;margin:4px 0 8px}h2{font-size:20px;margin:36px 0 8px}p{margin:6px 0}li{margin:5px 0}
+.meta,.note{color:var(--sub);font-size:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:14px;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin-bottom:8px}
+.map{display:grid;grid-template-columns:104px 1fr 1fr 1.15fr;min-width:820px;gap:6px}
+.map>div{border-radius:8px;padding:9px 10px}
+.cell{border:1px solid var(--line);min-height:108px;font-size:14px}
+.cell.goal{background:var(--zone);border:2px dashed var(--us)}
+.goalt{font-weight:700;display:block}.goals{color:var(--sub);font-size:13px;display:block;margin-bottom:4px}
+.yl{display:flex;flex-direction:column;justify-content:center;font-size:13px;color:var(--sub)}.yl b,.xl b{color:var(--ink);font-size:15px}
+.xl{text-align:center;font-size:13px;color:var(--sub)}
+.it{display:flex;align-items:baseline;gap:7px;margin:2px 0;line-height:1.4}.it small{color:var(--sub);font-size:13px;white-space:nowrap}
+.m{flex:none;display:inline-block;width:11px;height:11px;position:relative;top:1px}
+.m.direct{background:var(--direct);border-radius:50%}.m.indirect{background:var(--indirect);border-radius:2px}
+.m.alt{background:var(--alt);transform:rotate(45deg) scale(.82)}
+.m.now,.m.prog{border:2.5px solid var(--us);border-radius:50%}.m.prog{border-radius:2px;border-style:dashed;border-width:2px}
+.m.plan{width:auto;height:auto;top:0;color:var(--us);line-height:1}.m.plan::before{content:"☆";font-size:17px;font-weight:700}
+.ours{font-weight:700}.none{color:var(--sub);font-size:13px}
+table{border-collapse:collapse;width:100%;min-width:800px;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{color:var(--sub)}.c{text-align:center}td.n{white-space:nowrap}
+.map-title{font-weight:700;margin:0 0 6px}
+</style></head><body><main>
+<p class="meta">팀 공통 · 2026-12-01 · 진솔 · 문화평 지도를 합침 · 팀 확인 전 (권성윤 지도는 아직 없음)</p>
+<h1>예약 없이 만 원 안에서, 차와 쉼을 제대로 하는 자리가 비어 있다</h1>
+<p>춘설차 기획전 「쉬었茶 가랑께」 포지셔닝맵. 축은 문화평 지도, 점은 진솔 지도처럼 하나씩 놓았다.</p>
+
+<div class="card"><div class="legend" id="legend"></div>
+<p class="map-title">↑ 차와 쉼을 제대로 하나 (0~3점)</p>
+<div class="map" id="map"></div>
+<p class="note">같은 칸 안에서는 순서나 위치에 뜻이 없다. 괄호 값은 한 사람이 쓰는 돈.</p></div>
+
+<h2>축 읽는 법</h2>
+<ul>
+<li><b>가로 · 부담 없이 들를 수 있나:</b> ① 예약 없이 들른다 ② 1인 1만 원 이하다</li>
+<li><b>세로 · 차와 쉼을 제대로 하나:</b> ① 차가 중심이다 ② 차를 우리거나 설명 · 체험이 있다 ③ 조용히 쉬었다는 근거가 있다</li>
+<li>근거가 있을 때만 1점이다. 확인 못 한 칸은 0점이라, 실제 자리는 더 오른쪽이나 위일 수 있다.</li>
+</ul>
+
+<h2>지도가 말하는 것 (해석)</h2>
+<ol>
+<li><b>오른쪽 위가 비어 있다.</b> 두 지도의 같은 결론이다. 우리가 가려는 자리다.</li>
+<li><b>가장 가까운 것은 의재 차세트와 티 에디트다.</b> 차세트는 설명 · 체험이, 티 에디트는 1만 원 이하의 값이 모자란다.</li>
+<li><b>오른쪽 아래가 가장 붐빈다.</b> 카페와 "그냥 걷고 내려가기"다. 쉽게 들르지만 차가 아니다.</li>
+<li><b>우리 프로그램 5개는 모두 왼쪽이나 가운데다.</b> 신청을 받기 때문이다. 찻자리는 원데이클래스 · 차우린 티코스와 같은 왼쪽 열에 있다.</li>
+<li><b>빈자리에 가는 길은 프로그램보다 차세트 쪽이 짧다.</b> 차 3종의 이름 카드로 설명 한 칸을 채우면 닿는다. 쉬어 가는 길과 설이는 그 앞에서 멈추게 하는 역할이다 (점수에는 들어가지 않는다).</li>
+</ol>
+
+<h2>아직 믿으면 안 되는 것</h2>
+<ul>
+<li><b>차세트는 우리 것이 아니라 의재미술관 것이다.</b> 협의 전이고, 협의가 안 되면 계획 자리는 성립하지 않는다.</li>
+<li><b>비어 있다고 손님이 원한다는 뜻은 아니다.</b> 설이가 사람을 멈추게 한다는 근거도 아직 없다.</li>
+<li><b>차우린카페의 차 한 잔(7,000~10,000원대, W3)이 빈자리에 있을 수 있다.</b> 예약 없이 되는지, 조용히 쉬었다는 근거가 있는지 확인하지 않아 지도에 넣지 않았다.</li>
+<li><b>걷는 수고(산길 20분)와 주차는 축에 없다.</b> 여기서는 우리가 불리하다.</li>
+</ul>
+
+<h2>두 지도에서 다르던 것, 합친 방법</h2>
+<div class="card"><table><thead><tr><th>무엇</th><th>진솔</th><th>문화평</th><th>이 지도</th></tr></thead><tbody>
+<tr><td>축</td><td>값 × 쉼 경험 개수 (4점)</td><td>들르기 (2점) × 차와 쉼 (3점)</td><td>문화평 축</td></tr>
+<tr><td>점</td><td>하나씩</td><td>구분별 평균 4개</td><td>하나씩. 평균은 서로 먼 곳을 한 점으로 가린다</td></tr>
+<tr><td>확인 안 된 계획</td><td>지금 · 계획을 나눔</td><td>0점</td><td>지금 · 계획을 나눔. 계획은 속이 빈 별</td></tr>
+<tr><td>"우리"</td><td>차세트 + 이름 카드 + 쉬어 가는 길</td><td>프로그램 5개</td><td><b>둘 다 놓음. 팀이 정할 것</b></td></tr>
+<tr><td>차세트 "쉬었다는 근거"</td><td>따로 세지 않음</td><td>0점</td><td><b>1점으로 바꿈.</b> 리뷰 #101(차를 마시며 "온전한 쉼표"), #142(발효차 · "편안한 안식처"). 문화평 확인 필요</td></tr>
+</tbody></table></div>
+
+<h2>팀에서 정할 것</h2>
+<ol>
+<li>"우리"는 차세트 쪽인가, 프로그램 5개인가, 둘 다인가</li>
+<li>차세트의 "쉬었다는 근거"를 1점으로 둘지. 0점이면 차세트와 계획이 한 칸씩 내려가고, 계획도 빈자리에 닿지 못한다</li>
+<li>예약 없이 들르는 1만 원 이하 차 한 잔을 대표로 둘지 (문화평 제안 ①, 진솔 "5,000원으로 가볍게"와 같은 방향)</li>
+<li>차우린카페에 물을 것: 차 한 잔은 예약 없이 되나</li>
+</ol>
+
+<h2>점수표</h2>
+<div class="card"><table><thead><tr><th>이름</th><th>구분</th><th>값</th><th class="c">예약 없이</th><th class="c">1만 원 이하</th><th class="c">가로</th><th class="c">차 중심</th><th class="c">우리기 · 설명</th><th class="c">쉬었다</th><th class="c">세로</th><th>근거</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note">● 근거 있음 · – 근거 없음(0점) · ? 확인 못 함(0점) · ○ 계획. 점수는 문화평 점수표를 따랐고, 바꾼 것은 차세트 한 칸이다. 오설록 차 상품과 사진 남기기는 들르는 곳이 아니라 뺐다.</p>
+
+<h2>출처</h2>
+<p class="note"><code>진솔/market/my-positioning.html</code> · <code>문화평/market/my-positioning.html</code> · <code>market/competitors.md</code>(W · CP 번호) · <code>spec/spec.md</code>(F1 · F6 · ④⑤⑥⑪ · P1) · <code>진솔/all-reviews.csv</code>(# 번호). 새로 조사하지 않았다. 값은 쓰기 전에 다시 확인한다.</p>
+</main>
+<script>
+// [이름, 구분, 값, 예약없이, 1만원이하, 차중심, 우리기·설명, 쉬었다, 근거]  1 있음 · 0 없음 · null 확인 못 함 · 2 계획
+const D=[
+["우리 계획 (차세트 쪽)","plan","5,000원",1,1,1,2,1,"차세트 + 차 3종 이름 카드(F6) + 쉬어 가는 길(F1) · 초안, 미술관 협의 전"],
+["의재 차세트 = 우리 지금","now","5,000원",1,1,1,0,1,"리뷰 #100 #101 #142 · 티백(#98 #112)"],
+["④ 무등 찻자리","prog","30,000~35,000원",0,0,1,1,0,"spec ④ · 신청"],
+["⑤ 다도익선","prog","10,000원",0,1,1,1,0,"spec ⑤ · 신청"],
+["⑥ 춘설 족욕","prog","10,000원",0,1,0,0,0,"spec ⑥ · 신청"],
+["⑪ 걷기 + 싱잉볼","prog","첫 시범 무료",0,1,0,0,0,"spec ⑪ · 유료 값 미정 · 신청"],
+["P1 걷고 · 숨 고르고 · 발 담그기","prog","15,000원",0,0,0,0,0,"spec P1 · 신청"],
+["티 에디트","direct","춘설차 14,000~17,000원",1,0,1,1,1,"CP1 · CP2 · CP3 (문화평 조사)"],
+["증심사 원데이클래스","direct","30,000원",0,0,1,1,1,"CP17 (문화평 조사) · 1·3주 토요일 예약제"],
+["차우린카페 티코스","direct","30,000원",0,0,1,1,0,"W4"],
+["오설록 티코스 (제주)","direct","54,000~60,000원",null,0,1,1,0,"W2 · 예약제인지 확인 못 함"],
+["카페지즈","indirect","5,000원",1,1,0,0,1,"W6 · CP19"],
+["보암커피","indirect","5,000~7,000원",1,1,0,0,0,"W7 · CP20"],
+["우제길미술관","indirect","3,000원",1,1,0,0,0,"W10 · 카페 이용 시 관람 무료"],
+["무등현대미술관","indirect","1,000원",1,1,0,0,0,"W8 · 자료가 엇갈림"],
+["족욕 카페 (양동)","indirect","10,000원",null,1,0,0,0,"W11 · 예약 여부 확인 못 함"],
+["휴식형 템플스테이","indirect","값 확인 못 함",0,null,0,1,1,"CP18 · 1박 2일"],
+["걷고 내려가기","alt","0원",1,1,0,0,0,"CP21 탐방객 248만"],
+["테이크아웃 커피","alt","3,000원",1,1,0,0,0,"W5"],
+["야경 · 축제","alt","0원",1,1,0,0,0,"W13"],
+["집에서 쉬기","alt","0원~",1,1,0,0,0,"W16"],
+["바다 나들이","alt","입장 0원",1,null,0,0,0,"W14 · 이동비 확인 못 함"],
+["보리밥","alt","12,000원",null,0,0,0,0,"W12 · 예약 여부 확인 못 함"],
+["만들기 클래스","alt","28,000원",null,0,0,0,0,"W15 · 예약 여부 확인 못 함"]
+];
+const $=id=>document.getElementById(id);
+const G={plan:"우리 (계획)",now:"우리 (지금)",prog:"우리 프로그램 (가안)",direct:"직접 경쟁",indirect:"간접 경쟁",alt:"대체재"};
+const x=d=>!!d[3]+!!d[4], y=d=>!!d[5]+!!d[6]+!!d[7], mk=g=>`<span class="m ${g}" aria-hidden="true"></span>`;
+$("legend").innerHTML=Object.keys(G).map(k=>`<span class="it">${mk(k)}${G[k]}</span>`).join("");
+let h="";
+for(let r=3;r>=0;r--){
+  h+=`<div class="yl"><b>${r}점</b>${r===3?"차와 쉼을 제대로":r===0?"차가 아님":""}</div>`;
+  for(let c=0;c<3;c++){
+    const it=D.filter(d=>x(d)===c&&y(d)===r), goal=c===2&&r===3;
+    h+=`<div class="cell${goal?" goal":""}" data-c="${c}" data-r="${r}">`+(goal?`<span class="goalt">고객의 일이 가리키는 자리</span><span class="goals">지금은 아무도 없다</span>`:"")
+      +(it.length?it.map(d=>`<div class="it${["plan","now","prog"].includes(d[1])?" ours":""}">${mk(d[1])}<span>${d[0]} <small>(${d[2]})</small></span></div>`).join(""):`<span class="none">없음</span>`)
+      +(c===2&&r===2?`<div class="none">↑ 차 이름 카드를 더하면 위 칸</div>`:"")+`</div>`;
+  }
+}
+h+=`<div></div><div class="xl"><b>0점</b><br>예약 · 1만 원 넘음</div><div class="xl"><b>1점</b><br>둘 중 하나만</div><div class="xl"><b>2점</b><br>예약 없이 · 1만 원 이하</div><div></div><div class="xl" style="grid-column:2/5"><b>부담 없이 들를 수 있나 →</b></div>`;
+$("map").innerHTML=h;
+const k=v=>v===2?"○":v===1?"●":v===0?"–":"?";
+$("rows").innerHTML=D.map(d=>`<tr><td><b>${d[0]}</b></td><td class="n">${G[d[1]]}</td><td>${d[2]}</td><td class="c">${k(d[3])}</td><td class="c">${k(d[4])}</td><td class="c"><b>${x(d)}</b></td><td class="c">${k(d[5])}</td><td class="c">${k(d[6])}</td><td class="c">${k(d[7])}</td><td class="c"><b>${y(d)}</b></td><td>${d[8]}</td></tr>`).join("");
+</script></body></html>
