@@ -2,15 +2,77 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>포지셔닝맵 16:9 — 쉬었茶 가랑께</title>
 <style>
+:root{--u:calc(min(100vw,177.778vh)/1600)}
 @page{size:16in 9in;margin:0}
-html,body{margin:0;height:100%;background:#e6e9e3}
-body{display:grid;place-items:center;overflow:hidden}
-svg{display:block;width:min(100vw,177.778vh);aspect-ratio:16/9;background:#fcfcfb;font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+html,body{margin:0;background:#e6e9e3}html{overflow-x:hidden;scrollbar-width:none}
+body{display:grid;justify-items:center;gap:calc(var(--u)*20);font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#1e2721;word-break:keep-all}
+svg{display:block;width:calc(var(--u)*1600);height:calc(var(--u)*900);background:#fcfcfb;font-family:inherit}
 text{fill:#1e2721;font-size:19px}.s{fill:#56625a;font-size:17px}.b{font-weight:700}.ax{font-size:20px;font-weight:700}
 .h{font-size:40px;font-weight:700;letter-spacing:-.02em}.sub{font-size:21px;fill:#56625a}.t{font-size:24px;font-weight:700}.p{font-size:20px}
-@media print{html,body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.pg{box-sizing:border-box;width:calc(var(--u)*1600);height:calc(var(--u)*900);background:#fcfcfb;padding:calc(var(--u)*44) calc(var(--u)*50) calc(var(--u)*56);position:relative;overflow:hidden;font-size:calc(var(--u)*24);line-height:1.5}
+.pg h2{font-size:calc(var(--u)*38);line-height:1.3;margin:0 0 calc(var(--u)*24);letter-spacing:-.02em}.pg h3{font-size:calc(var(--u)*26);margin:0 0 calc(var(--u)*10)}
+.pg ul,.pg ol{margin:0;padding-left:1.3em}.pg li{margin:0 0 .5em}.pg p{margin:0}
+.two .bd{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*60)}.two.pg .bd>div+div{border-left:1px solid #d5dbd2;padding-left:calc(var(--u)*40)}
+.pg table{border-collapse:collapse;width:100%}.pg th,.pg td{border-bottom:1px solid #d5dbd2;text-align:left;vertical-align:top;padding:calc(var(--u)*14) calc(var(--u)*12)}.pg th{color:#56625a}.pg .c{text-align:center}.pg td.n{white-space:nowrap}
+.mrg{font-size:calc(var(--u)*23)}.mrg td:first-child{width:17%;font-weight:700}.mrg td:nth-child(2),.mrg td:nth-child(3){width:20%}
+.sc{font-size:calc(var(--u)*18)}.sc th,.sc td{padding:calc(var(--u)*7) calc(var(--u)*9)}.sc .note{color:#56625a;font-size:calc(var(--u)*18);margin-top:calc(var(--u)*14)}.sc h3{font-size:calc(var(--u)*22);margin:calc(var(--u)*20) 0 0}.sc .note{margin-top:calc(var(--u)*8)}
+.two{font-size:calc(var(--u)*29)}.two.pg h3{font-size:calc(var(--u)*31);margin-bottom:calc(var(--u)*16)}.two.pg li{margin-bottom:.65em}.two.pg .bd{grid-template-columns:5fr 7fr}.two.alt.pg .bd{grid-template-columns:7fr 5fr}.pg code{font-family:inherit}
+.pg footer{position:absolute;left:calc(var(--u)*50);right:calc(var(--u)*50);bottom:calc(var(--u)*18);color:#56625a;font-size:calc(var(--u)*17);display:flex;justify-content:space-between}
+@media print{:root{--u:calc(16in/1600)}html,body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{display:block}svg,.pg{break-after:page;break-inside:avoid}.pg:last-of-type{break-after:auto}}
 </style></head><body>
 <svg id="v" viewBox="0 0 1600 900" role="img" aria-label="포지셔닝맵. 가로 부담 없이 들를 수 있나, 세로 차와 쉼을 제대로 하나. 오른쪽 위가 비어 있다."></svg>
+<section class="pg two"><h2>지도 읽는 법과 지도가 말하는 것</h2><div class="bd"><div><h3>축 읽는 법</h3><ul>
+<li><b>가로 · 부담 없이 들를 수 있나:</b> ① 예약 없이 들른다 ② 1인 1만 원 이하다</li>
+<li><b>세로 · 차와 쉼을 제대로 하나:</b> ① 차가 중심이다 ② 차를 우리거나 설명 · 체험이 있다 ③ 조용히 쉬었다는 근거가 있다</li>
+<li>근거가 있을 때만 1점이다. 확인 못 한 칸은 0점이라, 실제 자리는 더 오른쪽이나 위일 수 있다.</li>
+</ul></div><div><h3>지도가 말하는 것 (해석)</h3><ol>
+<li><b>오른쪽 위가 비어 있다.</b> 두 지도의 같은 결론이다. 우리가 가려는 자리다.</li>
+<li><b>가장 가까운 것은 의재 차세트와 티 에디트다.</b> 차세트는 설명 · 체험이, 티 에디트는 1만 원 이하의 값이 모자란다.</li>
+<li><b>오른쪽 아래가 가장 붐빈다.</b> 카페와 "그냥 걷고 내려가기"다. 쉽게 들르지만 차가 아니다.</li>
+<li><b>우리 프로그램 5개는 모두 왼쪽이나 가운데다.</b> 신청을 받기 때문이다. 찻자리는 원데이클래스 · 차우린 티코스와 같은 왼쪽(가로 0점)에 있다.</li>
+<li><b>빈자리에 가는 길은 프로그램보다 차세트 쪽이 짧다.</b> 차 3종의 이름 카드로 설명 1점을 채우면 닿는다. 쉬어 가는 길과 설이는 그 앞에서 멈추게 하는 역할이다 (점수에는 들어가지 않는다).</li>
+</ol></div></div><footer>쉬었茶 가랑께 포지셔닝맵 · 2026-12-01 · 팀 확인 전<span>2 / 6</span></footer></section>
+<section class="pg two alt"><h2>아직 믿으면 안 되는 것과 팀에서 정할 것</h2><div class="bd"><div><h3>아직 믿으면 안 되는 것</h3><ul>
+<li><b>차세트는 우리 것이 아니라 의재미술관 것이다.</b> 협의 전이고, 협의가 안 되면 계획 자리는 성립하지 않는다.</li>
+<li><b>비어 있다고 손님이 원한다는 뜻은 아니다.</b> 설이가 사람을 멈추게 한다는 근거도 아직 없다.</li>
+<li><b>차우린카페의 차 한 잔(7,000~10,000원대, W3)이 빈자리에 있을 수 있다.</b> 예약 없이 되는지, 조용히 쉬었다는 근거가 있는지 확인하지 않아 지도에 넣지 않았다.</li>
+<li><b>걷는 수고(산길 20분)와 주차는 축에 없다.</b> 여기서는 우리가 불리하다.</li>
+</ul></div><div><h3>팀에서 정할 것</h3><ol>
+<li>"우리"는 차세트 쪽인가, 프로그램 5개인가, 둘 다인가</li>
+<li>예약 없이 들르는 1만 원 이하 차 한 잔을 대표로 둘지 (문화평 제안 ①, 진솔 "5,000원으로 가볍게"와 같은 방향)</li>
+<li>차우린카페에 물을 것: 차 한 잔은 예약 없이 되나</li>
+</ol></div></div><footer>쉬었茶 가랑께 포지셔닝맵 · 2026-12-01 · 팀 확인 전<span>3 / 6</span></footer></section>
+<section class="pg mrg"><h2>두 지도에서 다르던 것, 합친 방법</h2><div class="bd"><table><thead><tr><th>무엇</th><th>진솔</th><th>문화평</th><th>이 지도</th></tr></thead><tbody>
+<tr><td>축</td><td>값 × 쉼 경험 개수 (4점)</td><td>들르기 (2점) × 차와 쉼 (3점)</td><td>문화평 축</td></tr>
+<tr><td>점</td><td>하나씩</td><td>구분별 평균 4개</td><td>x·y 좌표에 하나씩. 평균은 서로 먼 곳을 한 점으로 가린다</td></tr>
+<tr><td>확인 안 된 계획</td><td>지금 · 계획을 나눔</td><td>0점</td><td>지금 · 계획을 나눔. 계획은 속이 빈 별</td></tr>
+<tr><td>"우리"</td><td>차세트 + 이름 카드 + 쉬어 가는 길</td><td>프로그램 5개</td><td><b>둘 다 놓음. 팀이 정할 것</b></td></tr>
+<tr><td>차세트 "쉬었다는 근거"</td><td>따로 세지 않음</td><td>0점</td><td><b>리뷰 #134 · #101 · #142로 1점 (문화평 동의, 2026-12-01 진솔이 전함).</b> #134 "조용한 곳에서 달달한 빵에 따뜻한 차 마시며 힐링", #101 차를 마시며 "온전한 쉼표", #142 발효차 · "편안한 안식처". 한계: 세 리뷰 모두 "차세트"라는 이름은 쓰지 않았고, 소음(#19) · 청결(#105) 불만이 1건씩 있다</td></tr>
+</tbody></table></div><footer>쉬었茶 가랑께 포지셔닝맵 · 2026-12-01 · 팀 확인 전<span>4 / 6</span></footer></section>
+<section class="pg sc"><h2>점수표 ① 우리 · 직접 경쟁 · 간접 경쟁</h2><div class="bd"><table><thead><tr><th>이름</th><th>구분</th><th>값</th><th class="c">예약 없이</th><th class="c">1만 원 이하</th><th class="c">가로</th><th class="c">차 중심</th><th class="c">우리기 · 설명</th><th class="c">쉬었다</th><th class="c">세로</th><th>근거</th></tr></thead><tbody><tr><td><b>우리 계획 (차세트 쪽)</b></td><td class="n">우리 (계획)</td><td>5,000원</td><td class="c">●</td><td class="c">●</td><td class="c"><b>2</b></td><td class="c">●</td><td class="c">○</td><td class="c">●</td><td class="c"><b>3</b></td><td>차세트 + 차 3종 이름 카드(F6) + 쉬어 가는 길(F1) · 초안, 미술관 협의 전</td></tr>
+<tr><td><b>의재 차세트 = 우리 지금</b></td><td class="n">우리 (지금)</td><td>5,000원</td><td class="c">●</td><td class="c">●</td><td class="c"><b>2</b></td><td class="c">●</td><td class="c">–</td><td class="c">●</td><td class="c"><b>2</b></td><td>쉬었다: 리뷰 #134 #101 #142 · 티백(#98 #112)</td></tr>
+<tr><td><b>④ 무등 찻자리</b></td><td class="n">우리 프로그램 (가안)</td><td>30,000~35,000원</td><td class="c">–</td><td class="c">–</td><td class="c"><b>0</b></td><td class="c">●</td><td class="c">●</td><td class="c">–</td><td class="c"><b>2</b></td><td>spec ④ · 신청</td></tr>
+<tr><td><b>⑤ 다도익선</b></td><td class="n">우리 프로그램 (가안)</td><td>10,000원</td><td class="c">–</td><td class="c">●</td><td class="c"><b>1</b></td><td class="c">●</td><td class="c">●</td><td class="c">–</td><td class="c"><b>2</b></td><td>spec ⑤ · 신청</td></tr>
+<tr><td><b>⑥ 춘설 족욕</b></td><td class="n">우리 프로그램 (가안)</td><td>10,000원</td><td class="c">–</td><td class="c">●</td><td class="c"><b>1</b></td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c"><b>0</b></td><td>spec ⑥ · 신청</td></tr>
+<tr><td><b>⑪ 걷기 + 싱잉볼</b></td><td class="n">우리 프로그램 (가안)</td><td>첫 시범 무료</td><td class="c">–</td><td class="c">●</td><td class="c"><b>1</b></td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c"><b>0</b></td><td>spec ⑪ · 유료 값 미정 · 신청</td></tr>
+<tr><td><b>P1 걷고 · 숨 고르고 · 발 담그기</b></td><td class="n">우리 프로그램 (가안)</td><td>15,000원</td><td class="c">–</td><td class="c">–</td><td class="c"><b>0</b></td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c"><b>0</b></td><td>spec P1 · 신청</td></tr>
+<tr><td><b>티 에디트</b></td><td class="n">직접 경쟁</td><td>춘설차 14,000~17,000원</td><td class="c">●</td><td class="c">–</td><td class="c"><b>1</b></td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c"><b>3</b></td><td>CP1 · CP2 · CP3 (문화평 조사)</td></tr>
+<tr><td><b>증심사 원데이클래스</b></td><td class="n">직접 경쟁</td><td>30,000원</td><td class="c">–</td><td class="c">–</td><td class="c"><b>0</b></td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c"><b>3</b></td><td>CP17 (문화평 조사) · 1·3주 토요일 예약제</td></tr>
+<tr><td><b>차우린카페 티코스</b></td><td class="n">직접 경쟁</td><td>30,000원</td><td class="c">–</td><td class="c">–</td><td class="c"><b>0</b></td><td class="c">●</td><td class="c">●</td><td class="c">–</td><td class="c"><b>2</b></td><td>W4</td></tr>
+<tr><td><b>오설록 티코스 (제주)</b></td><td class="n">직접 경쟁</td><td>54,000~60,000원</td><td class="c">?</td><td class="c">–</td><td class="c"><b>0</b></td><td class="c">●</td><td class="c">●</td><td class="c">–</td><td class="c"><b>2</b></td><td>W2 · 예약제인지 확인 못 함</td></tr>
+<tr><td><b>카페지즈</b></td><td class="n">간접 경쟁</td><td>5,000원</td><td class="c">●</td><td class="c">●</td><td class="c"><b>2</b></td><td class="c">–</td><td class="c">–</td><td class="c">●</td><td class="c"><b>1</b></td><td>W6 · CP19</td></tr></tbody></table><p class="note">● 근거 있음 · – 근거 없음(0점) · ? 확인 못 함(0점) · ○ 계획. 점수는 문화평 점수표를 따랐고, 바꾼 것은 차세트 1점이다. 오설록 차 상품과 사진 남기기는 들르는 곳이 아니라 뺐다.</p></div><footer>쉬었茶 가랑께 포지셔닝맵 · 2026-12-01 · 팀 확인 전<span>5 / 6</span></footer></section>
+<section class="pg sc"><h2>점수표 ② 간접 경쟁 · 대체재, 출처</h2><div class="bd"><table><thead><tr><th>이름</th><th>구분</th><th>값</th><th class="c">예약 없이</th><th class="c">1만 원 이하</th><th class="c">가로</th><th class="c">차 중심</th><th class="c">우리기 · 설명</th><th class="c">쉬었다</th><th class="c">세로</th><th>근거</th></tr></thead><tbody><tr><td><b>보암커피</b></td><td class="n">간접 경쟁</td><td>5,000~7,000원</td><td class="c">●</td><td class="c">●</td><td class="c"><b>2</b></td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c"><b>0</b></td><td>W7 · CP20</td></tr>
+<tr><td><b>우제길미술관</b></td><td class="n">간접 경쟁</td><td>3,000원</td><td class="c">●</td><td class="c">●</td><td class="c"><b>2</b></td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c"><b>0</b></td><td>W10 · 카페 이용 시 관람 무료</td></tr>
+<tr><td><b>무등현대미술관</b></td><td class="n">간접 경쟁</td><td>1,000원</td><td class="c">●</td><td class="c">●</td><td class="c"><b>2</b></td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c"><b>0</b></td><td>W8 · 자료가 엇갈림</td></tr>
+<tr><td><b>족욕 카페 (양동)</b></td><td class="n">간접 경쟁</td><td>10,000원</td><td class="c">?</td><td class="c">●</td><td class="c"><b>1</b></td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c"><b>0</b></td><td>W11 · 예약 여부 확인 못 함</td></tr>
+<tr><td><b>휴식형 템플스테이</b></td><td class="n">간접 경쟁</td><td>값 확인 못 함</td><td class="c">–</td><td class="c">?</td><td class="c"><b>0</b></td><td class="c">–</td><td class="c">●</td><td class="c">●</td><td class="c"><b>2</b></td><td>CP18 · 1박 2일</td></tr>
+<tr><td><b>걷고 내려가기</b></td><td class="n">대체재</td><td>0원</td><td class="c">●</td><td class="c">●</td><td class="c"><b>2</b></td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c"><b>0</b></td><td>CP21 탐방객 248만</td></tr>
+<tr><td><b>테이크아웃 커피</b></td><td class="n">대체재</td><td>3,000원</td><td class="c">●</td><td class="c">●</td><td class="c"><b>2</b></td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c"><b>0</b></td><td>W5</td></tr>
+<tr><td><b>야경 · 축제</b></td><td class="n">대체재</td><td>0원</td><td class="c">●</td><td class="c">●</td><td class="c"><b>2</b></td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c"><b>0</b></td><td>W13</td></tr>
+<tr><td><b>집에서 쉬기</b></td><td class="n">대체재</td><td>0원~</td><td class="c">●</td><td class="c">●</td><td class="c"><b>2</b></td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c"><b>0</b></td><td>W16</td></tr>
+<tr><td><b>바다 나들이</b></td><td class="n">대체재</td><td>입장 0원</td><td class="c">●</td><td class="c">?</td><td class="c"><b>1</b></td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c"><b>0</b></td><td>W14 · 이동비 확인 못 함</td></tr>
+<tr><td><b>보리밥</b></td><td class="n">대체재</td><td>12,000원</td><td class="c">?</td><td class="c">–</td><td class="c"><b>0</b></td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c"><b>0</b></td><td>W12 · 예약 여부 확인 못 함</td></tr>
+<tr><td><b>만들기 클래스</b></td><td class="n">대체재</td><td>28,000원</td><td class="c">?</td><td class="c">–</td><td class="c"><b>0</b></td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c"><b>0</b></td><td>W15 · 예약 여부 확인 못 함</td></tr></tbody></table><h3>출처</h3><p class="note"><code>진솔/market/my-positioning.html</code> · <code>문화평/market/my-positioning.html</code> · <code>market/competitors.md</code>(W · CP 번호) · <code>spec/spec.md</code>(F1 · F6 · ④⑤⑥⑪ · P1) · <code>진솔/all-reviews.csv</code>(# 번호). 새로 조사하지 않았다. 값은 쓰기 전에 다시 확인한다.</p></div><footer>쉬었茶 가랑께 포지셔닝맵 · 2026-12-01 · 팀 확인 전<span>6 / 6</span></footer></section>
 <script>
 // 점수 · 구분은 market/positioning.html 점수표와 같다: [이름, 구분, 가로, 세로]
 const D=[["증심사 원데이클래스","direct",0,3],["티 에디트","direct",1,3],["우리 계획","plan",2,3],
@@ -52,6 +114,6 @@ h+=`<line x1="1165" x2="1165" y1="180" y2="815" stroke="#d5dbd2" stroke-width="2
 h+=B(206,"가장 가까운 두 곳",["의재 차세트 5,000원","설명 · 체험이 모자란다","티 에디트 춘설차 14,000원부터","만 원 이하의 값이 모자란다"]);
 h+=B(410,"우리가 더하는 것",["차 3종의 이름과 이야기 카드","쉬어 가는 길과 설이는 길에서","멈추게 하는 역할 (점수에 없음)"]);
 h+=B(583,"아직 확인할 것",["차세트는 의재미술관 것, 협의 전","설이가 사람을 멈추게 하는지","손님이 원하는지, 차우린카페 차 한 잔이","이 자리에 이미 있는지"]);
-h+=T(1190,842,"s","같은 묶음은 같은 점수 · 확인 못 한 것은 0점")+T(1190,872,"s","2026-12-01 · 팀 확인 전 · 진솔 · 문화평");
+h+=T(1190,842,"s","같은 묶음은 같은 점수 · 확인 못 한 것은 0점")+T(1190,872,"s","2026-12-01 · 팀 확인 전 · 진솔 · 문화평 · 1 / 6");
 document.getElementById("v").innerHTML=h;
 </script></body></html>
