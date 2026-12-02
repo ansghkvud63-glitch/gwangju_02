@@ -380,6 +380,30 @@
   .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg,rgba(36,55,43,0),var(--deep));pointer-events:none}
   .strip{border-top:0}
   .strip .wrap{position:relative}
+  /* ── 이웃한 칸은 가까운 톤끼리만 (12/2 권성윤: 짙은 칸이 끼면 탁한 띠가 거슬림) ── */
+  :root{--oak-m:#E6D5BC;--sage-l:#CBD9C7}
+  /* 띠: 짙은 초록 → 연한 솔잎 */
+  .strip{background:var(--sage-l);color:var(--deep)}
+  .strip strong{color:var(--pine)}
+  .strip span{opacity:.85}
+  .strip div.c{border-right-color:rgba(36,55,43,.12)}
+  .hero::after{background:linear-gradient(180deg,rgba(203,217,199,0),var(--sage-l))}
+  section#story{--from:var(--sage-l);--bg:var(--jade);--blend:200px;padding-top:170px}
+  /* 3분 우리기: 짙은 호두나무 → 중간 오크, 글자는 짙은 갈색 */
+  section#brew{--from:var(--paper);--bg:var(--oak-m);--blend:200px;padding-top:190px}
+  section#keep{--from:var(--oak-m);--bg:var(--oak-l);--blend:200px;padding-top:170px}
+  .brew{color:var(--walnut)}
+  .brew h2{color:var(--walnut)}
+  .brew p.sub{color:#6b5a4a;opacity:1}
+  .brew .clock{color:var(--walnut)}
+  .brew-msg{color:#5a4838}
+  .brew .label{color:var(--oak) !important}
+  .brew .btn{background:var(--walnut);color:#F3EEE3}
+  .brew .btn.ghost{background:transparent;border:1px solid rgba(67,52,42,.35);color:var(--walnut)}
+  .brew .cup{box-shadow:0 20px 50px rgba(67,52,42,.15)}
+  /* 맨 아래: 하늘 → 연한 솔잎 → 솔잎 → 짙은 초록, 한 단계씩 */
+  main > section#goods{background:linear-gradient(180deg,var(--paper) 0,var(--sky) 180px,var(--sky) calc(100% - 420px),var(--sage-l) calc(100% - 280px),#8FA88E calc(100% - 140px),var(--deep) 100%)}
+  @media (max-width:860px){section#story,section#keep{padding-top:130px}section#brew{padding-top:150px}}
 </style>
 </head>
 <body>
