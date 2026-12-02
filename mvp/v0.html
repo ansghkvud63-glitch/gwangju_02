@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>설이와 쉬어 가기</title>
+<!--
+  팀 MVP v0 화면 (mvp/mvp.md 2장 "넣는다"만)
+  - 첫 화면(H1) · 걸어서 닿는 한 잔(H2) · 첫 시범 걷기(⑪) · 신청(H9) · 시범 뒤 설문(W5)
+  - 넣지 않는 것: 굿즈 · 결제 · 장바구니 · 지도 · 로그인
+  - 신청 · 설문을 어디에 저장할지는 _미정_ (spec 미정 1 · 미정 29). v0는 보내면 완료 화면만 보인다
+-->
+<style>
+  :root {
+    --bg: #f7f4ec;
+    --card: #ffffff;
+    --ink: #2b2a26;
+    --muted: #6d6a60;
+    --line: #e3ddcf;
+    --tea: #5f7a4a;
+    --tea-ink: #ffffff;
+    --soft: #eef1e6;
+    --todo: #a06a2c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1c1d1a;
+      --card: #262723;
+      --ink: #ecebe5;
+      --muted: #a8a59a;
+      --line: #3a3b35;
+      --tea: #8fae73;
+      --tea-ink: #1c1d1a;
+      --soft: #2c3127;
+      --todo: #e0a865;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1c1d1a; --card: #262723; --ink: #ecebe5; --muted: #a8a59a;
+    --line: #3a3b35; --tea: #8fae73; --tea-ink: #1c1d1a; --soft: #2c3127; --todo: #e0a865;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+  main { max-width: 480px; margin: 0 auto; padding: 0 16px 48px; }
+  section { margin-top: 28px; }
+  h1 { font-size: 26px; line-height: 1.35; margin: 8px 0 6px; }
+  h2 { font-size: 19px; margin: 0 0 10px; }
+  p { margin: 0 0 8px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .todo { color: var(--todo); font-weight: 600; }
+
+  .hero { text-align: center; padding-top: 28px; }
+  .hero .pic {
+    width: 220px; height: 220px; margin: 0 auto;
+    border-radius: 50%; background: #ffffff; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero .pic img { width: 92%; height: auto; display: block; }
+  .hero .say { font-size: 16px; color: var(--muted); }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px;
+  }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+  .fact { background: var(--soft); border-radius: 12px; padding: 10px 6px; text-align: center; }
+  .fact b { display: block; font-size: 18px; }
+  .fact span { font-size: 13px; color: var(--muted); }
+
+  dl { margin: 0; display: grid; grid-template-columns: 84px 1fr; row-gap: 6px; }
+  dt { color: var(--muted); font-size: 14px; }
+  dd { margin: 0; }
+
+  .btn {
+    display: block; width: 100%;
+    border: 0; border-radius: 12px;
+    padding: 14px; font-size: 16px; font-weight: 700;
+    background: var(--tea); color: var(--tea-ink);
+    text-align: center; text-decoration: none; cursor: pointer;
+    font-family: inherit;
+  }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+
+  form label.field { display: block; margin-bottom: 12px; font-size: 14px; color: var(--muted); }
+  input[type=text], input[type=tel], select, textarea {
+    display: block; width: 100%; margin-top: 4px;
+    padding: 12px; font-size: 16px; font-family: inherit;
+    border: 1px solid var(--line); border-radius: 10px;
+    background: var(--bg); color: var(--ink);
+  }
+  fieldset { border: 0; padding: 0; margin: 0 0 12px; }
+  legend { font-size: 14px; color: var(--muted); margin-bottom: 6px; padding: 0; }
+  .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+  .choices label {
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 8px 14px; font-size: 15px; cursor: pointer; background: var(--bg);
+  }
+  .choices input { position: absolute; opacity: 0; pointer-events: none; }
+  .choices input:checked + span { font-weight: 700; color: var(--tea); }
+  .choices label:has(input:checked) { border-color: var(--tea); }
+  .choices input:focus-visible + span { outline: 2px solid var(--tea); outline-offset: 4px; }
+  .agree { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; margin: 8px 0 14px; }
+  .agree input { margin-top: 5px; width: 18px; height: 18px; }
+
+  .done { display: none; text-align: center; padding: 8px 0; }
+  .done.show { display: block; }
+  .done b { display: block; font-size: 18px; margin-bottom: 4px; }
+
+  footer { margin-top: 36px; text-align: center; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- H1 첫 화면 -->
+  <section class="hero" aria-label="첫 화면">
+    <div class="pic"><img src="images/seoli.png" alt="방석에 앉아 찻잔을 들고 눈을 감은 설이"></div>
+    <h1>춘설차 한 잔,<br>쉬어 가요</h1>
+    <p class="say">무등산 자락 의재미술관에서 설이가 기다리고 있어요.<br>걷다가 차 한 잔 하고 쉬었다 가씨요.</p>
+  </section>
+
+  <!-- H2 걸어서 닿는 한 잔 -->
+  <section aria-labelledby="walk-h">
+    <div class="card">
+      <h2 id="walk-h">걸어서 닿는 한 잔</h2>
+      <p>증심사 입구에서 의재미술관까지 걸어서 가요.</p>
+      <div class="facts">
+        <div class="fact"><b>20분</b><span>걸어서</span></div>
+        <div class="fact"><b>1.4km</b><span>거리</span></div>
+        <div class="fact"><b>오르막</b><span>길</span></div>
+      </div>
+      <p class="muted">오르막이 있어요. 편한 신발이면 좋아요. 중간에 쉬어 가도 괜찮아요.</p>
+    </div>
+  </section>
+
+  <!-- ⑪ 첫 시범 걷기 -->
+  <section aria-labelledby="trial-h">
+    <div class="card">
+      <h2 id="trial-h">첫 시범 걷기</h2>
+      <p>무등산 자락을 천천히 걷고, 끝에서 춘설차 한 잔과 함께 쉬어 가요.</p>
+      <dl>
+        <dt>무엇을</dt><dd>가볍게 걷기 + 차 한 잔</dd>
+        <dt>언제</dt><dd>주말 오전 · 약 90분 · 날짜 <span class="todo">미정</span></dd>
+        <dt>만나는 곳</dt><dd><span class="todo">미정</span></dd>
+        <dt>인원</dt><dd>10명 안팎</dd>
+        <dt>참가비</dt><dd>무료 (첫 시범)</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- H9 신청 -->
+  <section aria-labelledby="apply-h" id="apply">
+    <div class="card">
+      <h2 id="apply-h">신청하기</h2>
+      <form id="apply-form" novalidate>
+        <label class="field">이름
+          <input type="text" name="name" autocomplete="name" required>
+        </label>
+        <label class="field">연락처
+          <input type="tel" name="phone" autocomplete="tel" inputmode="tel" required>
+        </label>
+        <label class="field">인원
+          <select name="people">
+            <option>1명</option><option>2명</option><option>3명</option><option>4명</option>
+          </select>
+        </label>
+        <fieldset>
+          <legend>어디서 알고 오셨나요</legend>
+          <div class="choices">
+            <label><input type="radio" name="from" value="인스타" required><span>인스타</span></label>
+            <label><input type="radio" name="from" value="지나가다"><span>지나가다</span></label>
+            <label><input type="radio" name="from" value="지인"><span>지인</span></label>
+            <label><input type="radio" name="from" value="기타"><span>기타</span></label>
+          </div>
+        </fieldset>
+        <label class="agree">
+          <input type="checkbox" name="agree" id="agree">
+          <span>개인정보(이름 · 연락처) 수집 · 이용에 동의해요. 시범 안내에만 쓰고, 시범이 끝나면 지워요.</span>
+        </label>
+        <button class="btn" type="submit" id="apply-btn" disabled>신청 보내기</button>
+      </form>
+      <div class="done" id="apply-done" role="status">
+        <b>신청 받았어요</b>
+        <p class="muted">날짜와 만나는 곳이 정해지면 연락드릴게요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- W5 시범 뒤 설문 -->
+  <section aria-labelledby="survey-h" id="survey">
+    <div class="card">
+      <h2 id="survey-h">다녀가셨나요</h2>
+      <p class="muted">시범 걷기 뒤에 남겨 주세요.</p>
+      <form id="survey-form">
+        <fieldset>
+          <legend>쉬어 갔다고 느꼈나요</legend>
+          <div class="choices">
+            <label><input type="radio" name="rest" value="네" required><span>네</span></label>
+            <label><input type="radio" name="rest" value="조금"><span>조금</span></label>
+            <label><input type="radio" name="rest" value="아니요"><span>아니요</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>다음에 또 오고 싶나요</legend>
+          <div class="choices">
+            <label><input type="radio" name="again" value="네" required><span>네</span></label>
+            <label><input type="radio" name="again" value="모르겠어요"><span>모르겠어요</span></label>
+            <label><input type="radio" name="again" value="아니요"><span>아니요</span></label>
+          </div>
+        </fieldset>
+        <label class="field">한마디 남기기 (안 써도 돼요)
+          <textarea name="note" rows="3"></textarea>
+        </label>
+        <button class="btn" type="submit">남기기</button>
+      </form>
+      <div class="done" id="survey-done" role="status">
+        <b>남겨 주셔서 고마워요</b>
+        <p class="muted">또 쉬어 가씨요.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>쉬었茶 가랑께 · v0 시범 화면</footer>
+</main>
+
+<script>
+  // 신청: 동의해야 보낼 수 있다
+  const agree = document.getElementById('agree');
+  const applyBtn = document.getElementById('apply-btn');
+  const applyForm = document.getElementById('apply-form');
+  agree.addEventListener('change', () => { applyBtn.disabled = !agree.checked; });
+
+  applyForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!agree.checked) return;
+    if (!applyForm.checkValidity()) { applyForm.reportValidity(); return; }
+    // _미정_: 어디에 저장할지 (spec 미정 1). v0는 완료 화면만 보인다
+    applyForm.style.display = 'none';
+    document.getElementById('apply-done').classList.add('show');
+  });
+
+  // 설문
+  const surveyForm = document.getElementById('survey-form');
+  surveyForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!surveyForm.checkValidity()) { surveyForm.reportValidity(); return; }
+    // _미정_: 어디에 저장할지 (spec 미정 29)
+    surveyForm.style.display = 'none';
+    document.getElementById('survey-done').classList.add('show');
+  });
+</script>
+</body>
+</html>
