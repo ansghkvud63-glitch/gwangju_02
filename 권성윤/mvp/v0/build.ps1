@@ -1,4 +1,4 @@
-# index.src.html 의 상대 경로 그림(../...)을 줄여서 파일 안에 넣고 index.html 하나로 만든다.
+﻿# index.src.html 의 상대 경로 그림(../...)을 줄여서 파일 안에 넣고 index.html 하나로 만든다.
 # 고칠 때는 index.src.html 을 고치고 이 스크립트를 다시 돌린다:  powershell -File build.ps1
 # (진솔/design/build-prototype.ps1 을 바탕으로 함)
 Add-Type -AssemblyName System.Drawing
@@ -8,7 +8,8 @@ $jpeg = [Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_
 $ep = New-Object Drawing.Imaging.EncoderParameters 1
 $ep.Param[0] = New-Object Drawing.Imaging.EncoderParameter ([Drawing.Imaging.Encoder]::Quality), 86L
 $cache = @{}
-$out = [regex]::Replace($src, '(["''])(\.\./[^"'']+\.(?:png|jpg|jpeg))\1', {
+# ../ 로 시작하는 팀 그림과 img/ 폴더 그림(문화평 webp 시안을 png로 바꾼 것)을 넣는다
+$out = [regex]::Replace($src, '(["''])((?:\.\./|img/)[^"'']+\.(?:png|jpg|jpeg))\1', {
   param($m)
   $rel = $m.Groups[2].Value
   if (-not $cache.ContainsKey($rel)) {
