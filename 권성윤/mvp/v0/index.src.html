@@ -462,6 +462,13 @@
     .masil{grid-template-columns:1fr}
     .spot.end{grid-column:auto}
   }
+  /* 첫 시범 카드 "지금 신청 받는 중" → 맨 아래 신청 칸으로 (12/2) */
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  .go-apply{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:#fff;background:var(--pine);padding:8px 16px;border-radius:99px;text-decoration:none;transition:background .15s}
+  .go-apply:hover,.go-apply:focus-visible{background:var(--deep)}
+  .go-apply i{font-style:normal;transition:transform .15s}
+  .go-apply:hover i{transform:translateX(3px)}
   /* ── 순서 바꿈 (12/2 권성윤): 프로그램 → 춘설차 → 설이 굿즈 → 3분 → 찻잎 카드 → 오시는 길 → 첫 시범 신청 → 바닥글 ── */
   /* 이웃 칸 색: 오크 → 종이 → 하늘 → 중간 오크 → 밝은 오크 → 옥 → 종이 → (한 단계씩) 짙은 초록 */
   section#shop{--from:var(--oak-l);--bg:var(--paper)}
@@ -647,7 +654,7 @@
         <p class="muted" style="max-width:380px">처음 여는 건 무료 시범 찻자리 하나예요. 나머지는 시범 뒤에 열 프로그램이고, 시간과 요금은 모두 가안이에요.</p>
       </div>
       <div class="progs">
-        <article class="prog pick rv"><div class="k">茶</div><h3>첫 시범 찻자리<span class="tag">첫 시범</span></h3><div class="when">주말 오후 · 약 60분 · 10명 안팎</div><p>인문학당 다실에 둘러앉아 춘설차를 천천히 마셔요. 끝에 짧은 질문 몇 개에 답해 주세요.</p><div class="fee free"><span>지금 신청 받는 중</span><b>무료</b></div></article>
+        <article class="prog pick rv"><div class="k">茶</div><h3>첫 시범 찻자리<span class="tag">첫 시범</span></h3><div class="when">주말 오후 · 약 60분 · 10명 안팎</div><p>인문학당 다실에 둘러앉아 춘설차를 천천히 마셔요. 끝에 짧은 질문 몇 개에 답해 주세요.</p><div class="fee free"><a class="go-apply" href="#apply">지금 신청 받는 중 <i aria-hidden="true">→</i></a><b>무료</b></div></article>
         <article class="prog rv"><div class="k">席</div><h3>다실 찻자리</h3><div class="when">조용히 · 소규모</div><p>이름도 하는 일도 묻지 않는 자리에서 춘설차를 천천히 마셔요.</p><div class="fee"><span>시범 뒤 열어요</span><b>30,000~35,000원</b></div></article>
         <article class="prog rv"><div class="k">春</div><h3>춘설 목테일</h3><div class="when">예약 없이 · 한 잔씩</div><p>춘설 토닉, 봄눈, 카페인 없는 한 잔까지. 들렀다 가는 손님도 마실 수 있어요.</p><div class="fee"><span>판매 허가 확인 중</span><b>7,000~11,000원</b></div></article>
         <article class="prog rv"><div class="k">樂</div><h3>다도익선</h3><div class="when">아이와 함께 · 인문학당 마당</div><p>아이와 마당을 돌며 찻잎을 찾고, 춘설차를 처음 우려 봐요.</p><div class="fee"><span>시범 뒤 열어요</span><b>각 10,000원</b></div></article>
