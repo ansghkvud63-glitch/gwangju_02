@@ -12,17 +12,24 @@ function Get-DataUri([string]$rel) {
   if (-not $cache.ContainsKey($rel)) {
     $path = [IO.Path]::GetFullPath((Join-Path $dir $rel))
     $img = [Drawing.Image]::FromFile($path)
-    $max = if ($rel -like '*two-shot*' -or $rel -like '*teafield*') { 1400 } else { 480 }
+    # 스티커 시안(sticker_mockup)은 칼선 효과에 투명 배경이 필요해서 PNG 그대로 줄인다
+    $keepAlpha = $rel -like '*sticker_mockup*'
+    $max = if ($rel -like '*two-shot*' -or $rel -like '*teafield*') { 1400 } elseif ($keepAlpha) { 300 } else { 480 }
     $k = [Math]::Min(1.0, $max / [Math]::Max($img.Width, $img.Height))
     $w = [int]($img.Width * $k); $h = [int]($img.Height * $k)
     $bmp = New-Object Drawing.Bitmap $w, $h
     $g = [Drawing.Graphics]::FromImage($bmp)
-    $g.Clear([Drawing.Color]::White)
+    if ($keepAlpha) { $g.Clear([Drawing.Color]::Transparent) } else { $g.Clear([Drawing.Color]::White) }
     $g.InterpolationMode = 'HighQualityBicubic'
     $g.DrawImage($img, 0, 0, $w, $h)
     $ms = New-Object IO.MemoryStream
-    $bmp.Save($ms, $jpeg, $ep)
-    $cache[$rel] = 'data:image/jpeg;base64,' + [Convert]::ToBase64String($ms.ToArray())
+    if ($keepAlpha) {
+      $bmp.Save($ms, [Drawing.Imaging.ImageFormat]::Png)
+      $cache[$rel] = 'data:image/png;base64,' + [Convert]::ToBase64String($ms.ToArray())
+    } else {
+      $bmp.Save($ms, $jpeg, $ep)
+      $cache[$rel] = 'data:image/jpeg;base64,' + [Convert]::ToBase64String($ms.ToArray())
+    }
     $g.Dispose(); $bmp.Dispose(); $img.Dispose()
   }
   $cache[$rel]

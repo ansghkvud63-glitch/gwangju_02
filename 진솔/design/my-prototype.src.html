@@ -193,6 +193,30 @@
   .good span{font-size:13px;color:var(--muted)}
   .good .price{margin-top:auto;padding-top:10px;font-weight:700;font-size:15px}
   .good .price.soon{color:var(--tea);font-size:13px}
+  button.good{border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
+  button.good:focus-visible{outline:2px solid var(--tea);outline-offset:3px}
+  .good .ph{position:relative}
+  .good .peek{position:absolute;right:10px;bottom:10px;font-style:normal;font-size:11px;font-weight:700;color:#fff;background:var(--tea);padding:3px 10px;border-radius:99px;opacity:.92}
+  .good u{text-underline-offset:3px}
+  dialog.stk{border:0;padding:0;background:transparent;max-width:min(900px,calc(100vw - 24px));width:100%;max-height:calc(100vh - 24px);margin:auto;overflow:visible}
+  dialog.stk::backdrop{background:rgba(36,55,43,.55);backdrop-filter:blur(3px)}
+  .stk-box{background:var(--paper);border-radius:var(--r);padding:26px 24px 22px;max-height:calc(100vh - 24px);overflow:auto;position:relative}
+  .stk-x{position:absolute;right:12px;top:10px;width:36px;height:36px;border:0;border-radius:50%;background:var(--hanji2);font-size:20px;line-height:1;cursor:pointer;color:var(--ink)}
+  .stk-box h4{font-family:var(--serif);font-size:20px;margin-bottom:2px}
+  .stk-box .muted{font-size:13px;margin-bottom:14px}
+  .stk-sheet{background:#fbf8f1;border-radius:12px;padding:16px 14px 10px;box-shadow:0 10px 26px rgba(60,50,30,.16)}
+  .stk-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.5px dashed var(--line);padding-bottom:8px;margin-bottom:10px}
+  .stk-head b{color:var(--tea);font-size:16px;font-weight:800}
+  .stk-head span{font-size:11px;color:var(--muted);letter-spacing:.08em}
+  .stk-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+  .stk-grid img,.stk-one img{width:100%;display:block;filter:url(#diecut)}
+  .stk-sub{font-size:14px;font-weight:700;margin:22px 0 10px}
+  .stk-singles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .stk-one{background:#fff;border-radius:14px;padding:10px;box-shadow:0 6px 16px rgba(60,50,30,.14);position:relative}
+  .stk-one div{border:1.5px dashed #ddd5c4;border-radius:10px;padding:4px}
+  .stk-one p{font-size:11px;color:var(--muted);text-align:center;margin-top:6px}
+  .stk-one::after{content:"";position:absolute;right:0;bottom:0;width:34px;height:34px;border-bottom-right-radius:14px;background:linear-gradient(135deg,transparent 50%,#e9e2d3 50%,#f7f3ea 70%,#d9d0bd)}
+  @media (max-width:640px){.stk-grid{grid-template-columns:repeat(4,1fr)}.stk-box{padding:20px 14px 16px}}
   .ship{font-size:12px;color:var(--muted);margin-top:14px}
   .goods-head{margin-top:64px;padding-top:40px;border-top:1px solid var(--line)}
   .goods-head h3{font-size:24px;margin-bottom:6px}
@@ -490,11 +514,11 @@
       </div>
       <div class="goods">
         <div class="good rv"><div class="ph"><img src="../images/goods/seori-keyring.jpg" alt="두 손으로 하얀 끝 찻잎을 든 설이 아크릴 키링"></div><div class="tx"><b>설이 아크릴 키링 · 찻잎</b><span>하얀 끝 찻잎을 두 손으로 든 설이</span><div class="price soon">준비 중</div></div></div>
-        <div class="good rv"><div class="ph"><img src="../images/goods/seori-keyring-2.jpg" alt="찻잎을 입에 문 설이 아크릴 키링"></div><div class="tx"><b>설이 아크릴 키링 · 냠</b><span>찻잎을 입에 쏙 문 설이</span><div class="price soon">준비 중</div></div></div>
         <div class="good rv"><div class="ph"><img src="../images/goods/seori-keyring-hiker.jpg" alt="등산객 손을 잡고 길을 안내하는 설이 아크릴 키링"></div><div class="tx"><b>설이 나들이 키링</b><span>손님을 다실까지 데려가는 길잡이 설이</span><div class="price soon">준비 중</div></div></div>
-        <div class="good rv"><div class="ph"><img class="seoli" src="../emoticons/seoli_21.png" alt="붓 꼬리로 글씨를 쓰는 설이"></div><div class="tx"><b>설이 그림엽서 · 스티커</b><span>찻잎 카드를 가져오면 엽서로 바꿔 드려요 (가안)</span><div class="price soon">준비 중</div></div></div>
+        <div class="good rv"><div class="ph"><img src="../images/goods/설이_인형키링_1.jpg" alt="가방 고리에 매달린 말랑한 설이 인형 키링"></div><div class="tx"><b>설이 인형 키링</b><span>폭신한 설이를 가방에 달고 나들이</span><div class="price soon">준비 중</div></div></div>
+        <button type="button" class="good rv open-sticker" id="stickerOpen" aria-haspopup="dialog"><div class="ph"><img class="seoli" src="../emoticons/seoli_21.png" alt="붓 꼬리로 글씨를 쓰는 설이"><em class="peek">눌러서 보기</em></div><div class="tx"><b>설이 그림엽서 · 스티커</b><span>찻잎 카드를 가져오면 엽서로 바꿔 드려요 (가안)</span><div class="price soon">준비 중 · <u>스티커 시안 보기</u></div></div></button>
       </div>
-      <p class="ship">설이 굿즈 그림은 팀 디자인 시안(문화평)이에요. 가격과 구성은 정해지면 알려 드릴게요.</p>
+      <p class="ship">아크릴 키링 그림은 팀 디자인 시안(문화평)이에요. 가격과 구성은 정해지면 알려 드릴게요.</p>
     </div>
   </section>
 
@@ -526,6 +550,21 @@
     <div class="bye"><img src="../emoticons/seoli_27.png" alt=""><span>들렀다 가도 좋고,<br>그냥 지나가도 좋아요.</span></div>
   </div>
 </footer>
+
+<dialog class="stk" id="stickerDlg" aria-labelledby="stkTitle">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="diecut" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="a"><feFuncA type="linear" slope="4"/></feComponentTransfer><feMorphology in="a" operator="dilate" radius="3" result="d"/><feGaussianBlur in="d" stdDeviation=".8" result="ds"/><feComponentTransfer in="ds" result="dm"><feFuncA type="discrete" tableValues="0 1 1 1"/></feComponentTransfer><feFlood flood-color="#ffffff"/><feComposite in2="dm" operator="in" result="white"/><feGaussianBlur in="dm" stdDeviation="2.5" result="sb"/><feOffset in="sb" dy="2" result="so"/><feFlood flood-color="#3a2f1e" flood-opacity=".22"/><feComposite in2="so" operator="in" result="shadow"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="white"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
+  <div class="stk-box">
+    <button type="button" class="stk-x" id="stickerClose" aria-label="닫기">×</button>
+    <h4 id="stkTitle">설이 스티커 시안</h4>
+    <p class="muted">이모티콘 24종을 그림 모양대로 오린 다이컷 스티커예요 (가안).</p>
+    <div class="stk-sheet">
+      <div class="stk-head"><b>말랑콩떡 설이의 하루</b><span>STICKER 24</span></div>
+      <div class="stk-grid"><img src="../sticker_mockup/img/01.png" alt="01 안녕"><img src="../sticker_mockup/img/02.png" alt="02 ㅋㅋㅋ"><img src="../sticker_mockup/img/03.png" alt="03 흑흑"><img src="../sticker_mockup/img/04.png" alt="04 끄적끄적"><img src="../sticker_mockup/img/05.png" alt="05 빼꼼"><img src="../sticker_mockup/img/06.png" alt="06 우와"><img src="../sticker_mockup/img/07.png" alt="07 헤롱"><img src="../sticker_mockup/img/08.png" alt="08 꾸벅"><img src="../sticker_mockup/img/09.png" alt="09 축하"><img src="../sticker_mockup/img/10.png" alt="10 찻잎하트"><img src="../sticker_mockup/img/11.png" alt="11 씨익"><img src="../sticker_mockup/img/12.png" alt="12 미안"><img src="../sticker_mockup/img/13.png" alt="13 물음표"><img src="../sticker_mockup/img/14.png" alt="14 밥"><img src="../sticker_mockup/img/15.png" alt="15 냠냠"><img src="../sticker_mockup/img/16.png" alt="16 배불러"><img src="../sticker_mockup/img/17.png" alt="17 헉"><img src="../sticker_mockup/img/18.png" alt="18 피곤"><img src="../sticker_mockup/img/19.png" alt="19 야호"><img src="../sticker_mockup/img/20.png" alt="20 덜덜"><img src="../sticker_mockup/img/21.png" alt="21 힐링"><img src="../sticker_mockup/img/22.png" alt="22 화이팅"><img src="../sticker_mockup/img/23.png" alt="23 시무룩"><img src="../sticker_mockup/img/24.png" alt="24 쿨쿨"></div>
+    </div>
+    <p class="stk-sub">낱장 스티커</p>
+    <div class="stk-singles"><div class="stk-one"><div><img src="../sticker_mockup/img/10.png" alt="찻잎하트"></div><p>10 찻잎하트</p></div><div class="stk-one"><div><img src="../sticker_mockup/img/01.png" alt="안녕"></div><p>01 안녕</p></div><div class="stk-one"><div><img src="../sticker_mockup/img/21.png" alt="힐링"></div><p>21 힐링</p></div></div>
+  </div>
+</dialog>
 
 <script>
 (function(){
@@ -573,6 +612,11 @@
   var d=new Date();document.getElementById('cardDate').textContent=d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+' · 쉬어 간 날';
   cardLine.textContent=says[0];
   card.addEventListener('click',function(){if(card.classList.contains('flip')){card.classList.remove('flip')}else{n=(n+1)%says.length;cardLine.textContent=says[(n+says.length-1)%says.length];card.classList.add('flip')}});
+  // 그림엽서·스티커 카드 → 스티커 시안 창
+  var dlg=document.getElementById('stickerDlg');
+  document.getElementById('stickerOpen').addEventListener('click',function(){dlg.showModal()});
+  document.getElementById('stickerClose').addEventListener('click',function(){dlg.close()});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
 })();
 </script>
 </body>
