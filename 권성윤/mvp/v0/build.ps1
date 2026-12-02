@@ -14,7 +14,8 @@ $out = [regex]::Replace($src, '(["''])((?:\.\./|img/)[^"'']+\.(?:png|jpg|jpeg))\
   $rel = $m.Groups[2].Value
   if (-not $cache.ContainsKey($rel)) {
     $img = [Drawing.Image]::FromFile([IO.Path]::GetFullPath((Join-Path $dir $rel)))
-    $k = [Math]::Min(1.0, 480 / [Math]::Max($img.Width, $img.Height))
+    $max = if ($rel -like '*teafield*') { 1280 } else { 480 }   # 배경 사진은 크게
+    $k = [Math]::Min(1.0, $max / [Math]::Max($img.Width, $img.Height))
     $bmp = New-Object Drawing.Bitmap ([int]($img.Width*$k)), ([int]($img.Height*$k))
     $g = [Drawing.Graphics]::FromImage($bmp); $g.Clear([Drawing.Color]::White); $g.InterpolationMode = 'HighQualityBicubic'
     $g.DrawImage($img, 0, 0, $bmp.Width, $bmp.Height)

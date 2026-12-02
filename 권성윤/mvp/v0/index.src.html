@@ -316,6 +316,13 @@
   .strip strong{font-size:34px;font-weight:500}
   .brew{padding:180px 0}
   .brew .label{justify-content:center}
+  /* 첫 화면 아래: 무등산 차밭 사진이 차오르게 (진솔 images/chunseol/mudeung-teafield.jpg, 출처 확인 전 · 분위기 이미지) */
+  .field-bg{position:absolute;left:0;right:0;bottom:0;height:40%;background:url('../../../진솔/images/chunseol/mudeung-teafield.jpg') center 70%/cover no-repeat;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.55) 35%,#000 75%);mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.55) 35%,#000 75%)}
+  .hero .doors .door{background:rgba(248,245,238,.94);backdrop-filter:blur(4px)}
+  .hero .doors .door.alt{background:rgba(62,91,69,.94)}
+  .hero .ask{display:inline-block;background:rgba(248,245,238,.85);padding:4px 12px;border-radius:99px}
+  .img-note{position:absolute;right:16px;bottom:12px;margin:0;font-size:11px;color:#fff;background:rgba(36,55,43,.55);padding:4px 10px;border-radius:99px;z-index:2}
+  @media (max-width:860px){.field-bg{height:45%}}
   @media (max-width:860px){
     section{padding:96px 0}
     .hero{min-height:auto;padding:30px 0 110px}
@@ -323,6 +330,56 @@
     .strip div.c{padding:26px 6px}
     .strip strong{font-size:22px}
   }
+  /* ── 칸은 색으로 나누고, 경계는 그라데이션으로 잇기 (12/2) ── */
+  /* 자연 색 (위에서 아래로: 하늘 → 산 · 옥 → 차밭 → 나무 찻상 → 다실) */
+  :root{--mist:#E8ECDD;--sky:#E3ECF0;--sky-d:#6F8FA0;--jade:#DCEAE3;--jade-d:#5F9486;--oak-l:#EFE3D1;--oak:#B07F4E;--walnut:#43342A}
+  main > section#walk,main > section#route,main > section#program,main > section#apply,main > section#story,main > section#brew,main > section#keep,main > section#shop,main > section#goods{background:linear-gradient(180deg,var(--from) 0,var(--bg) var(--blend,180px),var(--bg) 100%)}
+  /* 순서 (12/2): 첫 화면 → 설이와 춘설차 → 마실 → 오늘의 길 → 프로그램 → 신청 → 3분 → 찻잎 카드 → 오시는 길 → 춘설차 → 설이 굿즈 */
+  section#story{--from:var(--deep);--bg:var(--jade);--blend:280px;padding-top:300px}
+  section#walk{--from:var(--jade);--bg:var(--sky)}
+  section#route{--from:var(--sky);--bg:var(--hanji)}
+  section#program{--from:var(--hanji);--bg:var(--oak-l)}
+  section#apply{--from:var(--oak-l);--bg:var(--paper)}
+  section#brew{--from:var(--paper);--bg:var(--walnut);--blend:280px;padding-top:320px}
+  section#keep{--from:var(--walnut);--bg:var(--oak-l);--blend:280px;padding-top:300px}
+  main > section#visit{background:linear-gradient(180deg,var(--oak-l) 0,var(--jade) 180px)}
+  section#shop{--from:var(--jade);--bg:var(--paper)}
+  main > section#goods{background:linear-gradient(180deg,var(--paper) 0,var(--sky) 180px,var(--sky) calc(100% - 220px),var(--deep) 100%)}
+  @media (max-width:860px){section#story,section#keep{padding-top:200px}section#brew{padding-top:220px}}
+  /* 설이와 춘설차 소개 두 칸 */
+  .intro-pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:8px 0 6px}
+  .intro-one h3{font-size:19px;font-weight:600;color:var(--jade-d);margin-bottom:6px}
+  .intro-one p{font-size:15px}
+  @media (max-width:860px){.intro-pair{grid-template-columns:1fr;gap:18px}}
+  /* 첫 화면: 위는 새벽 하늘, 아래는 차밭 */
+  .hero{background:linear-gradient(180deg,var(--sky) 0%,var(--hanji) 58%)}
+  .hero::before{opacity:.25}
+  /* 포인트 색 */
+  .prog .k,.prog .fee b{color:var(--oak)}
+  .prog .fee.free b{color:var(--jade-d)}
+  .tag{background:var(--oak-l);color:#7a5632}
+  .spot .cat.nature{background:#d3e6dd;color:#2f6b5c}
+  .spot .cat.land{background:#efe0c8;color:#7a5632}
+  .spot .cat.alley{background:#dbe6ee;color:#3f6577}
+  .spot{background:rgba(255,255,255,.55)}
+  #walk .label,#story .label{color:var(--jade-d)}
+  #route .label,#goods .label{color:var(--sky-d)}
+  #apply .label,#keep .label,#shop .label{color:var(--oak)}
+  .tl li::after{border-color:var(--jade-d)}
+  .tl li.hi::after{background:var(--jade-d)}
+  .tl::before{border-left-color:#9cc1b6}
+  .keep li::before{background:var(--oak)}
+  .story figure figcaption{background:var(--jade-d)}
+  .brew .clock{color:#E6C9A0}
+  .brew .btn{background:#E6C9A0;color:var(--walnut)}
+  .brew .label{color:#E6C9A0 !important}
+  .brew .cup .fill{background:linear-gradient(#e7d2a6,#c9a46a)}
+  .persona,.prog,.good,.spot{border-color:rgba(120,100,70,.16)}
+  footer{border-top:0}
+  /* 첫 화면 차밭 → 짙은 띠 */
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg,rgba(36,55,43,0),var(--deep));pointer-events:none}
+  .strip{border-top:0}
+  .strip .wrap{position:relative}
 </style>
 </head>
 <body>
@@ -331,12 +388,11 @@
   <div class="wrap">
     <a class="brand" href="#top"><img class="seoli" src="../../../진솔/emoticons/seoli_03.png" alt="">쉬었茶 가랑께</a>
     <nav>
+      <a href="#story">설이와 춘설차</a>
       <a href="#walk">설이의 마실</a>
-      <a href="#route">오늘의 길</a>
       <a href="#program">쉬어 가기</a>
-      <a href="#story">춘설차</a>
-      <a href="#goods">설이 굿즈</a>
       <a href="#visit">오시는 길</a>
+      <a href="#shop">춘설차 · 굿즈</a>
     </nav>
     <a class="cta" href="#apply">첫 시범 신청</a>
   </div>
@@ -344,11 +400,8 @@
 
 <!-- 1. 첫 화면: 무등산에서 내려온 설이 -->
 <div class="hero" id="top">
-  <svg class="ridge" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 210 C160 150 300 120 430 150 S700 60 860 90 S1160 170 1300 120 S1420 100 1440 110 L1440 420 L0 420Z" fill="#A7B58A" opacity=".22"/>
-    <path d="M0 270 C200 220 330 200 520 230 S820 160 1000 190 S1300 250 1440 210 L1440 420 L0 420Z" fill="#6F8B5B" opacity=".18"/>
-    <path d="M0 330 C240 300 420 290 640 310 S1000 280 1200 300 S1380 320 1440 315 L1440 420 L0 420Z" fill="#3E5B45" opacity=".14"/>
-  </svg>
+  <div class="field-bg" aria-hidden="true"></div>
+  <p class="img-note">무등산 차밭 분위기 이미지예요 · 출처 확인 중</p>
   <div class="snow" id="snow"></div>
   <div class="wrap hero-grid">
     <div>
@@ -377,6 +430,36 @@
 </div>
 
 <main>
+  <!-- 2. 설이와 춘설차 (먼저 소개) -->
+  <section id="story">
+    <div class="wrap story">
+      <figure class="rv">
+        <img class="seoli" src="../../../진솔/emoticons/seoli_03.png" alt="눈을 감고 웃으며 하얀 끝 찻잎을 두 손으로 안은 설이">
+        <figcaption>봄눈 속 첫 잎</figcaption>
+      </figure>
+      <div class="rv">
+        <div class="label">SEOLI &amp; CHUNSEOL</div>
+        <h2>무등산 다람쥐 설이,<br>그리고 춘설차</h2>
+        <div class="intro-pair">
+          <div class="intro-one">
+            <h3>설이는요</h3>
+            <p class="muted">옛 화가의 화실, 춘설헌에 드나들던 무등산 다람쥐예요. 먹물 그릇에 꼬리를 빠뜨려 꼬리 끝이 붓이 됐어요. 늘 하얀 끝 찻잎을 물고 다니며, 가는 곳마다 잠깐 쉬어 가요.</p>
+          </div>
+          <div class="intro-one">
+            <h3>춘설차는요</h3>
+            <p class="muted">봄눈이 채 녹기 전에 돋은 여린 잎이라 춘설(春雪)이에요. 1946년 의재 허백련 선생이 무등산 증심사 길의 버려진 다원을 되살렸고, 지금도 봄이면 손으로 한 잎씩 따요.</p>
+          </div>
+        </div>
+        <dl class="facts">
+          <div><dt>따는 때</dt><dd>4월 하순 ~ 5월 초순</dd></div>
+          <div><dt>차밭</dt><dd>무등산 증심사 길</dd></div>
+          <div><dt>광주</dt><dd>특산품 제1호</dd></div>
+        </dl>
+        <p class="note">설이와 설이 이야기, 하얀 끝 찻잎은 기획전을 위해 지은 설정이에요. 실제 춘설차 잎의 특징은 아니에요.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- 2. 설이의 광주 마실 (구를 누르면 그 구의 마실 장소) -->
   <section class="walk" id="walk">
     <div class="wrap">
@@ -530,27 +613,6 @@
     </div>
   </section>
 
-  <!-- 5. 춘설차 이야기 -->
-  <section id="story">
-    <div class="wrap story">
-      <figure class="rv">
-        <img class="seoli" src="../../../진솔/emoticons/seoli_03.png" alt="눈을 감고 웃으며 하얀 끝 찻잎을 두 손으로 안은 설이">
-        <figcaption>봄눈 속 첫 잎</figcaption>
-      </figure>
-      <div class="rv">
-        <div class="label">STORY</div>
-        <h2>봄눈이 채 녹기 전에 돋은<br>여린 잎, 그래서 춘설차</h2>
-        <p class="muted">설이가 들고 내려온 차는 무등산 증심사 길 차밭에서 시작됐어요. 1946년 의재 허백련 선생이 버려진 다원을 되살렸어요. 지금도 봄이면 손으로 한 잎씩 따요.</p>
-        <dl class="facts">
-          <div><dt>따는 때</dt><dd>4월 하순 ~ 5월 초순</dd></div>
-          <div><dt>차밭</dt><dd>무등산 증심사 길</dd></div>
-          <div><dt>광주</dt><dd>특산품 제1호</dd></div>
-        </dl>
-        <p class="note">설이가 물고 다니는 하얀 끝 찻잎은 이야기 속 설정이에요. 실제 춘설차 잎의 특징은 아니에요.</p>
-      </div>
-    </div>
-  </section>
-
   <!-- 6. 3분 쉬어 가기 (인터랙션) -->
   <section class="brew" id="brew">
     <div class="wrap">
@@ -595,6 +657,23 @@
     </div>
   </section>
 
+  <!-- 9. 오시는 길 -->
+  <section id="visit">
+    <div class="wrap visit">
+      <div class="photo rv"><img class="seoli" src="../../../진솔/emoticons/seoli_22.png" alt="다실 방석에 앉아 춘설차 찻잔을 들고 눈을 감은 설이, 옆 찻상에 다과"></div>
+      <div class="rv">
+        <div class="label">VISIT</div>
+        <h2>골목 안 다실에서 기다릴게요</h2>
+        <div class="big20"><strong>10–18</strong><span class="muted">시 · 월요일 · 법정공휴일 쉼</span></div>
+        <dl>
+          <dt>장소</dt><dd>동구 인문학당 (광주 동구 동계천로 168-5, 동명동)</dd>
+          <dt>가까운 곳</dt><dd>국립아시아문화전당(ACC) · 동명동 카페거리 · 푸른길</dd>
+          <dt>입장</dt><dd>인문학당은 무료예요. 운영 시간은 인문학당 안내를 따라요</dd>
+        </dl>
+        <div class="bubble"><small>설이</small>산에서 여그까지 내려왔당께요. <i>(찻잎 하나 쏙 쥐여주며)</i> 춘설차 한 잔 하고 쉬었다 가씨요~</div>
+      </div>
+    </div>
+  </section>
   <!-- 8. 집에서도: 춘설차와 설이 굿즈 -->
   <section class="shop" id="shop">
     <div class="wrap">
@@ -629,23 +708,6 @@
     </div>
   </section>
 
-  <!-- 9. 오시는 길 -->
-  <section id="visit">
-    <div class="wrap visit">
-      <div class="photo rv"><img class="seoli" src="../../../진솔/emoticons/seoli_22.png" alt="다실 방석에 앉아 춘설차 찻잔을 들고 눈을 감은 설이, 옆 찻상에 다과"></div>
-      <div class="rv">
-        <div class="label">VISIT</div>
-        <h2>골목 안 다실에서 기다릴게요</h2>
-        <div class="big20"><strong>10–18</strong><span class="muted">시 · 월요일 · 법정공휴일 쉼</span></div>
-        <dl>
-          <dt>장소</dt><dd>동구 인문학당 (광주 동구 동계천로 168-5, 동명동)</dd>
-          <dt>가까운 곳</dt><dd>국립아시아문화전당(ACC) · 동명동 카페거리 · 푸른길</dd>
-          <dt>입장</dt><dd>인문학당은 무료예요. 운영 시간은 인문학당 안내를 따라요</dd>
-        </dl>
-        <div class="bubble"><small>설이</small>산에서 여그까지 내려왔당께요. <i>(찻잎 하나 쏙 쥐여주며)</i> 춘설차 한 잔 하고 쉬었다 가씨요~</div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
