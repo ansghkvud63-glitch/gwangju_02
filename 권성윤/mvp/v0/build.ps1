@@ -14,13 +14,22 @@ $out = [regex]::Replace($src, '(["''])((?:\.\./|img/)[^"'']+\.(?:png|jpg|jpeg))\
   $rel = $m.Groups[2].Value
   if (-not $cache.ContainsKey($rel)) {
     $img = [Drawing.Image]::FromFile([IO.Path]::GetFullPath((Join-Path $dir $rel)))
-    $max = if ($rel -like '*teafield*') { 1280 } else { 480 }   # 배경 사진은 크게
+    # 스티커 시안(sticker_mockup)은 칼선 효과에 투명 배경이 필요해서 PNG 그대로 줄인다 (진솔 build-prototype.ps1 과 같게)
+    $keepAlpha = $rel -like '*sticker_mockup*'
+    $max = if ($rel -like '*teafield*') { 1280 } elseif ($keepAlpha) { 220 } else { 480 }   # 배경 사진은 크게
     $k = [Math]::Min(1.0, $max / [Math]::Max($img.Width, $img.Height))
     $bmp = New-Object Drawing.Bitmap ([int]($img.Width*$k)), ([int]($img.Height*$k))
-    $g = [Drawing.Graphics]::FromImage($bmp); $g.Clear([Drawing.Color]::White); $g.InterpolationMode = 'HighQualityBicubic'
+    $g = [Drawing.Graphics]::FromImage($bmp); $g.InterpolationMode = 'HighQualityBicubic'
+    if ($keepAlpha) { $g.Clear([Drawing.Color]::Transparent) } else { $g.Clear([Drawing.Color]::White) }
     $g.DrawImage($img, 0, 0, $bmp.Width, $bmp.Height)
-    $ms = New-Object IO.MemoryStream; $bmp.Save($ms, $jpeg, $ep)
-    $cache[$rel] = 'data:image/jpeg;base64,' + [Convert]::ToBase64String($ms.ToArray())
+    $ms = New-Object IO.MemoryStream
+    if ($keepAlpha) {
+      $bmp.Save($ms, [Drawing.Imaging.ImageFormat]::Png)
+      $cache[$rel] = 'data:image/png;base64,' + [Convert]::ToBase64String($ms.ToArray())
+    } else {
+      $bmp.Save($ms, $jpeg, $ep)
+      $cache[$rel] = 'data:image/jpeg;base64,' + [Convert]::ToBase64String($ms.ToArray())
+    }
     $g.Dispose(); $bmp.Dispose(); $img.Dispose()
   }
   $m.Groups[1].Value + $cache[$rel] + $m.Groups[1].Value
