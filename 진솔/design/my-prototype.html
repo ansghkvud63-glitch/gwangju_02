@@ -151,7 +151,8 @@
 
   /* programs */
   .prog-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:34px}
-  .progs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .progs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media (max-width:1040px){.progs{grid-template-columns:1fr 1fr}}
   .prog{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:8px;transition:transform .2s}
   .prog:hover{transform:translateY(-4px)}
   .prog .k{font-family:var(--serif);font-size:30px;color:var(--tea);line-height:1}
@@ -429,7 +430,6 @@
         <article class="prog rv"><div class="k">樂</div><h3>다도익선</h3><div class="when">낮 · 의재미술관 · 의재정원</div><p>아이와 정원을 돌며 찻잎 스탬프를 찾고, 춘설차를 처음 우려 봐요.</p><div class="for">가족 나들이</div></article>
         <article class="prog rv"><div class="k">茶</div><h3>들렀다 가는 한 잔</h3><div class="when">주말 · 예약 없이</div><p>증심사 가는 길에 설이 안내판을 보고 들러, 다실에서 춘설차 한 잔.</p><div class="for">페르소나 1 · 지나가는 손님</div></article>
         <article class="prog rv"><div class="k">足</div><h3>춘설 족욕</h3><div class="when">오후 · 15분</div><p>걷고 난 발을 찻잎 우린 따뜻한 물에 담그고 잠깐 쉬어요.</p><div class="for">걷고 난 뒤</div></article>
-        <article class="prog rv"><div class="k">春</div><h3>햇차 오픈런</h3><div class="when">4월 하순 ~ 5월 초순, 2주만</div><p>봄눈 속 첫 잎이 나는 때, 햇 춘설차를 가장 먼저 만나요.</p><div class="for">다시 오는 손님</div></article>
       </div>
     </div>
   </section>
