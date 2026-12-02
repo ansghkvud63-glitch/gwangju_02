@@ -1,0 +1,27 @@
+# index.src.html 의 상대 경로 그림(../...)을 줄여서 파일 안에 넣고 index.html 하나로 만든다.
+# 고칠 때는 index.src.html 을 고치고 이 스크립트를 다시 돌린다:  powershell -File build.ps1
+# (진솔/design/build-prototype.ps1 을 바탕으로 함)
+Add-Type -AssemblyName System.Drawing
+$dir = $PSScriptRoot
+$src = [IO.File]::ReadAllText("$dir\index.src.html", [Text.Encoding]::UTF8)
+$jpeg = [Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq 'image/jpeg' }
+$ep = New-Object Drawing.Imaging.EncoderParameters 1
+$ep.Param[0] = New-Object Drawing.Imaging.EncoderParameter ([Drawing.Imaging.Encoder]::Quality), 86L
+$cache = @{}
+$out = [regex]::Replace($src, '(["''])(\.\./[^"'']+\.(?:png|jpg|jpeg))\1', {
+  param($m)
+  $rel = $m.Groups[2].Value
+  if (-not $cache.ContainsKey($rel)) {
+    $img = [Drawing.Image]::FromFile([IO.Path]::GetFullPath((Join-Path $dir $rel)))
+    $k = [Math]::Min(1.0, 480 / [Math]::Max($img.Width, $img.Height))
+    $bmp = New-Object Drawing.Bitmap ([int]($img.Width*$k)), ([int]($img.Height*$k))
+    $g = [Drawing.Graphics]::FromImage($bmp); $g.Clear([Drawing.Color]::White); $g.InterpolationMode = 'HighQualityBicubic'
+    $g.DrawImage($img, 0, 0, $bmp.Width, $bmp.Height)
+    $ms = New-Object IO.MemoryStream; $bmp.Save($ms, $jpeg, $ep)
+    $cache[$rel] = 'data:image/jpeg;base64,' + [Convert]::ToBase64String($ms.ToArray())
+    $g.Dispose(); $bmp.Dispose(); $img.Dispose()
+  }
+  $m.Groups[1].Value + $cache[$rel] + $m.Groups[1].Value
+})
+[IO.File]::WriteAllText("$dir\index.html", $out, (New-Object Text.UTF8Encoding $false))
+"그림 $($cache.Count)개, $([Math]::Round((Get-Item "$dir\index.html").Length/1KB)) KB"
