@@ -12,7 +12,7 @@ function Get-DataUri([string]$rel) {
   if (-not $cache.ContainsKey($rel)) {
     $path = [IO.Path]::GetFullPath((Join-Path $dir $rel))
     $img = [Drawing.Image]::FromFile($path)
-    $max = if ($rel -like '*two-shot*') { 1100 } else { 480 }
+    $max = if ($rel -like '*two-shot*' -or $rel -like '*teafield*') { 1400 } else { 480 }
     $k = [Math]::Min(1.0, $max / [Math]::Max($img.Width, $img.Height))
     $w = [int]($img.Width * $k); $h = [int]($img.Height * $k)
     $bmp = New-Object Drawing.Bitmap $w, $h
