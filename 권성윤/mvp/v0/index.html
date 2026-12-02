@@ -404,6 +404,36 @@
   /* 맨 아래: 하늘 → 연한 솔잎 → 솔잎 → 짙은 초록, 한 단계씩 */
   main > section#goods{background:linear-gradient(180deg,var(--paper) 0,var(--sky) 180px,var(--sky) calc(100% - 420px),var(--sage-l) calc(100% - 280px),#8FA88E calc(100% - 140px),var(--deep) 100%)}
   @media (max-width:860px){section#story,section#keep{padding-top:130px}section#brew{padding-top:150px}}
+  /* ── 휴대폰 (12/2): 칸 사이 빈 공간 줄이기 · 메뉴 살리기 · 큰 숫자 한 줄 · 입력칸 확대 막기 ── */
+  @media (max-width:860px){
+    section{padding:60px 0;scroll-margin-top:104px}
+    section#story,section#keep,section#brew{padding-top:96px;--blend:100px}
+    main > section#walk,main > section#route,main > section#program,main > section#apply,main > section#shop{--blend:110px}
+    .brew{padding-bottom:80px}
+    /* 메뉴: 숨기지 않고 머리 아래 한 줄, 옆으로 밀어서 보기 */
+    .bar .wrap{height:auto;flex-wrap:wrap;padding-top:10px}
+    .bar nav{display:flex;order:3;width:calc(100% + 32px);margin:0 -16px;padding:8px 16px 10px;gap:20px;overflow-x:auto;white-space:nowrap;font-size:13px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .bar nav::-webkit-scrollbar{display:none}
+    .bar nav a{padding:4px 0}
+    /* 운영 시간 큰 숫자 */
+    .big20{flex-wrap:wrap;gap:4px 10px}
+    .big20 strong{font-size:56px;white-space:nowrap}
+    /* 손님 카드 말풍선이 너무 좁게 접히지 않게 */
+    .persona{padding:22px}
+    .persona .pimg img{width:72px}
+    .persona .bubble{font-size:14px}
+    /* iOS에서 입력칸 누르면 화면이 커지는 것 막기 (16px 이상) */
+    form.f input,form.f select,form.f textarea{font-size:16px}
+    /* 굿즈 아래 그라데이션을 짧게, 안내 글은 밝은 칸 위에서 끝나게 */
+    main > section#goods{background:linear-gradient(180deg,var(--paper) 0,var(--sky) 110px,var(--sky) calc(100% - 170px),var(--sage-l) calc(100% - 110px),#8FA88E calc(100% - 55px),var(--deep) 100%);padding-bottom:150px}
+    #goods .ship{color:#4a5a50}
+    .hero h1{font-size:clamp(32px,9vw,40px)}
+  }
+  /* 아주 좁은 폰(360px 이하): 마실 장소 카드는 한 줄에 하나 */
+  @media (max-width:360px){
+    .masil{grid-template-columns:1fr}
+    .spot.end{grid-column:auto}
+  }
 </style>
 </head>
 <body>
