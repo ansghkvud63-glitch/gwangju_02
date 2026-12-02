@@ -6,18 +6,19 @@
 <title>쉬었茶 가랑께 · 프로토타입</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root{
     --hanji:#F1ECE0; --hanji2:#E6E0D1; --paper:#F8F5EE;
     --sprout:#C9D3A8; --sage:#A7B58A; --tea:#6F8B5B; --pine:#3E5B45; --deep:#24372B;
     --ink:#2A2B27; --muted:#6B6A60; --line:#D8D1BF; --amber:#B9893F; --seal:#B03A2E;
-    --serif:"Noto Serif KR",serif; --sans:"Noto Sans KR",system-ui,sans-serif;
+    --serif:"Noto Serif KR",serif; --sans:"Pretendard Variable",Pretendard,"Malgun Gothic",system-ui,sans-serif;
     --r:18px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:var(--hanji);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{background:var(--hanji);color:var(--ink);font-family:var(--sans);line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   img{display:block;max-width:100%}
   a{color:inherit}
   .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
@@ -237,7 +238,6 @@
       <a href="#story">춘설차</a>
       <a href="#program">쉬어 가기</a>
       <a href="#shop">설이 선물</a>
-      <a href="#visit">오시는 길</a>
     </nav>
     <a class="cta" href="#visit">오시는 길</a>
   </div>
@@ -258,7 +258,7 @@
       </div>
     </div>
     <div class="hero-art">
-      <div class="bubble"><small>설이</small>오메, 거기 나들이 가는 손님! <i>(꼬리를 살랑 흔들며)</i> 춘설차 한 잔 하고 쉬었다 가씨요~</div>
+      <div class="bubble"><small>설이</small>오메, 거기 나들이 가는 손님! 춘설차 한 잔 하고 쉬었다 가씨요~</div>
       <img class="seoli" src="../emoticons/seoli_01.png" alt="입에 하얀 끝 찻잎을 물고 한 손을 흔들며 웃는 다람쥐 설이">
     </div>
   </div>
@@ -296,7 +296,7 @@
           <div class="meta"><span>약 1시간</span><span>운동화 OK</span><span>예약 없이</span></div>
           <div class="pimg">
             <img class="seoli" src="../emoticons/seoli_02.png" alt="앞서 걸어가며 뒤돌아 손짓하는 설이">
-            <div class="bubble"><small>설이</small>요짝이요 요짝! <i>(앞서 폴짝 뛰어가다 뒤돌아 손짓)</i> 나만 따라오믄 된당께요~</div>
+            <div class="bubble"><small>설이</small>요짝이요 요짝! 나만 따라오믄 된당께요~</div>
           </div>
         </div>
         <ol class="tl">
@@ -316,7 +316,7 @@
           <div class="meta"><span>약 3~4시간</span><span>가족·친구와</span><span>프로그램 신청</span></div>
           <div class="pimg">
             <img class="seoli" src="../emoticons/seoli_30.png" alt="두 손을 모으고 반짝이는 눈으로 반기는 설이">
-            <div class="bubble"><small>설이</small>와~ 오늘은 내 손님이여요. <i>(하얀 끝 찻잎을 손에 쏙 쥐여주며)</i> 천천히 놀다 가씨요.</div>
+            <div class="bubble"><small>설이</small>와~ 오늘은 내 손님이여요. 천천히 놀다 가씨요.</div>
           </div>
         </div>
         <ol class="tl">
@@ -345,7 +345,7 @@
           <g fill="#3E5B45">
             <circle cx="40" cy="210" r="9"/><circle cx="540" cy="175" r="9"/><circle cx="960" cy="80" r="11"/>
           </g>
-          <g font-family="Noto Sans KR" font-size="15" font-weight="700" fill="#2A2B27">
+          <g font-family="Pretendard Variable, Pretendard, sans-serif" font-size="15" font-weight="700" fill="#2A2B27">
             <text x="40" y="245" text-anchor="middle">증심사 길</text>
             <text x="540" y="210" text-anchor="middle">차밭 숲길</text>
             <text x="960" y="120" text-anchor="end">의재미술관 다실</text>
@@ -410,7 +410,6 @@
         <article class="prog rv"><div class="k">樂</div><h3>다도익선</h3><div class="when">낮 · 의재미술관 · 의재정원</div><p>아이와 정원을 돌며 찻잎 스탬프를 찾고, 춘설차를 처음 우려 봐요.</p><div class="for">가족 나들이</div></article>
         <article class="prog rv"><div class="k">茶</div><h3>들렀다 가는 한 잔</h3><div class="when">주말 · 예약 없이</div><p>증심사 가는 길에 설이 안내판을 보고 들러, 다실에서 춘설차 한 잔.</p><div class="for">페르소나 1 · 지나가는 손님</div></article>
         <article class="prog rv"><div class="k">足</div><h3>춘설 족욕</h3><div class="when">오후 · 15분</div><p>걷고 난 발을 찻잎 우린 따뜻한 물에 담그고 잠깐 쉬어요.</p><div class="for">걷고 난 뒤</div></article>
-        <article class="prog rv"><div class="k">聽</div><h3>국악 사운드 배스</h3><div class="when">오후 · 40분</div><p>가야금과 대금 소리에 누워, 숲 바람과 함께 쉬어 가요.</p><div class="for">조용히 쉬고 싶을 때</div></article>
         <article class="prog rv"><div class="k">春</div><h3>햇차 오픈런</h3><div class="when">4월 하순 ~ 5월 초순, 2주만</div><p>봄눈 속 첫 잎이 나는 때, 햇 춘설차를 가장 먼저 만나요.</p><div class="for">다시 오는 손님</div></article>
       </div>
     </div>
@@ -478,7 +477,7 @@
           <dt>버스</dt><dd>증심사 버스 종점에서 걸어서</dd>
           <dt>관람</dt><dd>시간과 요금은 의재미술관 공식 안내를 따라요</dd>
         </dl>
-        <div class="bubble"><small>설이</small>짜잔~ 여그가 우리 스승님 다실이여요. <i>(찻잎 하나 쏙 쥐여주며)</i> 춘설차 한 잔 하고 쉬었다 가씨요~</div>
+        <div class="bubble"><small>설이</small>짜잔~ 여그가 우리 스승님 다실이여요. 춘설차 한 잔 하고 쉬었다 가씨요~</div>
       </div>
     </div>
   </section>
