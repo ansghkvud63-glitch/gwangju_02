@@ -2,7 +2,7 @@
 
 > 2026-12-02 · 팀 의견 하나로 모음
 > 팀 목적: 기획전을 알리고 설이를 홍보한다
-> v0 화면: [v0.html](v0.html) (휴대폰 한 장, 2장 "넣는다"만)
+> v0 화면: [v0.html](v0.html) (휴대폰 한 장, 2장 "넣는다"만) · 브라우저로 보기: https://claude.ai/artifact/KHR4rzdQrTFi34ksGyrWNn
 
 ## 1. 핵심 가설
 
