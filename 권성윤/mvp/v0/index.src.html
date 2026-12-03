@@ -576,7 +576,24 @@
   .uijae-quote figcaption{font-size:12px;letter-spacing:.22em;color:var(--jade-d);font-weight:700}
   .uijae-quote .q-bridge{font-family:var(--serif);font-size:16px;line-height:2;color:var(--ink);margin-top:34px}
   .uijae-quote .q-bridge::after{content:"";display:block;width:1px;height:46px;background:var(--jade-d);opacity:.5;margin:30px auto 0}
-  @media (max-width:860px){.uijae-quote{margin-bottom:70px}.uijae-quote .q-scene br,.uijae-quote .q-bridge br{display:none}}</style>
+  @media (max-width:860px){.uijae-quote{margin-bottom:70px}.uijae-quote .q-scene br,.uijae-quote .q-bridge br{display:none}}  /* 12/3: 마무리 칸 (굿즈 아래). 짙은 초록으로 내려가는 그라데이션을 굿즈에서 이 칸으로 옮김 */
+  main > section#goods{background:linear-gradient(180deg,var(--paper) 0,var(--sky) 180px,var(--sky) 100%);padding-bottom:120px}
+  main > section#outro{background:linear-gradient(180deg,var(--sky) 0,var(--sky) calc(100% - 620px),var(--sage-l) calc(100% - 500px),#8FA88E calc(100% - 400px),var(--deep) calc(100% - 290px),var(--deep) 100%);padding:60px 0 120px;text-align:center}
+  .outro-name img{width:120px;margin:0 auto 10px}
+  .outro-name .o-kicker{font-family:var(--serif);font-size:15px;letter-spacing:.4em;color:var(--jade-d);margin-bottom:10px}
+  .outro-name h2{font-size:clamp(30px,4.6vw,56px);font-weight:500;line-height:1.35;margin-bottom:18px}
+  .outro-name h2 em{font-style:normal;font-weight:700;color:var(--pine)}
+  .outro-name .o-sub{font-size:16px;line-height:1.9;color:var(--muted)}
+  .outro-end{margin:330px auto 0;max-width:640px;color:#EDEBDD}
+  .outro-end .o-han{font-family:var(--serif);font-size:13px;letter-spacing:.5em;color:var(--sprout);opacity:.9}
+  .outro-end blockquote{font-family:var(--serif);font-size:clamp(22px,3vw,32px);font-weight:500;line-height:1.6;margin:18px 0 12px;color:#F4F1E6}
+  .outro-end figcaption{font-size:12px;letter-spacing:.2em;color:rgba(237,235,221,.6)}
+  .outro-end .o-last{font-family:var(--serif);font-size:16px;line-height:2;margin-top:34px;color:rgba(237,235,221,.85)}
+  @media (max-width:860px){
+    main > section#goods{background:linear-gradient(180deg,var(--paper) 0,var(--sky) 110px,var(--sky) 100%);padding-bottom:60px}
+    main > section#outro{padding:40px 0 90px;background:linear-gradient(180deg,var(--sky) 0,var(--sky) calc(100% - 560px),var(--sage-l) calc(100% - 460px),#8FA88E calc(100% - 380px),var(--deep) calc(100% - 300px),var(--deep) 100%)}
+    .outro-end{margin-top:240px}
+  }</style>
 </head>
 <body>
 
@@ -768,6 +785,24 @@
         <div class="good rv"><div class="ph"><img src="../../../진솔/images/goods/설이_인형키링_1.jpg" alt="찻잎을 물고 손을 흔드는 복슬복슬한 설이 인형 키링이 가방에 매달린 모습"></div><div class="tx"><b>설이 인형 키링</b><span>"복슬복슬 꼬리 흔들믄서, 가방에 매달려 집까지 따라갈라요~"</span></div></div>
         <button type="button" class="good rv open-sticker" id="stickerOpen" aria-haspopup="dialog"><div class="ph"><img class="seoli" src="../../../진솔/emoticons/seoli_21.png" alt="붓 꼬리로 글씨를 쓰는 설이"><em class="peek">눌러서 보기</em></div><div class="tx"><b>설이 그림엽서 · 스티커</b><span>이모티콘 24종 다이컷 스티커</span><div class="price soon"><u>스티커 보기</u></div></div></button>
       </div>
+    </div>
+  </section>
+
+  <!-- 9. 마무리: 춘설차 이름을 한 번 더 · 마지막 문구 (추사 김정희 글씨 「靜坐處茶半香初」, 옛 글) -->
+  <section id="outro">
+    <div class="wrap">
+      <div class="outro-name rv">
+        <img class="seoli" src="../../../진솔/emoticons/seoli_03.png" alt="눈을 감고 웃으며 찻잎을 두 손으로 안은 설이">
+        <p class="o-kicker">春雪</p>
+        <h2>봄눈 속에서 먼저 깨어난 잎,<br>이름은 <em>춘설차</em>.</h2>
+        <p class="o-sub">길에서 한 번, 집에서 또 한 번.<br>설이가 마시던 그 차를 기억해 주세요.</p>
+      </div>
+      <figure class="outro-end rv">
+        <p class="o-han">靜坐處 茶半香初</p>
+        <blockquote>고요히 앉은 자리,<br>차는 반쯤 비었어도 향은 처음 그대로.</blockquote>
+        <figcaption>추사 김정희의 글씨에서</figcaption>
+        <p class="o-last">오늘 걸어온 길도 그렇게 남기를.<br>다음에 또 지친 날엔, 설이가 먼저 손 흔들게요.</p>
+      </figure>
     </div>
   </section>
 
