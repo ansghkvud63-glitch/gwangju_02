@@ -34,5 +34,7 @@ $out = [regex]::Replace($src, '(["''])((?:\.\./|img/)[^"'']+\.(?:png|jpg|jpeg))\
   }
   $m.Groups[1].Value + $cache[$rel] + $m.Groups[1].Value
 })
-[IO.File]::WriteAllText("$dir\index.html", $out, (New-Object Text.UTF8Encoding $false))
-"그림 $($cache.Count)개, $([Math]::Round((Get-Item "$dir\index.html").Length/1KB)) KB"
+# 결과는 한 단계 위 mvp 폴더에 둔다 (12/3 v0/index.html → mvp/index.html 로 옮김)
+$outPath = [IO.Path]::GetFullPath("$dir\..\index.html")
+[IO.File]::WriteAllText($outPath, $out, (New-Object Text.UTF8Encoding $false))
+"그림 $($cache.Count)개, $([Math]::Round((Get-Item $outPath).Length/1KB)) KB → $outPath"
