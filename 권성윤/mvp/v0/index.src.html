@@ -150,18 +150,6 @@
   .facts dd{font-weight:700;font-size:15px}
   .note{font-size:12px;color:var(--muted);margin-top:18px}
 
-  /* brew */
-  .brew{background:var(--deep);color:#EDEBDD;text-align:center;position:relative;overflow:hidden}
-  .brew h2{color:#fff}
-  .brew p.sub{opacity:.75;max-width:460px;margin:0 auto 34px}
-  .cup{position:relative;width:240px;height:240px;margin:0 auto 26px;border-radius:50%;background:var(--paper);display:grid;place-items:center;overflow:hidden}
-  .cup img{width:88%;mix-blend-mode:multiply;position:relative;z-index:2}
-  .cup .fill{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#cfd9a9,#a9b97c);transition:height 1s linear;z-index:1}
-  .clock{font-family:var(--serif);font-size:54px;font-weight:700;letter-spacing:.04em;color:var(--sprout);line-height:1;margin-bottom:10px}
-  .brew-msg{min-height:28px;font-size:15px;margin-bottom:24px}
-  .btn{all:unset;cursor:pointer;display:inline-block;background:var(--sprout);color:var(--deep);font-weight:700;font-size:15px;padding:13px 26px;border-radius:99px}
-  .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;margin-left:8px}
-
   /* programs */
   .prog-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:34px}
   .progs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -172,25 +160,6 @@
   .prog .when{font-size:12px;color:var(--muted)}
   .prog p{font-size:14px;color:var(--muted)}
   .prog .for{margin-top:auto;padding-top:10px;font-size:12px;font-weight:700;color:var(--pine)}
-
-  /* keep the day */
-  .keep{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-  .card-wrap{perspective:1200px;display:flex;justify-content:center}
-  .card{all:unset;cursor:pointer;position:relative;width:300px;height:420px;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-  .card.flip{transform:rotateY(180deg)}
-  .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;border:1.5px solid var(--ink);box-shadow:6px 6px 0 var(--ink);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px;text-align:center}
-  .front{background:var(--paper)}
-  .front img{width:220px}
-  .front b{font-family:var(--serif);font-size:20px;margin-top:6px}
-  .front span{font-size:13px;color:var(--muted)}
-  .back{background:var(--pine);color:#fff;transform:rotateY(180deg);gap:14px}
-  .back .date{font-size:12px;letter-spacing:.2em;opacity:.7}
-  .back q{font-family:var(--serif);font-size:19px;line-height:1.65;quotes:none}
-  .back .from{font-size:12px;opacity:.7}
-  .back img{width:120px;background:var(--paper);border-radius:50%;padding:6px}
-  .keep ul{list-style:none;margin:22px 0 0;display:grid;gap:10px}
-  .keep li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
-  .keep li::before{content:"";flex:none;width:18px;height:18px;margin-top:4px;border-radius:50% 0 50% 0;background:var(--tea)}
 
   /* shop */
   .shop{background:var(--paper)}
@@ -314,8 +283,6 @@
   /* 띠: 더 넓고 조용하게 */
   .strip div.c{padding:44px 10px}
   .strip strong{font-size:34px;font-weight:500}
-  .brew{padding:180px 0}
-  .brew .label{justify-content:center}
   /* 첫 화면 아래: 무등산 차밭 사진이 차오르게 (진솔 images/chunseol/mudeung-teafield.jpg, 출처 확인 전 · 분위기 이미지) */
   .field-bg{position:absolute;left:0;right:0;bottom:0;height:40%;background:url('../../../진솔/images/chunseol/mudeung-teafield.jpg') center 70%/cover no-repeat;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.55) 35%,#000 75%);mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.55) 35%,#000 75%)}
   .hero .doors .door{background:rgba(248,245,238,.94);backdrop-filter:blur(4px)}
@@ -340,8 +307,6 @@
   section#route{--from:var(--sky);--bg:var(--hanji)}
   section#program{--from:var(--hanji);--bg:var(--oak-l)}
   section#apply{--from:var(--oak-l);--bg:var(--paper)}
-  section#brew{--from:var(--paper);--bg:var(--walnut);--blend:280px;padding-top:320px}
-  section#keep{--from:var(--walnut);--bg:var(--oak-l);--blend:280px;padding-top:300px}
   main > section#visit{background:linear-gradient(180deg,var(--oak-l) 0,var(--jade) 180px)}
   section#shop{--from:var(--jade);--bg:var(--paper)}
   main > section#goods{background:linear-gradient(180deg,var(--paper) 0,var(--sky) 180px,var(--sky) calc(100% - 220px),var(--deep) 100%)}
@@ -368,12 +333,7 @@
   .tl li::after{border-color:var(--jade-d)}
   .tl li.hi::after{background:var(--jade-d)}
   .tl::before{border-left-color:#9cc1b6}
-  .keep li::before{background:var(--oak)}
   .story figure figcaption{background:var(--jade-d)}
-  .brew .clock{color:#E6C9A0}
-  .brew .btn{background:#E6C9A0;color:var(--walnut)}
-  .brew .label{color:#E6C9A0 !important}
-  .brew .cup .fill{background:linear-gradient(#e7d2a6,#c9a46a)}
   .persona,.prog,.good,.spot{border-color:rgba(120,100,70,.16)}
   footer{border-top:0}
   /* 첫 화면 차밭 → 짙은 띠 */
@@ -389,18 +349,6 @@
   .strip div.c{border-right-color:rgba(36,55,43,.12)}
   .hero::after{background:linear-gradient(180deg,rgba(203,217,199,0),var(--sage-l))}
   section#story{--from:var(--sage-l);--bg:var(--jade);--blend:200px;padding-top:170px}
-  /* 3분 우리기: 짙은 호두나무 → 중간 오크, 글자는 짙은 갈색 */
-  section#brew{--from:var(--paper);--bg:var(--oak-m);--blend:200px;padding-top:190px}
-  section#keep{--from:var(--oak-m);--bg:var(--oak-l);--blend:200px;padding-top:170px}
-  .brew{color:var(--walnut)}
-  .brew h2{color:var(--walnut)}
-  .brew p.sub{color:#6b5a4a;opacity:1}
-  .brew .clock{color:var(--walnut)}
-  .brew-msg{color:#5a4838}
-  .brew .label{color:var(--oak) !important}
-  .brew .btn{background:var(--walnut);color:#F3EEE3}
-  .brew .btn.ghost{background:transparent;border:1px solid rgba(67,52,42,.35);color:var(--walnut)}
-  .brew .cup{box-shadow:0 20px 50px rgba(67,52,42,.15)}
   /* 맨 아래: 하늘 → 연한 솔잎 → 솔잎 → 짙은 초록, 한 단계씩 */
   main > section#goods{background:linear-gradient(180deg,var(--paper) 0,var(--sky) 180px,var(--sky) calc(100% - 420px),var(--sage-l) calc(100% - 280px),#8FA88E calc(100% - 140px),var(--deep) 100%)}
   @media (max-width:860px){section#story,section#keep{padding-top:130px}section#brew{padding-top:150px}}
@@ -409,7 +357,6 @@
     section{padding:60px 0;scroll-margin-top:104px}
     section#story,section#keep,section#brew{padding-top:96px;--blend:100px}
     main > section#walk,main > section#route,main > section#program,main > section#apply,main > section#shop{--blend:110px}
-    .brew{padding-bottom:80px}
     /* 메뉴: 숨기지 않고 머리 아래 한 줄, 옆으로 밀어서 보기 */
     .bar .wrap{height:auto;flex-wrap:wrap;padding-top:10px}
     .bar nav{display:flex;order:3;width:calc(100% + 32px);margin:0 -16px;padding:8px 16px 10px;gap:20px;overflow-x:auto;white-space:nowrap;font-size:13px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -469,12 +416,13 @@
   .go-apply:hover,.go-apply:focus-visible{background:var(--deep)}
   .go-apply i{font-style:normal;transition:transform .15s}
   .go-apply:hover i{transform:translateX(3px)}
-  /* ── 순서 바꿈 (12/2 권성윤): 프로그램 → 춘설차 → 설이 굿즈 → 3분 → 찻잎 카드 → 오시는 길 → 첫 시범 신청 → 바닥글 ── */
-  /* 이웃 칸 색: 오크 → 종이 → 하늘 → 중간 오크 → 밝은 오크 → 옥 → 종이 → (한 단계씩) 짙은 초록 */
+  /* ── 순서 바꿈 (12/2 권성윤): 프로그램 → 춘설차 → 설이 굿즈 → 오시는 길 (12/3 3분 · 찻잎 카드 뺌) → 첫 시범 신청 → 바닥글 ── */
+  /* 이웃 칸 색: 오크 → 종이 → 하늘 → 옥 → 종이 → (한 단계씩) 짙은 초록 */
   section#shop{--from:var(--oak-l);--bg:var(--paper)}
   main > section#goods{background:linear-gradient(180deg,var(--paper) 0,var(--sky) 180px,var(--sky) 100%);padding-bottom:160px}
   #goods .ship{color:var(--muted)}
-  section#brew{--from:var(--sky)}
+  /* 12/3: 3분 · 찻잎 카드를 빼서 굿즈(하늘) 바로 다음이 오시는 길 → 위쪽 색을 하늘로 맞춤 */
+  main > section#visit{background:linear-gradient(180deg,var(--sky) 0,var(--jade) 180px)}
   main > section#apply{background:linear-gradient(180deg,var(--jade) 0,var(--paper) 180px,var(--paper) calc(100% - 300px),var(--sage-l) calc(100% - 200px),#8FA88E calc(100% - 100px),var(--deep) 100%);padding-bottom:320px}
   @media (max-width:860px){
     main > section#goods{background:linear-gradient(180deg,var(--paper) 0,var(--sky) 110px,var(--sky) 100%);padding-bottom:60px}
@@ -700,50 +648,6 @@
   </section>
 
 
-  <!-- 6. 3분 쉬어 가기 (인터랙션) -->
-  <section class="brew" id="brew">
-    <div class="wrap">
-      <div class="label" style="color:var(--sprout)">3 MINUTES</div>
-      <h2>찻물이 우러나는 3분,<br>아무것도 안 해도 돼요</h2>
-      <p class="sub">다실 마루에 앉은 것처럼 잠깐 따라 해 보세요. 버튼을 누르면 찻잔이 천천히 채워져요.</p>
-      <div class="cup"><div class="fill" id="fill"></div><img id="cupSeoli" src="../../../진솔/emoticons/seoli_22.png" alt="방석에 앉아 찻잔을 들고 눈을 감은 설이"></div>
-      <div class="clock" id="clock">3:00</div>
-      <div class="brew-msg" id="brewMsg">설이도 옆에 앉아 기다릴게요.</div>
-      <button class="btn" id="brewBtn">우리기 시작</button><button class="btn ghost" id="brewFast" title="프로토타입 확인용">빨리 보기</button>
-    </div>
-  </section>
-
-  <!-- 7. 하루 남기기: 설이 찻잎 카드 (뒤집기) -->
-  <section id="keep">
-    <div class="wrap keep">
-      <div class="card-wrap rv">
-        <button class="card" id="card" aria-label="설이 찻잎 카드 뒤집기">
-          <div class="face front">
-            <img class="seoli" src="../../../진솔/emoticons/seoli_27.png" alt="찻잎을 흩날리며 신나게 뛰어가는 설이">
-            <b>설이의 찻잎 카드</b>
-            <span>눌러서 뒤집어 보세요</span>
-          </div>
-          <div class="face back">
-            <div class="date" id="cardDate"></div>
-            <q id="cardLine"></q>
-            <img class="seoli" src="../../../진솔/emoticons/seoli_03.png" alt="">
-            <div class="from">동명동 동구 인문학당 · 쉬었茶 가랑께</div>
-          </div>
-        </button>
-      </div>
-      <div class="rv">
-        <div class="label">KEEP THE DAY</div>
-        <h2>쉬어 간 하루를<br>한 장으로 남겨요</h2>
-        <p class="muted">다실에서 한 잔 마신 손님에게 설이가 하얀 끝 찻잎 카드를 건네요. 카드에는 오늘 날짜와 설이 한마디가 적혀 있어요.</p>
-        <ul>
-          <li>찻잔 옆 카드로 '춘설차' 이름과 뜻을 한 번에</li>
-          <li>다실 벽의 "설이가 다녀간 곳" 지도에서 마실 길을 다시 봐요</li>
-          <li>카드를 들고 가면 설이 엽서와 바꿀 수 있어요 <span class="tag">가안</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
   <!-- 9. 오시는 길 -->
   <section id="visit">
     <div class="wrap visit">
@@ -847,30 +751,12 @@
     document.querySelectorAll('.spot').forEach(function(s){s.hidden=!(s.dataset.gu===g||s.dataset.gu==='end')});
   })});
 
-  // 3분 우리기
-  var total=180,left=total,timer=null,speed=1000;
-  var clock=document.getElementById('clock'),fill=document.getElementById('fill'),msg=document.getElementById('brewMsg'),img=document.getElementById('cupSeoli'),btn=document.getElementById('brewBtn');
-  var lines={150:'숨 한 번 길게 들이쉬고, 천천히 내쉬어요.',110:'마당 바람 소리 들려요?',60:'설이는 벌써 졸려요…',20:'거의 다 우러났어요.'};
-  function draw(){var m=Math.floor(left/60),s=left%60;clock.textContent=m+':'+(s<10?'0':'')+s;fill.style.height=((total-left)/total*100)+'%'}
-  function tick(){left--;draw();if(lines[left])msg.textContent=lines[left];if(left===60)img.src='../../../진솔/emoticons/seoli_06.png';
-    if(left<=0){clearInterval(timer);timer=null;img.src='../../../진솔/emoticons/seoli_04.png';msg.textContent='와~ 다 우러났어요. 춘설차 한 잔, 쉬었다 가씨요.';btn.textContent='한 번 더'}}
-  function start(sp){if(timer)clearInterval(timer);if(left<=0||sp){left=total;img.src='../../../진솔/emoticons/seoli_22.png';msg.textContent='설이도 옆에 앉아 기다릴게요.'}speed=sp||1000;draw();btn.textContent='우리는 중…';timer=setInterval(tick,speed)}
-  btn.addEventListener('click',function(){if(!timer)start()});
-  document.getElementById('brewFast').addEventListener('click',function(){start(25)});
-  draw();
-
   // 첫 시범 신청 (프로토타입: 보내지 않음)
   var form=document.getElementById('applyForm'),agree=document.getElementById('agree'),send=document.getElementById('sendBtn');
   function ready(){var el=form.elements,ok=agree.checked&&el.namedItem('name').value.trim()&&el.namedItem('tel').value.trim()&&el.namedItem('from').value;send.setAttribute('aria-disabled',ok?'false':'true');return ok}
   form.addEventListener('input',ready);form.addEventListener('change',ready);
   form.addEventListener('submit',function(e){e.preventDefault();if(!ready())return;form.classList.add('ok');send.textContent='신청했어요';send.setAttribute('aria-disabled','true')});
 
-  // 찻잎 카드
-  var card=document.getElementById('card'),cardLine=document.getElementById('cardLine'),n=0;
-  var says=['오늘은 내 손님이여요. 쉬었다 가 줘서 고마워라~','봄눈 속 첫 잎, 이름은 춘설. 이제 안 잊어불제라?','다음엔 햇차 날 때 또 와요. 길은 지가 알아요~','바쁜 걸음 잠깐 멈춘 오늘, 참말로 잘했당께요.'];
-  var d=new Date();document.getElementById('cardDate').textContent=d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+' · 쉬어 간 날';
-  cardLine.textContent=says[0];
-  card.addEventListener('click',function(){if(card.classList.contains('flip')){card.classList.remove('flip')}else{n=(n+1)%says.length;cardLine.textContent=says[(n+says.length-1)%says.length];card.classList.add('flip')}});
 })();
 </script>
 
