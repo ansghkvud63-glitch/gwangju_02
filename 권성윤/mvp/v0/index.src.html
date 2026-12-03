@@ -463,6 +463,32 @@
   .spot.end .cheers[aria-pressed=true]{background:#fff}
   .spot.end .thanks{font-size:13px;color:rgba(255,255,255,.9);width:100%}
   .gus{grid-template-columns:repeat(2,1fr)}
+  /* 첫 화면 두 장소: 설이의 초대장처럼 (12/3) */
+  .hero .ask{font-weight:500;font-size:16px;letter-spacing:-.01em}
+  .doors.invite{max-width:620px;gap:14px}
+  .doors.invite .door{display:flex;gap:16px;align-items:flex-start;padding:20px 20px 22px;border-radius:22px;position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(248,245,238,.96) 0%,rgba(220,234,227,.94) 100%);border:1px solid rgba(95,148,134,.28);box-shadow:0 14px 36px rgba(36,55,43,.10);transition:transform .25s ease,box-shadow .25s ease}
+  .doors.invite .door.alt{background:linear-gradient(160deg,rgba(62,91,69,.96) 0%,rgba(36,55,43,.96) 100%);border-color:rgba(36,55,43,.6)}
+  .doors.invite .door:hover{transform:translateY(-3px);box-shadow:0 22px 48px rgba(36,55,43,.18)}
+  .doors.invite .door::after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 70%);pointer-events:none}
+  .doors.invite .glyph{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;font-style:normal;font-family:var(--serif);font-size:22px;font-weight:700;color:var(--jade-d);background:rgba(255,255,255,.7);border:1px solid rgba(95,148,134,.3)}
+  .doors.invite .door.alt .glyph{color:var(--sprout);background:rgba(255,255,255,.08);border-color:rgba(201,211,168,.35)}
+  .doors.invite .tx{display:flex;flex-direction:column;gap:3px}
+  .doors.invite small{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--jade-d)}
+  .doors.invite .door.alt small{color:var(--sprout)}
+  .doors.invite b{font-family:var(--serif);font-size:19px;font-weight:600;margin:0;letter-spacing:-.01em}
+  .doors.invite .tx>span{font-size:13px;line-height:1.65;color:var(--muted)}
+  .doors.invite .door.alt .tx>span{color:rgba(255,255,255,.78)}
+  /* 좁은 칸에서도 덜 꺾이게: 글자 동그라미 + 초대 번호를 한 줄, 그 아래 제목 · 글 */
+  .doors.invite .door{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"g s" "t t";column-gap:12px;row-gap:12px;align-items:center}
+  .doors.invite .glyph{grid-area:g;width:40px;height:40px;font-size:19px}
+  .doors.invite .tx{display:contents}
+  .doors.invite small{grid-area:s}
+  .doors.invite b,.doors.invite .tx>span{grid-column:1/-1}
+  .doors.invite b{margin-top:-4px}
+  .doors.invite .tx>span{margin-top:-8px}
+  .doors.invite .tx>span i{display:block;font-style:normal;font-size:11.5px;letter-spacing:.04em;margin-top:8px;opacity:.75}
+  .doors.invite .door::after{display:none}
+  @media (max-width:860px){.doors.invite{grid-template-columns:1fr}}
   /* 첫 화면 장소 버튼으로 왔을 때 그 카드 표시 */
   .spot.flash{animation:flash 2.4s ease}
   @keyframes flash{0%,60%{box-shadow:0 0 0 3px var(--jade-d),0 18px 44px rgba(36,55,43,.16)}100%{box-shadow:0 1px 0 rgba(0,0,0,.02)}}
@@ -501,10 +527,16 @@
       <div class="eyebrow">무등산 증심사 길 · 춘설차 기획전</div>
       <h1>설이 따라 걷다가,<br><em>춘설차 한 잔</em>에<br>쉬어 가요</h1>
       <p class="lead">증심사 가는 길, 다리가 뻐근해질 때쯤 "어디서 쉬지?" 싶다면. 무등산 다람쥐 <b>설이</b>가 따뜻한 차 한 잔 하고 앉았다 갈 자리를 알려 드려요. 설이가 마시던 그 차, 이름은 <b>춘설차</b>예요.</p>
-      <p class="ask">어디서 한 잔 할까요?</p>
-      <div class="doors">
-        <button class="door" data-spot="uijae"><b>의재미술관 1층 카페</b><span>증심사 길 · 그림 보고 춘설차 한 잔</span></button>
-        <button class="door alt" data-spot="teaedit"><b>티 에디트</b><span>의재로 초입 학동 · 찻집에서 천천히</span></button>
+      <p class="ask">설이가 아는 자리, 두 군데 있어요</p>
+      <div class="doors invite">
+        <button class="door" data-spot="uijae">
+          <em class="glyph" aria-hidden="true">畫</em>
+          <span class="tx"><small>초대 하나</small><b>그림 곁에서, 한 잔</b><span>춘설차를 되살린 화가의 미술관, 1층 카페에서 숨을 골라요. <i>의재미술관 · 증심사 길</i></span></span>
+        </button>
+        <button class="door alt" data-spot="teaedit">
+          <em class="glyph" aria-hidden="true">茶</em>
+          <span class="tx"><small>초대 둘</small><b>찻집에서, 느긋하게</b><span>광주 차를 골라 내는 찻집에서 천천히 머물다 가요. <i>티 에디트 · 의재로 초입</i></span></span>
+        </button>
       </div>
     </div>
     <div class="hero-art">
