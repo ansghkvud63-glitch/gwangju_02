@@ -747,13 +747,54 @@
   .bar .brand{font-size:22px;font-weight:800;color:var(--deep);letter-spacing:.01em}
   .bar .brand img{width:44px;height:38px}
   @media (max-width:860px){ .bar .brand{font-size:19px} .bar .brand img{width:38px;height:33px} }
+/* ===== 12/3 그림책 방향: 종이 한 장 위에 그린 세계 =====
+     - 바탕은 한지 한 가지 + 종이 결, 대표색은 무등산 짙은 초록(--deep) 하나, 포인트는 춘설 연두
+     - 캐릭터는 물감 번짐 위에 세워 '장면 안'에 있게, 칸 사이는 먹선 산 능선으로 잇는다
+     - 첫 화면 차밭 사진(출처 미확인) 대신 직접 그린 산 그림 */
+  :root{--paper-bg:#F6F2E8;--card:#FBF8F1;--hair:rgba(36,55,43,.14);--wash-g:rgba(157,179,107,.24);--wash-b:rgba(185,137,63,.10)}
+  body{background:var(--paper-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  main > section:not(#outro){background:transparent!important}
+  main > section{position:relative}
+  main > section + section::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1100px,92%);height:46px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 46' preserveAspectRatio='none'%3E%3Cpath d='M0 40 C120 30 180 12 300 22 C420 32 470 8 600 14 C730 20 800 4 920 16 C1040 28 1110 18 1200 34' fill='none' stroke='%2324372B' stroke-width='1.1' stroke-linecap='round' opacity='.38'/%3E%3Cpath d='M60 44 C220 34 340 40 520 32 C700 24 860 36 1140 40' fill='none' stroke='%2324372B' stroke-width='.7' opacity='.22'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+  /* 첫 화면: 먹빛 산 겹 */
+  .field-bg{height:46%!important;-webkit-mask-image:none!important;mask-image:none!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 400' preserveAspectRatio='none'%3E%3Cpath d='M0 200 C160 140 260 185 380 135 C520 75 600 160 720 118 C860 68 960 130 1080 96 C1220 58 1340 120 1440 88 V400 H0Z' fill='%23D6E1CC'/%3E%3Cpath d='M0 262 C200 212 320 254 480 214 C640 174 760 246 920 206 C1080 166 1240 226 1440 196 V400 H0Z' fill='%23B3C6A8'/%3E%3Cpath d='M0 322 C220 292 380 324 560 294 C760 262 900 316 1100 288 C1260 266 1360 296 1440 286 V400 H0Z' fill='%238CA68A'/%3E%3Cpath d='M0 370 C300 350 520 370 760 354 C1000 338 1200 364 1440 350 V400 H0Z' fill='%23F6F2E8'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat!important}
+  .hero{background:linear-gradient(180deg,#F3F1E8 0%,#EEF1E6 60%,var(--paper-bg) 100%)!important}
+  .brand{gap:0!important}.brand img{margin-right:10px}.brand .seal{margin-right:.4em!important}
+  /* 물감 번짐 위에 선 설이 */
+  .comic li{background:radial-gradient(42% 30% at 50% 48%,var(--wash-g),transparent 72%) no-repeat,radial-gradient(30% 20% at 38% 62%,var(--wash-b),transparent 70%) no-repeat}
+  .pc-art{background:radial-gradient(40% 70% at 50% 75%,var(--wash-g),transparent 75%),var(--card)!important}
+  .pc-art.alt{background:radial-gradient(40% 70% at 50% 75%,rgba(185,137,63,.18),transparent 75%),var(--card)!important}
+  .video-slot{background:radial-gradient(38% 55% at 74% 70%,var(--wash-g),transparent 72%),radial-gradient(30% 40% at 25% 30%,var(--wash-b),transparent 70%),var(--card)!important}
+  .outro-name .seoli{filter:none}
+  /* 카드 결 하나로: 종이 카드 · 가는 선 · 작은 모서리 */
+  .doors.invite .door,.hero .doors .door,.hero .doors .door.alt,.doors.invite .door.alt{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--hair)!important;border-radius:6px!important;box-shadow:0 10px 28px rgba(36,55,43,.07)!important}
+  .doors.invite .door.alt .tx>span,.doors.invite .door.alt .tx>span.place,.doors.invite .door.alt small{color:var(--muted)!important}
+  .doors.invite .door .glyph,.doors.invite .door.alt .glyph{background:transparent!important;color:var(--seal)!important;border:1px solid rgba(176,58,46,.45)!important;border-radius:4px!important}
+  .doors.invite .door b,.doors.invite .door.alt b{color:var(--deep)!important}
+  .place-tabs .door[aria-selected=true],.place-tabs .door.alt[aria-selected=true]{box-shadow:0 0 0 2px var(--deep),0 14px 34px rgba(36,55,43,.12)!important}
+  .place-card,.spot.place-card{border-radius:6px!important;border:1px solid var(--hair)!important;background:var(--card)!important;box-shadow:none!important}
+  .good,.tea-table .good{border-radius:6px!important;border:1px solid var(--hair)!important;background:var(--card)!important;box-shadow:0 10px 28px rgba(36,55,43,.06)!important}
+  .tea-table .good:hover{transform:translateY(-4px)}
+  .tea-table{background:none!important;padding:0!important;margin-top:40px}
+  .tea-table::before,.tea-table::after,.steam{display:none!important}
+  .good .go{border-radius:4px}
+  .ribbon{border-radius:3px!important}
+  .bubble,.persona .bubble{background:var(--card)!important;border:1px solid var(--hair)!important;border-radius:6px!important;box-shadow:none!important}
+  .note-card{border-radius:4px!important}
+  .brew{background:var(--card)!important;border-radius:6px!important;border-color:var(--hair)!important}
+  .cup{filter:none}
+  /* 마무리: 산 그림과 같은 초록으로 저물기 */
+  main > section#outro{background:linear-gradient(180deg,transparent 0,#DCE5D3 34%,#8CA68A 66%,#24372B 100%)!important}
+  /* 로고: 茶를 붉은 도장으로 */
+  .brand .seal{display:inline-grid;place-items:center;width:1.12em;height:1.12em;margin:0 .06em;background:var(--seal);color:#FBF8F1;border-radius:3px;font-size:.86em;line-height:1;transform:translateY(-.04em)}
+  footer .brand .seal{background:#C94F40}
 </style>
 </head>
 <body>
 
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="#top"><img class="seoli" src="../../../진솔/emoticons/seoli_03.png" alt="">쉬었茶 가랑께</a>
+    <a class="brand" href="#top"><img class="seoli" src="../../../진솔/emoticons/seoli_03.png" alt="">쉬었<span class="seal">茶</span> 가랑께</a>
     <nav>
       <a href="#taste">춘설차</a>
       <a href="#story">설이 이야기</a>
@@ -810,7 +851,7 @@
     <div class="wrap">
       <div class="rv">
         <div class="label">REST STOPS</div>
-        <h2>어디서 마실까요?</h2>
+        <h2>설이 따라<br>마실 나가 볼까요?</h2>
         <p class="muted poem rest-lead">오르막에 숨이 차오를 즈음,<br>따뜻한 한 잔이 기다리는 자리가 두 군데 있어요.</p>
       </div>
       <div class="doors invite place-tabs" role="tablist" aria-label="쉼터 고르기">
@@ -939,7 +980,7 @@
 <footer>
   <div class="wrap">
     <div>
-      <div class="brand" style="margin-bottom:10px"><img src="../../../진솔/emoticons/seoli_03.png" alt="">쉬었茶 가랑께 · 춘설차 기획전</div>
+      <div class="brand" style="margin-bottom:10px"><img src="../../../진솔/emoticons/seoli_03.png" alt="">쉬었<span class="seal">茶</span> 가랑께 · 춘설차 기획전</div>
       <div>설이 · 굿즈 그림은 AI로 만들었어요.</div>
     </div>
     <div class="bye"><img src="../../../진솔/emoticons/seoli_27.png" alt=""><span>설이 따라 걷다가,<br>춘설차 한 잔에 쉬어 가요.</span></div>

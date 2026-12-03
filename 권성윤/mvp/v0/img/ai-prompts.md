@@ -24,4 +24,20 @@
 
 - 차 색 기준: 녹차는 맑은 연두 · 옅은 노랑, 발효차는 맑은 호박색. 너무 진하거나 탁하면 다시 뽑는다
 
+## 12/3 추가: 그림책 장면 (권성윤 결정: 그림책 방향)
+
+- 허술해 보이는 가장 큰 까닭은 설이가 흰 바탕에 오려 붙인 것처럼 떠 있는 것이다. 설이가 장면 안에 있는 그림을 만든다
+- 설이는 지금 설이 그림(`진솔/emoticons/`)과 같은 3D 그림체를 지킨다. 배경만 수채 · 먹 번짐 그림책 느낌으로 한다
+- 모든 요청문 끝에 붙일 공통 문장: `soft watercolor and ink-wash picture book background, muted greens and warm ivory paper texture, the character rendered in the same soft 3D style as the reference, calm, quiet luxury, no text, no logos`
+- 참고 그림으로 `진솔/emoticons/seoli_01.png`를 같이 넣는다
+
+| 파일 이름 | 들어갈 자리 | 요청문 (영어, 공통 문장 앞에) |
+|---|---|---|
+| `ai-scene-hero.jpg` | 첫 화면 오른쪽 (지금 설이 한 장 자리) | A small cream-colored striped squirrel character with a brush-like black-tipped tail, holding a fresh tea leaf, standing on a mossy stone step of a gentle mountain trail, layered misty green mountains behind, early spring, 4:5 |
+| `ai-scene-uijae.jpg` | 쉼터 · 의재미술관 카드 위 | The same squirrel character sitting on a low wooden bench under a window, a white tea bowl of pale green tea beside it, an ink-wash landscape scroll hanging on a plaster wall, mountains seen through the window, 16:9 |
+| `ai-scene-teaedit.jpg` | 쉼터 · 티 에디트 카드 위 | The same squirrel character peeking from behind a small tea table with a glass teapot and two cups, warm afternoon light, a narrow path to the mountain visible outside, 16:9 |
+| `ai-scene-outro.jpg` | 마무리 칸 (봄눈을 마시는 일, 춘설차) | The same squirrel character sitting with eyes closed holding a warm tea cup, light spring snow falling on new tea leaves around it, dusk mountain ridge in deep green, 16:9 |
+
+- 실제 장소를 그린 것처럼 보이지 않게, 간판 · 건물 모양을 넣지 않는다
+
 - 확인할 것: 그림 안에 글자 · 상표가 생기지 않았는지, 차 색이 실제 춘설녹차 · 발효차와 너무 다르지 않은지
