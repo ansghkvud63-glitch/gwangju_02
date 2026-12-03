@@ -1,0 +1,339 @@
+<title>쉬었茶 가랑께</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 레이아웃: 휴대폰 한 줄 세로 흐름. 산자락 → 숲길 → 찻잔 → 신청 순서로 내려간다 */
+:root{
+  --paper:#F1F3EC;      /* 봄눈 내린 찻잎 빛 바탕 */
+  --sheet:#FFFFFF;      /* 카드 · 입력칸 */
+  --ink:#1E2420;        /* 먹 */
+  --ink-soft:#56605A;
+  --leaf:#4F6B34;       /* 춘설차 잎 */
+  --leaf-wash:#DDE5D0;
+  --line:#CBD3C3;
+  --warn:#9A4B2E;
+  --display:"Gowun Batang","Noto Serif KR",serif;
+  --body:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#151A16;--sheet:#1E241F;--ink:#E7ECE3;--ink-soft:#A3AEA2;--leaf:#A9C98A;--leaf-wash:#27321F;--line:#334033;--warn:#E09A7C;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#151A16;--sheet:#1E241F;--ink:#E7ECE3;--ink-soft:#A3AEA2;--leaf:#A9C98A;--leaf-wash:#27321F;--line:#334033;--warn:#E09A7C;color-scheme:dark}
+
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75;word-break:keep-all;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:56px;padding-block:32px 64px}
+h1,h2{font-family:var(--display);font-weight:700;line-height:1.35;text-wrap:balance;margin:0}
+p{margin:0}
+.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--leaf);font-weight:500}
+section{display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--ink-soft);font-size:14px}
+.tbd{display:inline-block;font-size:12px;padding:1px 8px;border:1px dashed var(--warn);color:var(--warn);border-radius:4px;margin-left:4px;vertical-align:1px}
+
+/* H1 첫 화면 */
+.hero{gap:20px}
+.hero h1{font-size:44px;letter-spacing:-.01em}
+.hero h1 span{color:var(--leaf)}
+.hero .slogan{font-family:var(--display);font-size:20px}
+.seol{display:flex;align-items:flex-end;gap:12px}
+.seol img{width:132px;height:132px;object-fit:cover;border-radius:50%;background:#fff;border:1px solid var(--line);flex:none}
+.bubble{background:var(--sheet);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:15px;min-width:0}
+.bubble b{display:block;font-size:12px;color:var(--leaf);font-weight:500}
+.cta{display:inline-flex;justify-content:center;align-items:center;min-height:52px;padding:0 24px;border-radius:26px;background:var(--leaf);color:var(--paper);font-weight:700;text-decoration:none;font-size:16px;border:0;cursor:pointer;font-family:inherit}
+.cta:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+
+/* H2 걸어서 닿는 한 잔: 고도 단면 */
+.walk{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.walk svg{width:100%;height:auto;display:block}
+.walk .ground{fill:var(--leaf-wash)}
+.walk .path{fill:none;stroke:var(--leaf);stroke-width:2.5;stroke-dasharray:2 6;stroke-linecap:round}
+.walk .dot{fill:var(--leaf)}
+.walk text{fill:var(--ink);font-size:12px;font-family:var(--body)}
+.walk .num{font-family:var(--display);font-size:22px;font-weight:700}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.facts div{display:flex;flex-direction:column}
+.facts b{font-family:var(--display);font-size:22px;font-variant-numeric:tabular-nums}
+.facts span{font-size:12px;color:var(--ink-soft)}
+.src{font-size:12px;color:var(--ink-soft)}
+
+/* 찻잔 */
+.cup{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center}
+.cup img{width:96px;height:96px;object-fit:cover;border-radius:12px;background:#fff;border:1px solid var(--line)}
+
+/* H9 첫 시범 */
+.pilot{border-top:2px solid var(--ink);padding-top:20px}
+dl.info{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:15px}
+dl.info dt{color:var(--ink-soft)}
+dl.info dd{margin:0;min-width:0}
+form{display:flex;flex-direction:column;gap:16px;margin-top:8px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label,.field legend{font-size:14px;font-weight:500}
+input[type=text],input[type=tel],select{font:inherit;font-size:16px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);width:100%;box-sizing:border-box}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--sheet);border-radius:20px;padding:8px 14px;font-size:15px;cursor:pointer}
+.chips input{accent-color:var(--leaf)}
+.agree{background:var(--leaf-wash);border-radius:10px;padding:14px;font-size:13px;display:flex;flex-direction:column;gap:8px}
+.agree label{display:flex;gap:8px;align-items:flex-start;font-size:15px;font-weight:500}
+.agree input{accent-color:var(--leaf);width:20px;height:20px;flex:none;margin-top:3px}
+.err{color:var(--warn);font-size:14px;min-height:1em}
+.done{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.done pre{white-space:pre-wrap;font-family:var(--body);font-size:14px;background:var(--paper);padding:12px;border-radius:8px;margin:0}
+.ghost{background:none;border:1px solid var(--ink);color:var(--ink);min-height:44px;border-radius:22px;padding:0 18px;font:inherit;cursor:pointer}
+
+/* 팀만 보는 칸 */
+.team{border:1px dashed var(--line);border-radius:14px;padding:16px;font-size:14px}
+.team table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.team td,.team th{text-align:left;padding:4px 0;border-bottom:1px solid var(--line)}
+.team td:last-child,.team th:last-child{text-align:right}
+footer{font-size:12px;color:var(--ink-soft);text-align:center}
+@media (prefers-reduced-motion:no-preference){.walk .path{animation:step 6s linear infinite}@keyframes step{to{stroke-dashoffset:-64}}}
+</style>
+
+<main>
+  <!-- H1 첫 화면 -->
+  <section class="hero" aria-labelledby="t">
+    <p class="eyebrow">무등산 자락 · 춘설차 한 잔</p>
+    <h1 id="t">쉬었<span>茶</span> 가랑께</h1>
+    <p class="slogan">설이 따라 걷고, 한 잔에 쉬어 가요</p>
+    <div class="seol">
+      <img src="v0/img/seoli_01.png" alt="손을 흔드는 수묵 다람쥐 설이" width="132" height="132">
+      <p class="bubble"><b>설이</b>이번 주말엔 숲길 따라 천천히 와 보랑께. 차 한 잔 내려놓고 기다릴게요.</p>
+    </div>
+    <a class="cta" href="#pilot">첫 시범 걷기 신청하기</a>
+  </section>
+
+  <!-- H2 걸어서 닿는 한 잔 -->
+  <section aria-labelledby="h2">
+    <p class="eyebrow">오시는 길</p>
+    <h2 id="h2">걸어서 닿는 한 잔</h2>
+    <p>증심사 상가지구에서 의재미술관까지, 등산로를 따라 걸어서 20분이에요. 길은 계속 조금씩 오르막이라 편한 신발이면 좋아요.</p>
+    <div class="walk">
+      <svg viewBox="0 0 320 120" role="img" aria-label="증심사 입구에서 의재미술관까지 1.4킬로미터 오르막 길">
+        <path class="ground" d="M0 120 L0 96 C60 92 110 80 170 64 C220 50 270 36 320 30 L320 120 Z"/>
+        <path class="path" d="M20 94 C70 90 115 78 170 63 C220 49 260 39 296 33"/>
+        <circle class="dot" cx="20" cy="94" r="5"/>
+        <circle class="dot" cx="296" cy="33" r="5"/>
+        <text x="8" y="114">증심사 입구</text>
+        <text x="312" y="18" text-anchor="end">의재미술관 · 차 한 잔</text>
+      </svg>
+      <div class="facts">
+        <div><b>20분</b><span>걸어서</span></div>
+        <div><b>1.4km</b><span>거리</span></div>
+        <div><b>오르막</b><span>천천히</span></div>
+      </div>
+      <p class="src">출처: 의재미술관 공식 오시는 길 안내 "등산로를 따라 걸어서 20분, 1.4km"</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h3">
+    <p class="eyebrow">닿으면</p>
+    <h2 id="h3">춘설차 한 잔과 쉬어 가기</h2>
+    <div class="cup">
+      <img src="v0/img/seoli_22.png" alt="방석에 앉아 찻잔을 든 설이" width="96" height="96">
+      <p>숲길 끝에서 따뜻한 춘설차 한 잔을 앞에 두고, 서두르지 않고 잠깐 앉았다 가요. 춘설(春雪)은 봄눈이 채 녹기 전에 돋은 여린 잎으로 만든 차라는 뜻이에요.</p>
+    </div>
+  </section>
+
+  <!-- H9 첫 시범 걷기 신청 -->
+  <section id="pilot" class="pilot" aria-labelledby="h9">
+    <p class="eyebrow">첫 시범 · 무료</p>
+    <h2 id="h9">설이랑 걷는 첫 시범 걷기</h2>
+    <p>증심사 입구에서 출발해 천천히 걷고, 멈추는 곳마다 춘설차 이야기를 짧게 듣고, 마지막에 차 한 잔을 마셔요.</p>
+    <dl class="info">
+      <dt>언제</dt><dd>주말 오전 10:00~11:30 (약 90분)<span class="tbd">날짜 확인 필요</span></dd>
+      <dt>만나는 곳</dt><dd>증심사 입구<span class="tbd">정확한 자리 확인 필요</span></dd>
+      <dt>걷는 길</dt><dd>증심사 입구 → 의재미술관 (걸어서 20분) · 나머지 코스는 답사 뒤 정해요</dd>
+      <dt>정원</dt><dd>10명 안팎</dd>
+      <dt>참가비</dt><dd>무료 시범</dd>
+      <dt>비 오면</dt><dd>미술관까지만 걷거나 날짜를 바꿔요. 바뀌면 남겨 주신 연락처로 알려 드려요</dd>
+    </dl>
+
+    <form id="f" novalidate>
+      <div class="field">
+        <label for="name">이름 또는 별명</label>
+        <input id="name" type="text" autocomplete="nickname" maxlength="20" required>
+      </div>
+      <div class="field">
+        <label for="contact">연락처 (휴대폰 번호 또는 인스타 아이디)</label>
+        <input id="contact" type="text" maxlength="40" required>
+      </div>
+      <div class="field">
+        <label for="people">함께 오는 인원 (본인 포함)</label>
+        <select id="people">
+          <option value="1">1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option>
+        </select>
+      </div>
+      <fieldset class="field">
+        <legend>어디서 알고 오셨나요</legend>
+        <div class="chips" id="heard">
+          <label><input type="radio" name="heard" id="h-insta" value="설이 인스타"> 설이 인스타</label>
+          <label><input type="radio" name="heard" id="h-other-insta" value="다른 인스타 계정"> 다른 인스타 계정</label>
+          <label><input type="radio" name="heard" id="h-friend" value="지인 소개"> 지인 소개</label>
+          <label><input type="radio" name="heard" id="h-search" value="검색"> 검색</label>
+          <label><input type="radio" name="heard" id="h-etc" value="기타"> 기타</label>
+        </div>
+      </fieldset>
+      <div class="agree">
+        <p>모으는 것: 이름 또는 별명, 연락처, 인원, 알게 된 곳 · 쓰는 곳: 첫 시범 걷기 안내 연락 · 보관: 시범이 끝나면 지워요</p>
+        <label><input type="checkbox" id="ok"> 개인정보 수집 · 이용에 동의해요</label>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="cta" type="submit" id="send">신청 보내기</button>
+    </form>
+
+    <div class="done" id="done" hidden>
+      <h2 style="font-size:22px">신청을 받았어요</h2>
+      <p id="doneMsg">날짜가 정해지면 남겨 주신 연락처로 알려 드려요. 그날 숲길에서 만나요.</p>
+      <div id="fallback" hidden>
+        <p class="muted">이 화면에서는 신청을 저장하지 못했어요. 아래 내용을 복사해서 설이 인스타 DM<span class="tbd">계정 확인 필요</span>으로 보내 주세요.</p>
+        <pre id="summary"></pre>
+        <button class="ghost" type="button" id="copy">내용 복사</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="team" id="team" hidden aria-labelledby="th">
+    <h2 id="th" style="font-size:18px">팀만 보는 칸 · 신청 현황</h2>
+    <p class="muted" id="teamNote">불러오는 중</p>
+    <table id="teamTable" hidden>
+      <thead><tr><th>알게 된 곳</th><th>신청</th></tr></thead>
+      <tbody id="teamBody"></tbody>
+      <tfoot><tr><th>합계 (인원)</th><th id="teamTotal"></th></tr></tfoot>
+    </table>
+  </section>
+
+  <footer>
+    <img src="v0/img/seoli_15.png" alt="" width="56" height="56" style="border-radius:50%;margin:0 auto 8px;background:#fff">
+    「쉬었茶 가랑께」 L.L.M Academy 광주 2기 AX 크리에이티브 7팀 · MVP v0 (팀 확인 전)
+  </footer>
+</main>
+
+<script>
+(function(){
+  var PROGRAM_ID = "PG_PILOT";
+  var form = document.getElementById("f");
+  var err = document.getElementById("err");
+  var dbRef = null, uid = null, canWriteKnown = null;
+
+  function today(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+
+  async function boot(){
+    if(!window.claude || !window.claude.use) return;
+    try{
+      var db = await window.claude.use("db");
+      var user = await window.claude.use("user");
+      if(!db) return;
+      dbRef = db;
+      if(user){
+        uid = await user.id();
+        try{ canWriteKnown = await user.can("data.write"); }catch(e){}
+        var isAdmin = false;
+        try{ isAdmin = await user.canEdit(); }catch(e){}
+        if(isAdmin) showTeam(db);
+        if(uid){
+          try{
+            var mine = await db.doc("bookings/"+uid).get();
+            if(mine.exists){ showDone(mine.data(), true); }
+          }catch(e){}
+        }
+      }
+    }catch(e){ dbRef = null; }
+  }
+
+  function summaryText(b){
+    return "[첫 시범 걷기 신청]\n이름: "+b.name+"\n연락처: "+b.contact+"\n인원: "+b.people+"명\n알게 된 곳: "+b.heard_from+"\n신청일: "+b.booked_on;
+  }
+
+  function showDone(b, already){
+    form.hidden = true;
+    var done = document.getElementById("done");
+    done.hidden = false;
+    if(already) document.getElementById("doneMsg").textContent = "이미 신청해 주셨어요. 날짜가 정해지면 남겨 주신 연락처로 알려 드려요.";
+  }
+
+  function showFallback(b){
+    showDone(b,false);
+    document.getElementById("doneMsg").hidden = true;
+    document.getElementById("fallback").hidden = false;
+    document.getElementById("summary").textContent = summaryText(b);
+  }
+
+  document.getElementById("copy").addEventListener("click", function(){
+    var t = document.getElementById("summary").textContent;
+    var btn = this;
+    try{
+      navigator.clipboard.writeText(t).then(function(){ btn.textContent="복사했어요"; }, selectIt);
+    }catch(e){ selectIt(); }
+    function selectIt(){ var r=document.createRange(); r.selectNodeContents(document.getElementById("summary")); var s=getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent="길게 눌러 복사하세요"; }
+  });
+
+  form.addEventListener("submit", async function(e){
+    e.preventDefault();
+    err.textContent = "";
+    var name = document.getElementById("name").value.trim();
+    var contact = document.getElementById("contact").value.trim();
+    var heard = form.querySelector("input[name=heard]:checked");
+    if(!name){ err.textContent = "이름이나 별명을 적어 주세요."; return; }
+    if(!contact){ err.textContent = "연락드릴 휴대폰 번호나 인스타 아이디를 적어 주세요."; return; }
+    if(!heard){ err.textContent = "어디서 알고 오셨는지 하나 골라 주세요."; return; }
+    if(!document.getElementById("ok").checked){ err.textContent = "개인정보 수집 · 이용에 동의해야 신청할 수 있어요."; return; }
+
+    var b = {
+      booking_id: "B" + Date.now().toString(36),
+      program_id: PROGRAM_ID,
+      date: "확인 필요",
+      people: Number(document.getElementById("people").value),
+      kids: 0,
+      name: name,
+      contact: contact,
+      heard_from: heard.value,
+      consent: true,
+      booked_on: today(),
+      status: "신청"
+    };
+
+    var btn = document.getElementById("send");
+    btn.disabled = true; btn.textContent = "보내는 중";
+    if(dbRef && uid && canWriteKnown !== false){
+      try{
+        await dbRef.doc("bookings/"+uid).set(b);
+        showDone(b,false);
+        return;
+      }catch(e2){ /* 저장 못 하면 아래로 */ }
+    }
+    showFallback(b);
+  });
+
+  function showTeam(db){
+    var box = document.getElementById("team");
+    box.hidden = false;
+    var note = document.getElementById("teamNote");
+    var timer = setTimeout(function(){ note.textContent = "신청 기록을 아직 불러오지 못했어요."; }, 10000);
+    db.collection("bookings").onSnapshot(function(snap){
+      if(!snap.metadata.fromCache) clearTimeout(timer);
+      var by = {}, total = 0, ppl = 0;
+      snap.docs.forEach(function(d){
+        var x = d.data() || {};
+        var k = String(x.heard_from || "기타");
+        by[k] = (by[k]||0) + 1; total++; ppl += Number(x.people)||0;
+      });
+      var body = document.getElementById("teamBody");
+      body.textContent = "";
+      Object.keys(by).sort(function(a,b){return by[b]-by[a];}).forEach(function(k){
+        var tr = document.createElement("tr");
+        var a = document.createElement("td"); a.textContent = k;
+        var c = document.createElement("td"); c.textContent = by[k] + "건";
+        tr.appendChild(a); tr.appendChild(c); body.appendChild(tr);
+      });
+      document.getElementById("teamTotal").textContent = total + "건 (" + ppl + "명)";
+      document.getElementById("teamTable").hidden = total === 0;
+      note.textContent = total === 0 ? "아직 신청이 없어요. 첫 신청이 들어오면 여기에 알게 된 곳별로 쌓여요." : "이름 · 연락처는 팀 편집자만 볼 수 있어요. 자세한 목록은 Claude에게 bookings 목록을 읽어 달라고 하면 돼요.";
+    }, function(){ clearTimeout(timer); note.textContent = "신청 기록을 읽을 수 없어요."; });
+  }
+
+  boot();
+})();
+</script>
