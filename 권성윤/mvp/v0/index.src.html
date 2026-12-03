@@ -488,6 +488,12 @@
   .doors.invite .tx>span{margin-top:-8px}
   .doors.invite .tx>span i{display:block;font-style:normal;font-size:11.5px;letter-spacing:.04em;margin-top:8px;opacity:.75}
   .doors.invite .door::after{display:none}
+  /* 12/3: 인트로 스토리 영상 자리 (16:9, 영상 나오면 이 칸에 video 또는 iframe) */
+  .video-slot{position:relative;aspect-ratio:16/9;max-width:960px;margin:34px auto 0;border-radius:var(--r);background:linear-gradient(160deg,var(--pine) 0%,var(--deep) 100%);color:#EDEBDD;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 24px 60px rgba(36,55,43,.22);overflow:hidden}
+  .video-slot .play{width:76px;height:76px;border-radius:50%;border:1.5px solid rgba(237,235,221,.6);display:grid;place-items:center;margin-bottom:10px}
+  .video-slot .play::after{content:'';border-left:20px solid rgba(237,235,221,.85);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:6px}
+  .video-slot b{font-family:var(--serif);font-size:clamp(18px,2.4vw,24px);font-weight:600}
+  .video-slot span:not(.play){font-size:13px;opacity:.7}
   /* 12/3: 설명 글 빼고 장소 이름을 보이게 */
   .doors.invite .tx>span.place{margin-top:-6px;font-size:15px;font-weight:700;color:var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
   .doors.invite .door.alt .tx>span.place{color:#fff}
@@ -511,7 +517,7 @@
   <div class="wrap">
     <a class="brand" href="#top"><img class="seoli" src="../../../진솔/emoticons/seoli_03.png" alt="">쉬었茶 가랑께</a>
     <nav>
-      <a href="#story">설이와 춘설차</a>
+      <a href="#story">설이 이야기</a>
       <a href="#walk">증심사 길 쉼터</a>
       <a href="#route">걷는 길</a>
       <a href="#shop">집에서 한 잔</a>
@@ -559,33 +565,19 @@
 </div>
 
 <main>
-  <!-- 2. 설이와 춘설차 (① 알게 한다) -->
+  <!-- 2. 설이 인트로 스토리 영상 자리 (① 알게 한다) · 12/3 소개 글 대신 영상으로 -->
   <section id="story">
-    <div class="wrap story">
-      <figure class="rv">
-        <img class="seoli" src="../../../진솔/emoticons/seoli_03.png" alt="눈을 감고 웃으며 하얀 끝 찻잎을 두 손으로 안은 설이">
-        <figcaption>봄눈 속 첫 잎</figcaption>
-      </figure>
-      <div class="rv">
-        <div class="label">SEOLI &amp; CHUNSEOL</div>
-        <h2>무등산 다람쥐 설이,<br>그리고 춘설차</h2>
-        <div class="intro-pair">
-          <div class="intro-one">
-            <h3>설이는요</h3>
-            <p class="muted">증심사 길 옛 화실, 춘설헌에 드나들던 무등산 다람쥐예요. 먹물 그릇에 꼬리를 빠뜨려 꼬리 끝이 붓이 됐어요. 늘 하얀 끝 찻잎을 물고 다니며, 지친 사람을 보면 쉴 자리로 데려가요.</p>
-          </div>
-          <div class="intro-one">
-            <h3>춘설차는요</h3>
-            <p class="muted">봄눈이 채 녹기 전에 돋은 여린 잎이라 춘설(春雪)이에요. 1946년 의재 허백련 선생이 무등산 증심사 길의 버려진 다원을 되살렸고, 지금도 봄이면 손으로 한 잎씩 따요.</p>
-          </div>
-        </div>
-        <dl class="facts">
-          <div><dt>따는 때</dt><dd>4월 하순 ~ 5월 초순</dd></div>
-          <div><dt>차밭</dt><dd>무등산 증심사 길</dd></div>
-          <div><dt>광주</dt><dd>특산품 제1호</dd></div>
-        </dl>
-        <p class="note">설이와 설이 이야기, 하얀 끝 찻잎은 기획전을 위해 지은 설정이에요. 실제 춘설차 잎의 특징은 아니에요.</p>
+    <div class="wrap">
+      <div class="rv" style="text-align:center">
+        <div class="label" style="justify-content:center">SEOLI'S STORY</div>
+        <h2>설이 이야기</h2>
       </div>
+      <div class="video-slot rv" id="introVideo" role="img" aria-label="설이 인트로 스토리 영상이 들어갈 자리">
+        <span class="play" aria-hidden="true"></span>
+        <b>설이 인트로 스토리 영상</b>
+        <span>준비 중이에요</span>
+      </div>
+      <p class="note" style="text-align:center">설이와 설이 이야기는 기획전을 위해 지은 설정이에요. AI로 만든 장면이 들어가면 영상에 표시해요.</p>
     </div>
   </section>
 
