@@ -101,7 +101,9 @@
   .mock{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:24px;margin-top:40px;height:720px}
   .m{border-radius:26px;overflow:hidden;position:relative;background:#fff center/cover no-repeat;box-shadow:0 14px 36px rgba(60,45,20,.1)}
   .m.big{grid-row:span 2}
-  .m.contain{background-size:contain}
+  .m.contain{background-size:contain;background-color:#fff}
+  .m.empty{background:repeating-linear-gradient(45deg,#f7f3ea 0 14px,#efe9dc 14px 28px);border:2px dashed #cfc5ae;box-shadow:none}
+  .m .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:24px;color:var(--mute)}
   .m .cap{position:absolute;left:18px;bottom:18px;background:rgba(255,255,255,.94);border-radius:16px;padding:12px 20px}
   .m .cap b{font-size:25px;display:block}
   .m .cap small{font-size:19px;color:var(--ink-soft)}
@@ -249,15 +251,15 @@
   <!-- 7 활용 예 -->
   <section class="slide">
     <div class="head-row">
-      <div><div class="kicker">MOCKUPS</div><h2>설이를 이렇게 만날 수 있어요</h2></div>
-      <p class="lead">굿즈 · 스티커 · 패키지 시안</p>
+      <div><div class="kicker">굿즈</div><h2>설이를 이렇게 만날 수 있어요</h2></div>
+      <p class="lead">키링 · 이모티콘 · 엽서</p>
     </div>
     <div class="mock">
       <div class="m big" style="background-image:url(../images/goods/설이_인형키링_1.jpg)"><div class="cap"><b>인형 키링</b><small>나들이 가방에 달고 다니는 설이</small></div></div>
-      <div class="m" style="background-image:url(../images/goods/seori-keyring-hiker.jpg)"><div class="cap"><b>아크릴 키링</b><small>손님을 데려오는 설이</small></div></div>
-      <div class="m" style="background-image:url(../../문화평/design/seori-tea-goods-nostamp.webp);background-position:center 62%"><div class="cap"><b>다도 굿즈 세트</b><small>종이모형 · 엽서 · 키링</small></div></div>
-      <div class="m contain" style="background-image:url(../sticker_mockup/img/01.png)"><div class="cap"><b>메신저 스티커</b><small>OGQ 24종</small></div></div>
-      <div class="m" style="background-image:url(../images/goods/설이_인형키링_2.jpg)"><div class="cap"><b>인형 키링 2</b><small>일상 속 설이</small></div></div>
+      <div class="m contain" style="background-image:url(../images/goods/설이_아크릴키링_등산.webp)"><div class="cap"><b>아크릴 키링</b><small>손님을 데려오는 설이</small></div></div>
+      <div class="m contain" style="background-image:url(../images/goods/설이_아크릴키링_찻잎.webp)"><div class="cap"><b>아크릴 키링</b><small>찻잎을 든 설이</small></div></div>
+      <div class="m contain" style="background-image:url(../sticker_mockup/img/01.png)"><div class="cap"><b>설이 이모티콘</b><small>OGQ 24종</small></div></div>
+      <div class="m empty"><div class="ph">엽서 이미지 자리</div><div class="cap"><b>엽서</b><small>설이와 쉬어 가는 풍경</small></div></div>
     </div>
     <span class="num">07</span>
   </section>
