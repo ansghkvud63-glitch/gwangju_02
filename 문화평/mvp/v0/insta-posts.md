@@ -2,7 +2,7 @@
 
 > 작성 2026-12-02 · Claude 초안 · **팀 확인 전**
 > 바탕: `mvp/mvp.md` · `brand/brand-skill.md` · `진솔/official-note.md` · `권성윤/contact/pilot-walk.md`
-> 프로필 링크: 신청 페이지 `문화평/mvp/v0/index.html` (아티팩트 링크, 공유 설정 확인 필요)
+> 프로필 링크: 신청 페이지 `문화평/mvp/index.html` (아티팩트 링크, 공유 설정 확인 필요)
 
 ## 올리는 규칙
 
