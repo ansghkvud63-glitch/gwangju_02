@@ -89,3 +89,14 @@
 ## 최종 캐릭터 시안
 
 ![설이 최종 캐릭터 시안](진솔/brand/seoli-final-turnaround.jpg)
+
+## 🚀 MVP 배포 (12/03)
+
+7팀 배포 주소: https://swieotcha-mvp.vercel.app/
+
+| 항목 | 내용 |
+|---|---|
+| 주소 | https://swieotcha-mvp.vercel.app |
+| 올린 날짜 | 2026-12-03 |
+| 올린 폴더 | 권성윤/mvp |
+| 배포 담당 | 권성윤 (다시 배포도 권성윤) |
