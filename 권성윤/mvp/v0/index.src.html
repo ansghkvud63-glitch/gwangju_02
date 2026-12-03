@@ -756,8 +756,8 @@
   main > section:not(#outro){background:transparent!important}
   main > section{position:relative}
   main > section + section::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1100px,92%);height:46px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 46' preserveAspectRatio='none'%3E%3Cpath d='M0 40 C120 30 180 12 300 22 C420 32 470 8 600 14 C730 20 800 4 920 16 C1040 28 1110 18 1200 34' fill='none' stroke='%2324372B' stroke-width='1.1' stroke-linecap='round' opacity='.38'/%3E%3Cpath d='M60 44 C220 34 340 40 520 32 C700 24 860 36 1140 40' fill='none' stroke='%2324372B' stroke-width='.7' opacity='.22'/%3E%3C/svg%3E") center/100% 100% no-repeat}
-  /* 첫 화면: 먹빛 산 겹 */
-  .field-bg{height:46%!important;-webkit-mask-image:none!important;mask-image:none!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 400' preserveAspectRatio='none'%3E%3Cpath d='M0 200 C160 140 260 185 380 135 C520 75 600 160 720 118 C860 68 960 130 1080 96 C1220 58 1340 120 1440 88 V400 H0Z' fill='%23D6E1CC'/%3E%3Cpath d='M0 262 C200 212 320 254 480 214 C640 174 760 246 920 206 C1080 166 1240 226 1440 196 V400 H0Z' fill='%23B3C6A8'/%3E%3Cpath d='M0 322 C220 292 380 324 560 294 C760 262 900 316 1100 288 C1260 266 1360 296 1440 286 V400 H0Z' fill='%238CA68A'/%3E%3Cpath d='M0 370 C300 350 520 370 760 354 C1000 338 1200 364 1440 350 V400 H0Z' fill='%23F6F2E8'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat!important}
+  /* 첫 화면: 진솔이 올린 무등산 차밭 사진을 아래에서 차오르게 (images/chunseol/mudeung-teafield.jpg) */
+  .field-bg{height:52%!important}
   .hero{background:linear-gradient(180deg,#F3F1E8 0%,#EEF1E6 60%,var(--paper-bg) 100%)!important}
   .brand{gap:0!important}.brand img{margin-right:10px}.brand .seal{margin-right:.4em!important}
   /* 물감 번짐 위에 선 설이 */
@@ -788,6 +788,24 @@
   /* 로고: 茶를 붉은 도장으로 */
   .brand .seal{display:inline-grid;place-items:center;width:1.12em;height:1.12em;margin:0 .06em;background:var(--seal);color:#FBF8F1;border-radius:3px;font-size:.86em;line-height:1;transform:translateY(-.04em)}
   footer .brand .seal{background:#C94F40}
+  /* 쉼터 카드: 한옥 사진 위에 선 설이 (Unsplash 무료 사진) */
+  .pc-art{height:260px!important;background:radial-gradient(26% 62% at 50% 70%,var(--card) 58%,rgba(251,248,241,0) 100%),linear-gradient(180deg,rgba(251,248,241,0) 38%,rgba(251,248,241,.78) 72%,var(--card) 100%),url("img/gallery.jpg") center 45%/cover no-repeat!important}
+  .pc-art.alt{background:radial-gradient(26% 62% at 50% 70%,var(--card) 58%,rgba(251,248,241,0) 100%),linear-gradient(180deg,rgba(251,248,241,0) 38%,rgba(251,248,241,.78) 72%,var(--card) 100%),url("img/hanok-maru.jpg") center 40%/cover no-repeat!important}
+  .pc-art img{height:190px!important;position:relative}
+  @media (max-width:640px){.pc-art{height:210px!important}.pc-art img{height:150px!important}}
+  /* 맛 칸: 녹차 · 발효차 사진을 컵 카드 뒤 배경으로 (Unsplash 무료 사진) */
+  #taste{overflow:hidden}
+  .cups{position:relative;padding:64px 0;isolation:auto}
+  .cups::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:0;pointer-events:none;background:linear-gradient(rgba(246,242,232,.18),rgba(246,242,232,.18)),url("img/tea-cups.jpg") center 55%/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 20%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 20%,#000 80%,transparent 100%)}
+  .cups .cup{z-index:1}
+  /* 설이 이야기: 메뉴에서 누르면 따로 열리는 탭 */
+  body:not(.story-mode) #story{display:none}
+  body.story-mode .hero,body.story-mode main > section:not(#story){display:none}
+  body.story-mode #story{min-height:calc(100vh - 160px);padding-top:56px}
+  body.story-mode #story::before{display:none}
+  body.story-mode .bar nav a[href="#story"]{color:var(--seal)}
+  .story-back{text-align:center;margin-top:28px}.story-back a{color:var(--muted);font-size:15px;text-decoration:none;border-bottom:1px solid var(--hair)}
+  .cups .cup .front{background:rgba(253,251,246,.62)!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border-color:rgba(255,255,255,.7)!important}
 </style>
 </head>
 <body>
@@ -843,6 +861,7 @@
         <span class="play" aria-hidden="true"></span>
         <b>설이 꼬리는, 왜 붓일까요?</b>
       </div>
+      <p class="story-back"><a href="#top">← 처음으로</a></p>
     </div>
   </section>
 
@@ -951,10 +970,10 @@
         <h2>"나도 같이<br>데려가실라요?"</h2>
       </div>
       <div class="goods">
-        <div class="good rv"><div class="ph"><img src="img/seori-keyring.png" alt="찻잎을 두 손으로 든 설이 아크릴 키링"></div><div class="tx"><b>설이 아크릴 키링</b></div></div>
-        <div class="good rv"><div class="ph"><img src="img/seori-keyring-hiker.png" alt="등산객 옷자락을 잡아끄는 설이와 설이네 찻집 팻말 아크릴 키링"></div><div class="tx"><b>설이 마실 키링</b></div></div>
+        <div class="good rv"><div class="ph"><img src="../../../진솔/images/goods/설이_아크릴키링_찻잎.webp" alt="찻잎을 두 손으로 든 설이 아크릴 키링"></div><div class="tx"><b>설이 아크릴 키링</b></div></div>
+        <div class="good rv"><div class="ph"><img src="../../../진솔/images/goods/설이_아크릴키링_등산.webp" alt="등산객 옆에서 찻잎을 든 설이 아크릴 키링"></div><div class="tx"><b>설이 마실 키링</b></div></div>
         <div class="good rv"><div class="ph"><img src="../../../진솔/images/goods/설이_인형키링_1.jpg" alt="찻잎을 물고 손을 흔드는 복슬복슬한 설이 인형 키링이 가방에 매달린 모습"></div><div class="tx"><b>설이 인형 키링</b></div></div>
-        <button type="button" class="good rv open-sticker" id="stickerOpen" aria-haspopup="dialog"><div class="ph"><img class="seoli" src="../../../진솔/emoticons/seoli_21.png" alt="붓 꼬리로 글씨를 쓰는 설이"><em class="peek">눌러서 보기</em></div><div class="tx"><b>설이 그림엽서·스티커</b><span>스티커 24종</span><div class="price soon"><u>스티커 보기</u></div></div></button>
+        <button type="button" class="good rv open-sticker" id="stickerOpen" aria-haspopup="dialog"><div class="ph"><img src="../../../진솔/images/goods/설이_스티커_말랑콩떡.webp" alt="설이 스티커 시트"><em class="peek">눌러서 보기</em></div><div class="tx"><b>설이 그림엽서·스티커</b><span>스티커 24종</span><div class="price soon"><u>스티커 보기</u></div></div></button>
       </div>
     </div>
   </section>
@@ -1021,6 +1040,10 @@
 
 
   document.querySelectorAll('.spot[data-spot]').forEach(function(s){s.addEventListener('click',function(){count('spot.'+s.dataset.spot)})});
+  // 설이 이야기 탭: #story 일 때만 그 칸만 보이고, 다른 메뉴를 누르면 본문으로 돌아온다
+  function storyView(){ var s = location.hash === '#story'; document.body.classList.toggle('story-mode', s); if (s) { scrollTo(0, 0); count('tab.story'); } else if (location.hash.length > 1) { var el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); } }
+  addEventListener('hashchange', storyView); storyView();
+
   // QR(노트 카드)로 들어온 손님: ?from=card 이면 한 줄 인사를 보이고 세기
   if(/[?&]from=card/.test(location.search)){document.getElementById('fromCard').hidden=false;count('qr.card')}
   document.querySelectorAll('.good[data-shop]').forEach(function(a){a.addEventListener('click',function(){count('shop.'+a.dataset.shop)})});

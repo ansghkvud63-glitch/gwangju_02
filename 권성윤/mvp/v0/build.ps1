@@ -9,14 +9,18 @@ $ep = New-Object Drawing.Imaging.EncoderParameters 1
 $ep.Param[0] = New-Object Drawing.Imaging.EncoderParameter ([Drawing.Imaging.Encoder]::Quality), 86L
 $cache = @{}
 # ../ 로 시작하는 팀 그림과 img/ 폴더 그림(문화평 webp 시안을 png로 바꾼 것)을 넣는다
-$out = [regex]::Replace($src, '(["''])((?:\.\./|img/)[^"'']+\.(?:png|jpg|jpeg))\1', {
+$out = [regex]::Replace($src, '(["''])((?:\.\./|img/)[^"'']+\.(?:png|jpg|jpeg|webp))\1', {
   param($m)
   $rel = $m.Groups[2].Value
+  # webp(진솔 굿즈 목업)는 System.Drawing이 못 읽어서 그대로 넣는다
+  if (-not $cache.ContainsKey($rel) -and $rel -like '*.webp') {
+    $cache[$rel] = 'data:image/webp;base64,' + [Convert]::ToBase64String([IO.File]::ReadAllBytes([IO.Path]::GetFullPath((Join-Path $dir $rel))))
+  }
   if (-not $cache.ContainsKey($rel)) {
     $img = [Drawing.Image]::FromFile([IO.Path]::GetFullPath((Join-Path $dir $rel)))
     # 스티커 시안(sticker_mockup)은 칼선 효과에 투명 배경이 필요해서 PNG 그대로 줄인다 (진솔 build-prototype.ps1 과 같게)
     $keepAlpha = $rel -like '*sticker_mockup*'
-    $max = if ($rel -like '*teafield*') { 1280 } elseif ($keepAlpha) { 220 } else { 480 }   # 배경 사진은 크게
+    $max = if ($rel -like '*teafield*' -or $rel -like '*img/tea-*') { 1280 } elseif ($rel -like '*img/hanok-*' -or $rel -like '*img/gallery*') { 960 } elseif ($keepAlpha) { 220 } else { 480 }   # 배경 사진은 크게
     $k = [Math]::Min(1.0, $max / [Math]::Max($img.Width, $img.Height))
     $bmp = New-Object Drawing.Bitmap ([int]($img.Width*$k)), ([int]($img.Height*$k))
     $g = [Drawing.Graphics]::FromImage($bmp); $g.InterpolationMode = 'HighQualityBicubic'
