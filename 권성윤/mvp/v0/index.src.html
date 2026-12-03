@@ -630,7 +630,7 @@
   .video-slot .play::after{border-left-color:var(--jade-d)}
   .video-slot:hover .play{transform:scale(1.08)}
   .video-slot b{font-size:clamp(20px,2.8vw,30px)}
-  #day{padding-top:60px}
+  #day{padding-bottom:60px}
   .comic{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
   .comic li{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:26px 16px 22px;text-align:center;transition:transform .35s ease,box-shadow .35s}
   .comic li:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 22px 50px rgba(36,55,43,.12)}
@@ -638,7 +638,7 @@
   .comic b{display:block;font-family:var(--serif);font-size:20px;font-weight:600;color:var(--deep);margin-top:6px}
   .comic .n{position:absolute;top:14px;left:16px;font-family:var(--serif);font-size:14px;color:var(--jade-d);width:28px;height:28px;border-radius:50%;border:1px solid var(--jade-d);display:grid;place-items:center}
   .comic li:not(:last-child)::after{content:"";position:absolute;right:-17px;top:50%;width:12px;height:12px;border-top:2px solid var(--jade-d);border-right:2px solid var(--jade-d);transform:translateY(-50%) rotate(45deg);opacity:.5}
-  #taste{padding-bottom:60px}
+  #taste{padding-top:60px}
   .cups{display:flex;justify-content:center;gap:34px;margin-top:40px;flex-wrap:wrap}
   .cup{position:relative;width:260px;height:300px;border:0;background:none;padding:0;cursor:pointer;perspective:900px;font:inherit}
   .cup .face{position:absolute;inset:0;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;backface-visibility:hidden;transition:transform .7s cubic-bezier(.2,.7,.2,1);border:1px solid var(--line)}
@@ -804,36 +804,6 @@
     </div>
   </section>
 
-  <!-- 3-1. 맛 미리 보기: 컵 색으로 차이를, 눌러서 맛을 -->
-  <section id="taste">
-    <div class="wrap">
-      <div class="tea-name rv"><strong>춘설차</strong><span>설이가 마시던 그 차, 무슨 맛일까요?</span></div>
-      <div class="cups">
-        <button type="button" class="cup rv" data-tea="green" aria-label="춘설녹차, 무슨 맛일까요">
-          <span class="face front"><svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="132" rx="70" ry="10" fill="rgba(0,0,0,.06)"/><path d="M30 50 Q32 128 100 128 Q168 128 170 50 Z" fill="#fbf8f1" stroke="#d8cfbf" stroke-width="2"/><ellipse cx="100" cy="50" rx="70" ry="16" fill="#fbf8f1" stroke="#d8cfbf" stroke-width="2"/><ellipse cx="100" cy="53" rx="60" ry="11" fill="#C9D38A"/><g class="vapor" fill="none" stroke="#b9b2a4" stroke-width="3" stroke-linecap="round"><path d="M80 34 q-8 -12 0 -24"/><path d="M100 30 q-8 -12 0 -24"/><path d="M120 34 q-8 -12 0 -24"/></g></svg><b>녹차</b><i class="tap" aria-hidden="true">+</i></span>
-          <span class="face back"><b>녹차</b><em>풋풋한 향</em><em>덜 떫은 맛</em><em>부드러운 목 넘김</em></span>
-        </button>
-        <button type="button" class="cup rv" data-tea="fermented" aria-label="춘설발효차, 무슨 맛일까요">
-          <span class="face front"><svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="132" rx="70" ry="10" fill="rgba(0,0,0,.06)"/><path d="M30 50 Q32 128 100 128 Q168 128 170 50 Z" fill="#fbf8f1" stroke="#d8cfbf" stroke-width="2"/><ellipse cx="100" cy="50" rx="70" ry="16" fill="#fbf8f1" stroke="#d8cfbf" stroke-width="2"/><ellipse cx="100" cy="53" rx="60" ry="11" fill="#B9773E"/><g class="vapor" fill="none" stroke="#b9b2a4" stroke-width="3" stroke-linecap="round"><path d="M80 34 q-8 -12 0 -24"/><path d="M100 30 q-8 -12 0 -24"/><path d="M120 34 q-8 -12 0 -24"/></g></svg><b>발효차</b><i class="tap" aria-hidden="true">+</i></span>
-          <span class="face back"><b>발효차</b><em>구수한 향</em><em>끝에 단맛</em><em>둥근 목 넘김</em></span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. 설이 네 컷: 글 대신 그림으로 -->
-  <section id="day">
-    <div class="wrap">
-      <h2 class="rv center">이렇게 쉬어 가요</h2>
-      <ol class="comic">
-        <li class="rv"><span class="n">I</span><img class="seoli" src="../../../진솔/images/chunseol/seoli-run.png" alt="찻잎을 물고 달려가는 설이"><b>걷다가</b></li>
-        <li class="rv"><span class="n">II</span><img class="seoli" src="../../../진솔/emoticons/seoli_29.png" alt="벽 뒤에서 빼꼼 내다보는 설이"><b>어, 저기!</b></li>
-        <li class="rv"><span class="n">III</span><img class="seoli" src="../../../진솔/emoticons/seoli_15.png" alt="찻주전자로 차를 따르는 설이"><b>한 잔 따르고</b></li>
-        <li class="rv"><span class="n">IV</span><img class="seoli" src="../../../진솔/emoticons/seoli_22.png" alt="찻상 앞에 앉아 눈을 감고 차를 마시는 설이"><b>쉬어 가요</b></li>
-      </ol>
-    </div>
-  </section>
-
   <!-- 4. 증심사 길 쉼터 (③ 마셔 보게 한다) -->
   <section id="walk">
     <div class="wrap">
@@ -867,6 +837,36 @@
           </ul></div>
           <a class="map" href="https://map.kakao.com/?q=%EC%9D%98%EC%9E%AC%EB%AF%B8%EC%88%A0%EA%B4%80" target="_blank" rel="noopener">지도에서 보기 →</a></article>
         <article class="spot place-card" role="tabpanel" id="pc-teaedit" data-spot="teaedit" hidden><div class="pc-art alt"><img class="seoli" src="../../../진솔/emoticons/seoli_22.png" alt="찻상 앞에서 차를 마시는 설이"></div><span class="cat tea">茶 · 찻집에서, 느긋하게</span><b>티 에디트</b><p class="poem">산길이 막 시작되는 찻집에서,<br>오를 길을 그리며 천천히 한 잔.</p><dl><dt>춘설차</dt><dd>녹차 16,000원 · 홍차 10,000원</dd><dt>시간</dt><dd>금 · 토 13:00 ~ 21:00, 일 13:00 ~ 19:00</dd><dt>쉬는 날</dt><dd><b class="closed">월 · 화 · 수 · 목</b></dd><dt>가는 법</dt><dd>학동 · 증심사입구역 3번 출구 2분</dd></dl><a class="map" href="https://place.map.kakao.com/1053596789" target="_blank" rel="noopener">지도에서 보기 →</a></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 설이 네 컷: 글 대신 그림으로 -->
+  <section id="day">
+    <div class="wrap">
+      <h2 class="rv center">이렇게 쉬어 가요</h2>
+      <ol class="comic">
+        <li class="rv"><span class="n">I</span><img class="seoli" src="../../../진솔/images/chunseol/seoli-run.png" alt="찻잎을 물고 달려가는 설이"><b>걷다가</b></li>
+        <li class="rv"><span class="n">II</span><img class="seoli" src="../../../진솔/emoticons/seoli_29.png" alt="벽 뒤에서 빼꼼 내다보는 설이"><b>어, 저기!</b></li>
+        <li class="rv"><span class="n">III</span><img class="seoli" src="../../../진솔/emoticons/seoli_15.png" alt="찻주전자로 차를 따르는 설이"><b>한 잔 따르고</b></li>
+        <li class="rv"><span class="n">IV</span><img class="seoli" src="../../../진솔/emoticons/seoli_22.png" alt="찻상 앞에 앉아 눈을 감고 차를 마시는 설이"><b>쉬어 가요</b></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 3-1. 맛 미리 보기: 컵 색으로 차이를, 눌러서 맛을 -->
+  <section id="taste">
+    <div class="wrap">
+      <div class="tea-name rv"><strong>춘설차</strong><span>설이가 마시던 그 차, 무슨 맛일까요?</span></div>
+      <div class="cups">
+        <button type="button" class="cup rv" data-tea="green" aria-label="춘설녹차, 무슨 맛일까요">
+          <span class="face front"><svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="132" rx="70" ry="10" fill="rgba(0,0,0,.06)"/><path d="M30 50 Q32 128 100 128 Q168 128 170 50 Z" fill="#fbf8f1" stroke="#d8cfbf" stroke-width="2"/><ellipse cx="100" cy="50" rx="70" ry="16" fill="#fbf8f1" stroke="#d8cfbf" stroke-width="2"/><ellipse cx="100" cy="53" rx="60" ry="11" fill="#C9D38A"/><g class="vapor" fill="none" stroke="#b9b2a4" stroke-width="3" stroke-linecap="round"><path d="M80 34 q-8 -12 0 -24"/><path d="M100 30 q-8 -12 0 -24"/><path d="M120 34 q-8 -12 0 -24"/></g></svg><b>녹차</b><i class="tap" aria-hidden="true">+</i></span>
+          <span class="face back"><b>녹차</b><em>풋풋한 향</em><em>덜 떫은 맛</em><em>부드러운 목 넘김</em></span>
+        </button>
+        <button type="button" class="cup rv" data-tea="fermented" aria-label="춘설발효차, 무슨 맛일까요">
+          <span class="face front"><svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="132" rx="70" ry="10" fill="rgba(0,0,0,.06)"/><path d="M30 50 Q32 128 100 128 Q168 128 170 50 Z" fill="#fbf8f1" stroke="#d8cfbf" stroke-width="2"/><ellipse cx="100" cy="50" rx="70" ry="16" fill="#fbf8f1" stroke="#d8cfbf" stroke-width="2"/><ellipse cx="100" cy="53" rx="60" ry="11" fill="#B9773E"/><g class="vapor" fill="none" stroke="#b9b2a4" stroke-width="3" stroke-linecap="round"><path d="M80 34 q-8 -12 0 -24"/><path d="M100 30 q-8 -12 0 -24"/><path d="M120 34 q-8 -12 0 -24"/></g></svg><b>발효차</b><i class="tap" aria-hidden="true">+</i></span>
+          <span class="face back"><b>발효차</b><em>구수한 향</em><em>끝에 단맛</em><em>둥근 목 넘김</em></span>
+        </button>
       </div>
     </div>
   </section>
