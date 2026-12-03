@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>설이 — 캐릭터 소개</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --hanji:#F3EEE3; --hanji-2:#EAE3D4; --ink:#222; --ink-soft:#5a554c; --mute:#a59d8c;
+    --leaf:#7CB342; --leaf-deep:#4f7a24; --wood:#7A5236; --line:#d9d0bd;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#1b1a17;overflow:hidden}
+  body{font-family:"Noto Sans KR",sans-serif;color:var(--ink);word-break:keep-all}
+
+  /* 1920x1080 무대를 화면 크기에 맞춰 줄임 */
+  #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px}
+  .slide{position:absolute;inset:0;background:var(--hanji);padding:100px 130px;display:none;overflow:hidden}
+  .slide.on{display:block}
+  .slide>*{position:relative;z-index:1}
+  .slide::before{ /* 옅은 눈송이 */
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.6;z-index:0;
+    background-image:radial-gradient(circle,#fff 0 2.5px,transparent 3px),radial-gradient(circle,#fff 0 2px,transparent 2.5px);
+    background-size:260px 230px,190px 170px;background-position:40px 60px,130px 10px}
+
+  .kicker{font-size:24px;letter-spacing:.2em;color:var(--leaf-deep);font-weight:700;margin-bottom:18px}
+  h2{font-family:"Noto Serif KR",serif;font-size:68px;font-weight:800;line-height:1.22;letter-spacing:-.01em}
+  .lead{font-size:30px;line-height:1.65;color:var(--ink-soft);margin-top:22px}
+  .num{position:absolute!important;right:64px;bottom:46px;font-size:20px;color:var(--mute);letter-spacing:.12em}
+  .foot{position:absolute!important;left:130px;bottom:46px;font-size:20px;color:var(--mute)}
+  .brush{background:linear-gradient(transparent 62%,rgba(124,179,66,.38) 62%)}
+
+  /* 1 표지 */
+  .cover{padding:0}
+  .cover .art{position:absolute;right:0;top:0;width:1100px;height:1080px;
+    background:url(../brand/seoli-final-turnaround.jpg) no-repeat;background-color:#efe8da;background-size:3000px auto;background-position:-1640px -800px}
+  .cover .art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--hanji) 0%,rgba(243,238,227,0) 30%)}
+  .cover .txt{position:absolute;left:130px;top:190px;width:880px;z-index:2}
+  .seal{display:inline-block;border:3px solid var(--ink);padding:8px 18px;font-family:"Noto Serif KR",serif;font-size:24px;letter-spacing:.08em}
+  .cover h1{font-family:"Noto Serif KR",serif;font-size:230px;font-weight:800;line-height:1;letter-spacing:-.02em;margin-top:40px}
+  .cover .en{font-family:"Noto Serif KR",serif;font-size:34px;color:var(--mute);letter-spacing:.25em;margin-top:14px}
+  .oneline{margin-top:56px;padding:34px 40px;background:#fff;border-radius:26px;box-shadow:0 14px 40px rgba(60,45,20,.08);width:760px}
+  .oneline small{display:block;font-size:20px;font-weight:700;letter-spacing:.18em;color:var(--leaf-deep);margin-bottom:10px}
+  .oneline p{font-family:"Noto Serif KR",serif;font-size:40px;line-height:1.45;font-weight:600}
+  .cover .meta{margin-top:44px;font-size:22px;color:var(--ink-soft);letter-spacing:.05em}
+
+  /* 2 프로필 */
+  .prof{display:grid;grid-template-columns:720px 1fr;gap:90px;height:100%;align-items:center}
+  .portrait{height:860px;border-radius:34px;background:url(../brand/seoli-final-turnaround.jpg) no-repeat;background-color:#efe8da;background-size:3450px auto;background-position:-136px -60px;box-shadow:0 20px 50px rgba(60,45,20,.12)}
+  .ptable{width:100%;border-collapse:collapse;font-size:30px;margin-top:40px}
+  .ptable th{width:210px;text-align:left;color:var(--leaf-deep);font-weight:700;padding:20px 0;border-bottom:1.5px solid var(--line);vertical-align:top}
+  .ptable td{padding:20px 0;border-bottom:1.5px solid var(--line);line-height:1.5}
+  .tags{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+  .tag{border:2px solid var(--ink);border-radius:99px;padding:4px 18px;font-size:23px;font-weight:500;background:rgba(255,255,255,.6)}
+  .say{margin-top:36px;background:#fff;border-radius:28px 28px 28px 8px;padding:26px 34px;font-family:"Noto Serif KR",serif;font-size:30px;box-shadow:0 10px 30px rgba(60,45,20,.07)}
+  .say i{font-family:"Noto Sans KR";font-style:normal;font-size:21px;color:var(--mute);display:block;margin-top:6px}
+
+  /* 3 세계관 */
+  .story{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:56px}
+  .ch{background:rgba(255,255,255,.65);border:1.5px solid var(--line);border-radius:28px;padding:38px 38px 40px;min-height:430px}
+  .ch .n{font-family:"Noto Serif KR",serif;font-size:22px;letter-spacing:.2em;color:var(--leaf-deep);font-weight:700}
+  .ch h3{font-family:"Noto Serif KR",serif;font-size:40px;margin:16px 0 18px;line-height:1.3}
+  .ch p{font-size:25px;line-height:1.65;color:var(--ink-soft)}
+  .ch.dark{background:var(--ink);border-color:var(--ink)} .ch.dark h3{color:var(--hanji)} .ch.dark p{color:#cfc8b8} .ch.dark .n{color:var(--leaf)}
+  .flow{display:flex;align-items:center;gap:18px;margin-top:40px;font-size:26px;font-weight:500}
+  .flow span{background:#fff;border-radius:99px;padding:12px 26px;border:1.5px solid var(--line)}
+  .flow b{color:var(--mute);font-weight:400}
+  .flow span.k{background:var(--ink);color:var(--hanji);border-color:var(--ink)}
+
+  /* 4 캐릭터 시트 */
+  .turn{margin-top:46px;width:100%;aspect-ratio:3000/790;border-radius:30px;background:#efe8da url(../brand/seoli-final-turnaround.jpg) no-repeat;background-size:100% auto;background-position:0 0;box-shadow:0 20px 50px rgba(60,45,20,.1)}
+  .turnlabels{display:grid;grid-template-columns:repeat(4,1fr);margin-top:22px;text-align:center}
+  .turnlabels div{font-family:"Noto Serif KR",serif;font-size:32px;font-weight:600}
+  .turnlabels small{display:block;font-family:"Noto Sans KR";font-size:20px;color:var(--mute);font-weight:400;margin-top:2px}
+  .specs{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:38px}
+  .spec{background:#fff;border-radius:20px;padding:20px 24px;font-size:22px;line-height:1.5;color:var(--ink-soft)}
+  .spec b{display:block;color:var(--ink);font-size:24px;margin-bottom:2px}
+
+  /* 5 표정 */
+  .faces{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;margin-top:44px}
+  .face{background:#fff;border-radius:24px;overflow:hidden;text-align:center}
+  .face img{display:block;width:100%;aspect-ratio:1;object-fit:contain;padding:14px}
+  .face span{display:block;font-size:22px;font-weight:700;padding:0 0 16px}
+  .g1 span{color:#3a6fd8}.g2 span{color:#d0506b}.g3 span{color:#2f8a4f}.g4 span{color:#7a5dbb}.g5 span{color:#d9801f}
+
+  /* 6 색 */
+  .palette{display:grid;grid-template-columns:2.2fr 1.6fr 1.2fr 1fr 1fr 1fr;gap:18px;margin-top:56px;height:440px}
+  .sw{border-radius:28px;display:flex;flex-direction:column;justify-content:flex-end;padding:30px;border:2px solid #d2c8b3;box-shadow:0 10px 26px rgba(60,45,20,.08)}
+  .sw b{font-family:"Noto Serif KR",serif;font-size:34px}
+  .sw code{font-family:ui-monospace,Consolas,monospace;font-size:22px;opacity:.75;margin-top:4px}
+  .sw p{font-size:21px;line-height:1.45;margin-top:10px;opacity:.85}
+  .sw.dk{color:#f3eee3}
+  .ratio{display:flex;height:26px;border-radius:99px;overflow:hidden;margin-top:34px;border:1.5px solid var(--line)}
+  .ratio div{height:100%}
+  .ratio-note{display:flex;justify-content:space-between;font-size:21px;color:var(--mute);margin-top:10px}
+
+  /* 7 활용 */
+  .mock{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:24px;margin-top:40px;height:720px}
+  .m{border-radius:26px;overflow:hidden;position:relative;background:#fff center/cover no-repeat;box-shadow:0 14px 36px rgba(60,45,20,.1)}
+  .m.big{grid-row:span 2}
+  .m.contain{background-size:contain}
+  .m .cap{position:absolute;left:18px;bottom:18px;background:rgba(255,255,255,.94);border-radius:16px;padding:12px 20px}
+  .m .cap b{font-size:25px;display:block}
+  .m .cap small{font-size:19px;color:var(--ink-soft)}
+  .head-row{display:flex;justify-content:space-between;align-items:flex-end}
+  .head-row .lead{margin-top:0;font-size:26px;text-align:right}
+
+  /* 8 협업 */
+  .collab{background:var(--ink);color:var(--hanji)}
+  .collab::before{opacity:.1}
+  .collab .kicker{color:var(--leaf)}
+  .collab h2{color:var(--hanji)}
+  .cgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;margin-top:50px}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .st{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.12);border-radius:24px;padding:28px 24px;min-height:250px}
+  .st .n{font-family:"Noto Serif KR",serif;font-size:50px;font-weight:800;color:var(--leaf);line-height:1}
+  .st h3{font-size:27px;margin:16px 0 8px}
+  .st p{font-size:21px;line-height:1.55;color:#bdb6a6}
+  .keep{margin-top:26px;background:rgba(255,255,255,.06);border-radius:24px;padding:26px 32px}
+  .keep h4{font-size:24px;color:var(--leaf);margin-bottom:10px;letter-spacing:.05em}
+  .keep ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 30px;font-size:22px;color:#d8d1c1;line-height:1.5}
+  .keep li::before{content:"· ";color:var(--leaf)}
+  .contact{background:var(--hanji);color:var(--ink);border-radius:30px;padding:44px 46px;position:relative}
+  .contact h3{font-family:"Noto Serif KR",serif;font-size:44px;line-height:1.3}
+  .contact .who{font-size:24px;color:var(--ink-soft);margin-top:12px}
+  .contact dl{margin-top:30px;display:grid;grid-template-columns:130px 1fr;gap:16px 10px;font-size:24px}
+  .contact dt{color:var(--leaf-deep);font-weight:700}
+  .contact dd{word-break:break-all}
+  .contact img{position:absolute;right:36px;top:36px;width:170px;height:170px;object-fit:cover;object-position:center 30%;border-radius:50%;background:#fff;border:4px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1 표지 · 한 줄 소개 -->
+  <section class="slide cover">
+    <div class="art"></div>
+    <div class="txt">
+      <span class="seal">무등산 춘설차 캐릭터</span>
+      <h1>설이</h1>
+      <div class="en">SEOL-I</div>
+      <div class="oneline">
+        <small>한 줄 소개</small>
+        <p>무등산 차밭에서, 나들이 손님을<br>스승의 다실까지 데려오는 <span class="brush">수묵 다람쥐</span></p>
+      </div>
+      <p class="meta">캐릭터 소개 · AXC 7팀 · 2026. 12.</p>
+    </div>
+  </section>
+
+  <!-- 2 프로필 -->
+  <section class="slide">
+    <div class="prof">
+      <div class="portrait"></div>
+      <div>
+        <div class="kicker">PROFILE</div>
+        <h2>안녕, 나는 설이여!</h2>
+        <table class="ptable">
+          <tr><th>이름</th><td>설이 <span style="color:var(--mute)">— 봄눈(春雪)의 ‘설’</span></td></tr>
+          <tr><th>종류</th><td>다람쥐 · 차 신선의 심부름꾼 제자</td></tr>
+          <tr><th>사는 곳</th><td>무등산 증심사 자락 차밭</td></tr>
+          <tr><th>하는 일</th><td>지나가는 손님을 불러 세워 다실까지 안내</td></tr>
+          <tr><th>성격</th><td>ENFP
+            <div class="tags"><span class="tag">활발한</span><span class="tag">호기심 많은</span><span class="tag">정 많은</span><span class="tag">즉흥적인</span><span class="tag">덤벙대는</span></div></td></tr>
+          <tr><th>보물</th><td>끝이 눈 덮여 하얀 찻잎</td></tr>
+        </table>
+        <div class="say">“요짝이요 요짝! 나만 따라오믄 된당께요~”<i>말투 — 밝고 정겨운 광주 사투리, 감탄사와 리액션이 많아요</i></div>
+      </div>
+    </div>
+    <span class="num">02</span>
+  </section>
+
+  <!-- 3 세계관 스토리 -->
+  <section class="slide">
+    <div class="kicker">STORY</div>
+    <h2>먹물에 꼬리를 빠뜨린 다람쥐가<br>차밭의 길잡이가 되기까지</h2>
+    <div class="story">
+      <div class="ch"><div class="n">CHAPTER 1</div><h3>화실의 다람쥐</h3><p>옛 화가의 화실에 드나들던 다람쥐. 어느 날 먹물 그릇에 꼬리를 퐁당 빠뜨려, 꼬리 끝이 서예 붓이 되었어요.</p></div>
+      <div class="ch"><div class="n">CHAPTER 2</div><h3>봄눈 맞은 첫 잎</h3><p>버려진 차밭을 다시 가꾸는 차 신선을 따라왔다가, 봄눈 맞은 첫 찻잎을 먹고 말하는 다람쥐가 되었어요.</p></div>
+      <div class="ch dark"><div class="n">CHAPTER 3</div><h3>심부름꾼 제자</h3><p>지금은 나들이 길의 손님을 불러 세워 스승의 다실로 데려와요. 언젠가 직접 차를 따르는 게 꿈이에요.</p></div>
+    </div>
+    <div class="flow"><span>손님 발견</span><b>→</b><span>하얀 끝 찻잎 선물</span><b>→</b><span>폴짝폴짝 길 안내</span><b>→</b><span class="k">차는 스승이 따라요</span></div>
+    <p class="foot">세계관은 지어낸 이야기입니다. 차 신선은 허백련 선생 본인이 아니라 그를 닮은 인물로 그립니다.</p>
+    <span class="num">03</span>
+  </section>
+
+  <!-- 4 캐릭터 시트 -->
+  <section class="slide">
+    <div class="kicker">CHARACTER SHEET</div>
+    <h2>정면 · 옆 · 뒤</h2>
+    <div class="turn"></div>
+    <div class="turnlabels">
+      <div>정면<small>FRONT</small></div>
+      <div>3/4 측면<small>THREE-QUARTER</small></div>
+      <div>옆<small>SIDE</small></div>
+      <div>뒤<small>BACK</small></div>
+    </div>
+    <div class="specs">
+      <div class="spec"><b>2등신 몸</b>머리가 키의 절반, 빵빵한 볼과 둥근 배</div>
+      <div class="spec"><b>눈 쌓인 머리</b>머리·귀 끝에 봄눈, 눈송이 장식 하나</div>
+      <div class="spec"><b>수묵 먹 줄무늬</b>이마 세 줄, 옆구리·등에 붓 자국</div>
+      <div class="spec"><b>서예 붓 꼬리</b>먹 끝 → 흰 털, 뿌리에 나무 붓대</div>
+    </div>
+    <span class="num">04</span>
+  </section>
+
+  <!-- 5 표정 -->
+  <section class="slide">
+    <div class="kicker">EXPRESSIONS</div>
+    <h2>감정이 얼굴에 다 드러나는 설이</h2>
+    <div class="faces">
+      <div class="face g1"><img src="../emoticons/seoli_01.png" alt=""><span>안녕</span></div>
+      <div class="face g1"><img src="../emoticons/seoli_28.png" alt=""><span>감사합니다</span></div>
+      <div class="face g2"><img src="../emoticons/seoli_11.png" alt=""><span>화이팅</span></div>
+      <div class="face g2"><img src="../emoticons/seoli_30.png" alt=""><span>기대</span></div>
+      <div class="face g2"><img src="../emoticons/seoli_27.png" alt=""><span>하트</span></div>
+      <div class="face g3"><img src="../emoticons/seoli_09.png" alt=""><span>냠냠</span></div>
+      <div class="face g3"><img src="../emoticons/seoli_15.png" alt=""><span>차 따르기</span></div>
+      <div class="face g3"><img src="../emoticons/seoli_22.png" alt=""><span>차 한잔 휴식</span></div>
+      <div class="face g4"><img src="../emoticons/seoli_06.png" alt=""><span>졸려</span></div>
+      <div class="face g5"><img src="../emoticons/seoli_05.png" alt=""><span>깜짝</span></div>
+      <div class="face g5"><img src="../emoticons/seoli_14.png" alt=""><span>눈물</span></div>
+      <div class="face g5"><img src="../emoticons/seoli_19.png" alt=""><span>화남</span></div>
+    </div>
+    <p class="foot">OGQ 스티커 24종 중 12종 · 인사 · 응원 · 차 · 피곤 · 놀람</p>
+    <span class="num">05</span>
+  </section>
+
+  <!-- 6 색 -->
+  <section class="slide">
+    <div class="kicker">COLOR</div>
+    <h2>한지 위에 먹, 그리고 찻잎 한 장</h2>
+    <div class="palette">
+      <div class="sw" style="background:#F3EEE3"><b>크림</b><code>#F3EEE3</code><p>몸 전체 · 주색</p></div>
+      <div class="sw dk" style="background:#222222"><b>먹</b><code>#222222</code><p>이마 줄 · 몸 줄무늬 · 꼬리 끝 · 아이라인</p></div>
+      <div class="sw dk" style="background:#7CB342"><b>찻잎 연두</b><code>#7CB342</code><p>입에 문 찻잎 · 포인트</p></div>
+      <div class="sw" style="background:#FFFFFF"><b>봄눈</b><code>#FFFFFF</code><p>머리 눈 · 찻잎 끝</p></div>
+      <div class="sw dk" style="background:#7A5236"><b>붓대</b><code>#7A5236</code><p>꼬리 뿌리</p></div>
+      <div class="sw" style="background:#F2C6C2"><b>볼</b><code>#F2C6C2</code><p>볼 · 코 · 귀 안</p></div>
+    </div>
+    <div class="ratio"><div style="width:62%;background:#F3EEE3"></div><div style="width:18%;background:#222"></div><div style="width:9%;background:#7CB342"></div><div style="width:6%;background:#fff"></div><div style="width:3%;background:#7A5236"></div><div style="width:2%;background:#F2C6C2"></div></div>
+    <div class="ratio-note"><span>크림이 가장 넓고</span><span>먹으로 무늬를 넣고, 연두는 찻잎에만 작게</span></div>
+    <p class="foot">크림 · 먹 · 연두는 캐릭터 가이드 기준값, 봄눈 · 붓대 · 볼은 시트에서 뽑은 참고값입니다.</p>
+    <span class="num">06</span>
+  </section>
+
+  <!-- 7 활용 예 -->
+  <section class="slide">
+    <div class="head-row">
+      <div><div class="kicker">MOCKUPS</div><h2>설이를 이렇게 만날 수 있어요</h2></div>
+      <p class="lead">굿즈 · 스티커 · 패키지 시안</p>
+    </div>
+    <div class="mock">
+      <div class="m big" style="background-image:url(../images/goods/설이_인형키링_1.jpg)"><div class="cap"><b>인형 키링</b><small>나들이 가방에 달고 다니는 설이</small></div></div>
+      <div class="m" style="background-image:url(../images/goods/seori-keyring-hiker.jpg)"><div class="cap"><b>아크릴 키링</b><small>손님을 데려오는 설이</small></div></div>
+      <div class="m" style="background-image:url(../../문화평/design/seori-tea-goods-nostamp.webp);background-position:center 62%"><div class="cap"><b>다도 굿즈 세트</b><small>종이모형 · 엽서 · 키링</small></div></div>
+      <div class="m contain" style="background-image:url(../sticker_mockup/img/01.png)"><div class="cap"><b>메신저 스티커</b><small>OGQ 24종</small></div></div>
+      <div class="m" style="background-image:url(../images/goods/설이_인형키링_2.jpg)"><div class="cap"><b>인형 키링 2</b><small>일상 속 설이</small></div></div>
+    </div>
+    <span class="num">07</span>
+  </section>
+
+  <!-- 8 협업 방법 -->
+  <section class="slide collab">
+    <div class="kicker">COLLABORATION</div>
+    <h2>설이와 함께하고 싶다면</h2>
+    <div class="cgrid">
+      <div>
+        <div class="steps">
+          <div class="st"><div class="n">1</div><h3>문의</h3><p>쓰고 싶은 곳과 방법을 알려 주세요.</p></div>
+          <div class="st"><div class="n">2</div><h3>협의</h3><p>용도 · 기간 · 범위를 함께 정해요.</p></div>
+          <div class="st"><div class="n">3</div><h3>시안 확인</h3><p>설이 모습과 대사를 팀이 먼저 봐요.</p></div>
+          <div class="st"><div class="n">4</div><h3>진행</h3><p>확정된 시안으로 만들어 공개해요.</p></div>
+        </div>
+        <div class="keep">
+          <h4>설이를 그릴 때 지켜 주세요</h4>
+          <ul>
+            <li>붓 꼬리 · 하얀 끝 찻잎은 빼지 않기</li>
+            <li>크림 · 먹 · 연두 색 바꾸지 않기</li>
+            <li>비율 늘리거나 찌그러뜨리지 않기</li>
+            <li>춘설차 효능처럼 말하지 않기</li>
+          </ul>
+        </div>
+      </div>
+      <div class="contact">
+        <img src="../emoticons/seoli_01.png" alt="">
+        <h3>AXC 7팀에<br>연락 주세요</h3>
+        <p class="who">설이 캐릭터 · 춘설차 기획</p>
+        <dl>
+          <dt>팀</dt><dd>AXC 7팀</dd>
+          <dt>담당</dt><dd>진솔</dd>
+          <dt>GitHub</dt><dd>github.com/starlike2you/AXC_team7</dd>
+        </dl>
+      </div>
+    </div>
+    <span class="num" style="color:#6d675c">08</span>
+  </section>
+
+</div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  const stage=document.getElementById('stage');
+  let cur=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
+  function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`}
+  function show(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>s.classList.toggle('on',k===cur));history.replaceState(null,'','#'+(cur+1))}
+  addEventListener('resize',fit);
+  addEventListener('keydown',e=>{
+    if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(cur+1)}
+    if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(cur-1)}
+    if(e.key==='Home')show(0); if(e.key==='End')show(slides.length-1);
+    if(e.key==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+  });
+  stage.addEventListener('click',e=>show(cur+(e.clientX<innerWidth/3?-1:1)));
+  fit();show(cur);
+</script>
+</body>
+</html>
