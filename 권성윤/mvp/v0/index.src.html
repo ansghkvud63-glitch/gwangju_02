@@ -561,7 +561,14 @@
   .pair{font-family:var(--serif);font-size:15px;color:var(--ink);margin-top:22px}
   @media (max-width:860px){.after-head{grid-template-columns:1fr;gap:34px}.note-card{transform:none}}
   .place-card dd b.closed{display:inline;font-family:var(--sans);font-size:13px;font-weight:700;color:var(--seal);margin:0}
-</style>
+  /* 12/3: 세 걸음 칸을 빼서 설이 이야기(옥빛) 다음이 바로 쉼터 → 쉼터 위쪽 색을 옥빛으로 */
+  main > section#walk{background:linear-gradient(180deg,var(--jade) 0,var(--hanji) 180px,var(--hanji) 100%)}
+  #story .name-card{max-width:960px;margin:28px auto 0;justify-content:center}
+  .brew{margin-top:26px;background:rgba(255,255,255,.6);border:1px solid rgba(120,100,70,.14);border-radius:var(--r);padding:22px 26px}
+  .brew h4{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--jade-d);margin-bottom:10px}
+  .brew p{font-size:15px;line-height:1.9}
+  .brew p b{display:inline-block;min-width:62px;font-family:var(--serif);color:var(--pine)}
+  .brew p.sub{font-size:13px;color:var(--muted);margin-top:8px}</style>
 </head>
 <body>
 
@@ -591,7 +598,7 @@
       <div class="doors invite">
         <button class="door" data-spot="uijae">
           <em class="glyph" aria-hidden="true">畫</em>
-          <span class="tx"><small>초대 하나</small><b>그림 곁에서, 한 잔</b><span class="place">의재미술관 1층 카페<i>증심사 길</i></span></span>
+          <span class="tx"><small>초대 하나</small><b>그림 곁에서, 한 잔</b><span class="place">의재미술관 1층 카페<i>증심사 길 · 월요일만 쉬어요</i></span></span>
         </button>
         <button class="door alt" data-spot="teaedit">
           <em class="glyph" aria-hidden="true">茶</em>
@@ -626,37 +633,6 @@
         <span class="play" aria-hidden="true"></span>
         <b>설이 인트로 스토리 영상</b>
       </div>
-    </div>
-  </section>
-
-  <!-- 3. 세 걸음: 알고 → 기억하고 → 마셔 보기 -->
-  <section id="how">
-    <div class="wrap">
-      <div class="rv">
-        <div class="label">THREE STEPS</div>
-        <h2>설이를 만나고,<br>이름을 기억하고, 한 잔</h2>
-        <p class="muted" style="max-width:560px">지나치던 차 이름 하나를 기억해 두면, 다음에 보였을 때 한 번 마셔 보게 돼요. 설이가 그 이름을 붙잡아 줄게요.</p>
-      </div>
-      <div class="steps">
-        <article class="step rv">
-          <span class="n">하나 · 알게 돼요</span>
-          <img src="../../../진솔/emoticons/seoli_21.png" alt="붓 꼬리로 글씨를 쓰는 설이">
-          <h3>인스타에서 설이를 만나요</h3>
-          <p>무등산 다람쥐 설이가 어디서 왔는지, 왜 늘 찻잎을 물고 다니는지. 짧은 이야기 영상으로 춘설차를 처음 만나요.</p>
-        </article>
-        <article class="step rv">
-          <span class="n">둘 · 기억해요</span>
-          <img src="../../../진솔/emoticons/seoli_03.png" alt="찻잎을 두 손으로 안은 설이">
-          <h3>"설이가 마시던 그 차"</h3>
-          <p>긴 설명은 잊어도 괜찮아요. 다람쥐가 마시던 차, 봄눈 춘(春) 눈 설(雪). 이것만 남으면 돼요.</p>
-        </article>
-        <article class="step rv">
-          <span class="n">셋 · 마셔 봐요</span>
-          <img src="../../../진솔/emoticons/seoli_22.png" alt="방석에 앉아 찻잔을 들고 눈을 감은 설이">
-          <h3>쉼터에서, 또는 집에서 한 잔</h3>
-          <p>증심사 길을 걷다 설이가 알려 준 쉼터에 앉거나, 집에서 티백 하나 우려요.</p>
-        </article>
-      </div>
       <div class="name-card rv">
         <strong>춘설차</strong>
         <span>설이가 마시던 그 차.<br>무등산 증심사 길에서 나요.</span>
@@ -675,7 +651,7 @@
       <div class="doors invite place-tabs" role="tablist" aria-label="쉼터 고르기">
         <button class="door" role="tab" data-place="uijae" aria-selected="true" aria-controls="pc-uijae">
           <em class="glyph" aria-hidden="true">畫</em>
-          <span class="tx"><small>초대 하나</small><b>그림 곁에서, 한 잔</b><span class="place">의재미술관 1층 카페<i>증심사 길</i></span></span>
+          <span class="tx"><small>초대 하나</small><b>그림 곁에서, 한 잔</b><span class="place">의재미술관 1층 카페<i>증심사 길 · 월요일만 쉬어요</i></span></span>
         </button>
         <button class="door alt" role="tab" data-place="teaedit" aria-selected="false" aria-controls="pc-teaedit">
           <em class="glyph" aria-hidden="true">茶</em>
@@ -689,7 +665,7 @@
             <li><em>山</em><div><b>무등산, 한 걸음 더</b><span>찻잔에 데운 몸으로 증심사까지 천천히. 더 걷고 싶은 날엔 산길로 조금 더 올라가 봐요. 내려오는 길에 한 잔 더 해도 좋아요.</span><i>무리하지 말고, 해 지기 전에 내려와요</i></div></li>
             <li><em>葉</em><div><b>춘설차밭</b><span>봄눈 속에 첫 잎이 돋던 차밭. 지금은 다시 가꾸는 중이라 들어갈 수 없어요. 언젠가 설이와 같이 걸을 날을 기다려요.</span><i>2028년에 문을 열 예정이에요</i></div></li>
           </ul></div>
-          <dl><dt>어디</dt><dd>광주 동구 증심사 길</dd><dt>춘설차</dt><dd>차세트 5,000원 (입장 포함)</dd></dl><a class="map" href="https://map.kakao.com/?q=%EC%9D%98%EC%9E%AC%EB%AF%B8%EC%88%A0%EA%B4%80" target="_blank" rel="noopener">지도에서 보기 →</a></article>
+          <dl><dt>어디</dt><dd>광주 동구 증심사 길</dd><dt>춘설차</dt><dd>차세트 5,000원 (입장 포함)</dd><dt>여는 날</dt><dd>09:30 ~ 17:00 (4 ~ 9월은 17:30까지), 닫기 30분 전까지 들어가요<br><b class="closed">월요일 · 설날 · 추석은 쉬어요</b></dd></dl><a class="map" href="https://map.kakao.com/?q=%EC%9D%98%EC%9E%AC%EB%AF%B8%EC%88%A0%EA%B4%80" target="_blank" rel="noopener">지도에서 보기 →</a></article>
         <article class="spot place-card" role="tabpanel" id="pc-teaedit" data-spot="teaedit" hidden><span class="cat tea">茶 · 찻집에서, 느긋하게</span><b>티 에디트</b><p class="poem">산길이 막 시작되는 자리, 학동의 찻집.<br>광주와 전남의 차를 고르고 골라 내어 줘요.<br>춘설녹차 한 잔 앞에 두고, 오를 길을 천천히 그려 봐요.</p><dl><dt>어디</dt><dd>광주 동구 의재로 9 (학동, 의재로 초입) · 지하철 학동 · 증심사입구역 3번 출구에서 걸어서 2분</dd><dt>춘설차</dt><dd>춘설녹차 16,000원 · 춘설홍차 10,000원</dd><dt>여는 날</dt><dd>금 · 토 13:00 ~ 21:00, 일 13:00 ~ 19:00<br><b class="closed">월 · 화 · 수 · 목은 쉬어요</b></dd></dl><a class="map" href="https://place.map.kakao.com/1053596789" target="_blank" rel="noopener">지도에서 보기 →</a></article>
       </div>
     </div>
@@ -753,7 +729,12 @@
         <a class="good rv" data-shop="fermented" href="https://smartstore.naver.com/uijaemuseum/products/5569823766" target="_blank" rel="noopener"><div class="ph"><img src="../../../진솔/images/chunseol/fermented-teabag.jpg" alt="춘설발효차 티백 상자"></div><div class="tx"><small class="kind">해 질 녘의 둥근 한 잔</small><b>춘설발효차 티백</b><dl class="taste"><dt>향</dt><dd>구수하게, 끝에 단향</dd><dt>맛</dt><dd>부드럽고 구수하게</dd><dt>결</dt><dd>녹차보다 한결 둥글게</dd></dl><span>24g (1.2g x 20개)</span><div class="price">18,000원</div></div></a>
         <a class="good rv" data-shop="gift" href="https://smartstore.naver.com/uijaemuseum/products/5569861297" target="_blank" rel="noopener"><div class="ph"><img src="../../../진솔/images/chunseol/giftset.jpg" alt="춘설차 티백 선물세트"></div><div class="tx"><small class="kind">애쓴 사람에게 건네는 쉼</small><b>춘설차 티백 선물세트</b><dl class="taste"><dt>담긴 것</dt><dd>녹차 24g + 발효차 24g</dd><dt>건네기</dt><dd>맑은 잔과 둥근 잔을 나란히</dd></dl><span>선물 상자</span><div class="price">39,000원</div></div></a>
       </div>
-      <p class="pair">곁들이면 좋은 것 · 한과나 떡 같은 한식 다과, 버터 향 나는 구움과자</p>
+      <div class="brew rv">
+        <h4>집에서 우리는 법</h4>
+        <p><b>녹차</b>물을 끓여 한 김 식힌 뒤(70 ~ 80℃), 티백 하나에 3분.</p>
+        <p><b>발효차</b>조금 더 뜨거운 물(90℃ 안팎)에, 티백 하나에 3분.</p>
+        <p class="sub">3분 동안은 아무것도 안 해도 돼요. 곁들이면 좋은 것은 한과나 떡 같은 한식 다과, 버터 향 나는 구움과자.</p>
+      </div>
       <p class="ship">배송비 3,000원 · 10만 원 이상 무료</p>
     </div>
   </section>
