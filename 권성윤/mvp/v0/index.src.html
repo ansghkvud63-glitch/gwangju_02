@@ -488,6 +488,20 @@
   .doors.invite .tx>span{margin-top:-8px}
   .doors.invite .tx>span i{display:block;font-style:normal;font-size:11.5px;letter-spacing:.04em;margin-top:8px;opacity:.75}
   .doors.invite .door::after{display:none}
+  /* 12/3: 쉼터 칸 = 첫 화면 두 초대 카드와 같은 두 자리 (탭) */
+  .place-tabs{margin:40px 0 18px;max-width:none}
+  .place-tabs .door{opacity:.6;transition:opacity .2s,transform .25s,box-shadow .25s}
+  .place-tabs .door[aria-selected=true]{opacity:1;box-shadow:0 0 0 2px var(--jade-d),0 18px 40px rgba(36,55,43,.14)}
+  .place-tabs .door.alt[aria-selected=true]{box-shadow:0 0 0 2px var(--sprout),0 18px 40px rgba(36,55,43,.2)}
+  .masil.places{grid-template-columns:1.4fr 1fr;align-items:stretch}
+  .masil.places .spot.end{grid-column:auto;flex-direction:column;align-items:flex-start;justify-content:center}
+  .place-card{padding:26px 26px 24px;gap:8px}
+  .place-card b{font-size:24px}
+  .place-card p{font-size:14px}
+  .place-card dl{display:grid;grid-template-columns:64px 1fr;gap:6px 12px;font-size:14px;margin:8px 0 4px;width:100%}
+  .place-card dt{color:var(--muted)}
+  .place-card .warn{font-size:12px}
+  @media (max-width:860px){.masil.places{grid-template-columns:1fr}.place-card{padding:20px}}
   /* 12/3: 인트로 스토리 영상 자리 (16:9, 영상 나오면 이 칸에 video 또는 iframe) */
   .video-slot{position:relative;aspect-ratio:16/9;max-width:960px;margin:34px auto 0;border-radius:var(--r);background:linear-gradient(160deg,var(--pine) 0%,var(--deep) 100%);color:#EDEBDD;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 24px 60px rgba(36,55,43,.22);overflow:hidden}
   .video-slot .play{width:76px;height:76px;border-radius:50%;border:1.5px solid rgba(237,235,221,.6);display:grid;place-items:center;margin-bottom:10px}
@@ -623,22 +637,24 @@
       <div class="rv">
         <div class="label">REST STOPS</div>
         <h2>증심사 길, 설이가 알려 주는 쉼터</h2>
-        <p class="muted">"어디서 쉬지?", "가면 뭐 하지?" 싶을 때 들러요. 춘설차를 마실 수 있는 곳과, 그냥 앉아 쉬어 갈 찻집을 나눠 두었어요.</p>
+        <p class="muted">"어디서 쉬지?", "가면 뭐 하지?" 싶을 때, 설이가 아는 두 자리예요. 오늘 마음이 가는 쪽을 골라 보세요.</p>
       </div>
-      <div class="gus" role="tablist" aria-label="쉼터 고르기">
-        <button class="gu-btn" role="tab" data-gu="tea" aria-selected="true">춘설차 한 잔<small>2곳 · 메뉴에 춘설차 있음</small></button>
-        <button class="gu-btn" role="tab" data-gu="rest" aria-selected="false">쉬어 갈 찻집<small>춘설차는 확인 못 함</small></button>
+      <div class="doors invite place-tabs" role="tablist" aria-label="쉼터 고르기">
+        <button class="door" role="tab" data-place="uijae" aria-selected="true" aria-controls="pc-uijae">
+          <em class="glyph" aria-hidden="true">畫</em>
+          <span class="tx"><small>초대 하나</small><b>그림 곁에서, 한 잔</b><span class="place">의재미술관 1층 카페<i>증심사 길</i></span></span>
+        </button>
+        <button class="door alt" role="tab" data-place="teaedit" aria-selected="false" aria-controls="pc-teaedit">
+          <em class="glyph" aria-hidden="true">茶</em>
+          <span class="tx"><small>초대 둘</small><b>찻집에서, 느긋하게</b><span class="place">티 에디트<i>의재로 초입 · 학동</i></span></span>
+        </button>
       </div>
-      <div class="masil" id="masil">
-        <article class="spot" data-gu="tea" data-spot="uijae"><span class="cat tea">춘설차 있음</span><b>의재미술관 1층 카페</b><span class="gu">동구 증심사 길 · 의재 허백련 미술관</span><p>입장하면 춘설차 한 잔과 춘설빵이 나오는 차세트가 있어요. 춘설차를 되살린 분의 미술관이라 이야기와 함께 마시기 좋아요.</p><span class="warn">차세트 5,000원 (입장 포함, 방문 후기 기준 · 확인 중)</span><a class="map" href="https://map.kakao.com/?q=%EC%9D%98%EC%9E%AC%EB%AF%B8%EC%88%A0%EA%B4%80" target="_blank" rel="noopener">지도에서 보기 →</a></article>
-        <article class="spot" data-gu="tea" data-spot="teaedit"><span class="cat tea">춘설차 있음</span><b>티 에디트</b><span class="gu">동구 의재로 9 · 학동, 증심사 길 들머리</span><p>광주 · 전남 차를 골라 내는 찻집이에요. 춘설녹차 · 춘설홍차가 메뉴에 있어요.</p><span class="warn">춘설녹차 16,000원 · 춘설홍차 10,000원 (카카오맵 메뉴, 12/2) · 금~일만 여는 것으로 보여요 (확인 중)</span><a class="map" href="https://place.map.kakao.com/1053596789" target="_blank" rel="noopener">지도에서 보기 →</a></article>
-        <article class="spot" data-gu="tea" data-spot="munhyang"><span class="cat soon">준비 중</span><b>문향정 (옛 춘설다헌)</b><span class="gu">동구 증심사 지구</span><p>동구가 카페 · 전시 · 지역 상품 판매 거점으로 고치는 중이에요. 문을 열면 쉼터에 더할게요.</p><span class="warn">아직 열지 않았어요</span></article>
-        <article class="spot" data-gu="rest" data-spot="chasaengwon" hidden><span class="cat rest">쉬어 갈 찻집</span><b>차생원</b><span class="gu">동구 의재로 100</span><p>의재로에 있는 전통찻집이에요. 메뉴에서 춘설차는 찾지 못했어요.</p><a class="map" href="https://map.kakao.com/?q=%EC%B0%A8%EC%83%9D%EC%9B%90%20%EC%9D%98%EC%9E%AC%EB%A1%9C" target="_blank" rel="noopener">지도에서 보기 →</a></article>
-        <article class="spot" data-gu="rest" data-spot="daseon" hidden><span class="cat rest">쉬어 갈 찻집</span><b>다선</b><span class="gu">동구 증심사길 25</span><p>증심사 길에 있는 전통찻집이에요. 메뉴에서 춘설차는 찾지 못했어요.</p><a class="map" href="https://map.kakao.com/?q=%EB%8B%A4%EC%84%A0%20%EC%A6%9D%EC%8B%AC%EC%82%AC%EA%B8%B8" target="_blank" rel="noopener">지도에서 보기 →</a></article>
-        <article class="spot" data-gu="rest" data-spot="more" hidden><span class="cat rest">더 찾는 중</span><b>길목 찻집을 더 모으는 중</b><span class="gu">증심사 상가지구 · 운림동</span><p>"춘설차를 들일 생각이 있나요?" 하나씩 여쭤보고 있어요. 함께하는 곳이 생기면 여기에 더해요.</p></article>
+      <div class="masil places" id="masil">
+        <article class="spot place-card" role="tabpanel" id="pc-uijae" data-spot="uijae"><span class="cat tea">畫 · 그림 곁에서, 한 잔</span><b>의재미술관 1층 카페</b><p>춘설차를 되살린 의재 허백련 선생의 미술관이에요. 입장하면 춘설차 한 잔과 춘설빵이 나오는 차세트가 있어요. 그림을 보고 내려와 숨을 골라요.</p><dl><dt>어디</dt><dd>광주 동구 증심사 길</dd><dt>춘설차</dt><dd>차세트 5,000원 <span class="warn">(입장 포함, 방문 후기 기준 · 확인 중)</span></dd><dt>여는 날</dt><dd><span class="warn">확인 중</span></dd></dl><a class="map" href="https://map.kakao.com/?q=%EC%9D%98%EC%9E%AC%EB%AF%B8%EC%88%A0%EA%B4%80" target="_blank" rel="noopener">지도에서 보기 →</a></article>
+        <article class="spot place-card" role="tabpanel" id="pc-teaedit" data-spot="teaedit" hidden><span class="cat tea">茶 · 찻집에서, 느긋하게</span><b>티 에디트</b><p>광주 · 전남 차를 골라 내는 찻집이에요. 메뉴에 춘설녹차와 춘설홍차가 있어요. 증심사 길 들머리에서 천천히 머물다 가요.</p><dl><dt>어디</dt><dd>광주 동구 의재로 9 (학동, 의재로 초입)</dd><dt>춘설차</dt><dd>춘설녹차 16,000원 · 춘설홍차 10,000원 <span class="warn">(카카오맵 메뉴, 12/2)</span></dd><dt>여는 날</dt><dd>금 ~ 일로 보여요 <span class="warn">(확인 중)</span></dd></dl><a class="map" href="https://place.map.kakao.com/1053596789" target="_blank" rel="noopener">지도에서 보기 →</a></article>
         <article class="spot end" data-gu="end"><span class="cat">쉬어 갔다면</span><b>춘설차, 한 잔 했어요?</b><p>쉼터에서든 집에서든, 마셨다면 눌러 주세요. 설이 꼬리에 먹물 줄이 하나 더 그어져요.</p><button type="button" class="cheers" id="cheers" aria-pressed="false">한 잔 했어요</button><span class="thanks" id="cheersMsg" aria-live="polite"></span></article>
       </div>
-      <p class="note">모든 쉼터와 아직 협의하지 않았어요. 메뉴 · 가격은 공개된 지도 · 후기에서 본 것이라 바뀌었을 수 있어요. 가기 전에 여는 날을 확인해 주세요.</p>
+      <p class="note">두 곳 모두 아직 협의하지 않았어요. 메뉴 · 가격은 공개된 지도 · 후기에서 본 것이라 바뀌었을 수 있어요. 가기 전에 여는 날을 확인해 주세요. 증심사 지구 문향정(옛 춘설다헌)이 문을 열면 세 번째 자리로 더할게요.</p>
     </div>
   </section>
 
@@ -799,12 +815,18 @@
   // 재는 것: 쉼터 카드 클릭 · "한 잔 했어요" · 판매처 클릭 · 꾸러미 사전 신청
   function count(key){try{var k='seoli.'+key,n=(+localStorage.getItem(k)||0)+1;localStorage.setItem(k,n);return n}catch(e){return 0}}
 
-  // 첫 화면 두 장소 버튼: "춘설차 한 잔" 쉼터를 펼치고 그 카드로 가서 잠깐 표시
-  document.querySelectorAll('.door[data-spot]').forEach(function(d){d.addEventListener('click',function(){
-    var card=document.querySelector('.spot[data-spot="'+d.dataset.spot+'"]');if(!card)return;
-    document.querySelector('.gu-btn[data-gu="tea"]').click();
+  // 쉼터 두 자리 탭 (첫 화면 두 초대 카드와 같은 두 곳)
+  function pickPlace(id){
+    document.querySelectorAll('.place-tabs .door').forEach(function(t){t.setAttribute('aria-selected',t.dataset.place===id)});
+    document.querySelectorAll('.place-card').forEach(function(c){c.hidden=c.dataset.spot!==id});
+    return document.getElementById('pc-'+id);
+  }
+  document.querySelectorAll('.place-tabs .door').forEach(function(t){t.addEventListener('click',function(){pickPlace(t.dataset.place);count('tab.'+t.dataset.place)})});
+  // 첫 화면 두 초대 카드: 같은 자리를 골라 둔 채 쉼터 칸으로
+  document.querySelectorAll('.hero .door[data-spot]').forEach(function(d){d.addEventListener('click',function(){
+    var card=pickPlace(d.dataset.spot);if(!card)return;
     count('door.'+d.dataset.spot);
-    card.scrollIntoView({behavior:'smooth',block:'center'});
+    document.getElementById('walk').scrollIntoView({behavior:'smooth'});
     card.classList.remove('flash');void card.offsetWidth;card.classList.add('flash');
   })});
 
@@ -812,12 +834,7 @@
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
   document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 
-  // 쉼터 고르기 (마지막 "한 잔 했어요" 카드는 늘 보임)
-  document.querySelectorAll('.gu-btn').forEach(function(b){b.addEventListener('click',function(){
-    var g=b.dataset.gu;
-    document.querySelectorAll('.gu-btn').forEach(function(x){x.setAttribute('aria-selected',x===b)});
-    document.querySelectorAll('.spot').forEach(function(s){s.hidden=!(s.dataset.gu===g||s.dataset.gu==='end')});
-  })});
+
   document.querySelectorAll('.spot[data-spot]').forEach(function(s){s.addEventListener('click',function(){count('spot.'+s.dataset.spot)})});
   document.querySelectorAll('.good[data-shop]').forEach(function(a){a.addEventListener('click',function(){count('shop.'+a.dataset.shop)})});
 
