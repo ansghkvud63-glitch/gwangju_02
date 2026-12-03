@@ -568,7 +568,15 @@
   .brew h4{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--jade-d);margin-bottom:10px}
   .brew p{font-size:15px;line-height:1.9}
   .brew p b{display:inline-block;min-width:62px;font-family:var(--serif);color:var(--pine)}
-  .brew p.sub{font-size:13px;color:var(--muted);margin-top:8px}</style>
+  .brew p.sub{font-size:13px;color:var(--muted);margin-top:8px}  /* 12/3: 쉼터 칸 머리 위 의재 허백련의 말 */
+  .uijae-quote{max-width:760px;margin:0 auto 120px;text-align:center;padding:10px 0 0}
+  .uijae-quote .q-scene{font-size:15px;line-height:1.9;color:var(--muted)}
+  .uijae-quote blockquote{position:relative;font-family:var(--serif);font-size:clamp(26px,3.6vw,40px);font-weight:500;line-height:1.55;letter-spacing:-.02em;color:var(--deep);margin:30px 0 18px}
+  .uijae-quote blockquote::before{content:"";display:block;width:1px;height:46px;background:var(--jade-d);opacity:.5;margin:0 auto 26px}
+  .uijae-quote figcaption{font-size:12px;letter-spacing:.22em;color:var(--jade-d);font-weight:700}
+  .uijae-quote .q-bridge{font-family:var(--serif);font-size:16px;line-height:2;color:var(--ink);margin-top:34px}
+  .uijae-quote .q-bridge::after{content:"";display:block;width:1px;height:46px;background:var(--jade-d);opacity:.5;margin:30px auto 0}
+  @media (max-width:860px){.uijae-quote{margin-bottom:70px}.uijae-quote .q-scene br,.uijae-quote .q-bridge br{display:none}}</style>
 </head>
 <body>
 
@@ -643,6 +651,13 @@
   <!-- 4. 증심사 길 쉼터 (③ 마셔 보게 한다) -->
   <section id="walk">
     <div class="wrap">
+      <!-- 의재 허백련의 말: 김세리, 오피니언뉴스 2021-05-11 칼럼 인용 (권성윤/brand/brand-story.md). 허백련 본인 기록 원문은 확인 못 함 -->
+      <figure class="uijae-quote rv">
+        <p class="q-scene">붓을 들기 전, 의재 선생은 춘설차를 뜨겁게 끓여<br>눈을 감고 천천히 마셨다고 해요.</p>
+        <blockquote>"춘설차로 속기(俗氣)를 씻어내야<br>붓 끝이 깨끗해지거든."</blockquote>
+        <figcaption>의재 허백련 · 전해지는 말</figcaption>
+        <p class="q-bridge">붓을 들지 않는 우리에게도, 오르막 한가운데의 한 잔은<br>잠깐 멈추어 옷매무새를 고르는 자리예요.</p>
+      </figure>
       <div class="rv">
         <div class="label">REST STOPS</div>
         <h2>증심사 길, 설이가 알려 주는 쉼터</h2>
