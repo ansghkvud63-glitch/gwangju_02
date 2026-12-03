@@ -12,4 +12,16 @@
 | `ai-forest-path.jpg` | 걷는 길 지도 뒤 | 직접 그린 길 그림 | A gentle uphill forest trail in a Korean mountain in early spring, stone steps and soft moss, light mist between trees, calm and airy, desaturated greens, wide landscape, no people, no text, 16:7 |
 | `ai-cups-two.jpg` | 맛 카드 위 (선택) | 컵 그림 (SVG) | Two identical white porcelain tea bowls side by side from above, one pale green tea, one amber fermented tea, thin steam, ivory paper background, editorial still life, quiet luxury, no text, 16:9 |
 
+## 12/3 추가: 맛 칸 찻잔 두 장 (권성윤 결정: AI 그림으로)
+
+- 맛 칸은 카드가 두 장이라 그림도 한 장씩 따로 만든다. 두 장은 같은 잔 · 같은 각도 · 같은 빛으로 맞춘다
+- 정사각형(1:1), 배경은 상아색으로 비워 둔다. 카드 위에서 컵 그림(SVG) 자리를 그대로 바꾼다
+
+| 파일 이름 | 들어갈 자리 | 요청문 (영어) |
+|---|---|---|
+| `ai-cup-green.jpg` | 맛 칸 · 녹차 카드 앞면 | A single white porcelain tea bowl filled with pale yellow-green green tea, seen from a 45-degree angle, a few loose green tea leaves beside it, thin wisp of steam, soft natural window light from the left, plain ivory background with lots of empty space, editorial still life, quiet luxury, muted colors, no people, no text, no logos, square 1:1 |
+| `ai-cup-fermented.jpg` | 맛 칸 · 발효차 카드 앞면 | The same white porcelain tea bowl, same angle and lighting, filled with clear amber-brown fermented tea, a few dark twisted tea leaves beside it, thin wisp of steam, soft natural window light from the left, plain ivory background with lots of empty space, editorial still life, quiet luxury, muted colors, no people, no text, no logos, square 1:1 |
+
+- 차 색 기준: 녹차는 맑은 연두 · 옅은 노랑, 발효차는 맑은 호박색. 너무 진하거나 탁하면 다시 뽑는다
+
 - 확인할 것: 그림 안에 글자 · 상표가 생기지 않았는지, 차 색이 실제 춘설녹차 · 발효차와 너무 다르지 않은지
