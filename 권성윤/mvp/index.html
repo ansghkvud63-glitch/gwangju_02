@@ -522,7 +522,19 @@
   }
   /* 12/3: 꾸러미 · 오시는 길 칸을 뺌 → 굿즈가 마지막 칸. 종이 → 하늘 → (한 단계씩) 짙은 초록 */
   main > section#goods{background:linear-gradient(180deg,var(--paper) 0,var(--sky) 180px,var(--sky) calc(100% - 300px),var(--sage-l) calc(100% - 200px),#8FA88E calc(100% - 100px),var(--deep) 100%);padding-bottom:320px}
-  @media (max-width:860px){main > section#goods{background:linear-gradient(180deg,var(--paper) 0,var(--sky) 110px,var(--sky) calc(100% - 170px),var(--sage-l) calc(100% - 110px),#8FA88E calc(100% - 55px),var(--deep) 100%);padding-bottom:170px}}</style>
+  @media (max-width:860px){main > section#goods{background:linear-gradient(180deg,var(--paper) 0,var(--sky) 110px,var(--sky) calc(100% - 170px),var(--sage-l) calc(100% - 110px),#8FA88E calc(100% - 55px),var(--deep) 100%);padding-bottom:170px}}  /* 12/3: 쉼터 글은 시처럼 · 의재미술관 곁에 걸어 볼 곳 */
+  .poem{font-family:var(--serif);font-size:16px!important;line-height:2;color:var(--ink)!important;letter-spacing:-.01em}
+  #walk .muted.poem{font-size:18px!important;color:var(--muted)!important;max-width:none}
+  .place-card .poem{margin:6px 0 4px}
+  .near{width:100%;margin:14px 0 8px;padding:18px 0 6px;border-top:1px dashed var(--line)}
+  .near h4{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--jade-d);margin-bottom:12px}
+  .near ul{list-style:none;display:grid;gap:14px}
+  .near li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start}
+  .near li em{font-style:normal;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#d3e6dd;color:#2f6b5c;font-family:var(--serif);font-weight:700;font-size:15px}
+  .near li b{display:block;font-family:var(--serif);font-size:16px!important;margin:0}
+  .near li span{display:block;font-size:14px;color:var(--muted);line-height:1.75}
+  .near li i{display:block;font-style:normal;font-size:12px;color:var(--oak);margin-top:2px}
+  .place-card dl{border-top:1px dashed var(--line);padding-top:14px;font-size:13px}</style>
 </head>
 <body>
 
@@ -635,7 +647,7 @@
       <div class="rv">
         <div class="label">REST STOPS</div>
         <h2>증심사 길, 설이가 알려 주는 쉼터</h2>
-        <p class="muted">"어디서 쉬지?", "가면 뭐 하지?" 싶을 때, 설이가 아는 두 자리예요. 오늘 마음이 가는 쪽을 골라 보세요.</p>
+        <p class="muted poem">오르막에 숨이 차오를 즈음,<br>설이가 붓 꼬리로 길 한쪽을 가리켜요.<br>거기, 따뜻한 한 잔이 기다리는 자리가 두 군데 있어요.</p>
       </div>
       <div class="doors invite place-tabs" role="tablist" aria-label="쉼터 고르기">
         <button class="door" role="tab" data-place="uijae" aria-selected="true" aria-controls="pc-uijae">
@@ -648,8 +660,14 @@
         </button>
       </div>
       <div class="masil places" id="masil">
-        <article class="spot place-card" role="tabpanel" id="pc-uijae" data-spot="uijae"><span class="cat tea">畫 · 그림 곁에서, 한 잔</span><b>의재미술관 1층 카페</b><p>춘설차를 되살린 의재 허백련 선생의 미술관이에요. 입장하면 춘설차 한 잔과 춘설빵이 나오는 차세트가 있어요. 그림을 보고 내려와 숨을 골라요.</p><dl><dt>어디</dt><dd>광주 동구 증심사 길</dd><dt>춘설차</dt><dd>차세트 5,000원 <span class="warn">(입장 포함, 방문 후기 기준 · 확인 중)</span></dd><dt>여는 날</dt><dd><span class="warn">확인 중</span></dd></dl><a class="map" href="https://map.kakao.com/?q=%EC%9D%98%EC%9E%AC%EB%AF%B8%EC%88%A0%EA%B4%80" target="_blank" rel="noopener">지도에서 보기 →</a></article>
-        <article class="spot place-card" role="tabpanel" id="pc-teaedit" data-spot="teaedit" hidden><span class="cat tea">茶 · 찻집에서, 느긋하게</span><b>티 에디트</b><p>광주 · 전남 차를 골라 내는 찻집이에요. 메뉴에 춘설녹차와 춘설홍차가 있어요. 증심사 길 들머리에서 천천히 머물다 가요.</p><dl><dt>어디</dt><dd>광주 동구 의재로 9 (학동, 의재로 초입)</dd><dt>춘설차</dt><dd>춘설녹차 16,000원 · 춘설홍차 10,000원 <span class="warn">(카카오맵 메뉴, 12/2)</span></dd><dt>여는 날</dt><dd>금 ~ 일로 보여요 <span class="warn">(확인 중)</span></dd></dl><a class="map" href="https://place.map.kakao.com/1053596789" target="_blank" rel="noopener">지도에서 보기 →</a></article>
+        <article class="spot place-card" role="tabpanel" id="pc-uijae" data-spot="uijae"><span class="cat tea">畫 · 그림 곁에서, 한 잔</span><b>의재미술관 1층 카페</b><p class="poem">산자락에 기대앉은 미술관.<br>그림 한 점 오래 보고 내려오면, 춘설차 한 잔과 작은 빵이 놓여 있어요.<br>이 차를 되살린 화가의 곁에서, 그 차를 마시는 일.</p>
+          <div class="near"><h4>한 잔 뒤에, 조금 더 걸어 볼까요</h4><ul>
+            <li><em>軒</em><div><b>춘설헌</b><span>의재 선생이 서른 해 남짓 머물며 그림을 그리던 집. 설이가 처음 드나들던 화실이기도 해요. 미술관 맞은편, 계곡 너머에 숨어 있어요.</span><i>찾기 어려울 수 있어요 · 들어가 볼 수 있는지 확인 중</i></div></li>
+            <li><em>山</em><div><b>무등산, 한 걸음 더</b><span>찻잔에 데운 몸으로 증심사까지 천천히. 더 걷고 싶은 날엔 산길로 조금 더 올라가 봐요. 내려오는 길에 한 잔 더 해도 좋아요.</span><i>무리하지 말고, 해 지기 전에 내려와요</i></div></li>
+            <li><em>葉</em><div><b>춘설차밭</b><span>봄눈 속에 첫 잎이 돋던 차밭. 지금은 다시 가꾸는 중이라 들어갈 수 없어요. 언젠가 설이와 같이 걸을 날을 기다려요.</span><i>2028년 정식으로 열 예정 (동구 발표)</i></div></li>
+          </ul></div>
+          <dl><dt>어디</dt><dd>광주 동구 증심사 길</dd><dt>춘설차</dt><dd>차세트 5,000원 <span class="warn">(입장 포함, 방문 후기 기준 · 확인 중)</span></dd><dt>여는 날</dt><dd><span class="warn">확인 중</span></dd></dl><a class="map" href="https://map.kakao.com/?q=%EC%9D%98%EC%9E%AC%EB%AF%B8%EC%88%A0%EA%B4%80" target="_blank" rel="noopener">지도에서 보기 →</a></article>
+        <article class="spot place-card" role="tabpanel" id="pc-teaedit" data-spot="teaedit" hidden><span class="cat tea">茶 · 찻집에서, 느긋하게</span><b>티 에디트</b><p class="poem">산길이 막 시작되는 자리, 학동의 찻집.<br>광주와 전남의 차를 고르고 골라 내어 줘요.<br>춘설녹차 한 잔 앞에 두고, 오를 길을 천천히 그려 봐요.</p><dl><dt>어디</dt><dd>광주 동구 의재로 9 (학동, 의재로 초입)</dd><dt>춘설차</dt><dd>춘설녹차 16,000원 · 춘설홍차 10,000원 <span class="warn">(카카오맵 메뉴, 12/2)</span></dd><dt>여는 날</dt><dd>금 ~ 일로 보여요 <span class="warn">(확인 중)</span></dd></dl><a class="map" href="https://place.map.kakao.com/1053596789" target="_blank" rel="noopener">지도에서 보기 →</a></article>
       </div>
       <p class="note">두 곳 모두 아직 협의하지 않았어요. 메뉴 · 가격은 공개된 지도 · 후기에서 본 것이라 바뀌었을 수 있어요. 가기 전에 여는 날을 확인해 주세요. 증심사 지구 문향정(옛 춘설다헌)이 문을 열면 세 번째 자리로 더할게요.</p>
     </div>
