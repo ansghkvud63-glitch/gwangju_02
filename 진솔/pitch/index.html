@@ -98,9 +98,10 @@
   .ratio-note{display:flex;justify-content:space-between;font-size:21px;color:var(--mute);margin-top:10px}
 
   /* 7 활용 */
-  .mock{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:24px;margin-top:40px;height:720px}
+  .mock{display:grid;grid-template-columns:1.15fr 1fr 1fr 1.15fr;grid-template-rows:1fr 1fr;gap:24px;margin-top:40px;height:720px}
   .m{border-radius:26px;overflow:hidden;position:relative;background:#fff center/cover no-repeat;box-shadow:0 14px 36px rgba(60,45,20,.1)}
   .m.big{grid-row:span 2}
+  .m.sticker{grid-column:4;grid-row:1 / span 2;background-color:#ebebeb;background-size:135% auto;background-position:center 40%}
   .m.contain{background-size:contain;background-color:#fff}
   .m.empty{background:repeating-linear-gradient(45deg,#f7f3ea 0 14px,#efe9dc 14px 28px);border:2px dashed #cfc5ae;box-shadow:none}
   .m .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:24px;color:var(--mute)}
@@ -252,12 +253,13 @@
   <section class="slide">
     <div class="head-row">
       <div><div class="kicker">GOODS</div><h2>설이를 이렇게 만날 수 있어요</h2></div>
-      <p class="lead">키링 · 이모티콘 · 엽서</p>
+      <p class="lead">키링 · 스티커 · 이모티콘 · 엽서</p>
     </div>
     <div class="mock">
       <div class="m big" style="background-image:url(../images/goods/설이_인형키링_1.jpg)"><div class="cap"><b>인형 키링</b><small>나들이 가방에 달고 다니는 설이</small></div></div>
       <div class="m contain" style="background-image:url(../images/goods/설이_아크릴키링_등산.webp)"><div class="cap"><b>아크릴 키링</b><small>손님을 데려오는 설이</small></div></div>
       <div class="m contain" style="background-image:url(../images/goods/설이_아크릴키링_찻잎.webp)"><div class="cap"><b>아크릴 키링</b><small>찻잎을 든 설이</small></div></div>
+      <div class="m big sticker" style="background-image:url(../images/goods/설이_스티커_말랑콩떡.webp)"><div class="cap"><b>스티커</b><small>말랑콩떡 설이의 하루</small></div></div>
       <div class="m contain" style="background-image:url(../sticker_mockup/img/01.png)"><div class="cap"><b>설이 이모티콘</b><small>OGQ 24종</small></div></div>
       <div class="m" style="background-image:url(../images/goods/설이_엽서_차밭.webp);background-position:30% center"><div class="cap"><b>엽서</b><small>봄눈 내린 차밭 길의 설이</small></div></div>
     </div>
