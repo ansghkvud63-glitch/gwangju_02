@@ -622,7 +622,118 @@
   .tl .way[hidden]{display:none}
   .tl .way b{display:block}
   .tl li.start::after{background:var(--sprout,#B9C98A)}
-  .map-link{display:inline-block;margin-top:20px;font-size:14px;font-weight:700;color:var(--jade-d);border-bottom:1px solid currentColor;text-decoration:none}</style>
+  .map-link{display:inline-block;margin-top:20px;font-size:14px;font-weight:700;color:var(--jade-d);border-bottom:1px solid currentColor;text-decoration:none}/* 12/3 그림 중심 · 궁금증 */
+  .center{text-align:center}
+  .video-slot{background:radial-gradient(120% 90% at 50% 40%,#fbf8f1 0%,#E6EDE1 70%,#d5e2d0 100%);color:var(--deep)}
+  .video-slot .poster{position:absolute;right:6%;bottom:-4%;width:38%;max-width:340px;opacity:.95}
+  .video-slot .play{border-color:var(--jade-d);background:rgba(255,255,255,.7);backdrop-filter:blur(4px);transition:transform .3s}
+  .video-slot .play::after{border-left-color:var(--jade-d)}
+  .video-slot:hover .play{transform:scale(1.08)}
+  .video-slot b{font-size:clamp(20px,2.8vw,30px)}
+  #day{padding-bottom:60px}
+  .comic{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
+  .comic li{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:26px 16px 22px;text-align:center;transition:transform .35s ease,box-shadow .35s}
+  .comic li:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 22px 50px rgba(36,55,43,.12)}
+  .comic img{width:100%;aspect-ratio:1;object-fit:contain}
+  .comic b{display:block;font-family:var(--serif);font-size:20px;font-weight:600;color:var(--deep);margin-top:6px}
+  .comic .n{position:absolute;top:14px;left:16px;font-family:var(--serif);font-size:14px;color:var(--jade-d);width:28px;height:28px;border-radius:50%;border:1px solid var(--jade-d);display:grid;place-items:center}
+  .comic li:not(:last-child)::after{content:"";position:absolute;right:-17px;top:50%;width:12px;height:12px;border-top:2px solid var(--jade-d);border-right:2px solid var(--jade-d);transform:translateY(-50%) rotate(45deg);opacity:.5}
+  #taste{padding-top:60px}
+  .cups{display:flex;justify-content:center;gap:34px;margin-top:40px;flex-wrap:wrap}
+  .cup{position:relative;width:260px;height:300px;border:0;background:none;padding:0;cursor:pointer;perspective:900px;font:inherit}
+  .cup .face{position:absolute;inset:0;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;backface-visibility:hidden;transition:transform .7s cubic-bezier(.2,.7,.2,1);border:1px solid var(--line)}
+  .cup .front{background:var(--paper)}
+  .cup .front svg{width:190px}
+  .cup .front b{font-family:var(--serif);font-size:24px;color:var(--deep)}
+  .cup .tap{font-style:normal;position:absolute;bottom:16px;right:20px;font-size:18px;color:var(--jade-d);opacity:.6;animation:spin 3s ease-in-out infinite}
+  .cup .back{transform:rotateY(180deg);background:var(--deep);color:#EDEBDD}
+  .cup[data-tea=fermented] .back{background:#5a3b22}
+  .cup .back b{font-family:var(--serif);font-size:22px;color:var(--sprout,#C9D38A);margin-bottom:8px}
+  .cup[data-tea=fermented] .back b{color:#E8C08F}
+  .cup .back em{font-style:normal;font-family:var(--serif);font-size:20px;line-height:1.7}
+  .cup.flip .front{transform:rotateY(-180deg)}
+  .cup.flip .back{transform:rotateY(0)}
+  .cup:hover .front{box-shadow:0 22px 50px rgba(36,55,43,.12)}
+  .vapor path{animation:vapor 2.6s ease-in-out infinite;opacity:0}
+  .vapor path:nth-child(2){animation-delay:.6s}.vapor path:nth-child(3){animation-delay:1.2s}
+  @keyframes vapor{0%{opacity:0;transform:translateY(8px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-10px)}}
+  @keyframes spin{0%,70%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+  .pc-art{width:calc(100% + 52px);margin:-26px -26px 18px;height:220px;border-radius:var(--r) var(--r) 0 0;background:radial-gradient(90% 120% at 50% 100%,#d3e6dd,#EEF3EC 70%);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+  .pc-art.alt{background:radial-gradient(90% 120% at 50% 100%,#E6D5BC,#F5EEE3 70%)}
+  .pc-art img{height:200px;width:auto}
+  .trail{position:relative;margin-top:30px;border-radius:32px;overflow:hidden;background:linear-gradient(180deg,#F3F6EF,#E9EFE4)}
+  .trail svg{display:block;width:100%;height:auto}
+  .trail-line{animation:march 1.6s linear infinite}
+  @keyframes march{to{stroke-dashoffset:-36}}
+  .trail .pin.big circle{animation:pulse 2.4s ease-in-out infinite;transform-origin:910px 92px}
+  @keyframes pulse{50%{transform:scale(1.12)}}
+  .trail-seoli{position:absolute;left:40%;top:44%;width:13%;animation:bob 2.2s ease-in-out infinite}
+  .trail-foot{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .trail-foot span{font-size:13px;background:var(--paper);border:1px solid var(--line);padding:6px 14px;border-radius:99px}
+  .trail-foot .map-link{margin:0 0 0 auto}
+  #story,#route,#goods{position:relative;overflow:hidden}
+  .hide-seoli{position:absolute;z-index:3;width:78px;height:78px;border:0;background:none;padding:0;cursor:pointer;overflow:hidden;transition:transform .3s}
+  .hide-seoli img{width:110px;margin-left:-28px;opacity:.92}
+  .hide-seoli[style*="right"] img{transform:scaleX(-1);margin-left:-4px}
+  .hide-seoli:hover{transform:scale(1.12)}
+  .hide-seoli.found{animation:gone .5s ease forwards}
+  @keyframes gone{to{opacity:0;transform:scale(.4) translateY(-20px)}}
+  .seek{position:fixed;left:18px;bottom:18px;z-index:40;display:flex;align-items:center;gap:8px;background:rgba(255,253,248,.92);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:99px;padding:6px 16px 6px 6px;font-size:13px;color:var(--deep);box-shadow:0 10px 30px rgba(36,55,43,.12)}
+  .seek img{width:34px;height:34px;object-fit:cover;object-position:30% 20%;border-radius:50%;background:#fff}
+  .seek b{font-family:var(--serif);font-size:15px;color:var(--jade-d)}
+  .seek.done{background:var(--deep);color:#EDEBDD}.seek.done b{color:#C9D38A}
+  .fact{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);z-index:41;display:flex;align-items:center;gap:14px;max-width:min(440px,calc(100% - 32px));background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:12px 22px 12px 12px;box-shadow:0 24px 60px rgba(36,55,43,.2);animation:fade .35s ease}
+  .fact img{width:64px;flex:none}
+  .fact p{font-family:var(--serif);font-size:16px;line-height:1.6;color:var(--deep)}
+  @media (max-width:860px){
+    .comic{grid-template-columns:repeat(2,1fr);gap:14px}
+    .comic li:not(:last-child)::after{display:none}
+    .comic b{font-size:17px}
+    .cup{width:46%;height:250px}.cups{gap:12px}
+    .cup .front svg{width:140px}
+    .cup .back em{font-size:16px}
+    .pc-art{height:170px}.pc-art img{height:155px}
+    .video-slot .poster{width:44%}
+    .hide-seoli{width:58px;height:58px}.hide-seoli img{width:84px;margin-left:-22px}
+  }
+/* 12/3 추구미: Kiton처럼 조용한 고급스러움 — 여백 · 가는 선 · 세리프 · 각진 모서리, 튀는 움직임 줄임 */
+  :root{--r:6px}
+  .fact[hidden],.from-card[hidden]{display:none}
+  .hide-seoli{mix-blend-mode:multiply}
+  .hide-seoli img{mix-blend-mode:normal}
+  .bubble,.persona .bubble{border-radius:10px}
+  .comic{gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .comic li{background:none;border:0;border-radius:0;padding:40px 22px 34px}
+  .comic li+li{border-left:1px solid var(--line)}
+  .comic li:hover{transform:none;box-shadow:none}
+  .comic li:hover img{transform:translateY(-4px)}
+  .comic img{transition:transform .6s ease}
+  .comic li::after{display:none}
+  .comic .n{position:static;width:auto;height:auto;border:0;display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);margin-bottom:8px}
+  .comic b{font-size:18px;font-weight:500;letter-spacing:.04em;margin-top:14px}
+  .cup .face{border-radius:4px;border-color:rgba(36,55,43,.14)}
+  .cup .front{background:#fdfbf6}
+  .cup .front b{font-size:20px;font-weight:500;letter-spacing:.12em}
+  .cup .tap{animation:none;font-family:var(--serif);font-size:20px;opacity:.45;bottom:14px;right:18px}
+  .cup .back{background:#1f2a24}
+  .cup[data-tea=fermented] .back{background:#3a2a1e}
+  .cup .back b{font-size:13px;letter-spacing:.32em;font-weight:500;margin-bottom:18px}
+  .cup .back em{font-size:19px;font-weight:400;letter-spacing:.02em}
+  .cup:hover .front{box-shadow:0 18px 40px rgba(36,55,43,.08)}
+  .video-slot{border-radius:4px;box-shadow:none;border:1px solid var(--line)}
+  .video-slot .play{background:transparent;backdrop-filter:none;border-width:1px}
+  .video-slot b{font-weight:500;letter-spacing:.02em}
+  .trail{border-radius:4px;border:1px solid var(--line)}
+  .trail .pin.big circle{animation:none}
+  .trail-seoli{animation-duration:3.2s}
+  .trail-foot span{border-radius:2px;background:none;letter-spacing:.06em}
+  .pc-art{border-radius:4px 4px 0 0}
+  .seek{border-radius:2px;padding:6px 14px 6px 6px;letter-spacing:.04em}
+  .seek img{border-radius:0}
+  .fact{border-radius:4px}
+  #day h2,#taste h2{font-weight:500}
+  @media (max-width:860px){ .comic li{padding:26px 10px} .comic li:nth-child(3){border-left:0} .comic li:nth-child(n+3){border-top:1px solid var(--line)} }
+</style>
 </head>
 <body>
 
@@ -682,13 +793,44 @@
         <div class="label" style="justify-content:center">SEOLI'S STORY</div>
         <h2>설이 이야기</h2>
       </div>
-      <div class="video-slot rv" id="introVideo" role="img" aria-label="설이 인트로 스토리 영상이 들어갈 자리">
+      <div class="video-slot rv" id="introVideo" role="img" aria-label="설이 인트로 스토리 영상">
+        <img class="seoli poster" src="../../../진솔/emoticons/seoli_21.png" alt="">
         <span class="play" aria-hidden="true"></span>
-        <b>설이 인트로 스토리 영상</b>
+        <b>설이 꼬리는, 왜 붓일까요?</b>
       </div>
       <div class="name-card rv">
         <strong>춘설차</strong>
         <span>설이가 마시던 그 차.<br>무등산 증심사 길에서 나요.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 설이 네 컷: 글 대신 그림으로 -->
+  <section id="day">
+    <div class="wrap">
+      <h2 class="rv center">이렇게 쉬어 가요</h2>
+      <ol class="comic">
+        <li class="rv"><span class="n">I</span><img class="seoli" src="../../../진솔/images/chunseol/seoli-run.png" alt="찻잎을 물고 달려가는 설이"><b>걷다가</b></li>
+        <li class="rv"><span class="n">II</span><img class="seoli" src="../../../진솔/emoticons/seoli_29.png" alt="벽 뒤에서 빼꼼 내다보는 설이"><b>어, 저기!</b></li>
+        <li class="rv"><span class="n">III</span><img class="seoli" src="../../../진솔/emoticons/seoli_15.png" alt="찻주전자로 차를 따르는 설이"><b>한 잔 따르고</b></li>
+        <li class="rv"><span class="n">IV</span><img class="seoli" src="../../../진솔/emoticons/seoli_22.png" alt="찻상 앞에 앉아 눈을 감고 차를 마시는 설이"><b>쉬어 가요</b></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 3-1. 맛 미리 보기: 컵 색으로 차이를, 눌러서 맛을 -->
+  <section id="taste">
+    <div class="wrap">
+      <h2 class="rv center">춘설차, 무슨 맛일까요?</h2>
+      <div class="cups">
+        <button type="button" class="cup rv" data-tea="green" aria-label="춘설녹차, 무슨 맛일까요">
+          <span class="face front"><svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="132" rx="70" ry="10" fill="rgba(0,0,0,.06)"/><path d="M30 50 Q32 128 100 128 Q168 128 170 50 Z" fill="#fbf8f1" stroke="#d8cfbf" stroke-width="2"/><ellipse cx="100" cy="50" rx="70" ry="16" fill="#fbf8f1" stroke="#d8cfbf" stroke-width="2"/><ellipse cx="100" cy="53" rx="60" ry="11" fill="#C9D38A"/><g class="vapor" fill="none" stroke="#b9b2a4" stroke-width="3" stroke-linecap="round"><path d="M80 34 q-8 -12 0 -24"/><path d="M100 30 q-8 -12 0 -24"/><path d="M120 34 q-8 -12 0 -24"/></g></svg><b>녹차</b><i class="tap" aria-hidden="true">+</i></span>
+          <span class="face back"><b>녹차</b><em>풋풋한 향</em><em>덜 떫은 맛</em><em>부드러운 목 넘김</em></span>
+        </button>
+        <button type="button" class="cup rv" data-tea="fermented" aria-label="춘설발효차, 무슨 맛일까요">
+          <span class="face front"><svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="132" rx="70" ry="10" fill="rgba(0,0,0,.06)"/><path d="M30 50 Q32 128 100 128 Q168 128 170 50 Z" fill="#fbf8f1" stroke="#d8cfbf" stroke-width="2"/><ellipse cx="100" cy="50" rx="70" ry="16" fill="#fbf8f1" stroke="#d8cfbf" stroke-width="2"/><ellipse cx="100" cy="53" rx="60" ry="11" fill="#B9773E"/><g class="vapor" fill="none" stroke="#b9b2a4" stroke-width="3" stroke-linecap="round"><path d="M80 34 q-8 -12 0 -24"/><path d="M100 30 q-8 -12 0 -24"/><path d="M120 34 q-8 -12 0 -24"/></g></svg><b>발효차</b><i class="tap" aria-hidden="true">+</i></span>
+          <span class="face back"><b>발효차</b><em>구수한 향</em><em>끝에 단맛</em><em>둥근 목 넘김</em></span>
+        </button>
       </div>
     </div>
   </section>
@@ -717,14 +859,14 @@
         </button>
       </div>
       <div class="masil places" id="masil">
-        <article class="spot place-card" role="tabpanel" id="pc-uijae" data-spot="uijae"><span class="cat tea">畫 · 그림 곁에서, 한 잔</span><b>의재미술관 1층 카페</b>
+        <article class="spot place-card" role="tabpanel" id="pc-uijae" data-spot="uijae"><div class="pc-art"><img class="seoli" src="../../../진솔/emoticons/seoli_21.png" alt="붓 꼬리로 春 자를 쓰는 설이"></div><span class="cat tea">畫 · 그림 곁에서, 한 잔</span><b>의재미술관 1층 카페</b>
           <dl><dt>춘설차</dt><dd>차세트 5,000원 (입장 포함)</dd><dt>시간</dt><dd>09:30 ~ 17:00 (4 ~ 9월 17:30)</dd><dt>쉬는 날</dt><dd><b class="closed">월요일 · 설날 · 추석</b></dd></dl>
           <div class="near"><h4>한 잔 뒤에</h4><ul>
             <li><em>軒</em><div><b>춘설헌</b><span>계곡 건너편</span></div></li>
             <li><em>山</em><div><b>증심사 · 무등산</b></div></li>
           </ul></div>
           <a class="map" href="https://map.kakao.com/?q=%EC%9D%98%EC%9E%AC%EB%AF%B8%EC%88%A0%EA%B4%80" target="_blank" rel="noopener">지도에서 보기 →</a></article>
-        <article class="spot place-card" role="tabpanel" id="pc-teaedit" data-spot="teaedit" hidden><span class="cat tea">茶 · 찻집에서, 느긋하게</span><b>티 에디트</b><dl><dt>춘설차</dt><dd>녹차 16,000원 · 홍차 10,000원</dd><dt>시간</dt><dd>금 · 토 13:00 ~ 21:00, 일 13:00 ~ 19:00</dd><dt>쉬는 날</dt><dd><b class="closed">월 · 화 · 수 · 목</b></dd><dt>가는 법</dt><dd>학동 · 증심사입구역 3번 출구 2분</dd></dl><a class="map" href="https://place.map.kakao.com/1053596789" target="_blank" rel="noopener">지도에서 보기 →</a></article>
+        <article class="spot place-card" role="tabpanel" id="pc-teaedit" data-spot="teaedit" hidden><div class="pc-art alt"><img class="seoli" src="../../../진솔/emoticons/seoli_22.png" alt="찻상 앞에서 차를 마시는 설이"></div><span class="cat tea">茶 · 찻집에서, 느긋하게</span><b>티 에디트</b><dl><dt>춘설차</dt><dd>녹차 16,000원 · 홍차 10,000원</dd><dt>시간</dt><dd>금 · 토 13:00 ~ 21:00, 일 13:00 ~ 19:00</dd><dt>쉬는 날</dt><dd><b class="closed">월 · 화 · 수 · 목</b></dd><dt>가는 법</dt><dd>학동 · 증심사입구역 3번 출구 2분</dd></dl><a class="map" href="https://place.map.kakao.com/1053596789" target="_blank" rel="noopener">지도에서 보기 →</a></article>
       </div>
     </div>
   </section>
@@ -735,35 +877,33 @@
       <div class="route-head rv">
         <div>
           <div class="label">THE WAY</div>
-          <h2>입구에서, 걸어서 20분</h2>
+          <h2>버스도 차도, 입구까지.<br>그다음은 설이 따라.</h2>
         </div>
 
       </div>
-      <div class="panel on">
-        <div class="persona">
-          <h3>어떻게 오세요?</h3>
-          <div class="way-pick" role="tablist" aria-label="오는 방법">
-            <button type="button" role="tab" data-way="bus" aria-selected="true">버스</button>
-            <button type="button" role="tab" data-way="car" aria-selected="false">차</button>
-          </div>
-          <div class="meta"><span>걸어서 20분</span><span>1.4km</span><span>오르막 숲길</span></div>
-          <div class="pimg">
-            <img class="seoli" src="../../../진솔/emoticons/seoli_02.png" alt="앞서 걸어가며 뒤돌아 손짓하는 설이">
-            <div class="bubble"><small>설이</small>나만 따라와요잉.</div>
-          </div>
-          <a class="map-link" href="https://map.kakao.com/?q=%EC%9D%98%EC%9E%AC%EB%AF%B8%EC%88%A0%EA%B4%80" target="_blank" rel="noopener">지도 보기 →</a>
-        </div>
-        <ol class="tl">
-          <li class="start"><time>출발</time><div>
-            <span class="way" data-way="bus"><b>증심사 정류장에서 내려요</b></span>
-            <span class="way" data-way="car" hidden><b>증심사 입구 주차장에 세워요</b></span>
-          </div></li>
-          <li><time>초입</time><div><b>티 에디트</b><span>금 · 토 · 일</span></div></li>
-          <li><time>20분</time><div><b>오르막 숲길 1.4km</b><span>편한 신발 · 물 한 병</span></div></li>
-          <li class="hi"><time>도착</time><div><b>의재미술관에서 춘설차 한 잔</b></div></li>
-        </ol>
+      <div class="trail rv">
+        <svg viewBox="0 0 1000 470" role="img" aria-label="증심사 입구에서 티 에디트, 숲길 20분을 지나 의재미술관까지 가는 길">
+          <path d="M0 470 L0 330 C140 300 220 340 360 290 C500 240 560 150 700 130 C820 112 900 40 1000 30 L1000 470 Z" fill="#DCE6D4"/>
+          <path d="M0 470 L0 400 C180 380 320 420 480 360 C640 300 760 280 1000 230 L1000 470 Z" fill="#C9D8C3"/>
+          <g fill="#9DB59A" opacity=".8"><path d="M560 240 l14 -40 l14 40 z"/><path d="M590 232 l12 -34 l12 34 z"/><path d="M640 205 l14 -42 l14 42 z"/><path d="M680 196 l11 -32 l11 32 z"/><path d="M740 170 l13 -38 l13 38 z"/><path d="M470 290 l12 -34 l12 34 z"/></g>
+          <path class="trail-line" d="M90 412 C200 400 230 380 300 360 C420 326 470 300 540 262 C640 210 720 190 800 150 C850 126 880 108 910 92" fill="none" stroke="#5F9486" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 16"/>
+          <g transform="translate(18 352)"><rect width="62" height="34" rx="8" fill="#5F9486"/><rect x="7" y="7" width="13" height="11" rx="2" fill="#EAF2EC"/><rect x="24" y="7" width="13" height="11" rx="2" fill="#EAF2EC"/><rect x="41" y="7" width="13" height="11" rx="2" fill="#EAF2EC"/><circle cx="15" cy="36" r="6" fill="#24372B"/><circle cx="47" cy="36" r="6" fill="#24372B"/></g>
+          <g transform="translate(96 430)"><path d="M0 18 q4 -14 16 -14 h18 q10 0 16 12 h6 q6 0 6 6 v6 h-62 z" fill="#B07F4E"/><circle cx="12" cy="30" r="6" fill="#24372B"/><circle cx="48" cy="30" r="6" fill="#24372B"/></g>
+          <g class="pin"><circle cx="300" cy="360" r="15" fill="#fff" stroke="#B07F4E" stroke-width="4"/><text x="300" y="368" text-anchor="middle" font-size="18" fill="#B07F4E" font-family="serif">茶</text></g>
+          <g class="pin big"><circle cx="910" cy="92" r="24" fill="#5F9486"/><text x="910" y="102" text-anchor="middle" font-size="26" fill="#fff" font-family="serif">畫</text></g>
+          <g font-family="'Noto Serif KR',serif" fill="#24372B">
+            <text x="20" y="335" font-size="26" font-weight="700">입구</text>
+            <text x="270" y="405" font-size="24">티 에디트</text>
+            <text x="270" y="433" font-size="18" fill="#7a6a58">금 · 토 · 일</text>
+            <text x="500" y="350" font-size="30" font-weight="700" fill="#2f6b5c">20분</text>
+            <text x="500" y="380" font-size="18" fill="#5c6f63">오르막 숲길 1.4km</text>
+            <text x="900" y="150" font-size="26" font-weight="700" text-anchor="end">의재미술관</text>
+            <text x="900" y="178" font-size="18" text-anchor="end" fill="#2f6b5c">춘설차 한 잔</text>
+          </g>
+        </svg>
+        <img class="seoli trail-seoli" src="../../../진솔/images/chunseol/seoli-run.png" alt="">
       </div>
-    </div>
+      <div class="trail-foot"><span>편한 신발</span><span>물 한 병</span><a class="map-link" href="https://map.kakao.com/?q=%EC%9D%98%EC%9E%AC%EB%AF%B8%EC%88%A0%EA%B4%80" target="_blank" rel="noopener">지도 보기 →</a></div>    </div>
   </section>
 
   <!-- 6. 찻자리 노트 카드 QR → 여기 (오프라인 한 잔 → 집에서 한 잔). QR 주소 예: https://swieotcha-mvp.vercel.app/?from=card#shop -->
@@ -831,8 +971,7 @@
       <figure class="outro-end rv">
         <p class="o-han">靜坐處 茶半香初</p>
         <blockquote>고요히 앉은 자리,<br>차는 반쯤 비었어도 향은 처음 그대로.</blockquote>
-        <figcaption>추사 김정희의 글씨에서</figcaption>
-        <p class="o-last">또 지친 날, 설이가 손 흔들게요.</p>
+        <figcaption>추사 김정희</figcaption>
       </figure>
     </div>
   </section>
@@ -861,14 +1000,8 @@
   function count(key){try{var k='seoli.'+key,n=(+localStorage.getItem(k)||0)+1;localStorage.setItem(k,n);return n}catch(e){return 0}}
 
   // 쉼터 두 자리 탭 (첫 화면 두 초대 카드와 같은 두 곳)
-  document.querySelectorAll('.way-pick button').forEach(function(b){
-    b.addEventListener('click', function(){
-      var w = b.dataset.way;
-      document.querySelectorAll('.way-pick button').forEach(function(x){ x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
-      document.querySelectorAll('.tl .way').forEach(function(s){ s.hidden = s.dataset.way !== w; });
-      count('way.' + w);
-    });
-  });
+  // 맛 카드: 누르면 뒤집혀 맛이 보여요
+  document.querySelectorAll('.cup').forEach(function(c){ c.addEventListener('click', function(){ c.classList.toggle('flip'); if (c.classList.contains('flip')) count('taste.' + c.dataset.tea); }); });
   function pickPlace(id){
     document.querySelectorAll('.place-tabs .door').forEach(function(t){t.setAttribute('aria-selected',t.dataset.place===id)});
     document.querySelectorAll('.place-card').forEach(function(c){c.hidden=c.dataset.spot!==id});
