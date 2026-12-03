@@ -520,7 +520,9 @@
     main > section#visit{background:linear-gradient(180deg,var(--sky) 0,var(--paper) 110px,var(--paper) calc(100% - 170px),var(--sage-l) calc(100% - 110px),#8FA88E calc(100% - 55px),var(--deep) 100%);padding-bottom:170px}
     main > section#story,main > section#how,main > section#walk,main > section#route,main > section#shop,main > section#apply,main > section#goods{--blend:110px}
   }
-</style>
+  /* 12/3: 꾸러미 · 오시는 길 칸을 뺌 → 굿즈가 마지막 칸. 종이 → 하늘 → (한 단계씩) 짙은 초록 */
+  main > section#goods{background:linear-gradient(180deg,var(--paper) 0,var(--sky) 180px,var(--sky) calc(100% - 300px),var(--sage-l) calc(100% - 200px),#8FA88E calc(100% - 100px),var(--deep) 100%);padding-bottom:320px}
+  @media (max-width:860px){main > section#goods{background:linear-gradient(180deg,var(--paper) 0,var(--sky) 110px,var(--sky) calc(100% - 170px),var(--sage-l) calc(100% - 110px),#8FA88E calc(100% - 55px),var(--deep) 100%);padding-bottom:170px}}</style>
 </head>
 <body>
 
@@ -532,9 +534,8 @@
       <a href="#walk">증심사 길 쉼터</a>
       <a href="#route">걷는 길</a>
       <a href="#shop">집에서 한 잔</a>
-      <a href="#visit">오시는 길</a>
     </nav>
-    <a class="cta" href="#apply">꾸러미 사전 신청</a>
+    <a class="cta" href="#walk">쉼터 보기</a>
   </div>
 </header>
 
@@ -702,61 +703,13 @@
     </div>
   </section>
 
-  <!-- 7. 설이 꾸러미 사전 신청 -->
-  <section class="apply" id="apply">
-    <div class="wrap apply-grid">
-      <div class="rv">
-        <div class="label">PRE-ORDER</div>
-        <h2>설이 꾸러미,<br>먼저 알려 드릴게요</h2>
-        <p class="muted">춘설차 한 잔과 설이를 한 꾸러미에 담으려고 해요. 아직 만드는 중이라 지금은 소식을 먼저 받을 분만 모아요. 돈은 받지 않아요.</p>
-        <dl>
-          <dt>구성</dt><dd><span class="tbd">정하는 중</span> · 춘설차 + 설이 굿즈 (가안)</dd>
-          <dt>가격</dt><dd><span class="tbd">정하는 중</span></dd>
-          <dt>받는 법</dt><dd><span class="tbd">정하는 중</span> · 쉼터에서 받기 또는 택배</dd>
-          <dt>알림</dt><dd>구성이 정해지면 문자로 한 번</dd>
-        </dl>
-        <div class="bubble"><small>설이</small>꾸러미 다 싸믄 젤로 먼저 알려 드릴게라. <i>(찻잎을 꼭 쥐고 고개를 끄덕이며)</i></div>
-      </div>
-      <form class="f rv" id="applyForm" novalidate>
-        <label>이름<input type="text" name="name" autocomplete="name" required></label>
-        <label>연락처<input type="tel" name="tel" autocomplete="tel" placeholder="010-0000-0000" required></label>
-        <label>어디서 알고 오셨나요?
-          <select name="from" required>
-            <option value="">골라 주세요</option>
-            <option>설이 인스타그램 영상</option>
-            <option>다른 인스타그램 · SNS</option>
-            <option>네이버 검색 · 블로그</option>
-            <option>증심사 길 쉼터에서</option>
-            <option>아는 사람</option>
-            <option>기타</option>
-          </select>
-        </label>
-        <label>설이가 마시던 차, 이름이 뭐였더라? (틀려도 괜찮아요)
-          <input type="text" name="teaname" placeholder="생각나는 대로 적어 주세요">
-        </label>
-        <label>춘설차, 마셔 봤어요?
-          <select name="tried">
-            <option value="">골라 주세요</option>
-            <option>증심사 길 쉼터에서 마셔 봤어요</option>
-            <option>집에서 마셔 봤어요</option>
-            <option>예전에 마셔 봤어요</option>
-            <option>아직이에요</option>
-          </select>
-        </label>
-        <label class="agree"><input type="checkbox" name="agree" id="agree">꾸러미 소식을 보내려고 이름 · 연락처를 모으고, 소식을 보낸 뒤 지워요. 이에 동의해요. (필수)</label>
-        <button class="send" type="submit" id="sendBtn" aria-disabled="true">소식 받기</button>
-        <p class="done" id="done">고마워요. 프로토타입이라 실제로 보내지지는 않아요. 꾸러미가 정해지면 이 칸이 진짜 신청으로 바뀌어요.</p>
-      </form>
-    </div>
-  </section>
-
   <!-- 8. 설이 굿즈 (준비 중 · 팔지 않음) -->
   <section class="shop seoli-goods" id="goods">
     <div class="wrap">
       <div class="rv">
         <div class="label">SEOLI GOODS</div>
         <h2>"나도 같이<br>데려가실라요?"<span class="tag">준비 중</span></h2>
-        <p class="muted">쉬어 간 손님 가방에 쏙 따라가고 싶은 설이. 설이 굿즈는 꾸러미와 기획전에서 처음 선보일 예정이에요. 지금은 시안이고, 아직 팔지 않아요.</p>
+        <p class="muted">쉬어 간 손님 가방에 쏙 따라가고 싶은 설이. 설이 굿즈는 기획전에서 처음 선보일 예정이에요. 지금은 시안이고, 아직 팔지 않아요.</p>
       </div>
       <div class="goods">
         <div class="good rv"><div class="ph"><img src="img/seori-keyring.png" alt="찻잎을 두 손으로 든 설이 아크릴 키링 시안"></div><div class="tx"><b>설이 아크릴 키링</b><span>"가방 끈에 매달아 주씨요. 찻잎은 지가 꼭 쥐고 있을게라."</span><div class="price soon">준비 중</div></div></div>
@@ -768,32 +721,13 @@
     </div>
   </section>
 
-  <!-- 9. 오시는 길 -->
-  <section id="visit">
-    <div class="wrap visit">
-      <div class="photo rv"><img class="seoli" src="../../../진솔/emoticons/seoli_22.png" alt="다실 방석에 앉아 춘설차 찻잔을 들고 눈을 감은 설이, 옆 찻상에 다과"></div>
-      <div class="rv">
-        <div class="label">VISIT</div>
-        <h2>무등산 증심사 길에서<br>기다릴게요</h2>
-        <div class="big20"><strong>2곳</strong><span class="muted">지금 춘설차를 마실 수 있는 쉼터</span></div>
-        <dl>
-          <dt>어디</dt><dd>광주 동구 증심사 길 (무등산 국립공원 증심사 지구)</dd>
-          <dt>오는 길</dt><dd>증심사 가는 시내버스 종점에서 걸어서 <span class="tbd">(노선 · 시간 확인 중)</span></dd>
-          <dt>쉼터</dt><dd>의재미술관 1층 카페 · 티 에디트 (협의 전)</dd>
-          <dt>여는 날</dt><dd>쉼터마다 달라요. 가기 전에 확인해 주세요</dd>
-        </dl>
-        <div class="bubble"><small>설이</small>올라가다 다리 아프믄 지 불러요. <i>(찻잎 하나 쏙 쥐여주며)</i> 춘설차 한 잔 하고 쉬었다 가씨요~</div>
-      </div>
-    </div>
-  </section>
-
 </main>
 
 <footer>
   <div class="wrap">
     <div>
       <div class="brand" style="margin-bottom:10px"><img src="../../../진솔/emoticons/seoli_03.png" alt="">쉬었茶 가랑께 · 춘설차 기획전</div>
-      <div>팀 프로젝트 홈페이지 프로토타입이에요 (증심사 길 쉼터 안, 권성윤 개인 안, 팀 확인 전). 실제 기획전 페이지가 아니며, 소개한 쉼터 · 의재미술관과 협의 전이에요. 꾸러미 · 영상은 준비 중이에요.<br>설이와 차 신선은 기획전 캐릭터이고, 하얀 끝 찻잎과 먹물 꼬리는 이야기 속 설정이에요.</div>
+      <div>팀 프로젝트 홈페이지 프로토타입이에요 (증심사 길 쉼터 안, 권성윤 개인 안, 팀 확인 전). 실제 기획전 페이지가 아니며, 소개한 쉼터 · 의재미술관과 협의 전이에요. 설이 영상은 준비 중이에요.<br>설이와 차 신선은 기획전 캐릭터이고, 하얀 끝 찻잎과 먹물 꼬리는 이야기 속 설정이에요.</div>
     </div>
     <div class="bye"><img src="../../../진솔/emoticons/seoli_27.png" alt=""><span>설이 따라 걷다가,<br>춘설차 한 잔에 쉬어 가요.</span></div>
   </div>
@@ -807,7 +741,7 @@
   for(var i=0;i<22;i++){var s=document.createElement('i');var z=3+Math.random()*5;s.style.left=Math.random()*100+'%';s.style.width=s.style.height=z+'px';s.style.animationDuration=(9+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*18)+'s';s.style.opacity=.5+Math.random()*.5;snow.appendChild(s)}
 
   // 숫자 세기 (프로토타입: 이 브라우저에만 남김. 실제로는 분석 도구로 셈)
-  // 재는 것: 쉼터 카드 클릭 · 판매처 클릭 · 꾸러미 사전 신청
+  // 재는 것: 첫 화면 초대 카드 · 쉼터 탭 · 쉼터 카드 클릭 · 판매처 클릭
   function count(key){try{var k='seoli.'+key,n=(+localStorage.getItem(k)||0)+1;localStorage.setItem(k,n);return n}catch(e){return 0}}
 
   // 쉼터 두 자리 탭 (첫 화면 두 초대 카드와 같은 두 곳)
@@ -833,11 +767,6 @@
   document.querySelectorAll('.spot[data-spot]').forEach(function(s){s.addEventListener('click',function(){count('spot.'+s.dataset.spot)})});
   document.querySelectorAll('.good[data-shop]').forEach(function(a){a.addEventListener('click',function(){count('shop.'+a.dataset.shop)})});
 
-  // 꾸러미 사전 신청 (프로토타입: 보내지 않음)
-  var form=document.getElementById('applyForm'),agree=document.getElementById('agree'),send=document.getElementById('sendBtn');
-  function ready(){var el=form.elements,ok=agree.checked&&el.namedItem('name').value.trim()&&el.namedItem('tel').value.trim()&&el.namedItem('from').value;send.setAttribute('aria-disabled',ok?'false':'true');return ok}
-  form.addEventListener('input',ready);form.addEventListener('change',ready);
-  form.addEventListener('submit',function(e){e.preventDefault();if(!ready())return;count('preorder');form.classList.add('ok');send.textContent='소식 받기 신청했어요';send.setAttribute('aria-disabled','true')});
 
 })();
 </script>
