@@ -613,7 +613,16 @@
   .steam i{position:absolute;bottom:0;width:14px;height:56px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 70%);filter:blur(3px);opacity:0;animation:steam 5s ease-in-out infinite}
   .steam i:nth-child(1){left:30px}.steam i:nth-child(2){left:54px;animation-delay:1.6s}.steam i:nth-child(3){left:78px;animation-delay:3.2s}
   @keyframes steam{0%{opacity:0;transform:translateY(16px) scaleX(.8)}30%{opacity:.9}100%{opacity:0;transform:translateY(-34px) scaleX(1.5) skewX(-8deg)}}
-  @media (max-width:860px){.tea-table{padding:44px 14px 0;border-radius:20px}.tea-table .goods{padding-bottom:24px}.good .buy{flex-wrap:wrap}}</style>
+  @media (max-width:860px){.tea-table{padding:44px 14px 0;border-radius:20px}.tea-table .goods{padding-bottom:24px}.good .buy{flex-wrap:wrap}}
+  /* 걷는 길: 버스 / 차 고르기 */
+  .way-pick{display:flex;gap:8px;margin:14px 0 4px}
+  .way-pick button{font:inherit;font-size:14px;font-weight:700;padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:var(--hanji);color:var(--muted);cursor:pointer;transition:background .2s,color .2s}
+  .way-pick button[aria-selected=true]{background:var(--jade-d);border-color:var(--jade-d);color:#fff}
+  .tl .way{display:block;animation:fade .3s ease}
+  .tl .way[hidden]{display:none}
+  .tl .way b{display:block}
+  .tl li.start::after{background:var(--sprout,#B9C98A)}
+  .map-link{display:inline-block;margin-top:20px;font-size:14px;font-weight:700;color:var(--jade-d);border-bottom:1px solid currentColor;text-decoration:none}</style>
 </head>
 <body>
 
@@ -729,26 +738,34 @@
       <div class="route-head rv">
         <div>
           <div class="label">THE WAY</div>
-          <h2>지나치던 길이,<br>머물다 가는 길로</h2>
+          <h2>어떻게 오든,<br>마지막 길은 같이 걸어요</h2>
         </div>
-        <p class="muted">증심사까지 그냥 걸어 올라갔다 내려오던 길에, 한 번 앉았다 가는 자리를 하나 넣어요.</p>
+        <p class="muted">버스도 차도 증심사 입구까지예요. 거기서부터 숲길 20분, 설이가 앞장서요.</p>
       </div>
       <div class="panel on">
         <div class="persona">
-          <div class="who">이런 분께</div>
-          <h3>주말, 증심사 가는 길</h3>
-          <p class="muted">무등산 자락까지 나오긴 했는데, 올라갔다 내려오면 끝. 중간에 앉을 데도, 할 것도 마땅치 않았던 분.</p>
-          <div class="meta"><span>1~2시간</span><span>예약 없이</span><span>친구 · 가족과</span></div>
+          <div class="who">어떻게 오세요?</div>
+          <h3>출발은 달라도, 길은 하나예요</h3>
+          <div class="way-pick" role="tablist" aria-label="오는 방법">
+            <button type="button" role="tab" data-way="bus" aria-selected="true">버스로 와요</button>
+            <button type="button" role="tab" data-way="car" aria-selected="false">차로 와요</button>
+          </div>
+          <div class="meta"><span>걸어서 20분</span><span>1.4km</span><span>오르막 숲길</span></div>
           <div class="pimg">
             <img class="seoli" src="../../../진솔/emoticons/seoli_02.png" alt="앞서 걸어가며 뒤돌아 손짓하는 설이">
-            <div class="bubble"><small>설이</small>요짝이요 요짝! <i>(앞서 폴짝 뛰어가다 뒤돌아 손짓)</i> 나만 따라오믄 된당께요~</div>
+            <div class="bubble"><small>설이</small>입구까지만 오믄 돼요. <i>(앞서 폴짝 뛰어가다 뒤돌아 손짓)</i> 거기서부턴 나랑 걸어가요잉.</div>
           </div>
+          <a class="map-link" href="https://map.kakao.com/?q=%EC%9D%98%EC%9E%AC%EB%AF%B8%EC%88%A0%EA%B4%80" target="_blank" rel="noopener">지도에서 길 보기 →</a>
         </div>
         <ol class="tl">
-          <li><time>출발</time><div><b>증심사 가는 버스에서 내려요</b><span>상가지구를 지나 길을 올라요</span></div></li>
-          <li><time>+</time><div><b>설이가 알려 준 쉼터 고르기</b><span>휴대폰으로 이 페이지의 쉼터 카드 보기</span></div></li>
-          <li class="hi"><time>+</time><div><b>춘설차 한 잔에 쉬어 가요</b><span>의재미술관이라면 춘설차를 되살린 분의 그림도 함께</span></div></li>
-          <li><time>끝</time><div><b>증심사까지, 또는 내려가는 길</b><span>마음에 들었다면 집에서도 한 잔</span></div></li>
+          <li class="start"><time>출발</time><div>
+            <span class="way" data-way="bus"><b>무등산국립공원(증심사) 정류장에서 내려요</b><span>상가 골목을 지나 증심사 쪽으로 올라요</span></span>
+            <span class="way" data-way="car" hidden><b>증심사 입구 주차장에 차를 세워요</b><span>여기서부터는 두 발로 가요</span></span>
+          </div></li>
+          <li><time>초입</time><div><b>의재로 초입, 티 에디트</b><span>금 · 토 · 일이라면 여기서 먼저 한 잔도 좋아요</span></div></li>
+          <li><time>20분</time><div><b>오르막 숲길 1.4km</b><span>편한 신발이면 충분해요. 더운 날엔 물 한 병 챙겨요</span></div></li>
+          <li class="hi"><time>도착</time><div><b>의재미술관, 춘설차 한 잔에 쉬어 가요</b><span>춘설차를 되살린 분의 그림도 함께</span></div></li>
+          <li><time>그다음</time><div><b>더 걷거나, 천천히 내려가요</b><span>마음에 들었다면 집에서도 한 잔</span></div></li>
         </ol>
       </div>
     </div>
@@ -853,6 +870,14 @@
   function count(key){try{var k='seoli.'+key,n=(+localStorage.getItem(k)||0)+1;localStorage.setItem(k,n);return n}catch(e){return 0}}
 
   // 쉼터 두 자리 탭 (첫 화면 두 초대 카드와 같은 두 곳)
+  document.querySelectorAll('.way-pick button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var w = b.dataset.way;
+      document.querySelectorAll('.way-pick button').forEach(function(x){ x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+      document.querySelectorAll('.tl .way').forEach(function(s){ s.hidden = s.dataset.way !== w; });
+      count('way.' + w);
+    });
+  });
   function pickPlace(id){
     document.querySelectorAll('.place-tabs .door').forEach(function(t){t.setAttribute('aria-selected',t.dataset.place===id)});
     document.querySelectorAll('.place-card').forEach(function(c){c.hidden=c.dataset.spot!==id});
