@@ -116,7 +116,7 @@
   /* 6 화면 */
   .web{display:grid;grid-template-columns:520px 1fr;gap:100px;align-items:center;height:100%}
   .phone{width:410px;height:840px;margin-top:-40px;border-radius:60px;background:#1d1d1b;padding:18px;box-shadow:0 30px 60px rgba(30,25,15,.25);margin-left:40px}
-  .phone div{width:100%;height:100%;border-radius:44px;background:url(img/v2-phone-top.png) top center/100% auto no-repeat #F1ECE0}
+  .phone div{width:100%;height:100%;border-radius:44px;background:url(img/v2m-top.png) top center/100% auto no-repeat #F1ECE0}
   .secs{list-style:none;margin-top:30px;counter-reset:s}
   .secs li{display:grid;grid-template-columns:64px 280px 1fr;align-items:baseline;padding:14px 0;border-bottom:1.5px solid var(--line);font-size:25px;counter-increment:s}
   .secs li::before{content:counter(s,decimal-leading-zero);font-family:"Noto Sans KR",sans-serif;font-weight:800;color:var(--seal);font-size:24px}
@@ -125,6 +125,22 @@
   .url{margin-top:28px;display:inline-flex;align-items:center;gap:16px;background:#fff;border-radius:99px;padding:12px 30px 12px 14px;font-size:25px;box-shadow:0 8px 20px rgba(60,45,20,.07)}
   .url b{background:var(--deep);color:var(--hanji);border-radius:99px;padding:4px 16px;font-size:19px;letter-spacing:.1em}
   .url code{font-family:ui-monospace,Consolas,monospace;color:var(--pine)}
+
+
+  /* 화면 하나씩 */
+  .scr{display:grid;grid-template-columns:520px 1fr;gap:90px;align-items:center;height:100%}
+  .scr .phone div{background-size:100% auto;background-position:top center}
+  .tabchip{display:inline-flex;align-items:center;gap:12px;margin:6px 0 18px;font-size:22px;font-weight:700;color:var(--pine)}
+  .tabchip b{background:var(--seal);color:#fff;border-radius:99px;padding:4px 18px;font-size:20px;letter-spacing:.06em}
+  .scr h2{font-size:60px}
+  .scr .lead{font-size:27px;margin-top:20px}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+  .duo div{background:#fff;border-radius:22px;padding:24px 28px;box-shadow:0 10px 26px rgba(60,45,20,.06)}
+  .duo small{display:block;font-size:19px;letter-spacing:.14em;font-weight:700;color:var(--tea);margin-bottom:8px}
+  .duo p{font-size:23px;line-height:1.55;color:var(--ink)}
+  .dots{display:flex;gap:10px;margin-top:36px}
+  .dots i{width:34px;height:8px;border-radius:99px;background:var(--line)}
+  .dots i.on{background:var(--deep)}
 
   /* 7 다음 계획 */
   .plan{background:var(--deep);color:var(--hanji)}
@@ -198,8 +214,8 @@
     <h2>걷기와 쉬어 가기, 그 끝에 춘설차 한 잔</h2>
     <div class="cgrid3">
       <div class="cc"><small>제목</small><p>쉬었茶 가랑께<br><span style="font-size:24px;color:var(--mute);font-weight:400">쉬었다 가요, 라는 광주 말</span></p></div>
-      <div class="cc"><small>한 문장</small><p style="font-size:25px">나들이 나온 사람에게, 설이가 “잠깐 쉬어 가요” 하고 불러 세워 숲속 차 한 잔과 쉬어 간 하루를 남겨 준다.</p></div>
-      <div class="cc say"><small>설이의 한마디</small><p>“천천히 와도 돼요,<br>길은 지가 알아요~”</p></div>
+      <div class="cc"><small>한 문장</small><p style="font-size:25px">나들이 나온 사람에게, 설이가 “잠깐 쉬었다 가씨요잉~” 하고 불러 세워 숲속 차 한 잔과 쉬어 간 하루를 남겨 준다.</p></div>
+      <div class="cc say"><small>설이의 한마디</small><p>“천천히 와도 괜찮당께요~<br>길은 지가 다 안당께!”</p></div>
     </div>
     <div class="comic">
       <div class="cut"><span class="n">I</span><img src="img/v2-run.jpg" alt=""><div class="t"><b>걷다가</b><p>증심사 가는 오르막, 설이가 앞서 달려가요.</p></div></div>
@@ -254,13 +270,11 @@
         <div class="kicker"><i>04</i>화면 <small>— 실제로 어떻게 보이나요</small></div>
         <h2>휴대폰 한 장으로<br>기획전을 안내해요</h2>
         <ol class="secs">
-          <li><b>첫 화면</b><span>“설이 따라 걷다가, 춘설차 한 잔에 쉬어 가요”</span></li>
-          <li><b>설이 이야기</b><span>설이 꼬리는, 왜 붓일까요? — 영상 자리</span></li>
-          <li><b>쉼터</b><span>의재미술관 · 티 에디트, 여는 날 · 가는 길</span></li>
-          <li><b>이렇게 쉬어 가요</b><span>설이 네 컷</span></li>
-          <li><b>춘설차</b><span>녹차 · 발효차, 눌러서 맛 보기</span></li>
-          <li><b>집에서 한 잔</b><span>티백 · 선물세트 → 판매처로</span></li>
-          <li><b>설이 굿즈</b><span>키링 · 엽서 · 스티커 24종</span></li>
+          <li><b>첫 화면</b><span>“설이 따라 걷다가, 춘설차 한 잔에 쉬어 가요” · 쉼터 두 곳</span></li>
+          <li><b>만나요</b><span>설이 이야기 — 영상 자리</span></li>
+          <li><b>쉬어요</b><span>쉼터 두 곳 · 이렇게 쉬어 가요 네 컷</span></li>
+          <li><b>맛봐요</b><span>녹차 · 발효차 맛 보기 · 봄눈을 마시는 일</span></li>
+          <li><b>데려가요</b><span>집에서 한 잔 → 판매처 · 설이 굿즈</span></li>
         </ol>
         <div class="url"><b>배포</b><code>swieotcha-mvp.vercel.app</code></div>
       </div>
@@ -269,31 +283,167 @@
     <span class="num">06</span>
   </section>
 
+  <!-- 화면 1/8 : 첫 화면 -->
+  <section class="slide">
+    <div class="scr">
+      <div class="phone"><div style="background-image:url(img/v2m-top.png)"></div></div>
+      <div>
+        <div class="kicker"><i>04</i>화면 <small>— 1 / 8</small></div>
+        <div class="tabchip"><b>첫 화면</b></div>
+        <h2>홈페이지를 열면<br>가장 먼저 만나는 초대장</h2>
+        <p class="lead">차밭 위에서 설이가 “요짝이요 요짝!” 하고 손을 흔들어요. 첫 문장은 “설이 따라 걷다가, 춘설차 한 잔에 쉬어 가요”예요. 아래에는 쉬어 갈 두 곳, 의재미술관(화~일)과 티 에디트(금·토·일)가 바로 놓여 있어요.</p>
+        <div class="duo"><div><small>기획전에서</small><p>나들이 길의 손님을 불러 세우는 첫인사. 기획전 이름과 한 문장을 한눈에 보여 줘요.</p></div><div><small>손님은</small><p>두 쉼터 중 하나를 누르면, 그 쉼터 안내로 바로 내려가요.</p></div></div>
+        <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <p class="foot">팀 mvp/v2.html (권성윤) · 휴대폰 화면 그대로 · 그림은 AI로 만들었어요</p>
+    <span class="num">07</span>
+  </section>
+
+  <!-- 화면 2/8 : 만나요 -->
+  <section class="slide">
+    <div class="scr">
+      <div class="phone"><div style="background-image:url(img/v2m-story.png)"></div></div>
+      <div>
+        <div class="kicker"><i>04</i>화면 <small>— 2 / 8</small></div>
+        <div class="tabchip"><b>만나요</b></div>
+        <h2>설이 꼬리는,<br>왜 붓일까요?</h2>
+        <p class="lead">설이를 처음 만나는 칸이에요. 먹물에 꼬리를 빠뜨려 붓 꼬리가 된 다람쥐 이야기를 짧은 영상으로 보여 줄 자리예요.</p>
+        <div class="duo"><div><small>기획전에서</small><p>설이가 어떤 친구인지, 왜 손님을 다실로 데려오는지 알려 줘요.</p></div><div><small>손님은</small><p>설이 이야기를 보고, 설이와 친해진 채로 쉼터를 찾아가요.</p></div></div>
+        <div class="dots"><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <p class="foot">팀 mvp/v2.html (권성윤) · 휴대폰 화면 그대로 · 그림은 AI로 만들었어요</p>
+    <span class="num">08</span>
+  </section>
+
+  <!-- 화면 3/8 : 쉬어요 · 쉼터 -->
+  <section class="slide">
+    <div class="scr">
+      <div class="phone"><div style="background-image:url(img/v2m-walk.png)"></div></div>
+      <div>
+        <div class="kicker"><i>04</i>화면 <small>— 3 / 8</small></div>
+        <div class="tabchip"><b>쉬어요 · 쉼터</b></div>
+        <h2>설이 따라<br>마실 나가 볼까요?</h2>
+        <p class="lead">“오르막에 숨이 차오를 즈음, 따뜻한 한 잔이 기다리는 자리가 두 군데 있어요.” 의재미술관 1층 카페와 티 에디트를 탭으로 골라 봐요.</p>
+        <div class="duo"><div><small>기획전에서</small><p>걸어서 닿는 한 잔. 차세트 5,000원 · 여는 날 · “증심사 입구에서 걸어서 20분, 오르막”을 미리 알려 줘요.</p></div><div><small>손님은</small><p>쉼터를 고르고, 지도에서 보기로 길을 확인해요.</p></div></div>
+        <div class="dots"><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <p class="foot">팀 mvp/v2.html (권성윤) · 휴대폰 화면 그대로 · 그림은 AI로 만들었어요</p>
+    <span class="num">09</span>
+  </section>
+
+  <!-- 화면 4/8 : 쉬어요 · 네 컷 -->
+  <section class="slide">
+    <div class="scr">
+      <div class="phone"><div style="background-image:url(img/v2m-day.png)"></div></div>
+      <div>
+        <div class="kicker"><i>04</i>화면 <small>— 4 / 8</small></div>
+        <div class="tabchip"><b>쉬어요 · 네 컷</b></div>
+        <h2>이렇게<br>쉬어 가요</h2>
+        <p class="lead">걷다가 → 어, 저기! → 한 잔 따르고 → 쉬어 가요. 기획전에서 보내는 하루를 설이 네 컷으로 보여 줘요.</p>
+        <div class="duo"><div><small>기획전에서</small><p>처음 오는 사람도 “가서 무엇을 하는지”를 그림만 보고 알 수 있게 해요.</p></div><div><small>손님은</small><p>네 컷을 넘기며 오늘 할 일을 그려 봐요.</p></div></div>
+        <div class="dots"><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <p class="foot">팀 mvp/v2.html (권성윤) · 휴대폰 화면 그대로 · 그림은 AI로 만들었어요</p>
+    <span class="num">10</span>
+  </section>
+
+  <!-- 화면 5/8 : 맛봐요 · 춘설차 -->
+  <section class="slide">
+    <div class="scr">
+      <div class="phone"><div style="background-image:url(img/v2m-taste.png)"></div></div>
+      <div>
+        <div class="kicker"><i>04</i>화면 <small>— 5 / 8</small></div>
+        <div class="tabchip"><b>맛봐요 · 춘설차</b></div>
+        <h2>설이가 마시던 그 차,<br>무슨 맛일까요?</h2>
+        <p class="lead">녹차와 발효차 두 잔을 카드로 보여 줘요. 누르면 카드가 뒤집혀 향 · 맛 · 목 넘김이 나와요.</p>
+        <div class="duo"><div><small>기획전에서</small><p>“그냥 녹차”가 아니라 춘설차라는 이름과 맛을 기억하게 해요. 효능 대신 맛으로만 말해요.</p></div><div><small>손님은</small><p>두 잔을 눌러 맛을 비교해 보고, 고를 차를 정해요.</p></div></div>
+        <div class="dots"><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <p class="foot">팀 mvp/v2.html (권성윤) · 휴대폰 화면 그대로 · 그림은 AI로 만들었어요</p>
+    <span class="num">11</span>
+  </section>
+
+  <!-- 화면 6/8 : 맛봐요 · 봄눈 -->
+  <section class="slide">
+    <div class="scr">
+      <div class="phone"><div style="background-image:url(img/v2m-outro.png)"></div></div>
+      <div>
+        <div class="kicker"><i>04</i>화면 <small>— 6 / 8</small></div>
+        <div class="tabchip"><b>맛봐요 · 봄눈</b></div>
+        <h2>봄눈을 마시는 일,<br>춘설차</h2>
+        <p class="lead">春雪, 봄눈 속 첫 잎이라는 이름의 뜻을 한 줄로 건네요. 추사 김정희의 「靜坐處 茶半香初」로 쉬어 가는 마음을 마무리해요.</p>
+        <div class="duo"><div><small>기획전에서</small><p>기획전의 정서, “고요히 앉아 쉬어 가기”를 글귀 하나로 남겨요.</p></div><div><small>손님은</small><p>천천히 읽고 숨을 고른 뒤, 처음 화면으로 돌아가요.</p></div></div>
+        <div class="dots"><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i></div>
+      </div>
+    </div>
+    <p class="foot">팀 mvp/v2.html (권성윤) · 휴대폰 화면 그대로 · 그림은 AI로 만들었어요</p>
+    <span class="num">12</span>
+  </section>
+
+  <!-- 화면 7/8 : 데려가요 · 집에서 한 잔 -->
+  <section class="slide">
+    <div class="scr">
+      <div class="phone"><div style="background-image:url(img/v2m-shop.png)"></div></div>
+      <div>
+        <div class="kicker"><i>04</i>화면 <small>— 7 / 8</small></div>
+        <div class="tabchip"><b>데려가요 · 집에서 한 잔</b></div>
+        <h2>설이와 한 잔,<br>어떠셨나요?</h2>
+        <p class="lead">찻잔 곁 카드의 QR로 들어온 손님에게 설이가 “집에서도 한 잔 허실라요?” 하고 물어요. 오늘의 한 잔 카드(향 · 맛 · 결) 아래에 티백이 이어져요.</p>
+        <div class="duo"><div><small>기획전에서</small><p>쉬고 난 다음까지. 춘설녹차 · 발효차 티백 18,000원, 선물세트 39,000원을 판매처로 안내해요.</p></div><div><small>손님은</small><p>사러 가기를 누르면 판매처 페이지로 넘어가요. 홈페이지에는 결제가 없어요.</p></div></div>
+        <div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i></div>
+      </div>
+    </div>
+    <p class="foot">팀 mvp/v2.html (권성윤) · 휴대폰 화면 그대로 · 그림은 AI로 만들었어요</p>
+    <span class="num">13</span>
+  </section>
+
+  <!-- 화면 8/8 : 데려가요 · 설이 굿즈 -->
+  <section class="slide">
+    <div class="scr">
+      <div class="phone"><div style="background-image:url(img/v2m-goods.png)"></div></div>
+      <div>
+        <div class="kicker"><i>04</i>화면 <small>— 8 / 8</small></div>
+        <div class="tabchip"><b>데려가요 · 설이 굿즈</b></div>
+        <h2>“나도 같이<br>데려가실라요?”</h2>
+        <p class="lead">설이 아크릴 키링 · 마실 키링 · 인형 키링, 그림엽서 · 스티커 24종을 모아 보여 줘요.</p>
+        <div class="duo"><div><small>기획전에서</small><p>쉬어 간 하루를 설이와 함께 가져가게 해요. 다음 가설(굿즈를 산다)을 확인할 자리예요.</p></div><div><small>손님은</small><p>굿즈를 눌러 크게 보고, 스티커 24종을 펼쳐 봐요.</p></div></div>
+        <div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i></div>
+      </div>
+    </div>
+    <p class="foot">팀 mvp/v2.html (권성윤) · 휴대폰 화면 그대로 · 그림은 AI로 만들었어요</p>
+    <span class="num">14</span>
+  </section>
+
   <!-- 7 다음 계획 -->
   <section class="slide plan">
     <img class="seoli" src="img/seoli-wave-cut.png" alt="">
     <div class="kicker"><i style="color:var(--sprout)">05</i>다음 계획 <small>— 언제 무엇을 하나요</small></div>
     <h2>작게 열어 보고, 숫자로 확인해요</h2>
-    <div class="hyp"><small>확인할 가설</small><p>주말에 갈 곳을 찾는 광주 나들이객은, 설이가 춘설차 한 잔과 쉬어 가는 모습을 인스타로 보면 <em>관심을 갖고 → 찾아와 → 쉬어 간다.</em></p></div>
+    <div class="hyp"><small>확인할 가설</small><p>주말에 갈 곳을 찾는 광주 나들이객은, 설이가 춘설차 한 잔과 쉬어 가는 모습을 보면 <em>관심을 갖고 → 찾아와 → 쉬어 간다.</em></p></div>
     <div class="pgrid">
       <div class="pb"><h4>만들 것</h4><ul>
-        <li><i>1</i>설이 인스타 짧은 영상 3개</li>
+        <li><i>1</i>설이 짧은 영상 3개</li>
         <li><i>2</i>첫 화면에 “걸어서 20분 · 1.4km” · 시범 걷기 날짜 · 만나는 곳 · 무료</li>
         <li><i>3</i>시범 걷기 신청서 (“어디서 알고 오셨나요” 칸)</li>
         <li><i>4</i>시범 당일 걷기 + 차 한 잔</li></ul></div>
       <div class="pb"><h4>확인할 것</h4><ul>
         <li><i>①</i>영상마다 7일 뒤 조회 · 저장 · 공유 · 링크 클릭</li>
-        <li><i>②</i>신청 수 · 인스타에서 왔는지</li>
+        <li><i>②</i>신청 수 · 어디서 알고 왔는지</li>
         <li><i>③</i>현장에서 차를 마신 사람 수</li>
         <li><i>④</i>“쉬어 갔다고 느꼈나요” 설문</li></ul></div>
       <div class="pb"><h4>맞으면, 이 순서로 넓혀요</h4><ul>
         <li><i>1</i>설이 엽서 · 스티커 — 쉬어 간 사람은 굿즈를 산다</li>
-        <li><i>2</i>포토존 — 찍은 사진을 다시 인스타에 올린다</li>
+        <li><i>2</i>포토존 — 찍은 사진으로 다시 알린다</li>
         <li><i>3</i>집에 가는 차 — 춘설차 이름을 기억하고 산다</li>
         <li><i>4</i>도장 카드 — 다른 계절에 다시 온다</li></ul></div>
     </div>
     <p class="foot" style="color:#8d9686">출처 · mvp/mvp.md (2026-12-02) · 영상 개수는 가정</p>
-    <span class="num" style="color:#6d756a">07</span>
+    <span class="num" style="color:#6d756a">15</span>
   </section>
 
 </div>
