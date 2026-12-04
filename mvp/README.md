@@ -25,6 +25,7 @@
 mvp/
 ├── v2.html          팀 최종본 v2 (배포 주소에서 여는 화면)
 ├── pitch-deck.pdf   최종 발표 피칭덱 17장 (권성윤 deck.html 바탕, 12/4 문화평 수정판)
+├── seoli-tearoom.mp4  설이 찻방 영상 원본 화질 (링크로 바로 재생: /seoli-tearoom.mp4)
 └── README.md        이 파일
 ```
 
