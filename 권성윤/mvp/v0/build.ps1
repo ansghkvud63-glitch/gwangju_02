@@ -9,7 +9,7 @@ $ep = New-Object Drawing.Imaging.EncoderParameters 1
 $ep.Param[0] = New-Object Drawing.Imaging.EncoderParameter ([Drawing.Imaging.Encoder]::Quality), 86L
 $cache = @{}
 # ../ 로 시작하는 팀 그림과 img/ 폴더 그림(문화평 webp 시안을 png로 바꾼 것)을 넣는다
-$out = [regex]::Replace($src, '(["''])((?:\.\./|img/)[^"'']+\.(?:png|jpg|jpeg|webp))\1', {
+$out = [regex]::Replace($src, '(["''])((?:\.\./|img/)[^"'']+\.(?:png|jpg|jpeg|webp|mp4))\1', {
   param($m)
   $rel = $m.Groups[2].Value
   # webp(진솔 굿즈 목업)는 System.Drawing이 못 읽어서 그대로 넣는다
@@ -19,6 +19,11 @@ $out = [regex]::Replace($src, '(["''])((?:\.\./|img/)[^"'']+\.(?:png|jpg|jpeg|we
   # 12/4: 문화평이 정리한 춘설차 상품 사진(img/pack-*.jpg)은 줄이거나 다시 저장하지 않고 그대로 넣는다
   if (-not $cache.ContainsKey($rel) -and $rel -like 'img/pack-*') {
     $cache[$rel] = 'data:image/jpeg;base64,' + [Convert]::ToBase64String([IO.File]::ReadAllBytes([IO.Path]::GetFullPath((Join-Path $dir $rel))))
+  }
+  # 12/4 문화평: 설이 이야기 영상(img/film-*.mp4)과 그 포스터(.jpg)도 다시 저장하지 않고 그대로 넣는다
+  if (-not $cache.ContainsKey($rel) -and $rel -like 'img/film-*') {
+    $mime = if ($rel -like '*.mp4') { 'video/mp4' } else { 'image/jpeg' }
+    $cache[$rel] = "data:$mime;base64," + [Convert]::ToBase64String([IO.File]::ReadAllBytes([IO.Path]::GetFullPath((Join-Path $dir $rel))))
   }
   if (-not $cache.ContainsKey($rel)) {
     $img = [Drawing.Image]::FromFile([IO.Path]::GetFullPath((Join-Path $dir $rel)))

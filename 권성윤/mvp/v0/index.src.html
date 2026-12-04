@@ -945,6 +945,10 @@ body.view-shop #shop .sub-links,body.view-shop #shop .main-back{display:none}
 .day-strip img{width:100%;max-width:64px;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply}
 .day-strip b{font-size:11.5px;font-weight:500;white-space:nowrap;letter-spacing:-.02em}
 .day-more{display:block;text-align:center;margin-top:10px;font-size:12.5px;color:#4a6b3a}
+/* 12/4 문화평: 설이 이야기 영상 — 영상 비율 그대로, 자리 그림용 꾸밈은 끔 */
+.video-slot.has-film{aspect-ratio:auto!important;padding:0!important;display:block!important;background:#000!important;overflow:hidden}
+.video-slot.has-film video{display:block;width:100%;height:auto;aspect-ratio:1280/542;object-fit:cover}
+.film-note{text-align:center;font-size:12px;opacity:.55;margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -994,11 +998,11 @@ body.view-shop #shop .sub-links,body.view-shop #shop .main-back{display:none}
         <div class="label" style="justify-content:center">SEOLI'S STORY</div>
         <h2>설이 이야기</h2>
       </div>
-      <div class="video-slot rv" id="introVideo" role="img" aria-label="설이 인트로 스토리 영상">
-        <img class="seoli poster" src="../../../진솔/emoticons/seoli_21.png" alt="">
-        <span class="play" aria-hidden="true"></span>
-        <b>설이 꼬리는, 왜 붓일까요?</b>
+      <!-- 12/4 문화평: 자리 그림 대신 설이 찻방 영상 (원본: 문화평/creative/video/seoli-tearoom.mp4, 웹용으로 줄인 것) -->
+      <div class="video-slot has-film rv" id="introVideo">
+        <video src="img/film-seoli-tearoom.mp4" poster="img/film-seoli-tearoom.jpg" controls playsinline preload="metadata" aria-label="설이 인트로 스토리 영상"></video>
       </div>
+      <p class="film-note">AI로 만든 영상이에요</p>
       <!-- 12/4 진솔: 설이 이야기 다음에 굿즈로 잇는 버튼. 누르면 데려가요 화면을 열고 설이 굿즈로 내려감 (처음으로 링크는 뺌) -->
       <p class="sub-links"><a href="#shop" class="to-goods">설이 데려가기</a></p>
     </div>
