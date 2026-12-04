@@ -986,7 +986,8 @@ body.view-shop #shop .sub-links,body.view-shop #shop .main-back{display:none}
         <span class="play" aria-hidden="true"></span>
         <b>설이 꼬리는, 왜 붓일까요?</b>
       </div>
-      <p class="story-back"><a href="#top">← 처음으로</a></p>
+      <!-- 12/4 진솔: 설이 이야기 다음에 굿즈로 잇는 버튼. 누르면 데려가요 화면을 열고 설이 굿즈로 내려감 (처음으로 링크는 뺌) -->
+      <p class="sub-links"><a href="#shop" class="to-goods">설이 데려가기</a></p>
     </div>
   </section>
 
@@ -1190,6 +1191,11 @@ body.view-shop #shop .sub-links,body.view-shop #shop .main-back{display:none}
     else if (sec) { sec.scrollIntoView(); }
   }
   addEventListener('hashchange', storyView); storyView();
+  // 12/4 진솔: 만나요의 '설이 데려가기' → 데려가요 화면을 연 뒤 설이 굿즈 칸으로
+  document.querySelectorAll('.to-goods').forEach(function(a){ a.addEventListener('click', function(){
+    addEventListener('hashchange', function(){ requestAnimationFrame(function(){ document.getElementById('goods').scrollIntoView(); }); }, { once: true });
+    count('story.to-goods');
+  }); });
 
   // QR(노트 카드)로 들어온 손님: ?from=card 이면 한 줄 인사를 보이고 세기
   if(/[?&]from=card/.test(location.search)){document.getElementById('fromCard').hidden=false;count('qr.card')}
