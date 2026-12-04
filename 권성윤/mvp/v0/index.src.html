@@ -806,7 +806,7 @@
   body.sub-mode .hero,body.sub-mode main > section:not(.on){display:none}
   body.sub-mode main > section.on{min-height:calc(100vh - 160px);padding-top:56px}
   body.sub-mode main > section.on::before{display:none}
-  body.view-story .bar nav a[href="#story"],body.view-day .bar nav a[href="#walk"],body.view-goods .bar nav a[href="#shop"],body.view-outro .bar nav a[href="#taste"]{color:var(--seal)}
+  body.view-story .bar nav a[href="#story"],body.view-day .bar nav a[href="#walk"],body.view-goods .bar nav a[href="#shop"],body.view-outro .bar nav a[href="#taste"],body.view-walk .bar nav a[href="#walk"],body.view-taste .bar nav a[href="#taste"],body.view-shop .bar nav a[href="#shop"]{color:var(--seal)}
   .story-back{text-align:center;margin-top:28px}.story-back a{color:var(--muted);font-size:15px;text-decoration:none;border-bottom:1px solid var(--hair)}
   .story-back.on-dark a{color:rgba(237,235,221,.8);border-bottom-color:rgba(237,235,221,.4)}
   .sub-links{text-align:center;margin:28px 0 0}
@@ -912,7 +912,13 @@
   @media (pointer:fine){html,body,*{cursor:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAUQSURBVFhH7ZZfTFtVHMdJ5otPe1lMfDLqHkx8Mfrgmw++aXzQxBGy4TazhRn/xM0Rx5BtkDoGE+Y2NpBR/rSMdrYMCh3t2pVe/vYPt4XSltLS/y23f2hLad0cDNzXe0owOC66rEQf9Caf3Hu/95zv73vP6bmnBf8fAP5VOMWdZu/br1u5dAKnuJOQ4jRNY7sQW4SdhhSuqjqXfwBisJ3JBhttNtqRM5/fgv37i/ILQDrru5owIWrc1ojoMecEpgW1SAcduXaEt958A4cOFecfgL7Mg/b4EaRnR/8wJywkEiUb11FKDFdDFRJmba6NwaDHrl0FOHz4k/wDzIlbEFQrseS1wO9xQ6czoF/Wi5tCIWijLlfgUcKH1HA/Fgyq3P2Z8lN4Yc9uFO77KP8AEcd0zoRADQ5jhNLg6kUefqypQijgRYQJusiz1XSYWl5Yvy798ihKDhXh5FfHkEwslHB5bxG4IGapiA/psAOrmVilkVKiq/kSbv5Uj9vCJkg6mmClh3MBHz+InyRnm0mHu93tMFIDGOjuRNDv5RyFP91wQTrdT4SpRS+NbNiG+5EZpPxTULHmZqoP5qE+DMo6sZwKRNYy8/1rSyHT40zIxDj08E9pkQzNgPFasRANU88cIGIfRtqtx/L8JB4xFqzE7Eh6aCyyQRb9k1gKWoCMP4tfgi78yojW0j6sJNyIz44jy7CBQzZkU7FKLv8twmZI8fDcFOJ2CpMaMc6XfY7y40cx1MPH/cAEFt0GLPlNeMhM466Uj+qzpWhtqEGSHamVRR8b0sg+NyPKBuF6e8IWYTOkE7/uLIJTGuiUEvSL+KCH7qCxnge3UYlscBIPI3bo1VI0X74Ai3EIks4WMO5JRN0mUN18RKdVCJiUzx7g1jUePKMyrDpoIDCD3xYDkdVMpDmbDJkyVgMe+mdArteykWYsMSIshEyI+bPpoBXjfW2wya8jbMtjBOzjSlh7r4EZlCI1oUaanfsM40CcfUsXu+Z97JpPBe3IzLNBvGZkzRSy1mE8CE9iWtkGs2z7ryeBU9wM6ewzKmDpuQKXRgi/7jb8ehkCtBJesxqMy8T+0p0IT1OYN90BY5QhaVND216Dhk/fRdC+/U5I4BSfhBhkol7Q0qtQXS3FSDsPwx3fY2ZkfW4Js5QEY63nMKvuBK+kEO+/+BwKX9uDOMO9/DbgFLkgJobuRgjKinGm6B1UnXgPN2Tf4nzXAZxvLUJT6cfQNlaAVnbhg1d24+BLBWivLv/Ltydwik9CTBRiPqz3REg5x8DYRjA0JkRhxavYV/EypH1ViNnX94Oox4y6Yx+ieO/z8MzY8g9ADJLxaJ1G8APMfc2IWgexEnfmjDuFFZCIeOtFluMnH7BLMmLTwq6VoPqLg39bnMApboaYjGnVuFJWAkvvdYwLa6Drugirog3ajnqMCC7BqemC9U4LbAo+ltzjUIkb4bJbdi5AMuTG7SunMSXnY1xyDUp+LVSttaAVIuh6WzEoqIOe/ToGaAU7FVrMjfU8VXECp/gkxMzSfwMGUS0Mty6BlgvgGpXDo1esY1TBOSJjl2kn5u51IDAxsHMBUslYZSjgw5iiGz31pzA1IICxpxkt5UfQdqYE7Wc/g/jCCTgpKdyjPaA6asB47Ds7AqlErNLtsEIrl7JbrxhD8p9RW34C1WVfo/a7b9DAOw2jRg6bXgu/c/2PC5cPF5wiF8T0aeHqvx2c4j/Jf/0oKPgdfYwa8ODB8icAAAAASUVORK5CYII=) 8 6,auto}a,button,[role=tab],.cup,.good,.door{cursor:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAUQSURBVFhH7ZZfTFtVHMdJ5otPe1lMfDLqHkx8Mfrgmw++aXzQxBGy4TazhRn/xM0Rx5BtkDoGE+Y2NpBR/rSMdrYMCh3t2pVe/vYPt4XSltLS/y23f2hLad0cDNzXe0owOC66rEQf9Caf3Hu/95zv73vP6bmnBf8fAP5VOMWdZu/br1u5dAKnuJOQ4jRNY7sQW4SdhhSuqjqXfwBisJ3JBhttNtqRM5/fgv37i/ILQDrru5owIWrc1ojoMecEpgW1SAcduXaEt958A4cOFecfgL7Mg/b4EaRnR/8wJywkEiUb11FKDFdDFRJmba6NwaDHrl0FOHz4k/wDzIlbEFQrseS1wO9xQ6czoF/Wi5tCIWijLlfgUcKH1HA/Fgyq3P2Z8lN4Yc9uFO77KP8AEcd0zoRADQ5jhNLg6kUefqypQijgRYQJusiz1XSYWl5Yvy798ihKDhXh5FfHkEwslHB5bxG4IGapiA/psAOrmVilkVKiq/kSbv5Uj9vCJkg6mmClh3MBHz+InyRnm0mHu93tMFIDGOjuRNDv5RyFP91wQTrdT4SpRS+NbNiG+5EZpPxTULHmZqoP5qE+DMo6sZwKRNYy8/1rSyHT40zIxDj08E9pkQzNgPFasRANU88cIGIfRtqtx/L8JB4xFqzE7Eh6aCyyQRb9k1gKWoCMP4tfgi78yojW0j6sJNyIz44jy7CBQzZkU7FKLv8twmZI8fDcFOJ2CpMaMc6XfY7y40cx1MPH/cAEFt0GLPlNeMhM466Uj+qzpWhtqEGSHamVRR8b0sg+NyPKBuF6e8IWYTOkE7/uLIJTGuiUEvSL+KCH7qCxnge3UYlscBIPI3bo1VI0X74Ai3EIks4WMO5JRN0mUN18RKdVCJiUzx7g1jUePKMyrDpoIDCD3xYDkdVMpDmbDJkyVgMe+mdArteykWYsMSIshEyI+bPpoBXjfW2wya8jbMtjBOzjSlh7r4EZlCI1oUaanfsM40CcfUsXu+Z97JpPBe3IzLNBvGZkzRSy1mE8CE9iWtkGs2z7ryeBU9wM6ewzKmDpuQKXRgi/7jb8ehkCtBJesxqMy8T+0p0IT1OYN90BY5QhaVND216Dhk/fRdC+/U5I4BSfhBhkol7Q0qtQXS3FSDsPwx3fY2ZkfW4Js5QEY63nMKvuBK+kEO+/+BwKX9uDOMO9/DbgFLkgJobuRgjKinGm6B1UnXgPN2Tf4nzXAZxvLUJT6cfQNlaAVnbhg1d24+BLBWivLv/Ltydwik9CTBRiPqz3REg5x8DYRjA0JkRhxavYV/EypH1ViNnX94Oox4y6Yx+ieO/z8MzY8g9ADJLxaJ1G8APMfc2IWgexEnfmjDuFFZCIeOtFluMnH7BLMmLTwq6VoPqLg39bnMApboaYjGnVuFJWAkvvdYwLa6Drugirog3ajnqMCC7BqemC9U4LbAo+ltzjUIkb4bJbdi5AMuTG7SunMSXnY1xyDUp+LVSttaAVIuh6WzEoqIOe/ToGaAU7FVrMjfU8VXECp/gkxMzSfwMGUS0Mty6BlgvgGpXDo1esY1TBOSJjl2kn5u51IDAxsHMBUslYZSjgw5iiGz31pzA1IICxpxkt5UfQdqYE7Wc/g/jCCTgpKdyjPaA6asB47Ds7AqlErNLtsEIrl7JbrxhD8p9RW34C1WVfo/a7b9DAOw2jRg6bXgu/c/2PC5cPF5wiF8T0aeHqvx2c4j/Jf/0oKPgdfYwa8ODB8icAAAAASUVORK5CYII=) 8 6,pointer!important}}
 </style>
 <style>
-/* 12/4 진솔: 쉬어요 칸 네 컷 미리 보기 한 줄 */
+/* 12/4 진솔: 쉬어요 칸 네 컷 미리 보기 한 줄. 첫 페이지에서는 안 보이고, 메뉴 쉬어요를 눌러 연 화면에서만 */
+body:not(.view-walk) .day-strip{display:none}
+/* 12/4 진솔: 메뉴(맛봐요·쉬어요·데려가요)도 누르면 그 칸만 새 화면으로. 첫 페이지에서는 처음으로 링크 숨김 */
+body:not(.sub-mode) .main-back{display:none}
+/* 12/4 진솔: 데려가요 화면에서는 설이 굿즈를 아래에 이어서. 따로 여는 설이 굿즈 버튼과 중간의 처음으로는 숨김 */
+body.view-shop main > section#goods{display:block}
+body.view-shop #shop .sub-links,body.view-shop #shop .main-back{display:none}
 .day-strip{display:block;margin:22px 0 26px;padding:14px 10px 12px;border:1px solid rgba(60,50,30,.12);border-radius:16px;background:rgba(255,255,255,.55);text-decoration:none;color:inherit}
 .day-strip ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
 .day-strip li{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
@@ -1011,6 +1017,7 @@
           <a class="map" href="https://map.kakao.com/?q=%EC%9D%98%EC%9E%AC%EB%AF%B8%EC%88%A0%EA%B4%80" target="_blank" rel="noopener">지도에서 보기 →</a></article>
         <article class="spot place-card" role="tabpanel" id="pc-teaedit" data-spot="teaedit" hidden><div class="pc-art alt"><img class="seoli" src="../../../진솔/emoticons/seoli_22.png" alt="찻상 앞에서 차를 마시는 설이"></div><span class="cat tea">茶 · 찻집에서, 느긋하게</span><b>티 에디트</b><p class="poem">산길이 막 시작되는 찻집에서,<br>오를 길을 그리며 천천히 한 잔.</p><dl><dt>춘설차</dt><dd>녹차 16,000원 · 홍차 10,000원</dd><dt>여는 날</dt><dd>금·토 13:00 ~ 21:00<br>일 13:00 ~ 19:00</dd><dt>가는 법</dt><dd>학동·증심사입구역 3번 출구 2분</dd></dl><a class="map" href="https://place.map.kakao.com/1053596789" target="_blank" rel="noopener">지도에서 보기 →</a></article>
       </div>
+      <p class="story-back main-back"><a href="#top">← 처음으로</a></p>
     </div>
   </section>
 
@@ -1043,6 +1050,7 @@
         </button>
       </div>
       <p class="sub-links"><a href="#outro">봄눈을 마시는 일</a></p>
+      <p class="story-back main-back"><a href="#top">← 처음으로</a></p>
     </div>
   </section>
 
@@ -1080,6 +1088,7 @@
         <p><b>발효차</b>90℃·3분</p>
       </div>
       <p class="sub-links"><a href="#goods">설이 굿즈</a></p>
+      <p class="story-back main-back"><a href="#top">← 처음으로</a></p>
     </div>
   </section>
 
@@ -1166,10 +1175,11 @@
   document.querySelectorAll('.spot[data-spot]').forEach(function(s){s.addEventListener('click',function(){count('spot.'+s.dataset.spot)})});
   // 설이 이야기 탭: #story 일 때만 그 칸만 보이고, 다른 메뉴를 누르면 본문으로 돌아온다
   function storyView(){
-    var id = location.hash.slice(1), sec = id && document.getElementById(id), v = !!(sec && sec.classList.contains('view'));
+    // 12/4 진솔: 메뉴의 맛봐요·쉬어요·데려가요(#taste·#walk·#shop)도 스크롤 대신 그 칸만 새 화면으로
+    var id = location.hash.slice(1), sec = id && document.getElementById(id), v = !!(sec && (sec.classList.contains('view') || ['walk','taste','shop'].indexOf(id) > -1));
     document.body.classList.toggle('sub-mode', v);
-    ['story','day','goods','outro'].forEach(function(k){ document.body.classList.toggle('view-' + k, v && id === k); });
-    document.querySelectorAll('main > section.view').forEach(function(s){ s.classList.toggle('on', v && s === sec); });
+    ['story','day','goods','outro','walk','taste','shop'].forEach(function(k){ document.body.classList.toggle('view-' + k, v && id === k); });
+    document.querySelectorAll('main > section').forEach(function(s){ s.classList.toggle('on', v && s === sec); });
     if (v) { scrollTo(0, 0); count('tab.' + id); }
     else if (sec) { sec.scrollIntoView(); }
   }
