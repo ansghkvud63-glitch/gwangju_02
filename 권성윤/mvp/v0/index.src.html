@@ -923,6 +923,19 @@ body:not(.sub-mode) .main-back{display:none}
 /* 12/4 진솔: 데려가요 화면에서는 설이 굿즈를 아래에 이어서. 따로 여는 설이 굿즈 버튼과 중간의 처음으로는 숨김 */
 body.view-shop main > section#goods{display:block}
 body.view-shop #shop .sub-links,body.view-shop #shop .main-back{display:none}
+/* 12/4 진솔: 휴대폰에서 춘설차 상품 세 개를 옆으로 넘기지 않고 세로 목록으로 (왼쪽 사진, 오른쪽 이름·설명·가격·사러 가기) */
+@media (max-width:640px){
+.tea-table .goods.three{display:grid!important;grid-template-columns:1fr!important;gap:10px!important;overflow:visible!important;padding:0 0 8px!important;margin:0!important}
+.tea-table .goods.three .good{flex:none!important;width:auto!important;min-width:0!important;max-width:none!important;display:grid!important;grid-template-columns:112px minmax(0,1fr)!important;align-items:center!important;border-radius:14px!important}
+.tea-table .goods.three .good .ph{width:112px!important;max-width:112px!important;aspect-ratio:1/1!important;height:100%!important;min-height:112px;margin:0!important}
+.tea-table .goods.three .good .tx{padding:12px 12px 12px 16px!important;min-width:0}
+.tea-table .goods.three .tx b{font-size:15px!important}
+.tea-table .goods.three .tx>span{font-size:12.5px!important}
+.tea-table .goods.three .buy{margin-top:8px!important;gap:8px!important;flex-wrap:nowrap!important}
+.tea-table .goods.three .price{font-size:17px!important}
+.tea-table .goods.three .go{font-size:12px!important;padding:7px 12px!important;white-space:nowrap}
+.tea-table .goods.three .ribbon{font-size:9.5px!important;padding:2px 5px!important;top:5px!important;left:5px!important}
+}
 /* 12/4 진솔: 휴대폰에서는 맨 위 쉬었茶 가랑께 제목을 가운데로 */
 @media (max-width:860px){.bar .wrap{justify-content:center!important}.bar .brand{margin:0 auto;justify-content:center}}
 .day-strip{display:block;margin:22px 0 26px;padding:14px 10px 12px;border:1px solid rgba(60,50,30,.12);border-radius:16px;background:rgba(255,255,255,.55);text-decoration:none;color:inherit}
