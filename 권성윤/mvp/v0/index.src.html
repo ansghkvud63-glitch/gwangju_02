@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>쉬었茶 가랑께 · 증심사 길 춘설차</title>
+<link rel="icon" type="image/png" href="img/favicon-seoli.png">
+<link rel="apple-touch-icon" href="img/favicon-seoli.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet">
@@ -799,25 +801,127 @@
   .cups::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:0;pointer-events:none;background:linear-gradient(rgba(246,242,232,.18),rgba(246,242,232,.18)),url("img/tea-cups.jpg") center 55%/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 20%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 20%,#000 80%,transparent 100%)}
   .cups .cup{z-index:1}
   /* 설이 이야기: 메뉴에서 누르면 따로 열리는 탭 */
-  body:not(.story-mode) #story{display:none}
-  body.story-mode .hero,body.story-mode main > section:not(#story){display:none}
-  body.story-mode #story{min-height:calc(100vh - 160px);padding-top:56px}
-  body.story-mode #story::before{display:none}
-  body.story-mode .bar nav a[href="#story"]{color:var(--seal)}
+  /* 12/3 설이 이야기 · 이렇게 쉬어 가요 · 설이 굿즈 · 봄눈을 마시는 일은 첫 페이지에서 빼고, 누르면 따로 열리는 칸(view)으로 */
+  body:not(.sub-mode) main > section.view{display:none}
+  body.sub-mode .hero,body.sub-mode main > section:not(.on){display:none}
+  body.sub-mode main > section.on{min-height:calc(100vh - 160px);padding-top:56px}
+  body.sub-mode main > section.on::before{display:none}
+  body.view-story .bar nav a[href="#story"],body.view-day .bar nav a[href="#walk"],body.view-goods .bar nav a[href="#shop"],body.view-outro .bar nav a[href="#taste"]{color:var(--seal)}
   .story-back{text-align:center;margin-top:28px}.story-back a{color:var(--muted);font-size:15px;text-decoration:none;border-bottom:1px solid var(--hair)}
+  .story-back.on-dark a{color:rgba(237,235,221,.8);border-bottom-color:rgba(237,235,221,.4)}
+  .sub-links{text-align:center;margin:28px 0 0}
+  .sub-links a{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:1px solid var(--hair);border-radius:99px;background:var(--card);color:var(--deep);font-size:15px;text-decoration:none}
+  .sub-links a::after{content:"→";color:var(--muted)}
+  /* 12/3 설이 굿즈: 잡지처럼 큰 한 장 + 작은 세 장. 한 화면에 다 보이고, 누르면 아래에서 크게 */
+  .seoli-goods .goods.g-mag{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:12px!important;max-width:720px;margin:28px auto 0!important;padding:0!important;overflow:visible!important}
+  .g-mag .good{flex:none!important;width:auto!important;max-width:none!important;cursor:pointer}
+  .g-mag .good:first-child{grid-column:1/-1}
+  .g-mag .good:first-child .ph{aspect-ratio:4/3}
+  .g-mag .good:first-child .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+  @media (min-width:861px){.g-mag .good:first-child .ph{aspect-ratio:16/8}}
+  .g-mag .good:first-child .tx{padding:14px 18px 16px}
+  .g-mag .good:first-child .tx b{font-family:var(--serif);font-size:20px;font-weight:500}
+  .g-mag .good:not(:first-child) .tx{padding:9px 8px 11px;align-items:center;text-align:center}
+  .g-mag .good:not(:first-child) .tx b{font-size:13px;font-weight:500;line-height:1.35;word-break:keep-all}
+  .g-mag .good .tx span,.g-mag .good .price,.g-mag .good .peek{display:none!important}
+  .g-mag .good .ph img{transition:transform .5s ease}
+  .g-mag .good:hover .ph img{transform:scale(1.04)}
+  dialog.gsheet{border:0;padding:0;background:transparent;width:100%;max-width:520px;max-height:100vh;margin:auto;overflow:visible}
+  dialog.gsheet::backdrop{background:rgba(36,55,43,.5);backdrop-filter:blur(3px)}
+  dialog.gsheet:focus,dialog.gsheet:focus-visible{outline:none}
+  .gs-box{position:relative;background:var(--card);border-radius:10px;overflow:hidden;box-shadow:0 30px 80px rgba(36,55,43,.3)}
+  .gs-box img{display:block;width:100%;max-height:68vh;object-fit:contain;background:#fff}
+  .gs-box b{display:block;padding:16px 20px 22px;font-family:var(--serif);font-size:19px;font-weight:500;text-align:center;color:var(--deep)}
+  .gs-x{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(251,248,241,.92);color:var(--deep);font-size:22px;line-height:1;cursor:pointer}
+  @media (max-width:860px){
+    dialog.gsheet[open]{margin:auto 0 0;max-width:none;animation:gsUp .32s ease}
+    .gs-box{border-radius:16px 16px 0 0}
+    .gs-box::before{content:"";position:absolute;top:8px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:rgba(36,55,43,.25);z-index:1}
+  }
+  @keyframes gsUp{from{transform:translateY(100%)}to{transform:none}}
   .cups .cup .front{background:rgba(253,251,246,.62)!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border-color:rgba(255,255,255,.7)!important}
+  /* 12/3 휴대폰 기준 손질 */
+  br.m-br{display:none}
+  /* 칸 사이 먹선 능선은 지저분해서 뺌 */
+  main > section + section::before{display:none!important;content:none!important}
+  /* 첫 화면 문: 누르면 짙은 초록으로 */
+  .hero .doors .door{transition:background .2s,color .2s,border-color .2s}
+  .hero .doors .door.on{background:var(--deep)!important;border-color:var(--deep)!important}
+  .hero .doors .door.on b{color:#FBF8F1!important}
+  .hero .doors .door.on .place,.hero .doors .door.on .place i{color:rgba(251,248,241,.75)!important}
+  .hero .doors .door.on .glyph{color:#FBF8F1!important;border-color:rgba(251,248,241,.6)!important}
+  @media (max-width:860px){
+    /* 위 메뉴: 가운데, 양옆 여백 같게 */
+    .bar nav{justify-content:center!important;width:100%!important;margin:0!important;padding:8px 0 10px!important;box-sizing:border-box}
+  }
+  @media (max-width:860px){
+    br.m-br{display:inline}
+    blockquote{word-break:keep-all}
+    /* 첫 화면: 한 화면 안에, 문 두 개는 나란히 */
+    .hero-grid{gap:6px!important}
+    /* 글은 왼쪽, 설이는 오른쪽 아래 (문 바로 위) */
+    .hero-grid{position:relative}
+    .hero-grid > div:first-child{text-align:left}
+    .hero-art{order:0!important;position:absolute!important;right:0;bottom:118px;width:124px;pointer-events:none}
+    .hero-art .seoli{width:128px!important}
+    .hero-art .seoli.cut{mix-blend-mode:normal!important;filter:drop-shadow(0 6px 10px rgba(36,55,43,.18))}
+    .hero h1{font-size:32px!important;margin-bottom:30px!important}
+    .hero .eyebrow{margin-bottom:12px}
+    .hero .ask{margin:190px 0 36px!important}
+    .hero{padding-bottom:74px!important}
+    .hero .doors,.place-tabs{grid-template-columns:1fr 1fr!important;gap:10px!important}
+    .doors.invite .door{padding:12px 12px 14px!important;row-gap:8px!important;column-gap:8px!important}
+    .doors.invite .door .glyph{width:30px!important;height:30px!important;font-size:15px!important}
+    .doors.invite .door b{font-size:16px!important}
+    .doors.invite .door .place i{font-size:12px}
+    .place-tabs{margin:24px 0 14px!important}
+    /* 설이 이야기: 설이가 글자를 가리지 않게, 글자는 위 · 설이는 아래 */
+    .video-slot{aspect-ratio:4/5!important;justify-content:flex-start!important;padding-top:44px}
+    .video-slot b{position:relative;z-index:1;padding:0 18px;text-align:center}
+    .video-slot .poster{width:62%!important;right:50%!important;transform:translateX(50%);bottom:-2%!important}
+    /* 집에서 한 잔: 상품 셋을 옆으로 넘겨 보기 */
+    .tea-table .goods{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:4px 16px 18px!important;scroll-padding-left:16px;scrollbar-width:none}.tea-table .goods::-webkit-scrollbar{display:none;-webkit-overflow-scrolling:touch}
+    .tea-table .good{flex:0 0 64%;scroll-snap-align:start}
+  }
+  /* 12/3 휴대폰: 쉼터 탭은 첫 화면 문과 겹치지 않게 한 줄 탭으로, 칸 소개 글은 15px 두 줄로 맞춤 */
+  @media (max-width:860px){
+    .place-tabs{display:flex!important;gap:0!important;margin:20px 0 14px!important;border-bottom:1px solid var(--hair)}
+    .doors.invite.place-tabs .door{flex:1;display:block!important;min-height:0!important;padding:10px 4px!important;background:none!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;box-shadow:none!important;opacity:1!important;text-align:center;transform:none!important;margin-bottom:-1px}
+    .doors.invite.place-tabs .door .glyph,.place-tabs .door .place{display:none!important}
+    .doors.invite.place-tabs .door b{font-size:15px!important;font-weight:500;color:var(--muted)!important}
+    .doors.invite.place-tabs .door[aria-selected=true]{border-bottom-color:var(--deep)!important;box-shadow:none!important}
+    .doors.invite.place-tabs .door[aria-selected=true] b{color:var(--deep)!important;font-weight:700}
+    .rest-lead,#walk .muted.poem.rest-lead,.tea-name span{font-size:15px!important;line-height:1.75!important;word-break:keep-all}
+    .rest-lead br{display:none}
+  }
+  /* 12/3 "설이와 한 잔, 어떠셨나요?"는 한 줄로 (좁은 폰에서는 글자를 화면 폭에 맞춰 줄임) */
+  h2.one-line{white-space:nowrap}
+  @media (max-width:860px){h2.one-line{font-size:min(28px,6.6vw)!important}}
+  /* 12/3 집에서 한 잔: 차 상품은 잘리지 않고 통째로 보이게 */
+  .tea-table .good .ph{aspect-ratio:4/3!important}
+  .tea-table .good .ph img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain!important;padding:6%;box-sizing:border-box}
+  /* 휴대폰: 설이 말풍선 · 노트 카드 · 상품 칸의 좌우 끝을 맞추고, 상품 카드는 크게 */
+  @media (max-width:860px){
+    .after-head .bubble{max-width:none!important;margin-right:0;margin-left:0}
+    .note-card{width:100%!important;max-width:none!important;justify-self:stretch!important;box-sizing:border-box;margin:0!important}
+    .tea-table .good{flex-basis:82%!important}
+  }
+  /* 641~860px(작은 태블릿 · 넓은 폰)에서는 영상 칸과 상품 카드 비율만 따로 */
+  @media (min-width:641px) and (max-width:860px){.video-slot{aspect-ratio:16/11!important}.video-slot .poster{width:40%!important}.tea-table .good{flex-basis:42%!important}.hero-art .seoli{width:150px!important}.hero-art{width:150px!important}}
+  /* 마우스 커서를 설이 얼굴로 (마우스가 있는 화면에서만, img/cursor-seoli.png 32px) */
+  @media (pointer:fine){html,body,*{cursor:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAUQSURBVFhH7ZZfTFtVHMdJ5otPe1lMfDLqHkx8Mfrgmw++aXzQxBGy4TazhRn/xM0Rx5BtkDoGE+Y2NpBR/rSMdrYMCh3t2pVe/vYPt4XSltLS/y23f2hLad0cDNzXe0owOC66rEQf9Caf3Hu/95zv73vP6bmnBf8fAP5VOMWdZu/br1u5dAKnuJOQ4jRNY7sQW4SdhhSuqjqXfwBisJ3JBhttNtqRM5/fgv37i/ILQDrru5owIWrc1ojoMecEpgW1SAcduXaEt958A4cOFecfgL7Mg/b4EaRnR/8wJywkEiUb11FKDFdDFRJmba6NwaDHrl0FOHz4k/wDzIlbEFQrseS1wO9xQ6czoF/Wi5tCIWijLlfgUcKH1HA/Fgyq3P2Z8lN4Yc9uFO77KP8AEcd0zoRADQ5jhNLg6kUefqypQijgRYQJusiz1XSYWl5Yvy798ihKDhXh5FfHkEwslHB5bxG4IGapiA/psAOrmVilkVKiq/kSbv5Uj9vCJkg6mmClh3MBHz+InyRnm0mHu93tMFIDGOjuRNDv5RyFP91wQTrdT4SpRS+NbNiG+5EZpPxTULHmZqoP5qE+DMo6sZwKRNYy8/1rSyHT40zIxDj08E9pkQzNgPFasRANU88cIGIfRtqtx/L8JB4xFqzE7Eh6aCyyQRb9k1gKWoCMP4tfgi78yojW0j6sJNyIz44jy7CBQzZkU7FKLv8twmZI8fDcFOJ2CpMaMc6XfY7y40cx1MPH/cAEFt0GLPlNeMhM466Uj+qzpWhtqEGSHamVRR8b0sg+NyPKBuF6e8IWYTOkE7/uLIJTGuiUEvSL+KCH7qCxnge3UYlscBIPI3bo1VI0X74Ai3EIks4WMO5JRN0mUN18RKdVCJiUzx7g1jUePKMyrDpoIDCD3xYDkdVMpDmbDJkyVgMe+mdArteykWYsMSIshEyI+bPpoBXjfW2wya8jbMtjBOzjSlh7r4EZlCI1oUaanfsM40CcfUsXu+Z97JpPBe3IzLNBvGZkzRSy1mE8CE9iWtkGs2z7ryeBU9wM6ewzKmDpuQKXRgi/7jb8ehkCtBJesxqMy8T+0p0IT1OYN90BY5QhaVND216Dhk/fRdC+/U5I4BSfhBhkol7Q0qtQXS3FSDsPwx3fY2ZkfW4Js5QEY63nMKvuBK+kEO+/+BwKX9uDOMO9/DbgFLkgJobuRgjKinGm6B1UnXgPN2Tf4nzXAZxvLUJT6cfQNlaAVnbhg1d24+BLBWivLv/Ltydwik9CTBRiPqz3REg5x8DYRjA0JkRhxavYV/EypH1ViNnX94Oox4y6Yx+ieO/z8MzY8g9ADJLxaJ1G8APMfc2IWgexEnfmjDuFFZCIeOtFluMnH7BLMmLTwq6VoPqLg39bnMApboaYjGnVuFJWAkvvdYwLa6Drugirog3ajnqMCC7BqemC9U4LbAo+ltzjUIkb4bJbdi5AMuTG7SunMSXnY1xyDUp+LVSttaAVIuh6WzEoqIOe/ToGaAU7FVrMjfU8VXECp/gkxMzSfwMGUS0Mty6BlgvgGpXDo1esY1TBOSJjl2kn5u51IDAxsHMBUslYZSjgw5iiGz31pzA1IICxpxkt5UfQdqYE7Wc/g/jCCTgpKdyjPaA6asB47Ds7AqlErNLtsEIrl7JbrxhD8p9RW34C1WVfo/a7b9DAOw2jRg6bXgu/c/2PC5cPF5wiF8T0aeHqvx2c4j/Jf/0oKPgdfYwa8ODB8icAAAAASUVORK5CYII=) 8 6,auto}a,button,[role=tab],.cup,.good,.door{cursor:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAUQSURBVFhH7ZZfTFtVHMdJ5otPe1lMfDLqHkx8Mfrgmw++aXzQxBGy4TazhRn/xM0Rx5BtkDoGE+Y2NpBR/rSMdrYMCh3t2pVe/vYPt4XSltLS/y23f2hLad0cDNzXe0owOC66rEQf9Caf3Hu/95zv73vP6bmnBf8fAP5VOMWdZu/br1u5dAKnuJOQ4jRNY7sQW4SdhhSuqjqXfwBisJ3JBhttNtqRM5/fgv37i/ILQDrru5owIWrc1ojoMecEpgW1SAcduXaEt958A4cOFecfgL7Mg/b4EaRnR/8wJywkEiUb11FKDFdDFRJmba6NwaDHrl0FOHz4k/wDzIlbEFQrseS1wO9xQ6czoF/Wi5tCIWijLlfgUcKH1HA/Fgyq3P2Z8lN4Yc9uFO77KP8AEcd0zoRADQ5jhNLg6kUefqypQijgRYQJusiz1XSYWl5Yvy798ihKDhXh5FfHkEwslHB5bxG4IGapiA/psAOrmVilkVKiq/kSbv5Uj9vCJkg6mmClh3MBHz+InyRnm0mHu93tMFIDGOjuRNDv5RyFP91wQTrdT4SpRS+NbNiG+5EZpPxTULHmZqoP5qE+DMo6sZwKRNYy8/1rSyHT40zIxDj08E9pkQzNgPFasRANU88cIGIfRtqtx/L8JB4xFqzE7Eh6aCyyQRb9k1gKWoCMP4tfgi78yojW0j6sJNyIz44jy7CBQzZkU7FKLv8twmZI8fDcFOJ2CpMaMc6XfY7y40cx1MPH/cAEFt0GLPlNeMhM466Uj+qzpWhtqEGSHamVRR8b0sg+NyPKBuF6e8IWYTOkE7/uLIJTGuiUEvSL+KCH7qCxnge3UYlscBIPI3bo1VI0X74Ai3EIks4WMO5JRN0mUN18RKdVCJiUzx7g1jUePKMyrDpoIDCD3xYDkdVMpDmbDJkyVgMe+mdArteykWYsMSIshEyI+bPpoBXjfW2wya8jbMtjBOzjSlh7r4EZlCI1oUaanfsM40CcfUsXu+Z97JpPBe3IzLNBvGZkzRSy1mE8CE9iWtkGs2z7ryeBU9wM6ewzKmDpuQKXRgi/7jb8ehkCtBJesxqMy8T+0p0IT1OYN90BY5QhaVND216Dhk/fRdC+/U5I4BSfhBhkol7Q0qtQXS3FSDsPwx3fY2ZkfW4Js5QEY63nMKvuBK+kEO+/+BwKX9uDOMO9/DbgFLkgJobuRgjKinGm6B1UnXgPN2Tf4nzXAZxvLUJT6cfQNlaAVnbhg1d24+BLBWivLv/Ltydwik9CTBRiPqz3REg5x8DYRjA0JkRhxavYV/EypH1ViNnX94Oox4y6Yx+ieO/z8MzY8g9ADJLxaJ1G8APMfc2IWgexEnfmjDuFFZCIeOtFluMnH7BLMmLTwq6VoPqLg39bnMApboaYjGnVuFJWAkvvdYwLa6Drugirog3ajnqMCC7BqemC9U4LbAo+ltzjUIkb4bJbdi5AMuTG7SunMSXnY1xyDUp+LVSttaAVIuh6WzEoqIOe/ToGaAU7FVrMjfU8VXECp/gkxMzSfwMGUS0Mty6BlgvgGpXDo1esY1TBOSJjl2kn5u51IDAxsHMBUslYZSjgw5iiGz31pzA1IICxpxkt5UfQdqYE7Wc/g/jCCTgpKdyjPaA6asB47Ds7AqlErNLtsEIrl7JbrxhD8p9RW34C1WVfo/a7b9DAOw2jRg6bXgu/c/2PC5cPF5wiF8T0aeHqvx2c4j/Jf/0oKPgdfYwa8ODB8icAAAAASUVORK5CYII=) 8 6,pointer!important}}
 </style>
 </head>
 <body>
 
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="#top"><img class="seoli" src="../../../진솔/emoticons/seoli_03.png" alt="">쉬었<span class="seal">茶</span> 가랑께</a>
+    <a class="brand" href="#top">쉬었<span class="seal">茶</span> 가랑께</a>
     <nav>
-      <a href="#taste">춘설차</a>
-      <a href="#story">설이 이야기</a>
-      <a href="#walk">쉼터</a>
-      <a href="#shop">집에서 한 잔</a>
+      <a href="#story">만나요</a>
+      <a href="#taste">맛봐요</a>
+      <a href="#walk">쉬어요</a>
+      <a href="#shop">데려가요</a>
     </nav>
   </div>
 </header>
@@ -828,7 +932,6 @@
   <div class="snow" id="snow"></div>
   <div class="wrap hero-grid">
     <div>
-      <div class="eyebrow">무등산 증심사 길 · 춘설차 기획전</div>
       <h1>설이 따라 걷다가,<br><em>춘설차 한 잔</em>에<br>쉬어 가요</h1>
       <p class="ask">어디서 마실까요?</p>
       <div class="doors invite">
@@ -843,14 +946,14 @@
       </div>
     </div>
     <div class="hero-art">
-      <img class="seoli" src="../../../진솔/emoticons/seoli_01.png" alt="입에 하얀 끝 찻잎을 물고 한 손을 흔들며 웃는 다람쥐 설이">
+      <img class="seoli cut" src="img/seoli-hero.png" alt="입에 하얀 끝 찻잎을 물고 한 손을 흔들며 웃는 다람쥐 설이">
     </div>
   </div>
 </div>
 
 <main>
   <!-- 2. 설이 인트로 스토리 영상 자리 (① 알게 한다) · 12/3 소개 글 대신 영상으로 -->
-  <section id="story">
+  <section id="story" class="view">
     <div class="wrap">
       <div class="rv" style="text-align:center">
         <div class="label" style="justify-content:center">SEOLI'S STORY</div>
@@ -869,9 +972,8 @@
   <section id="walk">
     <div class="wrap">
       <div class="rv">
-        <div class="label">REST STOPS</div>
         <h2>설이 따라<br>마실 나가 볼까요?</h2>
-        <p class="muted poem rest-lead">오르막에 숨이 차오를 즈음,<br>따뜻한 한 잔이 기다리는 자리가 두 군데 있어요.</p>
+        <p class="muted poem rest-lead">오르막에 숨이 차오를 즈음, <br>따뜻한 한 잔이 기다리는 자리가 두 군데 있어요.</p>
       </div>
       <div class="doors invite place-tabs" role="tablist" aria-label="쉼터 고르기">
         <button class="door" role="tab" data-place="uijae" aria-selected="true" aria-controls="pc-uijae">
@@ -886,18 +988,15 @@
       <div class="masil places" id="masil">
         <article class="spot place-card" role="tabpanel" id="pc-uijae" data-spot="uijae"><div class="pc-art"><img class="seoli" src="../../../진솔/emoticons/seoli_21.png" alt="붓 꼬리로 春 자를 쓰는 설이"></div><span class="cat tea">畫 · 그림 곁에서, 한 잔</span><b>의재미술관 1층 카페</b><p class="poem">춘설차를 되살린 화가의 그림 곁에서,<br>바로 그 차를 마셔요.</p>
           <dl><dt>춘설차</dt><dd>차세트 5,000원 (입장 포함)</dd><dt>여는 날</dt><dd>화~일 09:30 ~ 17:00 (4 ~ 9월 17:30)<br>설날·추석 제외</dd><dt>가는 길</dt><dd>증심사 입구에서 걸어서 20분, 오르막</dd></dl>
-          <div class="near"><h4>한 잔 뒤에</h4><ul>
-            <li><em>軒</em><div><b>춘설헌</b><span>계곡 건너편</span></div></li>
-            <li><em>山</em><div><b>증심사·무등산</b></div></li>
-          </ul></div>
           <a class="map" href="https://map.kakao.com/?q=%EC%9D%98%EC%9E%AC%EB%AF%B8%EC%88%A0%EA%B4%80" target="_blank" rel="noopener">지도에서 보기 →</a></article>
         <article class="spot place-card" role="tabpanel" id="pc-teaedit" data-spot="teaedit" hidden><div class="pc-art alt"><img class="seoli" src="../../../진솔/emoticons/seoli_22.png" alt="찻상 앞에서 차를 마시는 설이"></div><span class="cat tea">茶 · 찻집에서, 느긋하게</span><b>티 에디트</b><p class="poem">산길이 막 시작되는 찻집에서,<br>오를 길을 그리며 천천히 한 잔.</p><dl><dt>춘설차</dt><dd>녹차 16,000원 · 홍차 10,000원</dd><dt>여는 날</dt><dd>금·토 13:00 ~ 21:00<br>일 13:00 ~ 19:00</dd><dt>가는 법</dt><dd>학동·증심사입구역 3번 출구 2분</dd></dl><a class="map" href="https://place.map.kakao.com/1053596789" target="_blank" rel="noopener">지도에서 보기 →</a></article>
       </div>
+      <p class="sub-links"><a href="#day">이렇게 쉬어 가요</a></p>
     </div>
   </section>
 
   <!-- 3. 설이 네 컷: 글 대신 그림으로 -->
-  <section id="day">
+  <section id="day" class="view">
     <div class="wrap">
       <h2 class="rv center">이렇게 쉬어 가요</h2>
       <ol class="comic">
@@ -906,6 +1005,7 @@
         <li class="rv"><span class="n">III</span><img class="seoli" src="../../../진솔/emoticons/seoli_15.png" alt="찻주전자로 차를 따르는 설이"><b>한 잔 따르고</b></li>
         <li class="rv"><span class="n">IV</span><img class="seoli" src="../../../진솔/emoticons/seoli_22.png" alt="찻상 앞에 앉아 눈을 감고 차를 마시는 설이"><b>쉬어 가요</b></li>
       </ol>
+      <p class="story-back"><a href="#top">← 처음으로</a></p>
     </div>
   </section>
 
@@ -923,6 +1023,7 @@
           <span class="face back"><b>발효차</b><em>구수한 향</em><em>끝에 단맛</em><em>둥근 목 넘김</em></span>
         </button>
       </div>
+      <p class="sub-links"><a href="#outro">봄눈을 마시는 일</a></p>
     </div>
   </section>
 
@@ -933,8 +1034,8 @@
         <div class="rv">
           <div class="label">AFTER THE CUP</div>
           <p class="from-card" id="fromCard" hidden>찻잔 곁 카드를 따라 오셨군요</p>
-          <h2>설이와 한 잔,<br>어떠셨나요?</h2>
-          <div class="bubble"><small>설이</small>집에서도 한 잔 해요.</div>
+          <h2 class="one-line">설이와 한 잔, 어떠셨나요?</h2>
+          <div class="bubble"><small>설이</small>집에서도 한 잔 허실라요?</div>
         </div>
         <figure class="note-card rv" aria-label="찻자리에서 차와 함께 드리는 노트 카드">
           <div class="nc-top"><span>쉬었茶 가랑께 · 오늘의 한 잔</span><b>春雪</b></div>
@@ -943,7 +1044,7 @@
             <dt>맛</dt><dd>떫지 않고 부드럽게</dd>
             <dt>결</dt><dd>목을 가만히 데우며 넘어가요</dd>
           </dl>
-          <div class="nc-foot"><span>설이와 한 잔,<br>어떠셨나요?</span><i class="qr" aria-hidden="true"></i></div>
+          <div class="nc-foot"><span style="white-space:nowrap">설이와 한 잔, 어떠셨나요?</span><i class="qr" aria-hidden="true"></i></div>
         </figure>
       </div>
 
@@ -959,27 +1060,29 @@
         <p><b>녹차</b>80℃·3분</p>
         <p><b>발효차</b>90℃·3분</p>
       </div>
+      <p class="sub-links"><a href="#goods">설이 굿즈</a></p>
     </div>
   </section>
 
   <!-- 8. 설이 굿즈 (준비 중 · 팔지 않음) -->
-  <section class="shop seoli-goods" id="goods">
+  <section class="shop seoli-goods view" id="goods">
     <div class="wrap">
       <div class="rv">
         <div class="label">SEOLI GOODS</div>
         <h2>"나도 같이<br>데려가실라요?"</h2>
       </div>
-      <div class="goods">
-        <div class="good rv"><div class="ph"><img src="../../../진솔/images/goods/설이_아크릴키링_찻잎.webp" alt="찻잎을 두 손으로 든 설이 아크릴 키링"></div><div class="tx"><b>설이 아크릴 키링</b></div></div>
-        <div class="good rv"><div class="ph"><img src="../../../진솔/images/goods/설이_아크릴키링_등산.webp" alt="등산객 옆에서 찻잎을 든 설이 아크릴 키링"></div><div class="tx"><b>설이 마실 키링</b></div></div>
-        <div class="good rv"><div class="ph"><img src="../../../진솔/images/goods/설이_인형키링_1.jpg" alt="찻잎을 물고 손을 흔드는 복슬복슬한 설이 인형 키링이 가방에 매달린 모습"></div><div class="tx"><b>설이 인형 키링</b></div></div>
+      <div class="goods g-mag">
+        <button type="button" class="good rv gv" aria-haspopup="dialog"><div class="ph"><img src="../../../진솔/images/goods/설이_아크릴키링_찻잎.webp" alt="찻잎을 두 손으로 든 설이 아크릴 키링"></div><div class="tx"><b>설이 아크릴 키링</b></div></button>
+        <button type="button" class="good rv gv" aria-haspopup="dialog"><div class="ph"><img src="../../../진솔/images/goods/설이_아크릴키링_등산.webp" alt="등산객 옆에서 찻잎을 든 설이 아크릴 키링"></div><div class="tx"><b>설이 마실 키링</b></div></button>
+        <button type="button" class="good rv gv" aria-haspopup="dialog"><div class="ph"><img src="../../../진솔/images/goods/설이_인형키링_1.jpg" alt="찻잎을 물고 손을 흔드는 복슬복슬한 설이 인형 키링이 가방에 매달린 모습"></div><div class="tx"><b>설이 인형 키링</b></div></button>
         <button type="button" class="good rv open-sticker" id="stickerOpen" aria-haspopup="dialog"><div class="ph"><img src="../../../진솔/images/goods/설이_스티커_말랑콩떡.webp" alt="설이 스티커 시트"><em class="peek">눌러서 보기</em></div><div class="tx"><b>설이 그림엽서·스티커</b><span>스티커 24종</span><div class="price soon"><u>스티커 보기</u></div></div></button>
       </div>
+      <p class="story-back"><a href="#top">← 처음으로</a></p>
     </div>
   </section>
 
   <!-- 9. 마무리: 춘설차 이름을 한 번 더 · 마지막 문구 (추사 김정희 글씨 「靜坐處茶半香初」, 옛 글) -->
-  <section id="outro">
+  <section id="outro" class="view">
     <div class="wrap">
       <div class="outro-name rv">
         <img class="seoli" src="../../../진솔/emoticons/seoli_03.png" alt="눈을 감고 웃으며 찻잎을 두 손으로 안은 설이">
@@ -988,9 +1091,10 @@
       </div>
       <figure class="outro-end rv">
         <p class="o-han">靜坐處 茶半香初</p>
-        <blockquote>고요히 앉은 자리,<br>차는 반쯤 비었어도 향은 처음 그대로.</blockquote>
+        <blockquote>고요히 앉은 자리,<br>차는 반쯤 비었어도<br class="m-br"> 향은 처음 그대로.</blockquote>
         <figcaption>추사 김정희</figcaption>
       </figure>
+      <p class="story-back on-dark"><a href="#top">← 처음으로</a></p>
     </div>
   </section>
 
@@ -1028,6 +1132,7 @@
   document.querySelectorAll('.place-tabs .door').forEach(function(t){t.addEventListener('click',function(){pickPlace(t.dataset.place);count('tab.'+t.dataset.place)})});
   // 첫 화면 두 초대 카드: 같은 자리를 골라 둔 채 쉼터 칸으로
   document.querySelectorAll('.hero .door[data-spot]').forEach(function(d){d.addEventListener('click',function(){
+    document.querySelectorAll('.hero .door[data-spot]').forEach(function(x){x.classList.toggle('on',x===d)});
     var card=pickPlace(d.dataset.spot);if(!card)return;
     count('door.'+d.dataset.spot);
     document.getElementById('walk').scrollIntoView({behavior:'smooth'});
@@ -1041,7 +1146,14 @@
 
   document.querySelectorAll('.spot[data-spot]').forEach(function(s){s.addEventListener('click',function(){count('spot.'+s.dataset.spot)})});
   // 설이 이야기 탭: #story 일 때만 그 칸만 보이고, 다른 메뉴를 누르면 본문으로 돌아온다
-  function storyView(){ var s = location.hash === '#story'; document.body.classList.toggle('story-mode', s); if (s) { scrollTo(0, 0); count('tab.story'); } else if (location.hash.length > 1) { var el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); } }
+  function storyView(){
+    var id = location.hash.slice(1), sec = id && document.getElementById(id), v = !!(sec && sec.classList.contains('view'));
+    document.body.classList.toggle('sub-mode', v);
+    ['story','day','goods','outro'].forEach(function(k){ document.body.classList.toggle('view-' + k, v && id === k); });
+    document.querySelectorAll('main > section.view').forEach(function(s){ s.classList.toggle('on', v && s === sec); });
+    if (v) { scrollTo(0, 0); count('tab.' + id); }
+    else if (sec) { sec.scrollIntoView(); }
+  }
   addEventListener('hashchange', storyView); storyView();
 
   // QR(노트 카드)로 들어온 손님: ?from=card 이면 한 줄 인사를 보이고 세기
@@ -1049,6 +1161,27 @@
   document.querySelectorAll('.good[data-shop]').forEach(function(a){a.addEventListener('click',function(){count('shop.'+a.dataset.shop)})});
 
 
+})();
+</script>
+
+<!-- 설이 굿즈 크게 보기 (12/3, 휴대폰에서는 아래에서 올라옴) -->
+<dialog class="gsheet" id="goodSheet" aria-labelledby="gsName">
+  <div class="gs-box">
+    <button type="button" class="gs-x" id="goodSheetX" aria-label="닫기">×</button>
+    <img id="gsImg" src="" alt="">
+    <b id="gsName"></b>
+  </div>
+</dialog>
+<script>
+(function(){
+  var dlg=document.getElementById('goodSheet'), im=document.getElementById('gsImg'), nm=document.getElementById('gsName');
+  document.querySelectorAll('.g-mag .gv').forEach(function(g){g.addEventListener('click',function(){
+    var src=g.querySelector('img'); im.src=src.src; im.alt=src.alt; nm.textContent=g.querySelector('.tx b').textContent;
+    if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+    if(typeof count==='function')count('goods.view');
+  })});
+  document.getElementById('goodSheetX').addEventListener('click',function(){dlg.close()});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
 })();
 </script>
 

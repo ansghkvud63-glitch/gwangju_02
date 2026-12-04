@@ -19,8 +19,9 @@ $out = [regex]::Replace($src, '(["''])((?:\.\./|img/)[^"'']+\.(?:png|jpg|jpeg|we
   if (-not $cache.ContainsKey($rel)) {
     $img = [Drawing.Image]::FromFile([IO.Path]::GetFullPath((Join-Path $dir $rel)))
     # 스티커 시안(sticker_mockup)은 칼선 효과에 투명 배경이 필요해서 PNG 그대로 줄인다 (진솔 build-prototype.ps1 과 같게)
-    $keepAlpha = $rel -like '*sticker_mockup*'
-    $max = if ($rel -like '*teafield*' -or $rel -like '*img/tea-*') { 1280 } elseif ($rel -like '*img/hanok-*' -or $rel -like '*img/gallery*') { 960 } elseif ($keepAlpha) { 220 } else { 480 }   # 배경 사진은 크게
+    # 첫 화면 설이(img/seoli-hero.png)도 사진 위에 올라가서 누끼(투명 배경)를 지킨다 (12/3)
+    $keepAlpha = $rel -like '*sticker_mockup*' -or $rel -like '*img/seoli-hero*' -or $rel -like '*img/favicon-*'
+    $max = if ($rel -like '*img/favicon-*') { 64 } elseif ($rel -like '*teafield*' -or $rel -like '*img/tea-*') { 1280 } elseif ($rel -like '*img/hanok-*' -or $rel -like '*img/gallery*') { 960 } elseif ($rel -like '*img/seoli-hero*') { 480 } elseif ($keepAlpha) { 220 } else { 480 }   # 배경 사진은 크게
     $k = [Math]::Min(1.0, $max / [Math]::Max($img.Width, $img.Height))
     $bmp = New-Object Drawing.Bitmap ([int]($img.Width*$k)), ([int]($img.Height*$k))
     $g = [Drawing.Graphics]::FromImage($bmp); $g.InterpolationMode = 'HighQualityBicubic'
