@@ -16,6 +16,10 @@ $out = [regex]::Replace($src, '(["''])((?:\.\./|img/)[^"'']+\.(?:png|jpg|jpeg|we
   if (-not $cache.ContainsKey($rel) -and $rel -like '*.webp') {
     $cache[$rel] = 'data:image/webp;base64,' + [Convert]::ToBase64String([IO.File]::ReadAllBytes([IO.Path]::GetFullPath((Join-Path $dir $rel))))
   }
+  # 12/4: 문화평이 정리한 춘설차 상품 사진(img/pack-*.jpg)은 줄이거나 다시 저장하지 않고 그대로 넣는다
+  if (-not $cache.ContainsKey($rel) -and $rel -like 'img/pack-*') {
+    $cache[$rel] = 'data:image/jpeg;base64,' + [Convert]::ToBase64String([IO.File]::ReadAllBytes([IO.Path]::GetFullPath((Join-Path $dir $rel))))
+  }
   if (-not $cache.ContainsKey($rel)) {
     $img = [Drawing.Image]::FromFile([IO.Path]::GetFullPath((Join-Path $dir $rel)))
     # 스티커 시안(sticker_mockup)은 칼선 효과에 투명 배경이 필요해서 PNG 그대로 줄인다 (진솔 build-prototype.ps1 과 같게)
