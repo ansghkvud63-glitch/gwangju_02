@@ -919,6 +919,8 @@ body:not(.sub-mode) .main-back{display:none}
 /* 12/4 진솔: 데려가요 화면에서는 설이 굿즈를 아래에 이어서. 따로 여는 설이 굿즈 버튼과 중간의 처음으로는 숨김 */
 body.view-shop main > section#goods{display:block}
 body.view-shop #shop .sub-links,body.view-shop #shop .main-back{display:none}
+/* 12/4 진솔: 휴대폰에서는 맨 위 쉬었茶 가랑께 제목을 가운데로 */
+@media (max-width:860px){.bar .wrap{justify-content:center!important}.bar .brand{margin:0 auto;justify-content:center}}
 .day-strip{display:block;margin:22px 0 26px;padding:14px 10px 12px;border:1px solid rgba(60,50,30,.12);border-radius:16px;background:rgba(255,255,255,.55);text-decoration:none;color:inherit}
 .day-strip ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
 .day-strip li{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
@@ -1097,7 +1099,7 @@ body.view-shop #shop .sub-links,body.view-shop #shop .main-back{display:none}
     <div class="wrap">
       <div class="rv">
         <div class="label">SEOLI GOODS</div>
-        <h2>"나도 같이<br>데려가실라요?"</h2>
+        <h2 class="one-line">"나도 같이 데려가실라요?"</h2>
       </div>
       <div class="goods g-mag">
         <button type="button" class="good rv gv" aria-haspopup="dialog"><div class="ph"><img src="../../../진솔/images/goods/설이_아크릴키링_찻잎.webp" alt="찻잎을 두 손으로 든 설이 아크릴 키링"></div><div class="tx"><b>설이 아크릴 키링</b></div></button>
