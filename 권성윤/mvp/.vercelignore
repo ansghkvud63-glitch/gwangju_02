@@ -1,3 +1,6 @@
 # Vercel에는 화면이 쓰는 index.html 하나만 올린다 (my-mvp.md · v0 원본은 올리지 않음)
 /*
 !index.html
+
+# Analytics 주소(/8ebfab6fbc255c69/...)는 빌드를 거친 배포에만 붙어서 vercel.json도 올린다
+!vercel.json
