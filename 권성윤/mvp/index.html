@@ -1026,6 +1026,22 @@ body.view-shop #shop .sub-links,body.view-shop #shop .main-back{display:none}
   .bg-name input{font:inherit;font-weight:400;font-size:16px;width:min(240px,70vw);min-height:42px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.95);color:var(--ink);text-align:center}
   .bg-name input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
   .bg-cover small.bg-name-note{font-size:12px;opacity:.85;margin-top:-6px}
+  .bg-hud > span.bg-board{background:rgba(201,138,58,.9);font-weight:600;border-radius:12px;line-height:1.45}
+  .bg-hud > span[hidden]{display:none}
+  .bg-game{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:min(320px,calc(100% - 24px));padding:12px 16px 14px;border-radius:16px;background:rgba(248,245,238,.96);box-shadow:0 8px 24px rgba(0,0,0,.18);color:var(--ink);text-align:center;z-index:4}
+  .bg-game[hidden]{display:none}
+  .bg-g-top{display:flex;justify-content:space-between;align-items:baseline;margin:0;font-size:15px}
+  .bg-g-top b{font-size:18px;color:var(--pine)}
+  .bg-g-top span{font-variant-numeric:tabular-nums;color:var(--muted,#6b6a5e)}
+  .bg-g-tip{margin:6px 0 0;font-size:13px;line-height:1.5}
+  .bg-g-tip b.g{color:#b8871c}.bg-g-tip b.s{color:#6c8aa3}
+  .bg-g-res{margin:8px 0 0;font-size:26px;font-weight:800;color:var(--pine)}
+  .bg-game .bg-acts{display:flex;gap:8px;margin-top:12px}
+  .bg-cup{position:relative;width:96px;height:110px;margin:12px auto 4px;border:4px solid #9fb8a3;border-top:0;border-radius:0 0 40px 40px;overflow:hidden;background:#fff}
+  .bg-cup .tea{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#d9cf7a,#b9ad4f)}
+  .bg-cup .line{position:absolute;left:-4px;right:-4px;height:0;border-top:2px dashed #c0392b}
+  .bg-game #bgPourBtn{margin-top:10px;width:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+  @media (max-width:600px){.bg-game{top:auto;bottom:12px}}
 </style>
 <!-- /brew:style -->
 </head>
@@ -1236,7 +1252,7 @@ body.view-shop #shop .sub-links,body.view-shop #shop .main-back{display:none}
       <div class="brew-head">
         <p class="brew-kicker">설이네 마루</p>
         <h2>랜선 티타임,<br>설이네 마루에서 같이 한 잔</h2>
-        <p class="brew-how">방향키 · WASD로 걸어요 (휴대폰은 왼쪽 아래를 끌어요). 빈 방석 앞에서 <b>E</b>나 앉기 버튼을 누르면 차를 우려요. 같이 들어온 사람과 이모지로만 이야기하고, 앉아서 다 같이 짠 해요.</p>
+        <p class="brew-how">방향키 · WASD로 걸어요 (휴대폰은 왼쪽 아래를 끌어요). 빈 방석 앞에서 <b>E</b>나 앉기 버튼을 누르면 차를 우려요. 같이 들어온 사람과 이모지로만 이야기하고, 앉아서 다 같이 짠 해요. 마루 앞 풀밭에서는 <b>찻잎 받기</b> · <b>따르기 놀이</b>를 할 수 있어요. 왼쪽 대숲에는 <b>혼자 쉬는 자리</b>, 오른쪽에는 <b>여섯 자리 큰 마루</b>가 있어요.</p>
       </div>
       <div class="bg-stage" id="bgStage">
         <canvas id="bgCanvas" aria-label="설이네 마루 3D 화면"></canvas>
@@ -1249,7 +1265,9 @@ body.view-shop #shop .sub-links,body.view-shop #shop .main-back{display:none}
           <small id="bgLoad">3D 화면이라 처음 여는 데 몇 초 걸려요</small>
         </div>
         <p class="bg-say" id="bgSay" hidden></p>
-        <div class="bg-hud" id="bgHud" hidden><span id="bgCount"></span><div class="bg-talk" id="bgTalk"></div></div>
+        <div class="bg-hud" id="bgHud" hidden><span id="bgCount"></span><span class="bg-board" id="bgBoard" hidden></span><div class="bg-talk" id="bgTalk"></div></div>
+        <button type="button" class="bg-btn bg-sit" id="bgPlay" hidden></button>
+        <div class="bg-game" id="bgGame" hidden></div>
         <button type="button" class="bg-btn bg-sit" id="bgSit" hidden>찻상에 앉기 <kbd>E</kbd></button>
         <div class="bg-joy" id="bgJoy" hidden><i></i></div>
         <div class="bg-panel" id="bgPanel" hidden>
@@ -1531,8 +1549,8 @@ body.view-shop #shop .sub-links,body.view-shop #shop .main-back{display:none}
     scene.add(new THREE.HemisphereLight(0xf4ead2, 0x5c7448, 0.95));
     var sun = new THREE.DirectionalLight(0xffe2b0, 1.6);
     sun.position.set(-9, 14, 7); sun.castShadow = true;
-    sun.shadow.mapSize.set(1024, 1024);
-    var sc = sun.shadow.camera; sc.left = -13; sc.right = 13; sc.top = 13; sc.bottom = -13; sc.near = 1; sc.far = 50;
+    sun.shadow.mapSize.set(2048, 2048);
+    var sc = sun.shadow.camera; sc.left = -28; sc.right = 28; sc.top = 18; sc.bottom = -18; sc.near = 1; sc.far = 50;
     sun.shadow.bias = -0.0006;
     scene.add(sun);
 
@@ -1611,10 +1629,14 @@ body.view-shop #shop .sub-links,body.view-shop #shop .main-back{display:none}
     [[-.85, -.42], [.85, -.42], [-.85, .42], [.85, .42]].forEach(function(p){ table.add(mesh(new THREE.BoxGeometry(.1, .38, .1), woodD, p[0], .19, p[1])); });
     scene.add(table);
     var cushion = function(x, z, c){ var m = mesh(new THREE.BoxGeometry(.9, .1, .9), M(c, {roughness: 1}), x, .36, z); scene.add(m); return m; };
-    var SEATS = [[0, .15], [-1.75, -1.1], [1.75, -1.1], [0, -2.35]];
-    var cushions = SEATS.map(function(p, i){ return cushion(p[0], p[1], i % 2 ? 0xb57a5a : 0x7a8f6a); });
+    // 자리: [x, z, 상 가운데 x, z, 화로 x, z]. 0~3 설이네 마루 · 4 대숲 혼자 자리 · 5~10 단청 큰 마루
+    var SEATS = [[0, .15, 0, -1.1, 1.55, -2.3], [-1.75, -1.1, 0, -1.1, 1.55, -2.3], [1.75, -1.1, 0, -1.1, 1.55, -2.3], [0, -2.35, 0, -1.1, 1.55, -2.3],
+      [-17, -.95, -17, 0, -15.85, -1.05],
+      [16.8, 1.05, 16.8, 0, 20.75, 0], [18, 1.05, 18, 0, 20.75, 0], [19.2, 1.05, 19.2, 0, 20.75, 0], [16.8, -1.05, 16.8, 0, 20.75, 0], [18, -1.05, 18, 0, 20.75, 0], [19.2, -1.05, 19.2, 0, 20.75, 0]];
+    var cushions = SEATS.map(function(p, i){ return cushion(p[0], p[1], i < 4 ? (i % 2 ? 0xb57a5a : 0x7a8f6a) : i === 4 ? 0x8f9a7a : (i % 2 ? 0x2e5f9e : 0xa8392b)); });
     var TOP = TABLE.y + .47;
     // 화로 + 주전자 (찻상 오른쪽)
+    var teaStart = scene.children.length;
     var KET = new THREE.Vector3(1.55, .3, -2.3);
     scene.add(mesh(new THREE.CylinderGeometry(.3, .26, .32, 16), M(0x4a4440), KET.x, KET.y + .16, KET.z));
     var ember = mesh(new THREE.CylinderGeometry(.24, .24, .02, 16), M(0xff7a2f, {emissive: 0xff5a1a, emissiveIntensity: .6}), KET.x, KET.y + .33, KET.z, false); scene.add(ember);
@@ -1640,6 +1662,7 @@ body.view-shop #shop .sub-links,body.view-shop #shop .main-back{display:none}
       return {g: c, tea: t, fill: 0};
     });
     var tin = mesh(new THREE.CylinderGeometry(.08, .08, .18, 14), M(0x3e5b45, {roughness: .5}), -.75, TOP + .09, -1.25); scene.add(tin);
+    var teaObjs = scene.children.slice(teaStart);
 
     // 김 · 찻잎 · 봄눈
     var dotC = document.createElement('canvas'); dotC.width = dotC.height = 32;
@@ -1656,6 +1679,144 @@ body.view-shop #shop .sub-links,body.view-shop #shop .main-back{display:none}
     for(i = 0; i < 500; i++){ sp[i * 3] = (Math.random() - .5) * 40; sp[i * 3 + 1] = Math.random() * 14; sp[i * 3 + 2] = (Math.random() - .5) * 40; }
     scene.add(snow);
     var leaves = [];
+    var OBST2 = [];
+    // ── 다구 · 화로를 내가 앉은 자리 앞으로 옮긴다 (내 화면에서만) ──
+    var setP = new THREE.Group(), setI = new THREE.Group(); setP.add(setI); setI.position.set(-TABLE.x, 0, -TABLE.z); setP.position.set(TABLE.x, 0, TABLE.z); scene.add(setP);
+    var fireP = new THREE.Group(), fireI = new THREE.Group(); fireP.add(fireI); fireI.position.set(-KET.x, 0, -KET.z); fireP.position.set(KET.x, 0, KET.z); scene.add(fireP);
+    teaObjs.forEach(function(o){ (Math.hypot(o.position.x - KET.x, o.position.z - KET.z) < .5 ? fireI : setI).add(o); });
+    fireI.add(steam);
+    function placeSet(i){
+      var s = SEATS[i];
+      if(!s){ setP.position.set(TABLE.x, 0, TABLE.z); setP.rotation.y = 0; fireP.position.set(KET.x, 0, KET.z); }
+      else { setP.position.set(s[2], 0, s[3]); setP.rotation.y = Math.atan2(s[0] - s[2], s[1] - s[3]); fireP.position.set(s[4], 0, s[5]); }
+      statics.forEach(function(g4, k){ if(g4) g4.visible = k !== i; });
+    }
+
+    // ── 꾸미기 도구 ──
+    function canvasTex(w, h, paint){ var c = document.createElement('canvas'); c.width = w; c.height = h; paint(c.getContext('2d'), w, h); var t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+    function hboard(text, w, sub){
+      var t = canvasTex(512, 128, function(x, W, H){
+        x.fillStyle = '#3b2a1c'; x.fillRect(0, 0, W, H); x.strokeStyle = '#c9a25a'; x.lineWidth = 8; x.strokeRect(8, 8, W - 16, H - 16);
+        x.fillStyle = '#e8c779'; x.font = '700 58px "Noto Serif KR", serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, W / 2, H / 2 + 3);
+      });
+      return mesh(new THREE.PlaneGeometry(w, w / 4), new THREE.MeshStandardMaterial({map: t, roughness: .7}), 0, 0, 0, false);
+    }
+    function chorong(x, y, z, s){
+      var g5 = new THREE.Group(); g5.position.set(x, y, z); s = s || 1;
+      g5.add(mesh(new THREE.CylinderGeometry(.006, .006, .5, 4), woodD, 0, .45, 0, false));
+      g5.add(mesh(new THREE.CylinderGeometry(.17 * s, .17 * s, .2 * s, 12), M(0xc0392b, {emissive: 0xc0392b, emissiveIntensity: .55}), 0, .1 * s, 0, false));
+      g5.add(mesh(new THREE.CylinderGeometry(.17 * s, .17 * s, .2 * s, 12), M(0x2e5f9e, {emissive: 0x2e5f9e, emissiveIntensity: .45}), 0, -.1 * s, 0, false));
+      g5.add(mesh(new THREE.CylinderGeometry(.1 * s, .17 * s, .06 * s, 12), woodD, 0, .23 * s, 0, false));
+      scene.add(g5); return g5;
+    }
+    function plant(x, y, z, blossom){
+      var g6 = new THREE.Group(); g6.position.set(x, y, z);
+      g6.add(mesh(new THREE.CylinderGeometry(.24, .18, .3, 14), M(0x5c4a3d, {roughness: .6}), 0, .15, 0));
+      var trunk = mesh(new THREE.CylinderGeometry(.03, .05, .7, 6), woodD, .05, .6, 0); trunk.rotation.z = -.3; g6.add(trunk);
+      [[0, .95, 0, .26], [.22, .85, .08, .2], [-.15, .8, -.05, .18]].forEach(function(b){ var f = mesh(new THREE.SphereGeometry(b[3], 10, 8), M(blossom ? 0xe8b4c0 : 0x4d7a3a, {roughness: 1}), b[0], b[1], b[2]); f.scale.y = .75; g6.add(f); });
+      scene.add(g6); return g6;
+    }
+    function bell(x, y, z){ scene.add(mesh(new THREE.CylinderGeometry(.004, .004, .3, 4), woodD, x, y + .15, z, false)); scene.add(mesh(new THREE.ConeGeometry(.07, .14, 10, 1, true), M(0x6b5a3a, {metalness: .6, roughness: .4}), x, y, z, false)); }
+    function sign3d(text, x, y, z){ var s = card(text, 320, 64, 'rgba(36,55,43,.82)', '#fff', 30); s.scale.set(1.9, .38, 1); s.position.set(x, y, z); scene.add(s); return s; }
+
+    // ── 1. 설이네 마루 꾸미기: 현판 · 청사초롱 · 병풍 · 깔개 · 매화 화분 · 풍경 ──
+    var hyeon = hboard('설이네 마루', 2.4); hyeon.position.set(0, 3.95, 3.73); scene.add(hyeon);
+    [-3, 0, 3].forEach(function(x){ chorong(x, 3.62, 3.6); });
+    var screenTex = canvasTex(1536, 384, function(x, W, H){
+      x.fillStyle = '#efe6cf'; x.fillRect(0, 0, W, H);
+      x.fillStyle = 'rgba(70,80,72,.55)'; x.beginPath(); x.moveTo(0, H * .78);
+      for(var i = 0; i <= 24; i++){ var px = W * i / 24; x.lineTo(px, H * (.55 - .25 * Math.abs(Math.sin(i * .7)) - (i > 8 && i < 14 ? .12 : 0))); } x.lineTo(W, H); x.lineTo(0, H); x.fill();
+      x.fillStyle = 'rgba(70,80,72,.28)'; x.beginPath(); x.moveTo(0, H * .9);
+      for(i = 0; i <= 24; i++) x.lineTo(W * i / 24, H * (.7 - .12 * Math.abs(Math.cos(i * .9)))); x.lineTo(W, H); x.lineTo(0, H); x.fill();
+      x.fillStyle = '#b8392e'; x.beginPath(); x.arc(W * .82, H * .2, 26, 0, Math.PI * 2); x.fill();
+      x.strokeStyle = '#3a2a1e'; x.lineWidth = 5; x.beginPath(); x.moveTo(W * .05, H * .1); x.quadraticCurveTo(W * .14, H * .25, W * .2, H * .18); x.stroke();
+      x.fillStyle = '#e6a0ae'; [[.1, .16], [.15, .2], [.19, .17], [.13, .13]].forEach(function(p){ x.beginPath(); x.arc(W * p[0], H * p[1], 9, 0, Math.PI * 2); x.fill(); });
+      x.strokeStyle = '#6b4a2c'; x.lineWidth = 10; x.strokeRect(0, 0, W, H);
+      for(i = 1; i < 6; i++){ x.fillStyle = '#6b4a2c'; x.fillRect(W * i / 6 - 4, 0, 8, H); }
+    });
+    for(var pi = 0; pi < 6; pi++){
+      var tx2 = screenTex.clone(); tx2.repeat.set(1 / 6, 1); tx2.offset.set(pi / 6, 0); tx2.needsUpdate = true;
+      var panel = mesh(new THREE.BoxGeometry(.62, 1.5, .03), [woodD, woodD, woodD, woodD, new THREE.MeshStandardMaterial({map: tx2, roughness: .9}), woodD], -1.55 + pi * .62, 1.05, -3.35 + (pi % 2 ? .12 : 0));
+      panel.rotation.y = pi % 2 ? -.22 : .22; scene.add(panel);
+    }
+    var rugTex = canvasTex(256, 192, function(x, W, H){ x.fillStyle = '#2f5a4a'; x.fillRect(0, 0, W, H); x.fillStyle = '#8c2f2a'; x.fillRect(14, 14, W - 28, H - 28); x.strokeStyle = '#e3c27a'; x.lineWidth = 4; x.strokeRect(24, 24, W - 48, H - 48); x.strokeRect(36, 36, W - 72, H - 72); });
+    var rug = mesh(new THREE.PlaneGeometry(4.6, 3.6), new THREE.MeshStandardMaterial({map: rugTex, roughness: 1}), 0, .305, -1.05, false); rug.rotation.x = -Math.PI / 2; rug.receiveShadow = true; scene.add(rug);
+    plant(-4.1, .3, 3.1, true); plant(4.1, .3, 3.1, true); plant(-4.1, .3, -3.1, false);
+    bell(-4.6, 3.95, 3.6); bell(4.6, 3.95, 3.6);
+    OBST2.push([0, -3.3, .5], [-1.2, -3.3, .5], [1.2, -3.3, .5], [-4.1, 3.1, .35], [4.1, 3.1, .35], [-4.1, -3.1, .35]);
+
+    // ── 2. 대숲 혼자 자리 (정자 하나, 방석 하나) ──
+    var SX = -17, SZ = 0;
+    scene.add(mesh(new THREE.CylinderGeometry(2.5, 2.6, .3, 6), wood, SX, .15, SZ));
+    var thatch = M(0xb59a62, {roughness: 1});
+    for(var k = 0; k < 6; k++){ var an = k * Math.PI / 3 + Math.PI / 6; scene.add(mesh(new THREE.CylinderGeometry(.1, .12, 3.3, 8), woodD, SX + Math.cos(an) * 2.15, 1.95, SZ + Math.sin(an) * 2.15)); OBST2.push([SX + Math.cos(an) * 2.15, SZ + Math.sin(an) * 2.15, .3]); }
+    scene.add(mesh(new THREE.ConeGeometry(3.4, 1.5, 6), thatch, SX, 4.3, SZ));
+    scene.add(mesh(new THREE.SphereGeometry(.16, 10, 8), woodD, SX, 5.1, SZ));
+    var soloTop = mesh(new THREE.CylinderGeometry(.55, .55, .07, 20), M(0x5b3a22, {roughness: .5}), SX, .735, SZ); scene.add(soloTop);
+    scene.add(mesh(new THREE.CylinderGeometry(.12, .2, .4, 10), woodD, SX, .5, SZ));
+    OBST2.push([SX, SZ, .65], [SX + 1.15, SZ - 1.05, .4]);
+    // 대나무 숲 (왼쪽과 뒤 왼쪽, 앞과 뒤 가운데는 비워 차밭이 보이게)
+    var bam = [], bamLeaf = [];
+    for(k = 0; k < 70; k++){
+      var bx = SX - 3.2 - Math.random() * 4.5, bz = SZ - 5 + Math.random() * 10;
+      if(k % 3 === 0){ bx = SX - 2 + Math.random() * 3.5; bz = SZ - 3.4 - Math.random() * 2; if(Math.abs(bx - SX) < 1.1) continue; }
+      var bh = 4 + Math.random() * 2.5; bam.push([bx, bz, bh]);
+      for(var q2 = 0; q2 < 3; q2++) bamLeaf.push([bx + (Math.random() - .5) * .6, bh - .4 - q2 * .7, bz + (Math.random() - .5) * .6]);
+    }
+    var bamMesh = new THREE.InstancedMesh(new THREE.CylinderGeometry(.06, .07, 1, 6), M(0x6f9440, {roughness: .6}), bam.length);
+    var bamL = new THREE.InstancedMesh(new THREE.ConeGeometry(.45, .9, 7), M(0x5d8a3a, {roughness: 1}), bamLeaf.length);
+    bam.forEach(function(b, i){ tmp.position.set(b[0], b[2] / 2, b[1]); tmp.rotation.set((Math.random() - .5) * .08, 0, (Math.random() - .5) * .08); tmp.scale.set(1, b[2], 1); tmp.updateMatrix(); bamMesh.setMatrixAt(i, tmp.matrix); });
+    bamLeaf.forEach(function(b, i){ tmp.position.set(b[0], b[1], b[2]); tmp.rotation.set(Math.PI + (Math.random() - .5) * .5, Math.random() * 6, (Math.random() - .5) * .5); tmp.scale.set(1, .6, 1); tmp.updateMatrix(); bamL.setMatrixAt(i, tmp.matrix); });
+    tmp.rotation.set(0, 0, 0);
+    bamMesh.castShadow = bamL.castShadow = true; scene.add(bamMesh); scene.add(bamL);
+    OBST2.push([SX - 5.2, SZ, 2.2], [SX - 5.2, SZ - 3.5, 2], [SX - 5.2, SZ + 3.5, 2]);
+    // 석등 · 작은 연못 · 디딤돌
+    var stoneM = M(0x9a968c, {roughness: 1});
+    var sl = new THREE.Group(); sl.position.set(SX + 2.9, 0, SZ + 2.4);
+    sl.add(mesh(new THREE.CylinderGeometry(.32, .38, .2, 8), stoneM, 0, .1, 0)); sl.add(mesh(new THREE.CylinderGeometry(.1, .12, .8, 8), stoneM, 0, .6, 0));
+    sl.add(mesh(new THREE.BoxGeometry(.44, .36, .44), M(0xfff0c8, {emissive: 0xffc977, emissiveIntensity: .9}), 0, 1.18, 0)); sl.add(mesh(new THREE.ConeGeometry(.42, .32, 4), stoneM, 0, 1.52, 0)).rotation.y = Math.PI / 4;
+    scene.add(sl); OBST2.push([SX + 2.9, SZ + 2.4, .45]);
+    var pond = mesh(new THREE.CircleGeometry(1.25, 28), M(0x5f8a97, {roughness: .15, metalness: .2}), SX + .6, .02, SZ + 3.7, false); pond.rotation.x = -Math.PI / 2; pond.scale.set(1.3, 1, 1); scene.add(pond); OBST2.push([SX + .6, SZ + 3.7, 1.3]);
+    [[-1.4, 3.1], [-1.9, 4.0], [2.0, 4.3], [-.6, 5.1], [1.6, 5.0]].forEach(function(p){ var r2 = mesh(new THREE.SphereGeometry(.28, 8, 6), stoneM, SX + .6 + p[0] * .9, .05, SZ + p[1]); r2.scale.y = .35; scene.add(r2); });
+    var soloLight = new THREE.PointLight(0xffd59a, 3, 5, 1.6); soloLight.position.set(SX, 2.4, SZ); scene.add(soloLight);
+    sign3d('혼자 쉬는 자리', SX, 3.3, SZ + 2.6);
+
+    // ── 3. 단청 큰 마루 (여섯 자리) ──
+    var BX = 18, BZ = 0;
+    scene.add(mesh(new THREE.BoxGeometry(9.4, .5, 7.4), stoneM, BX, .1, BZ));
+    scene.add(mesh(new THREE.BoxGeometry(9, .3, 7), M(0x9a6a40), BX, .2, BZ));
+    var dan = M(0xa8392b, {roughness: .6}), danG = M(0x2f6b5a, {roughness: .6}), danB = M(0x3b6ea5);
+    [[-4.2, -3.2], [0, -3.2], [4.2, -3.2], [-4.2, 3.2], [0, 3.2], [4.2, 3.2]].forEach(function(p){ scene.add(mesh(new THREE.CylinderGeometry(.17, .19, 4.2, 12), dan, BX + p[0], 2.4, BZ + p[1])); OBST2.push([BX + p[0], BZ + p[1], .35]); });
+    [[0, 4.45, -3.2, 8.8, .26, .26], [0, 4.45, 3.2, 8.8, .26, .26], [-4.2, 4.45, 0, .26, .26, 6.8], [4.2, 4.45, 0, .26, .26, 6.8]].forEach(function(b){
+      scene.add(mesh(new THREE.BoxGeometry(b[3], b[4], b[5]), danG, BX + b[0], b[1], BZ + b[2]));
+      scene.add(mesh(new THREE.BoxGeometry(b[3] + .02, .07, b[5] + .02), danB, BX + b[0], b[1] - .1, BZ + b[2]));
+    });
+    var broof = mesh(new THREE.ConeGeometry(7.6, 1.7, 4, 1), M(0x353b40, {roughness: .7}), BX, 5.4, BZ); broof.rotation.y = Math.PI / 4; broof.scale.set(1.25, 1, .95); scene.add(broof);
+    scene.add(mesh(new THREE.BoxGeometry(3.2, .2, .3), M(0x2a2e31), BX, 6.2, BZ));
+    var btop = mesh(new THREE.BoxGeometry(3.8, .1, 1.3), M(0x5b3a22, {roughness: .5}), BX, .72, BZ); scene.add(btop);
+    [[-1.7, -.5], [1.7, -.5], [-1.7, .5], [1.7, .5]].forEach(function(p){ scene.add(mesh(new THREE.BoxGeometry(.12, .38, .12), woodD, BX + p[0], .5, BZ + p[1])); });
+    [-1.4, -.45, .45, 1.4].forEach(function(dx){ OBST2.push([BX + dx, BZ, .62]); });
+    OBST2.push([BX + 2.75, BZ, .45]);
+    var bhyeon = hboard('여섯 자리 큰 마루', 3); bhyeon.position.set(BX, 4.05, BZ + 3.37); scene.add(bhyeon);
+    for(k = -3; k <= 3; k++){ chorong(BX + k * 1.25, 3.85, BZ + 3.2, .8); chorong(BX + k * 1.25, 3.85, BZ - 3.2, .8); }
+    var bigLight = new THREE.PointLight(0xffc98a, 7, 9, 1.5); bigLight.position.set(BX, 2.6, BZ); scene.add(bigLight);
+    plant(BX - 4.4, .35, BZ + 3.5, false); plant(BX + 4.4, .35, BZ + 3.5, true);
+    sign3d('여섯 자리 큰 마루', BX, 3.0, BZ + 4.2);
+    // 큰 상 위 자리마다 놓인 찻잔 (내가 앉은 자리는 내 다구가 대신 놓인다)
+    var statics = [];
+    SEATS.forEach(function(s, i){
+      if(i < 5){ statics.push(null); return; }
+      var g7 = new THREE.Group(); g7.position.set(s[0], TOP, s[3] + (s[1] - s[3]) * .38);
+      g7.add(bowl(.075, .05, .07, celadon));
+      scene.add(g7); statics.push(g7);
+    });
+    var potB = mesh(new THREE.SphereGeometry(.15, 16, 12), clay, BX + .6, TOP + .12, BZ); potB.scale.y = .8; scene.add(potB);
+
+    // 지금 어느 마루에 있는지
+    var area = 'main';
+    if(location.search.indexOf('dbg') >= 0) window.__seoli = {go: function(x, z){ pos.set(x, deckY(x, z), z); }, sit: function(){ sit(); }, near: function(){ return near; }};
+    function zoneOf(x, z){ return Math.hypot(x - SX, z - SZ) < 6.5 ? 'solo' : (Math.abs(x - BX) < 6 && Math.abs(z - BZ) < 5.5) ? 'big' : 'main'; }
+
 
     // 설이: 홈페이지에 있는 진짜 설이 그림을 3D 마루 위에 세운다 (항상 화면을 보는 종이 인형 방식)
     var heroImg = document.querySelector('.hero-art img.seoli');
@@ -1706,14 +1867,16 @@ body.view-shop #shop .sub-links,body.view-shop #shop .main-back{display:none}
 
     // 움직이기
     var keys = {}, joy = {x: 0, y: 0}, pos = seoli.position, face = Math.PI;
-    var OBST = [[TABLE.x, TABLE.z, 1.15], [KET.x, KET.z, .45], [-4.6, -3.6, .35], [4.6, -3.6, .35], [-4.6, 3.6, .35], [4.6, 3.6, .35]];
+    function deckY(x, z){ return (Math.abs(x) < 5 && Math.abs(z) < 4) || Math.hypot(x - SX, z - SZ) < 2.45 || (Math.abs(x - BX) < 4.5 && Math.abs(z - BZ) < 3.5) ? .3 : 0; }
+    var OBST = [[TABLE.x, TABLE.z, 1.15], [KET.x, KET.z, .45], [-4.6, -3.6, .35], [4.6, -3.6, .35], [-4.6, 3.6, .35], [4.6, 3.6, .35]].concat(OBST2);
     addEventListener('keydown', function(e){
       if(!document.body.classList.contains('view-brew') || !ready) return;
       if(e.target.closest && e.target.closest('button, a, input, textarea')) return;
       var k = e.key.toLowerCase();
       if(['arrowup','arrowdown','arrowleft','arrowright',' '].indexOf(k) > -1) e.preventDefault();
       keys[k] = true;
-      if((k === 'e' || k === 'enter' || k === ' ') && !seated && near > -1) sit();
+      if((k === 'e' || k === 'enter' || k === ' ') && !seated && !game && near > -1) sit();
+      else if((k === 'e' || k === 'enter') && !seated && !game && nearSpot) startGame(nearSpot.kind);
       if(k === 'escape' && seated) standUp();
     });
     addEventListener('keyup', function(e){ keys[e.key.toLowerCase()] = false; });
@@ -1739,18 +1902,18 @@ body.view-shop #shop .sub-links,body.view-shop #shop .main-back{display:none}
     function sit(){
       if(near < 0 || taken(near)) return;
       mySeat = near; seated = true; $('bgSit').hidden = true; $('bgSay').hidden = true; sayT = 0; joyEl.hidden = true; $('bgPanel').hidden = false;
-      pos.set(SEATS[mySeat][0], .3, SEATS[mySeat][1]); seoliPose(true); net.push(true); talkBar();
+      pos.set(SEATS[mySeat][0], .3, SEATS[mySeat][1]); placeSet(mySeat); seoliPose(true); net.push(true); talkBar();
       T('brew-sit', '우려요: 찻상에 앉음');
       resetTea(); go('boil');
     }
     function standUp(){
       seated = false; step = null; $('bgPanel').hidden = true; joyEl.hidden = !touch;
-      var sx = SEATS[mySeat] || [0, .15], away = Math.hypot(sx[0] - TABLE.x, sx[1] - TABLE.z) || 1; pos.set(sx[0] + (sx[0] - TABLE.x) / away * .9, .3, sx[1] + (sx[1] - TABLE.z) / away * .9); mySeat = -1; seoliPose(false); net.push(true); talkBar(); say('언제든 다시 앉으면 돼라요.', 3);
+      var sx = SEATS[mySeat] || SEATS[0], away = Math.hypot(sx[0] - sx[2], sx[1] - sx[3]) || 1; pos.set(sx[0] + (sx[0] - sx[2]) / away * .9, .3, sx[1] + (sx[1] - sx[3]) / away * .9); mySeat = -1; placeSet(-1); seoliPose(false); net.push(true); talkBar(); say('언제든 다시 앉으면 돼라요.', 3);
     }
     function resetTea(){
       st = {heat: 0, temp: 1, spoons: 0, strength: 0, last: -1, result: ''};
       sukWater.visible = false; potTea.visible = false; cups.forEach(function(c){ c.fill = 0; c.tea.visible = false; });
-      leaves.forEach(function(l){ scene.remove(l); }); leaves = [];
+      leaves.forEach(function(l){ setI.remove(l); }); leaves = [];
     }
     var meter = $('bgMeter'), fill = $('bgFill'), needle = $('bgNeedle'), zone = $('bgZone'), acts = $('bgActs');
     function setMeter(show, z0, z1){ meter.hidden = !show; if(show){ zone.style.left = z0 * 100 + '%'; zone.style.width = (z1 - z0) * 100 + '%'; zone.hidden = z0 == null; } }
@@ -1825,7 +1988,7 @@ body.view-shop #shop .sub-links,body.view-shop #shop .main-back{display:none}
     function dropLeaves(){
       for(var n = 0; n < 7; n++){
         var l = mesh(new THREE.SphereGeometry(.025, 6, 4), leafM, pot.position.x + (Math.random() - .5) * .1, TOP + .5 + Math.random() * .2, pot.position.z + (Math.random() - .5) * .1, false);
-        l.scale.set(1, .4, 1.8); l.userData.v = 0; scene.add(l); leaves.push(l);
+        l.scale.set(1, .4, 1.8); l.userData.v = 0; setI.add(l); leaves.push(l);
       }
     }
 
@@ -1898,24 +2061,28 @@ body.view-shop #shop .sub-links,body.view-shop #shop .main-back{display:none}
       scene.add(g);
       return {g: g, spr: s, mat: mat, label: label, bb: bb, x: 0, z: 4, tx: 0, tz: 4, s: -1, d: 1, n: n, nm: nm, last: 0, sit: false, cheer: 0};
     }
-    function dropPeer(id){ var p = peers[id]; if(!p) return; scene.remove(p.g); delete peers[id]; hud(); }
+    function dropPeer(id){ var p = peers[id]; if(!p) return; scene.remove(p.g); delete peers[id]; hud(); if(typeof board === 'function') board(); }
     function num(v, lo, hi){ v = +v; return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : null; }
     function onMsg(m){
       if(!m || typeof m.id !== 'string' || !/^[a-z0-9]{6,20}$/.test(m.id) || m.id === me.id) return;
       if(m.t === 'bye') return dropPeer(m.id);
       var p = peers[m.id];
       if(m.t === 'p'){
-        var n = num(m.n, 1, 99), x = num(m.x, -10, 10), z = num(m.z, -7, 9), s = num(m.s, -1, 3);
+        var n = num(m.n, 1, 99), x = num(m.x, -26, 26), z = num(m.z, -7, 13), s = num(m.s, -1, SEATS.length - 1);
         if(n == null || x == null || z == null || s == null) return;
         var nm = cleanName(m.nm);
         if(!p){ p = peers[m.id] = addPeer(m.id, Math.round(n), nm); p.x = p.tx = x; p.z = p.tz = z; hud(); }
         else if(nm !== p.nm){ p.nm = nm; draw(p.label, nameOf(nm, p.n)); }
+        var bl = num(m.bl, 0, 999), bp = num(m.bp, 0, 300), ob = p.b || {};
+        p.b = {leaf: bl == null ? 0 : Math.round(bl), pour: bp == null ? 0 : Math.round(bp)};
+        if(p.b.leaf !== ob.leaf || p.b.pour !== ob.pour) board();
         p.tx = x; p.tz = z; p.s = Math.round(s); p.d = m.d === -1 ? -1 : 1; p.last = performance.now();
         if(seated && p.s === mySeat && m.id < me.id){ standUp(); say('설이: ' + nameOf(p.nm, p.n) + ' 님이 먼저 앉았네요. 다른 방석으로 가요.', 3); }
         return;
       }
       if(!p) return;
       if(m.t === 'emo'){ var i = num(m.i, 0, EMO.length - 1); if(i != null) bubble(p.bb, Math.round(i)); }
+      if(m.t === 'score'){ var sv = num(m.v, 0, m.g === 'pour' ? 300 : 999); if(sv != null && (m.g === 'leaf' || m.g === 'pour')){ p.b = p.b || {}; p.b[m.g] = Math.max(p.b[m.g] || 0, Math.round(sv)); board(); bubble(p.bb, EMO.indexOf('🎉')); } }
       if(m.t === 'cheer'){ p.cheer = 1; bubble(p.bb, CHEER); if(seated && p.s > -1){ cheer = 1; bubble(myBubble, CHEER); } }
     }
     function others(dt){
@@ -1925,8 +2092,8 @@ body.view-shop #shop .sub-links,body.view-shop #shop .main-back{display:none}
         if(now - p.last > 8000){ dropPeer(id); continue; }
         var dx = p.tx - p.x, dz = p.tz - p.z, mv = Math.hypot(dx, dz) > .03;
         p.x += dx * Math.min(1, dt * 8); p.z += dz * Math.min(1, dt * 8);
-        var onDeck = Math.abs(p.x) < 5 && Math.abs(p.z) < 4;
-        p.g.position.set(p.x, onDeck ? .3 : 0, p.z);
+        p.g.position.set(p.x, deckY(p.x, p.z), p.z);
+        var quiet = area === 'solo' && !(Math.hypot(p.x - SX, p.z - SZ) < 6.5); p.mat.opacity = quiet ? .3 : 1; p.mat.transparent = true; p.label.visible = p.label.visible && !quiet; if(quiet) p.bb.s.visible = false;
         var sitNow = p.s > -1;
         p.sit = sitNow; p.mat.map = sitNow ? sitTex : mv ? walkFrame(now / 1000) : standTex;
         if(sitNow){ p.spr.scale.set(1.25, 1.58, 1); p.spr.position.y = 0; }
@@ -1942,7 +2109,7 @@ body.view-shop #shop .sub-links,body.view-shop #shop .main-back{display:none}
     var acc = 0, beat = 0, lastSent = '';
     var net = {
       push: function(force){
-        var m = {t: 'p', id: me.id, n: me.n, nm: me.nm, x: Math.round(pos.x * 100) / 100, z: Math.round(pos.z * 100) / 100, s: mySeat, d: spr.userData.dir === -1 ? -1 : 1};
+        var m = {t: 'p', id: me.id, n: me.n, nm: me.nm, bl: best ? best.leaf || 0 : 0, bp: best ? best.pour || 0 : 0, x: Math.round(pos.x * 100) / 100, z: Math.round(pos.z * 100) / 100, s: mySeat, d: spr.userData.dir === -1 ? -1 : 1};
         var key = m.x + ',' + m.z + ',' + m.s + ',' + m.d;
         if(force || key !== lastSent){ lastSent = key; send(m); beat = 0; }
       },
@@ -2005,6 +2172,152 @@ body.view-shop #shop .sub-links,body.view-shop #shop .main-back{display:none}
     }
     $('bgHud').hidden = false; hud(); talkBar(); net.push(true);
 
+    // ── 놀이: 눈 찻잎 받기 · 넘치지 않게 따르기 ─────────────────
+    var LANE_Z = 6.4, SPOTS = [
+      {kind: 'leaf', x: -3.4, z: 6.4, label: '찻잎 받기'},
+      {kind: 'pour', x: 3.4, z: 6.4, label: '따르기 놀이'}
+    ];
+    var basketM = M(0xb08850, {roughness: .9});
+    SPOTS.forEach(function(s){
+      var g2 = new THREE.Group(); g2.position.set(s.x, 0, s.z - .9);
+      if(s.kind === 'leaf'){
+        g2.add(mesh(new THREE.CylinderGeometry(.42, .3, .36, 18, 1, true), basketM, 0, .18, 0));
+        add(g2, mesh(new THREE.CircleGeometry(.3, 18), basketM, 0, .01, 0)).rotation.x = -Math.PI / 2;
+        for(var k = 0; k < 6; k++){ var lf = mesh(new THREE.SphereGeometry(.09, 8, 6), M(0x5f8a3e), Math.cos(k) * .18, .32, Math.sin(k) * .18); lf.scale.set(1, .35, 1.8); g2.add(lf); }
+      } else {
+        g2.add(mesh(new THREE.BoxGeometry(.9, .08, .6), M(0x5b3a22, {roughness: .5}), 0, .42, 0));
+        [[-.38, -.24], [.38, -.24], [-.38, .24], [.38, .24]].forEach(function(p){ g2.add(mesh(new THREE.BoxGeometry(.07, .4, .07), woodD, p[0], .2, p[1])); });
+        var pb2 = mesh(new THREE.SphereGeometry(.13, 16, 12), clay, -.15, .56, 0); pb2.scale.y = .8; g2.add(pb2);
+        add(g2, bowl(.07, .05, .07, celadon)).position.set(.2, .46, 0);
+      }
+      var sign = card(s.label, 256, 56, 'rgba(62,91,69,.85)', '#fff', 28); sign.scale.set(1.25, .27, 1); sign.position.y = 1.25; g2.add(sign);
+      scene.add(g2); s.g = g2;
+    });
+    OBST.push([SPOTS[0].x, SPOTS[0].z - .9, .55], [SPOTS[1].x, SPOTS[1].z - .9, .6]);
+
+    function leafTex(kind){
+      var c = document.createElement('canvas'); c.width = c.height = 64; var x = c.getContext('2d');
+      if(kind === 'snow'){
+        var rg2 = x.createRadialGradient(28, 26, 4, 32, 32, 28); rg2.addColorStop(0, '#ffffff'); rg2.addColorStop(1, '#cfd9e2');
+        x.fillStyle = rg2; x.beginPath(); x.arc(32, 32, 26, 0, Math.PI * 2); x.fill();
+      } else {
+        x.translate(32, 32); x.rotate(-.6);
+        x.fillStyle = kind === 'gold' ? '#e2b33c' : '#5f9a3a';
+        x.beginPath(); x.ellipse(0, 0, 13, 27, 0, 0, Math.PI * 2); x.fill();
+        x.strokeStyle = kind === 'gold' ? '#fff3c4' : '#cfe6a8'; x.lineWidth = 2.5; x.beginPath(); x.moveTo(0, -24); x.lineTo(0, 24); x.stroke();
+        x.fillStyle = '#ffffff'; x.beginPath(); x.ellipse(0, -21, 9, 6, 0, 0, Math.PI * 2); x.fill();
+      }
+      var t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+    }
+    var ITEM = {leaf: {tex: leafTex('leaf'), pts: 1, size: .55}, gold: {tex: leafTex('gold'), pts: 3, size: .6}, snow: {tex: leafTex('snow'), pts: -2, size: .5}};
+    var game = null, nearSpot = null;
+    var best = (function(){ try { var b = JSON.parse(localStorage.getItem('seoli.best') || '{}'); var today = new Date().toISOString().slice(0, 10); return b.d === today ? b : {d: today, leaf: 0, pour: 0}; } catch(e){ return {leaf: 0, pour: 0}; } })();
+    function saveBest(){ try { localStorage.setItem('seoli.best', JSON.stringify(best)); } catch(e){} }
+    $('bgPlay').addEventListener('click', function(){ if(nearSpot) startGame(nearSpot.kind); });
+
+    function gameBox(html){ var b = $('bgGame'); b.innerHTML = html; b.hidden = false; return b; }
+    function startGame(kind){
+      if(game || seated) return;
+      $('bgPlay').hidden = true; $('bgSit').hidden = true; $('bgSay').hidden = true; sayT = 0; near = -1;
+      T('brew-game-' + kind, '우려요: ' + (kind === 'leaf' ? '찻잎 받기' : '따르기') + ' 시작');
+      if(kind === 'leaf'){
+        pos.set(0, 0, LANE_Z);
+        game = {kind: 'leaf', t: 30, score: 0, items: [], next: .6, stun: 0};
+        gameBox('<p class="bg-g-top"><b id="bgGScore">찻잎 0</b><span id="bgGTime">30초</span></p><p class="bg-g-tip">← → 로 움직여 찻잎을 받아요. <b class="g">금빛 잎</b>은 3점, <b class="s">눈뭉치</b>는 -2점.</p>');
+      } else {
+        pos.set(SPOTS[1].x + 1.15, 0, SPOTS[1].z - .75); spr.userData.dir = -1;
+        game = {kind: 'pour', round: 0, total: 0, fill: 0, rate: 0, holding: false, drip: 0, line: 0, wait: 0, results: []};
+        gameBox('<p class="bg-g-top"><b id="bgGScore">0점</b><span id="bgGTime">1 / 3잔</span></p>' +
+          '<div class="bg-cup"><i class="tea" id="bgCupTea"></i><i class="line" id="bgCupLine"></i></div>' +
+          '<p class="bg-g-tip" id="bgGTip">꾹 누르고 있다가 <b>선</b>에서 떼요. 넘치면 0점이에요.</p>' +
+          '<button type="button" class="bg-btn" id="bgPourBtn">꾹 눌러 따르기 <kbd>Space</kbd></button>');
+        var btn = $('bgPourBtn');
+        var down = function(e){ if(e) e.preventDefault(); if(game && game.kind === 'pour' && !game.wait && !game.holding && !game.drip){ game.holding = true; } };
+        var up = function(){ if(game && game.kind === 'pour' && game.holding){ game.holding = false; game.drip = .16; } };
+        btn.addEventListener('pointerdown', down); ['pointerup', 'pointerleave', 'pointercancel'].forEach(function(t){ btn.addEventListener(t, up); });
+        game.down = down; game.up = up;
+        pourRound();
+      }
+    }
+    function pourRound(){
+      game.fill = 0; game.rate = 0; game.drip = 0; game.holding = false; game.wait = 0;
+      game.line = .55 + Math.random() * .3;
+      $('bgCupLine').style.bottom = (game.line * 100) + '%'; $('bgCupTea').style.height = '0%';
+      $('bgGTime').textContent = (game.round + 1) + ' / 3잔';
+    }
+    function pourScore(){
+      var f = game.fill, l = game.line, pts, msg;
+      if(f > l + .03){ pts = 0; msg = '넘쳐 부렀어요!'; }
+      else { pts = Math.max(0, Math.round(100 - Math.abs(l - f) * 400)); msg = pts >= 90 ? '딱 맞았어요!' : pts >= 60 ? '거의 맞았어요.' : '조금 모자라요.'; }
+      game.total += pts; game.round++; game.wait = 1.1;
+      $('bgGScore').textContent = game.total + '점'; $('bgGTip').textContent = msg + ' (' + pts + '점)';
+      bubble(myBubble, EMO.indexOf(pts >= 90 ? '🎉' : pts === 0 ? '😱' : '🙂'));
+    }
+    function endGame(){
+      var g = game, kind = g.kind, score = kind === 'leaf' ? g.score : g.total;
+      if(kind === 'leaf') g.items.forEach(function(it){ scene.remove(it.s); });
+      game = null; nearSpot = null;
+      var isBest = score > (best[kind] || 0); if(isBest){ best[kind] = score; saveBest(); }
+      send({t: 'score', id: me.id, g: kind, v: score}); net.push(true); board();
+      T('brew-game-end', '우려요: 놀이 끝', true);
+      var unit = kind === 'leaf' ? '찻잎 ' + score + '개' : score + '점 / 300';
+      gameBox('<p class="bg-g-top"><b>' + (kind === 'leaf' ? '찻잎 받기' : '따르기 놀이') + ' 끝</b></p>' +
+        '<p class="bg-g-res">' + unit + '</p><p class="bg-g-tip">' + (isBest ? '오늘 내 최고 기록이에요!' : '오늘 내 최고: ' + best[kind] + (kind === 'leaf' ? '개' : '점')) + '</p>' +
+        '<div class="bg-acts"><button type="button" class="bg-btn" id="bgAgain">한 번 더</button><button type="button" class="bg-btn ghost" id="bgQuit">그만하기</button></div>');
+      $('bgAgain').addEventListener('click', function(){ $('bgGame').hidden = true; startGame(kind); });
+      $('bgQuit').addEventListener('click', function(){ $('bgGame').hidden = true; pos.set(SPOTS[kind === 'leaf' ? 0 : 1].x, 0, LANE_Z + .6); });
+      bubble(myBubble, EMO.indexOf(isBest ? '🎉' : '👏'));
+    }
+    addEventListener('keydown', function(e){
+      if(!game || game.kind !== 'pour' || !document.body.classList.contains('view-brew')) return;
+      if(e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); if(!e.repeat) game.down(); }
+    });
+    addEventListener('keyup', function(e){ if(game && game.kind === 'pour' && (e.key === ' ' || e.key === 'Enter')) game.up(); });
+
+    function gameTick(dt){
+      if(!game) return;
+      if(game.kind === 'leaf'){
+        game.t -= dt; game.next -= dt; if(game.stun > 0) game.stun -= dt;
+        if(game.next <= 0){
+          var r = Math.random(), kind = r < .1 ? 'gold' : r < .32 ? 'snow' : 'leaf', it = ITEM[kind];
+          var s = new THREE.Sprite(new THREE.SpriteMaterial({map: it.tex, transparent: true, depthWrite: false}));
+          s.scale.set(it.size, it.size, 1); s.position.set((Math.random() * 2 - 1) * 3.5, 7, LANE_Z + .1);
+          scene.add(s); game.items.push({s: s, k: kind, v: 2.2 + Math.random() * 1.2 + (30 - game.t) * .05, w: Math.random() * 6});
+          game.next = Math.max(.28, .62 - (30 - game.t) * .011);
+        }
+        for(var i = game.items.length - 1; i >= 0; i--){
+          var o = game.items[i]; o.s.position.y -= o.v * dt; o.s.position.x += Math.sin(time * 2 + o.w) * dt * .5;
+          o.s.material.rotation = Math.sin(time * 3 + o.w) * .5;
+          var y = o.s.position.y;
+          if(y < 1.9 && y > .4 && Math.abs(o.s.position.x - pos.x) < .7){
+            game.score = Math.max(0, game.score + ITEM[o.k].pts); scene.remove(o.s); game.items.splice(i, 1);
+            if(o.k === 'snow'){ game.stun = .6; bubble(myBubble, EMO.indexOf('😵')); } else if(o.k === 'gold') bubble(myBubble, EMO.indexOf('✨'));
+            continue;
+          }
+          if(y < -.2){ scene.remove(o.s); game.items.splice(i, 1); }
+        }
+        $('bgGScore').textContent = '찻잎 ' + game.score; $('bgGTime').textContent = Math.max(0, Math.ceil(game.t)) + '초';
+        if(game.t <= 0) endGame();
+      } else {
+        if(game.wait > 0){ game.wait -= dt; if(game.wait <= 0){ game.wait = 0; if(game.round >= 3) return endGame(); pourRound(); } return; }
+        if(game.holding){ game.rate = Math.min(1.1, game.rate + dt * .9); game.fill += (.08 + game.rate * .45) * dt; }
+        else if(game.drip > 0){ game.fill += (.08 + game.rate * .45) * dt * .8; game.drip -= dt; if(game.drip <= 0){ game.drip = 0; pourScore(); } }
+        if(game.fill > 1.02 && game.holding){ game.holding = false; game.drip = 0; pourScore(); }
+        $('bgCupTea').style.height = Math.min(100, game.fill * 100) + '%';
+      }
+    }
+
+    // 오늘 마루 최고 기록 (지금 접속한 사람 + 나)
+    function board(){
+      var top = {leaf: [best.leaf || 0, nameOf(me.nm, me.n)], pour: [best.pour || 0, nameOf(me.nm, me.n)]};
+      for(var k in peers){ var p = peers[k]; ['leaf', 'pour'].forEach(function(g3){ if((p.b && p.b[g3] || 0) > top[g3][0]) top[g3] = [p.b[g3], nameOf(p.nm, p.n)]; }); }
+      var parts = [];
+      if(top.leaf[0]) parts.push('찻잎 ' + top.leaf[1] + ' ' + top.leaf[0] + '개');
+      if(top.pour[0]) parts.push('따르기 ' + top.pour[1] + ' ' + top.pour[0] + '점');
+      var el = $('bgBoard'); el.textContent = parts.length ? '오늘 마루 최고 · ' + parts.join(' · ') : ''; el.hidden = !parts.length;
+    }
+    board();
+
     // 크기 맞추기
     function resize(){
       var w = stage.clientWidth, h = stage.clientHeight; if(!w || !h) return;
@@ -2023,19 +2336,26 @@ body.view-shop #shop .sub-links,body.view-shop #shop .main-back{display:none}
 
       // 걷기
       var mx = 0, mz = 0, moving = false;
-      if(ready && !seated){
+      if(ready && !seated && !(game && game.kind === 'pour')){
         if(keys['arrowleft'] || keys['a']) mx -= 1; if(keys['arrowright'] || keys['d']) mx += 1;
         if(keys['arrowup'] || keys['w']) mz -= 1; if(keys['arrowdown'] || keys['s']) mz += 1;
         mx += joy.x; mz += joy.y;
+        if(game){ mz = 0; if(game.stun > 0) mx *= .25; }
         var m = Math.hypot(mx, mz);
         if(m > .12){
           moving = true; mx /= Math.max(1, m); mz /= Math.max(1, m);
           var nx = pos.x + mx * 3.4 * dt, nz = pos.z + mz * 3.4 * dt;
           OBST.forEach(function(o){ var dx = nx - o[0], dz = nz - o[1], d = Math.hypot(dx, dz); if(d < o[2]){ nx = o[0] + dx / d * o[2]; nz = o[1] + dz / d * o[2]; } });
-          pos.x = Math.max(-10, Math.min(10, nx)); pos.z = Math.max(-6.5, Math.min(9, nz));
+          pos.x = Math.max(-25, Math.min(25, nx)); pos.z = Math.max(-6.5, Math.min(12, nz));
                   }
-        pos.y = (Math.abs(pos.x) < 5 && Math.abs(pos.z) < 4) ? .3 : 0;
+        if(game){ pos.z = LANE_Z; pos.x = Math.max(-3.6, Math.min(3.6, pos.x)); }
+        pos.y = deckY(pos.x, pos.z);
+        var z2 = zoneOf(pos.x, pos.z); if(z2 !== area){ area = z2; if(!game) say(area === 'solo' ? '설이: 여기는 혼자 조용히 쉬는 자리예요. 다른 사람은 흐리게 보여요.' : area === 'big' ? '설이: 여섯이 둘러앉는 큰 마루예요.' : '설이: 설이네 마루로 돌아왔어요.', 3); }
+        var wasSpot = nearSpot; nearSpot = null;
+        if(!game) SPOTS.forEach(function(s){ if(Math.hypot(pos.x - s.x, pos.z - s.z) < 1.3) nearSpot = s; });
+        if(nearSpot !== wasSpot){ var pb3 = $('bgPlay'); pb3.hidden = !nearSpot; if(nearSpot){ pb3.innerHTML = nearSpot.label + ' 시작 <kbd>E</kbd>'; say(nearSpot.kind === 'leaf' ? '설이: 하늘에서 눈 찻잎이 내려와요. 받아 볼라요?' : '설이: 찻잔 선까지 딱 맞게 따라 볼라요?', 0); } else $('bgSay').hidden = true; }
         var wasNear = near; near = -1;
+        if(game) wasNear = -1; else
         SEATS.forEach(function(p, i){ if(!taken(i) && Math.hypot(pos.x - p[0], pos.z - p[1]) < 1.1 && (near < 0 || Math.hypot(pos.x - p[0], pos.z - p[1]) < Math.hypot(pos.x - SEATS[near][0], pos.z - SEATS[near][1]))) near = i; });
         $('bgSit').hidden = near < 0;
         if(near > -1 && wasNear < 0) say('설이: 빈 방석이에요. 앉아서 한 잔 우려 볼라요?', 0);
@@ -2081,6 +2401,7 @@ body.view-shop #shop .sub-links,body.view-shop #shop .main-back{display:none}
       for(q = 0; q < 500; q++){ sp[q * 3 + 1] -= dt * (.35 + (q % 5) * .06); sp[q * 3] += Math.sin(time + q) * dt * .1; if(sp[q * 3 + 1] < 0) sp[q * 3 + 1] = 14; }
       snow.geometry.attributes.position.needsUpdate = true;
       if(sayT > 0){ sayT -= dt; if(sayT <= 0) $('bgSay').hidden = true; }
+      gameTick(dt);
       net.tick(dt, moving); others(dt, time);
       if(myBubble.t > 0){ myBubble.t -= dt; myBubble.s.visible = myBubble.t > 0; myBubble.s.position.y = seated ? 1.5 : 1.35; }
       myLabel.visible = !myBubble.s.visible;
@@ -2089,11 +2410,13 @@ body.view-shop #shop .sub-links,body.view-shop #shop .main-back{display:none}
       // 카메라
       var wantPos, wantLook;
       if(seated){
-        var nar = stage.clientWidth < 600, se = SEATS[mySeat], ux = se[0] - TABLE.x, uz = se[1] - TABLE.z, ul = Math.hypot(ux, uz) || 1; ux /= ul; uz /= ul;
+        var nar = stage.clientWidth < 600, se = SEATS[mySeat], TX = se[2], TZ = se[3], ux = se[0] - TX, uz = se[1] - TZ, ul = Math.hypot(ux, uz) || 1; ux /= ul; uz /= ul;
         var back = nar ? 3.0 : 2.6, side = nar ? .3 : .5;
-        wantPos = new THREE.Vector3(TABLE.x - ux * back - uz * side, nar ? 3.2 : 2.9, TABLE.z - uz * back + ux * side);
-        wantLook = new THREE.Vector3((se[0] + TABLE.x) / 2, nar ? .6 : .75, (se[1] + TABLE.z) / 2);
+        wantPos = new THREE.Vector3(TX - ux * back - uz * side, nar ? 3.2 : 2.9, TZ - uz * back + ux * side);
+        wantLook = new THREE.Vector3((se[0] + TX) / 2, nar ? .6 : .75, (se[1] + TZ) / 2);
       }
+      else if(game && game.kind === 'leaf'){ var nar2 = stage.clientWidth < 600; wantPos = new THREE.Vector3(0, nar2 ? 3.6 : 2.9, LANE_Z + (nar2 ? 12.5 : 8.6)); wantLook = new THREE.Vector3(0, nar2 ? 2.6 : 2.3, LANE_Z); }
+      else if(game && game.kind === 'pour'){ wantPos = new THREE.Vector3(SPOTS[1].x + .5, 2.2, SPOTS[1].z + 3.4); wantLook = new THREE.Vector3(SPOTS[1].x + .5, 2.0, SPOTS[1].z - .8); }
       else { var far = stage.clientWidth < 600 ? 1.25 : 1; wantPos = new THREE.Vector3(pos.x * .9, pos.y + 2.9 * far, pos.z + 5.0 * far); wantLook = new THREE.Vector3(pos.x, pos.y + 1.0, pos.z - .8); }
       camPos.lerp(wantPos, Math.min(1, dt * 4)); camLook.lerp(wantLook, Math.min(1, dt * 5));
       camera.position.copy(camPos); camera.lookAt(camLook);
