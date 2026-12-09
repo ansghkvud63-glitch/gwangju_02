@@ -6,8 +6,8 @@
 ## 이름 규칙
 
 - 전부 소문자, 띄어쓰기 대신 `-`예요. `Instagram` · `insta` · `인스타`로 쓰면 표에서 다른 채널로 갈라져요.
-- `utm_source` = 어느 서비스 (instagram · kakao · youtube · qr · email · pitch · team)
-- `utm_medium` = 그 안의 어느 자리 (bio · story · dm · chat · shorts · card · proposal · slide · test)
+- `utm_source` = 어느 서비스 (instagram · kakao · youtube · dcinside · qr · email · pitch · team)
+- `utm_medium` = 그 안의 어느 자리 (bio · story · dm · chat · shorts · post · card · proposal · slide · test)
 - `utm_campaign` = `날짜(MMDD)-주제` (예: `1209-event`). 계속 쓰는 QR 같은 건 날짜 없이 `seoli-card`처럼 써요.
 - 새 링크가 필요하면 어드민 아래 "링크 만들기" 칸에서 만들고, 이 표에 한 줄 더해요.
 
@@ -26,6 +26,7 @@
 | 9 | 의재미술관 제안 메일 | 제안 메일 · 첨부 자료 안 링크 | email | proposal | 1209-uijae | https://swieotcha-mvp.vercel.app/?utm_source=email&utm_medium=proposal&utm_campaign=1209-uijae |
 | 10 | 발표 자료 | 발표 덱 · 대본 · 데모에서 여는 링크 | pitch | slide | 1209-demo | https://swieotcha-mvp.vercel.app/?utm_source=pitch&utm_medium=slide&utm_campaign=1209-demo |
 | 11 | 팀원 확인용 | 팀원이 홈페이지를 확인할 때는 항상 이 링크로 | team | test | - | https://swieotcha-mvp.vercel.app/?utm_source=team&utm_medium=test |
+| 12 | 디시인사이드 글 | 디시 갤러리 글 · 댓글에 링크를 달 때 | dcinside | post | 1209-dc | https://swieotcha-mvp.vercel.app/?utm_source=dcinside&utm_medium=post&utm_campaign=1209-dc |
 
 ## 읽을 때 주의할 점
 
