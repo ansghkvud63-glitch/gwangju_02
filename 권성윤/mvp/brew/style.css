@@ -1,0 +1,88 @@
+  /* 우려요: 설이네 마루 */
+  body.view-brew .bar nav a[href="#brew"]{color:var(--seal)}
+  #brew .brew-head{text-align:center;margin-bottom:22px}
+  #brew .brew-kicker{font-size:13px;letter-spacing:.08em;color:var(--tea);margin:0 0 6px}
+  #brew h2{font-family:var(--serif);font-size:clamp(26px,3.6vw,40px);line-height:1.3;margin:0 0 10px}
+  #brew .brew-how{color:var(--muted);font-size:15px;margin:0}
+  #brew .brew-how b{color:var(--ink)}
+  #brew .brew-note{text-align:center;color:var(--muted);font-size:13px;margin:12px 0 0}
+  .bg-stage{position:relative;height:min(72vh,640px);min-height:420px;border-radius:18px;overflow:hidden;background:#cfd8c4;border:1px solid var(--line);touch-action:none;user-select:none;-webkit-user-select:none}
+  .bg-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
+  .bg-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(180deg,rgba(36,55,43,.25),rgba(36,55,43,.55));color:#fff;text-align:center;padding:20px}
+  .bg-cover[hidden]{display:none}
+  .bg-cover small{font-size:13px;opacity:.9}
+  .bg-btn{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 18px;border-radius:99px;border:0;background:var(--pine);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+  .bg-btn:hover{background:var(--deep)}
+  .bg-btn:focus-visible,.bg-up:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  .bg-btn[disabled]{opacity:.55;cursor:default}
+  .bg-btn.big{font-size:17px;min-height:52px;padding:0 26px}
+  .bg-btn.ghost{background:rgba(248,245,238,.95);color:var(--pine);border:1px solid var(--line)}
+  .bg-btn.ghost:hover{background:#fff}
+  .bg-btn kbd{font:inherit;font-size:12px;background:rgba(255,255,255,.2);border-radius:5px;padding:1px 6px}
+  .bg-sit{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+  .bg-sit[hidden]{display:none}
+  .bg-say{position:absolute;right:16px;top:16px;max-width:min(48%,420px);margin:0;padding:10px 16px;border-radius:14px;background:rgba(248,245,238,.95);color:var(--ink);font-size:15px;line-height:1.5;box-shadow:0 4px 14px rgba(0,0,0,.12);text-align:center}
+  .bg-say b{color:var(--tea)}
+  .bg-say[hidden]{display:none}
+  .bg-joy{position:absolute;left:18px;bottom:18px;width:116px;height:116px;border-radius:50%;background:rgba(248,245,238,.35);border:1.5px solid rgba(248,245,238,.8)}
+  .bg-joy[hidden]{display:none}
+  .bg-joy i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(248,245,238,.95);box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  .bg-panel{position:absolute;right:16px;bottom:16px;width:min(360px,calc(100% - 32px));padding:14px 16px 16px;border-radius:16px;background:rgba(248,245,238,.96);box-shadow:0 8px 24px rgba(0,0,0,.18);color:var(--ink)}
+  .bg-panel[hidden]{display:none}
+  .bg-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:4px}
+  .bg-top span{font-weight:700;color:var(--pine)}
+  .bg-up{font:inherit;font-size:13px;border:0;background:none;color:var(--muted);cursor:pointer;padding:8px 4px;min-height:36px;text-decoration:underline;text-underline-offset:3px}
+  .bg-tip{font-size:15px;line-height:1.5;margin:0 0 12px}
+  .bg-tip b{color:var(--tea)}
+  .bg-meter{position:relative;height:16px;border-radius:99px;background:linear-gradient(90deg,#d9e4ef,#f0e2c6 50%,#e9b9a3);margin:0 0 14px;overflow:hidden}
+  .bg-meter[hidden]{display:none}
+  .bg-meter .zone{position:absolute;top:0;bottom:0;border:2px solid var(--pine);border-radius:99px;background:rgba(62,91,69,.15)}
+  .bg-meter .fill{position:absolute;left:0;top:0;bottom:0;background:var(--tea);border-radius:99px;opacity:.9}
+  .bg-meter .needle{position:absolute;top:-2px;bottom:-2px;width:4px;margin-left:-2px;background:var(--ink);border-radius:2px}
+  .bg-acts{display:flex;flex-wrap:wrap;gap:8px}
+  .bg-acts .bg-btn{flex:1 1 auto}
+  .bg-acts a.bg-btn{text-decoration:none}
+  .bg-result{font-size:14px;color:var(--muted);margin:0 0 12px}
+  .bg-result b{display:block;font-family:var(--serif);font-size:19px;color:var(--ink);margin-bottom:2px}
+  @media (max-width:600px){
+    .bg-stage{height:76vh;min-height:460px;border-radius:14px}
+    .bg-panel{left:10px;right:10px;bottom:10px;width:auto}
+    .bg-say{top:10px;font-size:14px}
+  }
+  .bg-hud{position:absolute;left:12px;top:12px;max-width:min(60%,360px);z-index:3;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+  .bg-hud[hidden]{display:none}
+  .bg-hud > span{font-size:12.5px;font-weight:700;color:#fff;background:rgba(36,55,43,.72);padding:4px 10px;border-radius:99px}
+  .bg-talk{display:flex;flex-wrap:wrap;gap:5px}
+  .bg-talk button{font:inherit;font-size:13px;min-height:34px;padding:0 11px;border-radius:99px;border:1px solid rgba(216,209,191,.9);background:rgba(248,245,238,.92);color:var(--ink);cursor:pointer}
+  .bg-talk button:hover{background:#fff}
+  .bg-talk button.cheers{background:var(--amber);border-color:var(--amber);color:#fff;font-weight:700}
+  .bg-talk button:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
+  @media (max-width:600px){.bg-hud{max-width:calc(100% - 24px)}.bg-talk button{font-size:12.5px;min-height:32px;padding:0 9px}.bg-say{top:112px;left:12px;right:12px;max-width:none}}
+  .bg-talk button.emo-tg{width:38px;min-height:38px;padding:0;font-size:24px;line-height:1;font-weight:400;display:inline-grid;place-items:center}
+  .bg-talk button.emo-tg span{font-size:18px}
+  .bg-emo{flex-basis:100%;width:min(330px,calc(100vw - 48px));display:flex;flex-wrap:wrap;align-content:flex-start;gap:2px;padding:6px 8px;background:rgba(248,245,238,.95);border:1px solid var(--line);border-radius:12px;max-height:230px;overflow:auto;overscroll-behavior:contain}
+  .bg-emo p{flex-basis:100%;margin:6px 0 2px;font-size:11.5px;font-weight:700;color:var(--muted,#6b6a5e)}
+  .bg-emo p:first-child{margin-top:0}
+  .bg-talk .bg-emo button{flex:0 0 36px;width:36px;height:36px;min-height:36px;padding:0;border-radius:8px;border:0;background:transparent;font-size:24px;line-height:1.2;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+  .bg-talk .bg-emo button:hover{background:#fff}
+    @media (max-width:600px){.bg-emo{max-height:180px}}
+  .bg-name{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700}
+  .bg-name input{font:inherit;font-weight:400;font-size:16px;width:min(240px,70vw);min-height:42px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.95);color:var(--ink);text-align:center}
+  .bg-name input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  .bg-cover small.bg-name-note{font-size:12px;opacity:.85;margin-top:-6px}
+  .bg-hud > span.bg-board{background:rgba(201,138,58,.9);font-weight:600;border-radius:12px;line-height:1.45}
+  .bg-hud > span[hidden]{display:none}
+  .bg-game{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:min(320px,calc(100% - 24px));padding:12px 16px 14px;border-radius:16px;background:rgba(248,245,238,.96);box-shadow:0 8px 24px rgba(0,0,0,.18);color:var(--ink);text-align:center;z-index:4}
+  .bg-game[hidden]{display:none}
+  .bg-g-top{display:flex;justify-content:space-between;align-items:baseline;margin:0;font-size:15px}
+  .bg-g-top b{font-size:18px;color:var(--pine)}
+  .bg-g-top span{font-variant-numeric:tabular-nums;color:var(--muted,#6b6a5e)}
+  .bg-g-tip{margin:6px 0 0;font-size:13px;line-height:1.5}
+  .bg-g-tip b.g{color:#b8871c}.bg-g-tip b.s{color:#6c8aa3}
+  .bg-g-res{margin:8px 0 0;font-size:26px;font-weight:800;color:var(--pine)}
+  .bg-game .bg-acts{display:flex;gap:8px;margin-top:12px}
+  .bg-cup{position:relative;width:96px;height:110px;margin:12px auto 4px;border:4px solid #9fb8a3;border-top:0;border-radius:0 0 40px 40px;overflow:hidden;background:#fff}
+  .bg-cup .tea{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#d9cf7a,#b9ad4f)}
+  .bg-cup .line{position:absolute;left:-4px;right:-4px;height:0;border-top:2px dashed #c0392b}
+  .bg-game #bgPourBtn{margin-top:10px;width:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+  @media (max-width:600px){.bg-game{top:auto;bottom:12px}}
