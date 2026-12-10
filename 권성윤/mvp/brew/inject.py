@@ -14,7 +14,13 @@ def put(s, start, end, body, anchor):
 
 s = put(s, '<!-- brew:style -->', '<!-- /brew:style -->', '<style>\n' + read('style.css') + '</style>', '</head>')
 s = put(s, '  <!-- brew:section -->', '  <!-- /brew:section -->', read('section.html'), '</main>')
-s = put(s, '<!-- brew:script -->', '<!-- /brew:script -->', '<script>\n' + read('game.js') + '</script>', '</body>')
+import base64
+def img(m):
+    f = os.path.join(HERE, 'img', m.group(1))
+    if not os.path.exists(f): return m.group(0)
+    return "'data:image/png;base64," + base64.b64encode(open(f, 'rb').read()).decode() + "'"
+game = re.sub(r"'@img/([\w.-]+)'", img, read('game.js'))
+s = put(s, '<!-- brew:script -->', '<!-- /brew:script -->', '<script>\n' + game + '</script>', '</body>')
 
 nav = '      <a href="#shop">데려가요</a>\n    </nav>'
 if 'href="#brew">우려요' not in s:

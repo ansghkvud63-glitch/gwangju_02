@@ -24,6 +24,16 @@
   .bg-say{position:absolute;right:16px;top:16px;max-width:min(48%,420px);margin:0;padding:10px 16px;border-radius:14px;background:rgba(248,245,238,.95);color:var(--ink);font-size:15px;line-height:1.5;box-shadow:0 4px 14px rgba(0,0,0,.12);text-align:center}
   .bg-say b{color:var(--tea)}
   .bg-say[hidden]{display:none}
+  .bg-guide{position:absolute;left:0;top:0;z-index:2;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:4px;transform:translate(-50%,-100%);animation:bgBob 1.1s ease-in-out infinite}
+  .bg-guide[hidden]{display:none}
+  .bg-guide .lbl{background:var(--seal,#B03A2E);color:#fff;font-size:13px;font-weight:700;padding:5px 11px;border-radius:99px;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+  .bg-guide .arw{width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:12px solid var(--seal,#B03A2E)}
+  .bg-guide.edge .arw{display:none}
+  @keyframes bgBob{50%{margin-top:-6px}}
+  .bg-move{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;margin:0;padding:8px 14px;border-radius:12px;background:rgba(31,42,36,.78);color:#fff;font-size:14px;white-space:nowrap;pointer-events:none}
+  .bg-move[hidden]{display:none}
+  .bg-move kbd{display:inline-block;min-width:22px;padding:1px 5px;margin:0 1px;border-radius:5px;background:#fff;color:#1f2a24;font:700 12px/18px sans-serif;text-align:center}
+  @media (pointer:coarse){.bg-move{left:146px;transform:none;bottom:60px}}
   .bg-joy{position:absolute;left:18px;bottom:18px;width:116px;height:116px;border-radius:50%;background:rgba(248,245,238,.35);border:1.5px solid rgba(248,245,238,.8)}
   .bg-joy[hidden]{display:none}
   .bg-joy i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(248,245,238,.95);box-shadow:0 2px 8px rgba(0,0,0,.2)}
@@ -86,3 +96,21 @@
   .bg-cup .line{position:absolute;left:-4px;right:-4px;height:0;border-top:2px dashed #c0392b}
   .bg-game #bgPourBtn{margin-top:10px;width:100%;touch-action:none;user-select:none;-webkit-user-select:none}
   @media (max-width:600px){.bg-game{top:auto;bottom:12px}}
+  /* 찻잎 주머니 · NPC(차 신선 · 오목눈이) 말 걸기 창 */
+  .bg-hud > span.bg-leaf{background:rgba(95,138,62,.9)}
+  .bg-npc-say{margin:8px 0 0;font-family:var(--serif);font-size:15.5px;line-height:1.6;color:var(--ink)}
+  .bg-game .bg-npc-x{position:absolute;right:6px;top:4px;width:36px;height:36px;border:0;background:none;font-size:22px;line-height:1;color:var(--muted,#6b6a5e);cursor:pointer;border-radius:50%}
+  .bg-game .bg-npc-x:hover{background:rgba(0,0,0,.06)}
+  .bg-game .bg-npc-x:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
+  .bg-game .bg-g-top{padding-right:30px}
+  .bg-game .bg-acts{flex-wrap:wrap}
+  .bg-ch .bg-btn{flex:1 1 30%;font-size:14px;padding:0 10px}
+  .bg-btn.ch-kakao{background:#fee500;color:#191919}.bg-btn.ch-kakao:hover{background:#f2d900}
+  .bg-btn.ch-insta{background:linear-gradient(45deg,#f58529,#dd2a7b 55%,#8134af)}.bg-btn.ch-insta:hover{filter:brightness(.95)}
+  .bg-btn.ch-yt{background:#ff0000}.bg-btn.ch-yt:hover{background:#d90000}
+  .bg-npc-url{width:100%;box-sizing:border-box;margin:8px 0 0;font:inherit;font-size:12px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+  /* 인증샷 */
+  .bg-talk button.shot{font-weight:700}
+  .bg-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9;animation:bgFlash .45s ease-out}
+  @keyframes bgFlash{0%{opacity:.85}100%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.bg-flash{animation:none}}
