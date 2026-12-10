@@ -114,3 +114,40 @@
   .bg-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9;animation:bgFlash .45s ease-out}
   @keyframes bgFlash{0%{opacity:.85}100%{opacity:0}}
   @media (prefers-reduced-motion:reduce){.bg-flash{animation:none}}
+  /* 12/11 이모지 · 인증샷 · 다 같이 짠 · 소리 줄: 오른쪽 위 */
+  .bg-stage > .bg-talk{position:absolute;right:12px;top:12px;left:auto;z-index:3;max-width:min(62%,380px);justify-content:flex-end}
+  .bg-stage > .bg-talk[hidden]{display:none}
+  .bg-stage > .bg-talk .bg-emo{order:9}
+  .bg-talk button.view-rs[hidden]{display:none}
+  @media (max-width:600px){.bg-stage > .bg-talk{right:8px;top:8px;max-width:calc(100% - 16px)}.bg-hud{top:52px}}
+  /* 12/11 설이 말: 오른쪽 위 상자 대신 내 캐릭터 머리 위 말풍선 (위치는 game.js가 매 장면 맞춘다) */
+  .bg-stage .bg-say{right:auto;left:50%;top:40%;transform:translate(-50%,-100%);max-width:min(78%,300px);padding:8px 13px;font-size:14px;line-height:1.45;border-radius:14px;z-index:2;pointer-events:none;box-shadow:0 3px 12px rgba(0,0,0,.16)}
+  .bg-stage .bg-say::after{content:"";position:absolute;left:var(--tail,50%);bottom:-8px;margin-left:-8px;border-left:8px solid transparent;border-right:8px solid transparent;border-top:9px solid rgba(248,245,238,.95)}
+  @media (max-width:600px){.bg-stage .bg-say{left:50%;right:auto;top:40%;max-width:min(82%,280px);font-size:13.5px}}
+  /* 버튼마다 붙는 단축키 표시 */
+  .bg-btn kbd.hk{font-size:11px;background:rgba(255,255,255,.22);border-radius:5px;padding:0 5px;margin-left:2px}
+  .bg-btn.ghost kbd.hk{background:rgba(62,91,69,.12)}
+  @media (pointer:coarse){.bg-btn kbd.hk,.bg-sit kbd{display:none}}
+  /* 휴대폰 점프 버튼 (조이스틱을 끝까지 밀면 달린다) */
+  .bg-jump{position:absolute;right:18px;bottom:26px;width:72px;height:72px;border-radius:50%;border:1.5px solid rgba(248,245,238,.85);background:rgba(36,55,43,.55);color:#fff;font:inherit;font-weight:700;font-size:15px;z-index:2}
+  .bg-jump[hidden]{display:none}
+  .bg-stage.hot canvas{cursor:pointer}
+  .bg-stage.drag canvas{cursor:grabbing}
+  /* 12/11 마우스 커서 밑을 따라 뛰는 설이 (홈페이지 전체, 마우스가 있는 화면만) */
+  .seoli-cur{position:fixed;left:0;top:0;width:60px;height:auto;z-index:2147483000;pointer-events:none;opacity:0;transition:opacity .2s;transform-origin:50% 90%;will-change:transform;filter:drop-shadow(0 0 .6px rgba(70,50,30,.9)) drop-shadow(0 0 .6px rgba(70,50,30,.6)) drop-shadow(0 3px 3px rgba(0,0,0,.22))}
+  @media (pointer:fine){
+    html.seoli-cur-on, html.seoli-cur-on body, html.seoli-cur-on *{cursor:default}
+    html.seoli-cur-on :is(a,button,[role=tab],label,summary,select,.cup,.good,.door){cursor:pointer}
+    html.seoli-cur-on :is(input,textarea){cursor:text}
+    html.seoli-cur-on .bg-stage canvas{cursor:grab}
+    html.seoli-cur-on .bg-stage.hot canvas{cursor:pointer}
+    html.seoli-cur-on .bg-stage.drag canvas{cursor:grabbing}
+  }
+  .bg-move{white-space:normal;text-align:center;line-height:1.7;max-width:calc(100% - 24px)}
+  /* 12/11 놀이 중 나가기 버튼 */
+  .bg-g-top{position:relative}
+  .bg-g-x{position:absolute;right:-4px;top:-6px;font:inherit;font-size:12.5px;font-weight:700;min-height:32px;padding:0 10px;border-radius:99px;border:1px solid var(--line,#d8d1bf);background:#fff;color:var(--ink);cursor:pointer}
+  .bg-g-x:hover{background:#f3efe6}
+  .bg-g-x kbd{font:inherit;font-size:11px;background:rgba(62,91,69,.12);border-radius:5px;padding:0 5px;margin-left:2px}
+  @media (pointer:coarse){.bg-g-x kbd{display:none}}
+  .bg-g-top:has(.bg-g-x) span{margin-right:84px}
