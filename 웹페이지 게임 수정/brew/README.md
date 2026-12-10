@@ -34,6 +34,16 @@
 | 오목눈이 보내기 (카카오톡 · 인스타 · 유튜브) | `var CH =` | - |
 | 초대 링크 · UTM | `function inviteUrl` | - |
 | 인증샷 | `function takeShot` | - |
+| 마우스 커서 따라 뛰는 설이 (홈페이지 전체) | `function cursorSeoli` · CSS `.seoli-cur` | - |
+| 한/영 상관없이 키 읽기 | `function keyOf` | - |
+| 키보드 단축키 (E · Space · 숫자 · Esc · P · M · R · T · C) | `function actBtns` · `addEventListener('keydown'` | - |
+| 점프 · 달리기 빠르기(1.3배) | `function jump` · `var RUN_SPEED` | - |
+| 뒷모습 · 달리는 그림 | `var runTex` · `look = ` | - |
+| 카메라 휠 확대 · 끌어서 돌리기 · 클릭해서 걸어가기 | `var view =` · `function clickAt` | - |
+| 지나갈 수 없는 나무 · 구조물 | `var TREES` · `var OBST` | - |
+| 머리 위 설이 말풍선 | `function sayTick` | - |
+| 효과음 (물 끓는 소리 등) | `var sfx` | - |
+| 찻잎 받기 바구니 · 놀이 중 나가기 | `var headBasket` · `function quitGame` | - |
 
 ## 고치고 확인하는 순서
 
@@ -55,4 +65,6 @@
 - 설이 말은 말끝만 사투리(~랑께, ~라요), 이모지 없이, 효능 · 재촉 없이 써요.
 - 자리 수(`SEATS`)를 바꾸면 같이 접속 검사(`s`가 자리 수보다 작은지)도 같이 맞춰져요. 따로 고칠 필요 없어요.
 - 같이 접속 메시지에 '차 건네기'(`gift`: 받는 사람 id만)와 받은 차 수(`tg`)가 늘었어요. 글은 여전히 주고받지 않아요.
+- 12/11: 같이 접속에 달리는 중(`r`: 0/1)과 점프(`jump`: id만)가 늘었어요. 역시 숫자뿐이에요.
+- 그림 `img/seoli-run.png`(진솔 달리는 설이 누끼) · `img/seoli-back.png`(문화평 3D 시트 뒷모습 누끼)도 합칠 때 index.html 안에 들어가요.
 - 차 신선에게는 붉은색을 쓰지 않아요 (`brand/character-prompt.md`). 그림을 바꿀 때도 지켜 주세요.

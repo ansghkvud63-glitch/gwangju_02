@@ -1,6 +1,46 @@
 (function(){
   // 우려요: 설이네 마루. 3D는 three.js (cdn.jsdelivr.net, 0.160.0)를 '들어가기'를 누를 때만 불러온다.
   var $ = function(id){ return document.getElementById(id); };
+  // 12/11 달리는 설이(진솔/images/chunseol/seoli-run.png 누끼) · 뒷모습(문화평/brand/sheets/seori-sheet-3d.webp 오른쪽 위 누끼)
+  var RUN_IMG = '@img/seoli-run.png', BACK_IMG = '@img/seoli-back.png';
+
+  // ── 마우스 커서 밑을 따라 뛰어오는 설이 (홈페이지 전체, 마우스가 있는 화면에서만) ──
+  (function cursorSeoli(){
+    if(!RUN_IMG.indexOf('@img/') || !window.matchMedia || !matchMedia('(pointer: fine)').matches) return;
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var el = new Image(); el.src = RUN_IMG; el.alt = ''; el.className = 'seoli-cur'; el.setAttribute('aria-hidden', 'true');
+    document.documentElement.classList.add('seoli-cur-on');
+    var tx = 0, ty = 0, x = 0, y = 0, d = 1, on = false, t = 0, run = 0;
+    addEventListener('pointermove', function(e){
+      if(e.pointerType && e.pointerType !== 'mouse') return;
+      tx = e.clientX; ty = e.clientY;
+      if(!on){ on = true; if(!el.parentNode){ x = tx; y = ty; document.body.appendChild(el); } el.style.opacity = '1'; }
+    }, {passive: true});
+    document.documentElement.addEventListener('mouseleave', function(){ on = false; el.style.opacity = '0'; });
+    addEventListener('blur', function(){ on = false; el.style.opacity = '0'; });
+    (function loop(){
+      requestAnimationFrame(loop); if(!on) return;
+      var dx = tx - x, dy = ty - y, k = still ? 1 : .16; x += dx * k; y += dy * k;
+      var sp = Math.hypot(dx, dy); if(Math.abs(dx) > 2) d = dx < 0 ? -1 : 1;
+      run += ((sp > 3 ? 1 : 0) - run) * .12; t += .2 + run * .25;
+      var bob = still ? 0 : -Math.abs(Math.sin(t)) * 7 * run, tilt = still ? 0 : Math.sin(t) * 5 * run;
+      el.style.transform = 'translate(' + (x + 8) + 'px,' + (y + 18 + bob) + 'px) scaleX(' + d + ') rotate(' + tilt.toFixed(2) + 'deg)';
+    })();
+  })();
+
+  // 12/11 한/영 상관없이: 한글 입력 상태에서는 e.key가 'ㄷ'이나 'Process'로 오므로, 자판 위치(e.code)로 읽는다
+  var HAN = {'ㅁ':'a','ㅠ':'b','ㅊ':'c','ㅇ':'d','ㄷ':'e','ㄸ':'e','ㄹ':'f','ㅎ':'g','ㅗ':'h','ㅑ':'i','ㅓ':'j','ㅏ':'k','ㅣ':'l','ㅡ':'m','ㅜ':'n','ㅐ':'o','ㅒ':'o','ㅔ':'p','ㅖ':'p','ㅂ':'q','ㅃ':'q','ㄱ':'r','ㄲ':'r','ㄴ':'s','ㅅ':'t','ㅆ':'t','ㅕ':'u','ㅍ':'v','ㅈ':'w','ㅉ':'w','ㅌ':'x','ㅛ':'y','ㅋ':'z'};
+  function keyOf(e){
+    var c = e.code || '';
+    if(/^Key[A-Z]$/.test(c)) return c.slice(3).toLowerCase();
+    if(/^(Digit|Numpad)[0-9]$/.test(c)) return c.slice(-1);
+    if(c === 'Space') return ' ';
+    if(c === 'ShiftLeft' || c === 'ShiftRight') return 'shift';
+    if(c === 'Enter' || c === 'NumpadEnter') return 'enter';
+    if(c === 'Escape') return 'escape';
+    if(/^Arrow/.test(c)) return c.toLowerCase();
+    var k = (e.key || '').toLowerCase(); return HAN[k] || k;
+  }
   var stage = $('bgStage'); if(!stage) return;
   var T = window.swTrack || function(){};
   // 같이 접속: Supabase 프로젝트 주소와 공개 키(anon key)를 넣으면 켜진다. 비어 있으면 혼자 노는 모드.
@@ -84,8 +124,10 @@
     var hill = function(x, z, sx, sy, sz, c){ var m = mesh(new THREE.SphereGeometry(1, 32, 16), M(c, {roughness: 1}), x, 0, z, false); m.scale.set(sx, sy, sz); scene.add(m); };
     hill(-6, -72, 46, 17, 14, 0x7d9188); hill(30, -66, 30, 11, 12, 0x8a9c90); hill(-40, -62, 28, 9, 12, 0x93a296);
 
-    // 소나무
+    // 소나무 (12/11: 줄기 둘레를 못 지나가게 TREES에 넣는다)
+    var TREES = [];
     function pine(x, z, s){
+      TREES.push([x, z, .55 * s]);
       var t = new THREE.Group();
       t.add(mesh(new THREE.CylinderGeometry(.12, .18, 1.6, 7), woodD, 0, .8, 0));
       [[1.3, 1.6, 1.9], [1.0, 1.4, 2.7], [.65, 1.1, 3.4]].forEach(function(p){ t.add(mesh(new THREE.ConeGeometry(p[0], p[1], 8), M(0x3f5f3a), 0, p[2], 0)); });
@@ -112,6 +154,7 @@
       scene.add(mesh(new THREE.CylinderGeometry(.05, .05, 1.2, 6), woodD, p[0], .6, p[1]));
       scene.add(mesh(new THREE.BoxGeometry(.42, .5, .42), lampM, p[0], 1.35, p[1]));
       scene.add(mesh(new THREE.ConeGeometry(.36, .22, 4), roofM, p[0], 1.71, p[1]));
+      TREES.push([p[0], p[1], .3]);
     });
     var warm = new THREE.PointLight(0xffc98a, 6, 7, 1.6); warm.position.set(0, 2.2, -.6); scene.add(warm);
 
@@ -233,7 +276,7 @@
       panel.rotation.y = pi % 2 ? -.22 : .22; scene.add(panel);
     }
     var rugTex = canvasTex(256, 192, function(x, W, H){ x.fillStyle = '#2f5a4a'; x.fillRect(0, 0, W, H); x.fillStyle = '#8c2f2a'; x.fillRect(14, 14, W - 28, H - 28); x.strokeStyle = '#e3c27a'; x.lineWidth = 4; x.strokeRect(24, 24, W - 48, H - 48); x.strokeRect(36, 36, W - 72, H - 72); });
-    var rug = mesh(new THREE.PlaneGeometry(4.6, 3.6), new THREE.MeshStandardMaterial({map: rugTex, roughness: 1}), 0, .305, -1.05, false); rug.rotation.x = -Math.PI / 2; rug.receiveShadow = true; scene.add(rug);
+    var rug = mesh(new THREE.PlaneGeometry(4.6, 3.6), new THREE.MeshStandardMaterial({map: rugTex, roughness: 1}), 0, .312, -1.05, false); rug.rotation.x = -Math.PI / 2; rug.receiveShadow = true; scene.add(rug);
     plant(-4.1, .3, 3.1, true); plant(4.1, .3, 3.1, true); plant(-4.1, .3, -3.1, false);
     bell(-4.6, 3.95, 3.6); bell(4.6, 3.95, 3.6);
     OBST2.push([0, -3.3, .5], [-1.2, -3.3, .5], [1.2, -3.3, .5], [-4.1, 3.1, .35], [4.1, 3.1, .35], [-4.1, -3.1, .35]);
@@ -253,7 +296,7 @@
     for(k = 0; k < 70; k++){
       var bx = SX - 3.2 - Math.random() * 4.5, bz = SZ - 5 + Math.random() * 10;
       if(k % 3 === 0){ bx = SX - 2 + Math.random() * 3.5; bz = SZ - 3.4 - Math.random() * 2; if(Math.abs(bx - SX) < 1.1) continue; }
-      var bh = 4 + Math.random() * 2.5; bam.push([bx, bz, bh]);
+      var bh = 4 + Math.random() * 2.5; bam.push([bx, bz, bh]); TREES.push([bx, bz, .28]);
       for(var q2 = 0; q2 < 3; q2++) bamLeaf.push([bx + (Math.random() - .5) * .6, bh - .4 - q2 * .7, bz + (Math.random() - .5) * .6]);
     }
     var bamMesh = new THREE.InstancedMesh(new THREE.CylinderGeometry(.06, .07, 1, 6), M(0x6f9440, {roughness: .6}), bam.length);
@@ -276,7 +319,8 @@
 
     // ── 3. 단청 큰 마루 (여섯 자리) ──
     var BX = 18, BZ = 0;
-    scene.add(mesh(new THREE.BoxGeometry(9.4, .5, 7.4), stoneM, BX, .1, BZ));
+    // 12/11 바닥 깨짐 고침: 돌 기단과 마룻바닥 윗면이 같은 높이(.35)라 서로 겹쳐 깜빡였다. 기단을 낮추고 마루를 한 단 올린다
+    scene.add(mesh(new THREE.BoxGeometry(9.4, .44, 7.4), stoneM, BX, .07, BZ));
     scene.add(mesh(new THREE.BoxGeometry(9, .3, 7), M(0x9a6a40), BX, .2, BZ));
     var dan = M(0xa8392b, {roughness: .6}), danG = M(0x2f6b5a, {roughness: .6}), danB = M(0x3b6ea5);
     [[-4.2, -3.2], [0, -3.2], [4.2, -3.2], [-4.2, 3.2], [0, 3.2], [4.2, 3.2]].forEach(function(p){ scene.add(mesh(new THREE.CylinderGeometry(.17, .19, 4.2, 12), dan, BX + p[0], 2.4, BZ + p[1])); OBST2.push([BX + p[0], BZ + p[1], .35]); });
@@ -293,7 +337,7 @@
     var bhyeon = hboard('여섯 자리 큰 마루', 3); bhyeon.position.set(BX, 4.05, BZ + 3.37); scene.add(bhyeon);
     for(k = -3; k <= 3; k++){ chorong(BX + k * 1.25, 3.85, BZ + 3.2, .8); chorong(BX + k * 1.25, 3.85, BZ - 3.2, .8); }
     var bigLight = new THREE.PointLight(0xffc98a, 7, 9, 1.5); bigLight.position.set(BX, 2.6, BZ); scene.add(bigLight);
-    plant(BX - 4.4, .35, BZ + 3.5, false); plant(BX + 4.4, .35, BZ + 3.5, true);
+    plant(BX - 4.4, .35, BZ + 3.5, false); plant(BX + 4.4, .35, BZ + 3.5, true); TREES.push([BX - 4.4, BZ + 3.5, .35], [BX + 4.4, BZ + 3.5, .35]);
     sign3d('여섯 자리 큰 마루', BX, 3.0, BZ + 4.2);
     // 큰 상 위 자리마다 놓인 찻잔 (내가 앉은 자리는 내 다구가 대신 놓인다)
     var statics = [];
@@ -307,7 +351,7 @@
 
     // 지금 어느 마루에 있는지
     var area = 'main';
-    if(location.search.indexOf('dbg') >= 0) window.__seoli = {go: function(x, z){ pos.set(x, deckY(x, z), z); }, sit: function(){ sit(); }, near: function(){ return near; }, bag: function(){ return bag; }, push: function(){ net.push(true); }};
+    if(location.search.indexOf('dbg') >= 0) window.__seoli = {go: function(x, z){ pos.set(x, deckY(x, z), z); }, sit: function(){ sit(); }, near: function(){ return near; }, bag: function(){ return bag; }, push: function(){ net.push(true); }, st: function(){ return {x: pos.x, y: pos.y, z: pos.z, look: look, run: !!spr.userData.run, jy: jumpY, view: view, goTo: !!goTo, seated: seated, game: game && game.kind, basket: headBasket.visible, npc: npcOpen, peersVis: Object.keys(peers).map(function(k){ return peers[k].g.visible; }), map: sprMat.map === backTex ? 'back' : sprMat.map === runTex ? 'run' : 'other'}; }};
     function zoneOf(x, z){ return Math.hypot(x - SX, z - SZ) < 6.5 ? 'solo' : (Math.abs(x - BX) < 6 && Math.abs(z - BZ) < 5.5) ? 'big' : 'main'; }
 
 
@@ -324,20 +368,27 @@
       };
       im.src = src; return t;
     }
-    var standTex = tex(heroImg.src), sitTex = healImg ? tex(healImg.src, [0, 10, 142, 180]) : standTex;
+    // 12/10 앉은 설이: 진솔/설이_차마시는_누끼.png (522×561, brew/img/seoli-sit.png). 그림이 없으면 예전 '21 힐링' 이모티콘
+    var SIT_IMG = '@img/seoli-sit.png', TW = 1.5, TH = 1.61;
+    var standTex = tex(heroImg.src), sitTex = SIT_IMG.indexOf('@img/') ? tex(SIT_IMG) : healImg ? tex(healImg.src, [0, 10, 142, 180]) : standTex;
+    // 12/11 Shift로 달릴 때 그림 · 위(화면 안쪽)로 걸어갈 때 뒷모습. 그림이 없으면 서 있는 그림을 쓴다
+    var runTex = RUN_IMG.indexOf('@img/') ? tex(RUN_IMG) : null, backTex = BACK_IMG.indexOf('@img/') ? tex(BACK_IMG) : null;
+    function aspect(t, def){ return t && t.image && t.image.width ? t.image.width / t.image.height : def; }
+    var RUN_SPEED = 1.3; // 달리기는 걷기의 1.3배
     // 걷는 그림: 진짜 설이 그림에서 두 발을 오려 내 번갈아 들어 올린 8장 (모두가 같이 쓴다)
     var walkTex = [];
     function buildWalk(){
       var im = heroImg, W = im.naturalWidth, H = im.naturalHeight; if(!W) return;
-      var sx = W / 480, sy = H / 415;
-      var LF = [158 * sx, 370 * sy, 62 * sx, 28 * sy], RF = [253 * sx, 370 * sy, 54 * sx, 28 * sy], CUT = 379 * sy;
+      // 12/10 진솔/설이_인사_누끼.png (491×564) 기준: 두 발은 아래 28px, 왼발 x 128~212 · 오른발 x 268~348
+      var sx = W / 491, sy = H / 564;
+      var LF = [128 * sx, 536 * sy, 84 * sx, 28 * sy], RF = [268 * sx, 536 * sy, 80 * sx, 28 * sy], CUT = 546 * sy;
       var body = document.createElement('canvas'); body.width = W; body.height = H;
       var bx = body.getContext('2d'); bx.drawImage(im, 0, 0);
       bx.clearRect(LF[0], CUT, LF[2], H - CUT); bx.clearRect(RF[0], CUT, RF[2], H - CUT);
       for(var k = 0; k < 8; k++){
         var ph = k / 8 * Math.PI * 2, s = Math.sin(ph);
-        var liftL = Math.max(0, s) * 13 * sy, liftR = Math.max(0, -s) * 13 * sy;
-        var bob = Math.abs(Math.cos(ph)) * 4 * sy, tilt = s * .035;
+        var liftL = Math.max(0, s) * 17 * sy, liftR = Math.max(0, -s) * 17 * sy;
+        var bob = Math.abs(Math.cos(ph)) * 5 * sy, tilt = s * .035;
         var c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
         x.drawImage(im, LF[0], LF[1], LF[2], LF[3], LF[0] + s * 3 * sx, LF[1] - liftL, LF[2], LF[3]);
         x.drawImage(im, RF[0], RF[1], RF[2], RF[3], RF[0] + s * 3 * sx, RF[1] - liftR, RF[2], RF[3]);
@@ -347,33 +398,168 @@
     }
     if(heroImg.complete) buildWalk(); else heroImg.addEventListener('load', buildWalk);
     function walkFrame(time){ return walkTex.length ? walkTex[Math.floor(time * 11) % 8] : standTex; }
+    var SW = 1.72, SH = 1.98; // 서 있는 설이 크기 (그림 비율 491:564)
     var seoli = new THREE.Group();
     var sprMat = new THREE.SpriteMaterial({map: standTex, transparent: true, alphaTest: .35});
-    var spr = new THREE.Sprite(sprMat); spr.center.set(.5, .02); spr.scale.set(2.2, 1.9, 1); seoli.add(spr);
+    var spr = new THREE.Sprite(sprMat); spr.center.set(.5, .02); spr.scale.set(SW, SH, 1); seoli.add(spr);
     var blob = mesh(new THREE.CircleGeometry(.5, 24), new THREE.MeshBasicMaterial({color: 0x000000, transparent: true, opacity: .22, depthWrite: false}), 0, .02, 0, false);
     blob.rotation.x = -Math.PI / 2; blob.scale.set(1, .6, 1); seoli.add(blob);
     function seoliPose(sitting){
       sprMat.map = sitting ? sitTex : standTex; sprMat.needsUpdate = true;
-      if(sitting) spr.scale.set(1.25, 1.58, 1); else spr.scale.set(2.2, 1.9, 1);
+      if(sitting) spr.scale.set(TW, TH, 1); else spr.scale.set(SW, SH, 1);
     }
     seoli.position.set(0, .3, 4.2); scene.add(seoli);
+    // 12/11 찻잎 받기 놀이: 머리에 이는 대바구니
+    var HEAD_Y = 1.6, headBasket = new THREE.Group(); headBasket.position.set(0, HEAD_Y, .12); headBasket.rotation.x = .32; headBasket.scale.setScalar(1.3); headBasket.visible = false; seoli.add(headBasket);
+    (function(){
+      var bm = M(0xd9ae6a, {roughness: .9, side: THREE.DoubleSide, emissive: 0x3a2a10, emissiveIntensity: .35}), rim = M(0xa8783e, {roughness: .9});
+      headBasket.add(mesh(new THREE.CylinderGeometry(.46, .3, .3, 20, 1, true), bm, 0, .15, 0, false));
+      add(headBasket, mesh(new THREE.CircleGeometry(.3, 20), bm, 0, .005, 0, false)).rotation.x = -Math.PI / 2;
+      add(headBasket, mesh(new THREE.TorusGeometry(.46, .03, 6, 24), rim, 0, .3, 0, false)).rotation.x = Math.PI / 2;
+      for(var k = 0; k < 8; k++){ var a = k / 8 * Math.PI * 2; var st2 = mesh(new THREE.BoxGeometry(.02, .3, .02), rim, Math.cos(a) * .38, .15, Math.sin(a) * .38, false); st2.rotation.z = Math.cos(a) * .5; st2.rotation.x = -Math.sin(a) * .5; headBasket.add(st2); }
+    })();
+    var basketLeaves = [];
 
     // 움직이기
-    var keys = {}, joy = {x: 0, y: 0}, pos = seoli.position, face = Math.PI;
+    var keys = {}, joy = {x: 0, y: 0}, pos = seoli.position, face = Math.PI, look = 'front';
     function deckY(x, z){ return (Math.abs(x) < 5 && Math.abs(z) < 4) || Math.hypot(x - SX, z - SZ) < 2.45 || (Math.abs(x - BX) < 4.5 && Math.abs(z - BZ) < 3.5) ? .3 : 0; }
-    var OBST = [[TABLE.x, TABLE.z, 1.15], [KET.x, KET.z, .45], [-4.6, -3.6, .35], [4.6, -3.6, .35], [-4.6, 3.6, .35], [4.6, 3.6, .35]].concat(OBST2);
+    var OBST = [[TABLE.x, TABLE.z, 1.15], [KET.x, KET.z, .45], [-4.6, -3.6, .35], [4.6, -3.6, .35], [-4.6, 3.6, .35], [4.6, 3.6, .35]].concat(OBST2, TREES);
+    // 12/11 키보드와 마우스 둘 다: 모든 버튼은 누를 수 있고, E · Space · Enter = 첫 번째 버튼, 숫자 1~9 = 그 순서 버튼
+    // NPC · 방석 · 놀이 자리 앞에서는 E 또는 Space로 말 걸기/앉기, 아무것도 없으면 Space = 점프, Shift = 달리기
+    function actBtns(){
+      var box = seated ? $('bgActs') : !$('bgGame').hidden ? $('bgGame') : null; if(!box) return [];
+      return [].filter.call(box.querySelectorAll('button.bg-btn, a.bg-btn'), function(b){ return !b.disabled && b.id !== 'bgPourBtn' && b.offsetParent !== null; });
+    }
+    function pressNth(n){ var b = actBtns()[n - 1]; if(!b) return false; b.click(); return true; }
+    function hotkeys(){
+      actBtns().forEach(function(b, i){
+        if(i > 8 || b.querySelector('kbd')) return;
+        var k = document.createElement('kbd'); k.className = 'hk'; k.textContent = i ? String(i + 1) : 'E'; b.appendChild(k);
+      });
+    }
+    var hkWatch = new MutationObserver(function(){ hkWatch.disconnect(); hotkeys(); hkWatch.observe($('bgActs'), {childList: true}); hkWatch.observe($('bgGame'), {childList: true, subtree: true}); });
+    hkWatch.observe($('bgActs'), {childList: true}); hkWatch.observe($('bgGame'), {childList: true, subtree: true});
+    // 마우스로 누른 버튼은 바로 포커스를 놓는다 (그래야 다음 Space가 그 버튼을 또 누르지 않고 점프가 된다)
+    stage.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('button, a'); if(b && e.detail > 0) b.blur(); });
     addEventListener('keydown', function(e){
       if(!document.body.classList.contains('view-brew') || !ready) return;
-      if(e.target.closest && e.target.closest('button, a, input, textarea')) return;
-      var k = e.key.toLowerCase();
+      if(e.target.closest && e.target.closest('input, textarea, select')) return;
+      var k = keyOf(e);
+      // 키보드로 버튼에 옮겨 간 경우 Space · Enter는 그 버튼을 누른다 (브라우저 기본 동작)
+      if((k === ' ' || k === 'enter') && e.target.closest && e.target.closest('button, a')) return;
       if(['arrowup','arrowdown','arrowleft','arrowright',' '].indexOf(k) > -1) e.preventDefault();
       keys[k] = true;
-      if((k === 'e' || k === 'enter' || k === ' ') && !seated && !game && near > -1) sit();
-      else if((k === 'e' || k === 'enter') && !seated && !game && nearSpot) startGame(nearSpot.kind);
-      if(k === 'escape' && seated) standUp();
+      if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].indexOf(k) > -1) goTo = null;
+      if(k === 'escape' && game){ quitGame(); return; }
+      if(e.repeat || (game && game.kind === 'pour')) return; // 따르기 놀이는 Space · Enter를 따로 쓴다
+      sfx.wake();
+      if(/^[1-9]$/.test(k)){ pressNth(+k); return; }
+      if(k === 'e' || k === ' ' || k === 'enter'){
+        if((seated || !$('bgGame').hidden) && pressNth(1)) return;
+        if(!seated && !game && near > -1){ sit(); return; }
+        if(!seated && !game && nearSpot){ startGame(nearSpot.kind); return; }
+        if(k === ' ' && !seated) jump();
+        return;
+      }
+      if(k === 'escape'){
+        if(seated) standUp();
+        else if(npcOpen){ closeNpc(); if(nearSpot) $('bgPlay').hidden = false; }
+        else if(!game && !$('bgGame').hidden) $('bgGame').hidden = true;
+        return;
+      }
       if(k === 'p') takeShot();
+      if(k === 'm') soundBtn();
+      if(k === 'r') resetView();
+      if(k === 't'){ emoOpen = !emoOpen; talkBar(); }
+      if(k === 'c' && seated) doCheer();
     });
-    addEventListener('keyup', function(e){ keys[e.key.toLowerCase()] = false; });
+    addEventListener('keyup', function(e){ keys[keyOf(e)] = false; });
+    addEventListener('blur', function(){ keys = {}; });
+
+    // 점프 (Space · 휴대폰은 점프 버튼)
+    var jumpY = 0, jumpV = 0;
+    function jump(){
+      if(seated || jumpY > .001 || (game && game.kind === 'pour')) return;
+      jumpV = 4.8; sfx.jump(); send({t: 'jump', id: me.id});
+    }
+    $('bgJump').addEventListener('pointerdown', function(e){ e.preventDefault(); sfx.wake(); jump(); });
+
+    // ── 카메라: 휠(두 손가락 벌리기) = 가까이/멀리 · 끌기 = 좌우상하로 돌리기 · R = 원래대로 ──
+    // 클릭(살짝 누르기) = 그곳으로 걸어가기. NPC · 방석 · 놀이 자리를 누르면 걸어가서 바로 말 걸기/앉기/시작
+    var view = {yaw: 0, pitch: 0, zoom: 1}, ptrs = {}, drag = null, pinch = 0, goTo = null;
+    function rotY(x, z, a){ var c = Math.cos(a), s = Math.sin(a); return [x * c + z * s, -x * s + z * c]; }
+    function resetView(){ view.yaw = 0; view.pitch = 0; view.zoom = 1; }
+    function viewMoved(){ return Math.abs(view.yaw) > .02 || Math.abs(view.pitch) > .02 || Math.abs(view.zoom - 1) > .03; }
+    canvas.addEventListener('wheel', function(e){
+      if(!ready) return; e.preventDefault();
+      view.zoom = Math.max(.4, Math.min(2.6, view.zoom * Math.exp((e.deltaMode ? e.deltaY * 33 : e.deltaY) * .0012)));
+    }, {passive: false});
+    canvas.addEventListener('pointerdown', function(e){
+      if(!ready || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      sfx.wake(); canvas.focus({preventScroll: true});
+      ptrs[e.pointerId] = {x: e.clientX, y: e.clientY}; canvas.setPointerCapture(e.pointerId);
+      var ids = Object.keys(ptrs);
+      if(ids.length === 1) drag = {id: e.pointerId, x0: e.clientX, y0: e.clientY, moved: false};
+      else { drag = null; var a = ptrs[ids[0]], b = ptrs[ids[1]]; pinch = Math.hypot(a.x - b.x, a.y - b.y); }
+    });
+    canvas.addEventListener('pointermove', function(e){
+      var p = ptrs[e.pointerId];
+      if(!p){ if(e.pointerType === 'mouse') hover(e); return; }
+      var dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+      var ids = Object.keys(ptrs);
+      if(ids.length >= 2){
+        var a = ptrs[ids[0]], b = ptrs[ids[1]], d = Math.hypot(a.x - b.x, a.y - b.y);
+        if(pinch > 0) view.zoom = Math.max(.4, Math.min(2.6, view.zoom * pinch / Math.max(1, d))); pinch = d; return;
+      }
+      if(!drag || drag.id !== e.pointerId) return;
+      if(!drag.moved && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 6){ drag.moved = true; stage.classList.add('drag'); }
+      if(drag.moved){ view.yaw -= dx * .0065; view.pitch = Math.max(-.55, Math.min(.95, view.pitch + dy * .005)); }
+    });
+    function ptrEnd(e){
+      if(!ptrs[e.pointerId]) return;
+      delete ptrs[e.pointerId]; pinch = 0; stage.classList.remove('drag');
+      if(drag && drag.id === e.pointerId && !drag.moved && e.type === 'pointerup') clickAt(e.clientX, e.clientY);
+      if(drag && drag.id === e.pointerId) drag = null;
+    }
+    canvas.addEventListener('pointerup', ptrEnd); canvas.addEventListener('pointercancel', ptrEnd);
+    canvas.addEventListener('dblclick', function(){ if(goTo) goTo.run = true; });
+    var ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), floorPl = new THREE.Plane(new THREE.Vector3(0, 1, 0), -.3), hitV = new THREE.Vector3();
+    function pick(cx, cy){
+      var r = canvas.getBoundingClientRect(); ndc.set((cx - r.left) / r.width * 2 - 1, -(cy - r.top) / r.height * 2 + 1);
+      ray.setFromCamera(ndc, camera);
+      var objs = [], tag = [];
+      Object.keys(NPCS).forEach(function(k){ if(NPCS[k].spr){ objs.push(NPCS[k].spr); tag.push({spot: SPOTS.filter(function(s){ return s.kind === k; })[0]}); } });
+      SPOTS.forEach(function(s){ if(!s.npc && s.g){ objs.push(s.g); tag.push({spot: s}); } });
+      cushions.forEach(function(c, i){ if(c.visible){ objs.push(c); tag.push({seat: i}); } });
+      var hits = ray.intersectObjects(objs, true);
+      if(hits.length){
+        var o = hits[0].object;
+        for(var i = 0; i < objs.length; i++){ var q = o; while(q){ if(q === objs[i]) return tag[i]; q = q.parent; } }
+      }
+      if(ray.ray.intersectPlane(floorPl, hitV)) return {x: hitV.x, z: hitV.z};
+      return null;
+    }
+    var hoverT = 0;
+    function hover(e){
+      var now = performance.now(); if(now - hoverT < 90 || seated || game) return; hoverT = now;
+      var t = pick(e.clientX, e.clientY); stage.classList.toggle('hot', !!(t && (t.spot || t.seat != null)));
+    }
+    function clickAt(cx, cy){
+      if(seated || (game && game.kind === 'pour')) return;
+      var t = pick(cx, cy); if(!t) return;
+      if(game){ if(t.x != null) goTo = {x: t.x, z: pos.z}; return; } // 찻잎 받기: 누른 쪽으로 옆걸음
+      if(t.seat != null){
+        if(near === t.seat){ sit(); return; }
+        var s = SEATS[t.seat]; goTo = {x: s[0], z: s[1], seat: t.seat};
+      } else if(t.spot){
+        if(nearSpot === t.spot){ startGame(t.spot.kind); return; }
+        goTo = {x: t.spot.x, z: t.spot.z + (t.spot.npc ? 1.1 : 0), spot: t.spot};
+      } else goTo = {x: t.x, z: t.z};
+      goTo.t = 0; goTo.best = 1e9; marker(goTo.x, goTo.z);
+    }
+    var mark = mesh(new THREE.RingGeometry(.18, .26, 28), new THREE.MeshBasicMaterial({color: 0xffffff, transparent: true, opacity: 0, depthWrite: false}), 0, 0, 0, false);
+    mark.rotation.x = -Math.PI / 2; scene.add(mark); var markT = 0;
+    function marker(x, z){ mark.position.set(x, deckY(x, z) + .03, z); markT = 1; }
     var joyEl = $('bgJoy'), knob = joyEl.querySelector('i'), joyId = null;
     function joyMove(e){
       var r = joyEl.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), m = Math.hypot(dx, dy), R = r.width / 2 - 10;
@@ -388,6 +574,61 @@
     // 말풍선
     var sayT = 0;
     function say(html, sec){ var el = $('bgSay'); el.innerHTML = html; el.hidden = false; sayT = sec || 0; }
+
+    // ── 12/11 효과음: 파일 없이 브라우저(Web Audio)로 만든다. 물 끓는 소리 · 따르는 소리 · 찻잎 · 종 · 점프 · 찰칵. M 키로 끄고 켠다 ──
+    var sfx = (function(){
+      var ac = null, out = null, nb = null, on = true, boil = null;
+      try { on = localStorage.getItem('seoli.sound') !== '0'; } catch(e){}
+      function ctx(){
+        if(!ac){ var A = window.AudioContext || window.webkitAudioContext; if(!A) return null; try { ac = new A(); } catch(e){ return null; } out = ac.createGain(); out.gain.value = on ? .9 : 0; out.connect(ac.destination); }
+        if(ac.state === 'suspended') ac.resume(); return ac;
+      }
+      function noiseBuf(){ if(!nb){ nb = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); var d = nb.getChannelData(0); for(var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } return nb; }
+      function noise(o){ // {dur, type, f0, f1, q, vol, at, wob}
+        var c = ctx(); if(!c || !on) return; var t = c.currentTime + (o.at || 0), dur = o.dur;
+        var src = c.createBufferSource(); src.buffer = noiseBuf(); src.loop = true;
+        var f = c.createBiquadFilter(); f.type = o.type || 'bandpass'; f.Q.value = o.q || 1; f.frequency.setValueAtTime(o.f0, t); f.frequency.exponentialRampToValueAtTime(o.f1 || o.f0, t + dur);
+        var g = c.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(o.vol, t + Math.min(.08, dur / 4)); g.gain.setValueAtTime(o.vol, t + dur * .7); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+        src.connect(f); f.connect(g); g.connect(out);
+        if(o.wob){ var lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = o.wob; lg.gain.value = o.vol * .5; lfo.connect(lg); lg.connect(g.gain); lfo.start(t); lfo.stop(t + dur); }
+        src.start(t, Math.random()); src.stop(t + dur + .05);
+      }
+      function tone(f0, f1, dur, vol, type, at){
+        var c = ctx(); if(!c || !on) return; var t = c.currentTime + (at || 0);
+        var o = c.createOscillator(), g = c.createGain(); o.type = type || 'sine';
+        o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+        g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+        o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + .02);
+      }
+      function boilStop(){ if(!boil) return; try { boil.g.gain.setTargetAtTime(.0001, ac.currentTime, .2); boil.src.stop(ac.currentTime + 1); } catch(e){} boil = null; }
+      return {
+        wake: function(){ ctx(); },
+        on: function(){ return on; },
+        toggle: function(){ on = !on; try { localStorage.setItem('seoli.sound', on ? '1' : '0'); } catch(e){} if(ctx()) out.gain.value = on ? .9 : 0; if(!on) boilStop(); },
+        // 물 끓이기: 낮게 웅웅대는 소리가 점점 커지고, 보글보글 방울 소리가 점점 잦아진다 (r: 0~1)
+        boil: function(r, dt){
+          var c = ctx(); if(!c || !on) return;
+          if(!boil){
+            var src = c.createBufferSource(); src.buffer = noiseBuf(); src.loop = true;
+            var f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 380; var g = c.createGain(); g.gain.value = .0001;
+            src.connect(f); f.connect(g); g.connect(out); src.start(); boil = {src: src, f: f, g: g};
+          }
+          boil.g.gain.setTargetAtTime(.025 + r * .11, c.currentTime, .3); boil.f.frequency.setTargetAtTime(300 + r * 500, c.currentTime, .3);
+          if(Math.random() < dt * (1 + r * r * 26)){ var p = 260 + Math.random() * 520 * (.5 + r); tone(p, p * (1.6 + Math.random()), .05 + Math.random() * .05, .035 + r * .07); }
+        },
+        boilStop: boilStop,
+        pour: function(dur, hi){ noise({dur: dur || 1.2, type: 'bandpass', f0: hi ? 1500 : 1000, f1: hi ? 2300 : 1600, q: 2.2, vol: .22, wob: 13}); noise({dur: dur || 1.2, type: 'lowpass', f0: 500, f1: 700, vol: .05}); },
+        leaf: function(){ for(var i = 0; i < 4; i++) noise({dur: .09, type: 'highpass', f0: 3500, q: .7, vol: .08, at: i * .09 + Math.random() * .04}); },
+        ding: function(k){ k = k || 1; tone(1318 * k, 1310 * k, 1.4, .16); tone(2637 * k, 2630 * k, .8, .05); },
+        sip: function(){ noise({dur: .45, type: 'bandpass', f0: 2600, f1: 900, q: 3, vol: .12}); noise({dur: .35, type: 'bandpass', f0: 2200, f1: 800, q: 3, vol: .09, at: .5}); },
+        jump: function(){ tone(330, 660, .16, .07, 'triangle'); },
+        land: function(){ noise({dur: .08, type: 'lowpass', f0: 400, vol: .06}); },
+        step: function(){ noise({dur: .05, type: 'lowpass', f0: 650, vol: .025}); },
+        shutter: function(){ noise({dur: .05, type: 'highpass', f0: 2000, vol: .25}); noise({dur: .06, type: 'highpass', f0: 1500, vol: .2, at: .09}); },
+        leafGot: function(gold){ tone(gold ? 988 : 784, gold ? 1976 : 1175, .12, .07, 'triangle'); },
+        bump: function(){ tone(220, 110, .2, .08, 'square'); }
+      };
+    })();
 
     // ── 찻잎 주머니: 차 신선에게 하루 5번 받는다. 차 우리기 · 등산객 데려오기(오목눈이)에 쓴다 ──
     // have: 가진 찻잎(날을 넘겨도 남는다) · got: 오늘 받은 횟수 · tea: 오늘 다른 사람에게 받은 차 · omok: 오목눈이에게 이미 건넨 찻잎
@@ -418,6 +659,7 @@
     function standUp(){
       // 찻잎을 넣고 아직 따르지 않았으면 찻잎을 돌려준다
       if(st.leafIn && !st.poured){ bag.have++; saveBag(); bagHud(); }
+      sfx.boilStop(); goTo = null;
       seated = false; step = null; st.wait = null; $('bgPanel').hidden = true; joyEl.hidden = !touch;
       var sx = SEATS[mySeat] || SEATS[0], away = Math.hypot(sx[0] - sx[2], sx[1] - sx[3]) || 1; pos.set(sx[0] + (sx[0] - sx[2]) / away * .9, .3, sx[1] + (sx[1] - sx[3]) / away * .9); mySeat = -1; placeSet(-1); seoliPose(false); net.push(true); talkBar(); say('언제든 다시 앉으면 돼라요.', 3);
     }
@@ -438,7 +680,7 @@
     // 시간이 지나야 넘어가는 단계: 막대가 차오르고 남은 초를 보여 준다 (tick에서 확인)
     function wait(sec, next){ st.wait = {t0: performance.now(), sec: sec, next: next}; setMeter(true); stepLabel(' · ' + sec + '초'); }
     function go(s){
-      step = s; st.wait = null; acts.innerHTML = ''; setMeter(false); stepLabel();
+      step = s; st.wait = null; sfx.boilStop(); acts.innerHTML = ''; setMeter(false); stepLabel();
       var tip = $('bgTip');
       if(s === 'boil'){
         if(bag.have < 1){
@@ -448,30 +690,30 @@
         tip.innerHTML = '설이: 화로에 물부터 올려요. 물이 끓으려면 <b>30초</b> 걸려요.';
         btn('물 올리기', function(){
           acts.innerHTML = ''; tip.innerHTML = '설이: 물 끓는 소리 들어 봐요. 잠깐 숨 돌리랑께요.';
-          wait(BOIL_SEC, function(){ say('설이: 펄펄 끓었어요.', 1.6); go('cool'); });
+          wait(BOIL_SEC, function(){ say('설이: 펄펄 끓었어요.', 1.6); sfx.ding(1); go('cool'); });
         });
       }
       if(s === 'cool'){
         tip.innerHTML = '설이: 끓은 물을 <b>숙우</b>에 옮겨 살짝 식혀요.';
-        btn('숙우에 옮기기', function(){ sukWater.visible = true; go('leaf'); });
+        btn('숙우에 옮기기', function(){ sukWater.visible = true; sfx.pour(1.1); go('leaf'); });
       }
       if(s === 'leaf'){
         tip.innerHTML = '설이: 다관에 스승님 찻잎을 넣어요. 찻잎 <b>1장</b>을 써요. (가진 찻잎 ' + bag.have + '장)';
         btn('찻잎 넣기', function(){
           if(bag.have < 1){ say('설이: 찻잎이 다 떨어졌어요.', 2); return; }
-          bag.have--; saveBag(); bagHud(); st.leafIn = true; dropLeaves(); acts.innerHTML = '';
+          bag.have--; saveBag(); bagHud(); st.leafIn = true; dropLeaves(); sfx.leaf(); acts.innerHTML = '';
           setTimeout(function(){ if(step === 'leaf') go('steep'); }, 700);
         });
       }
       if(s === 'steep'){
         tip.innerHTML = '설이: 식힌 물을 다관에 부었어요. <b>10초</b>만 우려요.';
-        sukWater.visible = false; potTea.visible = true;
-        wait(STEEP_SEC, function(){ say('설이: 빛깔 곱다잉. 잘 우러났어요.', 2); go('pour'); });
+        sukWater.visible = false; potTea.visible = true; sfx.pour(1);
+        wait(STEEP_SEC, function(){ say('설이: 빛깔 곱다잉. 잘 우러났어요.', 2); sfx.ding(1.5); go('pour'); });
       }
       if(s === 'pour'){
         tip.innerHTML = '설이: 찻잔에 따라요.';
         btn('찻잔에 따르기', function(){
-          st.poured = true; cups.forEach(function(c){ c.fill = 1; c.tea.visible = true; }); acts.innerHTML = '';
+          st.poured = true; cups.forEach(function(c){ c.fill = 1; c.tea.visible = true; }); sfx.pour(1.3, true); acts.innerHTML = '';
           setTimeout(function(){ if(step === 'pour') go('done'); }, 500);
         });
       }
@@ -481,7 +723,7 @@
       acts.innerHTML = '';
       $('bgTip').innerHTML = '설이: 한 잔 다 우렸어요. 내가 마셔도 되고, 마루에 있는 사람한테 <b>건네도</b> 돼요.';
       btn('내가 마시기', function(){
-        st.sip = 1.6; T('brew-done', '우려요: 한 잔 마심', true);
+        st.sip = 1.6; sfx.sip(); T('brew-done', '우려요: 한 잔 마심', true);
         say('설이: 후— 이제 좀 쉬어 가요.', 3); afterTea('내가 마신 한 잔', '따뜻할 때 한 모금. 오늘도 수고했어요.');
       });
       btn('다른 사람에게 주기', giveList, 'ghost');
@@ -498,7 +740,7 @@
     }
     function giveTea(id){
       var p = peers[id]; if(!p){ giveList(); return; }
-      send({t: 'gift', id: me.id, to: id}); T('brew-gift', '우려요: 차 건넴', true);
+      send({t: 'gift', id: me.id, to: id}); sfx.ding(1.5); T('brew-gift', '우려요: 차 건넴', true);
       bubble(myBubble, CHEER);
       var who = nameOf(p.nm, p.n);
       say('설이: ' + who + ' 님께 차 한 잔 건넸어요.', 3); afterTea(who + ' 님께 건넨 한 잔', '마음까지 따뜻하게 닿았을 거예요.');
@@ -519,9 +761,10 @@
       }
     }
     // 차 단계 시간 흐름 (tick에서 부른다)
-    function teaTick(){
+    function teaTick(dt){
       if(!st.wait) return 0;
       var el = (performance.now() - st.wait.t0) / 1000, r = Math.min(1, el / st.wait.sec);
+      if(step === 'boil') sfx.boil(r, dt);
       fill.style.width = r * 100 + '%'; stepLabel(' · ' + Math.max(0, Math.ceil(st.wait.sec - el)) + '초');
       if(step === 'steep') potTea.material.color.copy(teaPale).lerp(teaGood, r);
       if(r >= 1){ var nx = st.wait.next; st.wait = null; nx(); return 1; }
@@ -594,7 +837,7 @@
 
     function addPeer(id, n, nm){
       var g = new THREE.Group(), mat = new THREE.SpriteMaterial({map: standTex, transparent: true, alphaTest: .35});
-      var s = new THREE.Sprite(mat); s.center.set(.5, .02); s.scale.set(2.2, 1.9, 1); g.add(s);
+      var s = new THREE.Sprite(mat); s.center.set(.5, .02); s.scale.set(SW, SH, 1); g.add(s);
       var b = blob.clone(); g.add(b);
       var label = card(nameOf(nm, n), 256, 56, 'rgba(36,35,31,.6)', '#fff', 26); label.scale.set(1.1, .24, 1); label.position.y = 2.05; g.add(label);
       var bb = emoBubble(); g.add(bb.s);
@@ -618,17 +861,18 @@
         p.b = {leaf: bl == null ? 0 : Math.round(bl), pour: bp == null ? 0 : Math.round(bp)};
         if(p.b.leaf !== ob.leaf || p.b.pour !== ob.pour) board();
         var tg = num(m.tg, 0, 999); p.tg = tg == null ? 0 : Math.round(tg); teaBadge(p.badge, p.tg);
-        p.tx = x; p.tz = z; p.s = Math.round(s); p.d = m.d === -1 ? -1 : 1; p.last = performance.now();
+        p.tx = x; p.tz = z; p.s = Math.round(s); p.d = m.d === -1 ? -1 : 1; p.run = m.r === 1; p.last = performance.now();
         if(seated && p.s === mySeat && m.id < me.id){ standUp(); say('설이: ' + nameOf(p.nm, p.n) + ' 님이 먼저 앉았네요. 다른 방석으로 가요.', 3); }
         return;
       }
       if(!p) return;
+      if(m.t === 'jump'){ if(!p.jy) p.jv = 4.8; return; }
       if(m.t === 'emo'){ var i = num(m.i, 0, EMO.length - 1); if(i != null) bubble(p.bb, Math.round(i)); }
       if(m.t === 'score'){ var sv = num(m.v, 0, m.g === 'pour' ? 300 : 999); if(sv != null && (m.g === 'leaf' || m.g === 'pour')){ p.b = p.b || {}; p.b[m.g] = Math.max(p.b[m.g] || 0, Math.round(sv)); board(); bubble(p.bb, EMO.indexOf('🎉')); } }
       if(m.t === 'gift' && m.to === me.id){
         // 같은 사람이 보낸 차는 20초에 한 번만 센다 (차 한 잔 우리는 데 40초 넘게 걸린다)
         var nowG = performance.now(); if(nowG - p.gotGift < 20000) return; p.gotGift = nowG;
-        bagCheck(); bag.tea++; saveBag(); teaBadge(myBadge, bag.tea); bubble(myBubble, CHEER); bubble(p.bb, CHEER);
+        bagCheck(); bag.tea++; saveBag(); teaBadge(myBadge, bag.tea); bubble(myBubble, CHEER); bubble(p.bb, CHEER); sfx.ding(1.5); sfx.ding(2);
         say('설이: <b>' + nameOf(p.nm, p.n) + '</b> 님이 차 한 잔을 건넸어요. 오늘 받은 차 ' + bag.tea + '잔.', 4);
         net.push(true); T('brew-gift-got', '우려요: 차 받음');
         return;
@@ -641,14 +885,22 @@
       for(var id in peers){
         var p = peers[id];
         if(now - p.last > 8000){ dropPeer(id); continue; }
+        // 12/11 찻잎 받기 · 따르기 놀이 중에는 다른 사람을 숨긴다
+        p.g.visible = !game;
         var dx = p.tx - p.x, dz = p.tz - p.z, mv = Math.hypot(dx, dz) > .03;
         p.x += dx * Math.min(1, dt * 8); p.z += dz * Math.min(1, dt * 8);
-        p.g.position.set(p.x, deckY(p.x, p.z), p.z);
+        if(p.jv || p.jy > 0){ p.jv = (p.jv || 0) - 14 * dt; p.jy = Math.max(0, (p.jy || 0) + p.jv * dt); if(!p.jy && p.jv < 0) p.jv = 0; }
+        p.g.position.set(p.x, deckY(p.x, p.z) + (p.jy || 0), p.z);
         var quiet = area === 'solo' && !(Math.hypot(p.x - SX, p.z - SZ) < 6.5); p.mat.opacity = quiet ? .3 : 1; p.mat.transparent = true; p.label.visible = p.label.visible && !quiet; if(quiet) p.bb.s.visible = false;
         var sitNow = p.s > -1;
-        p.sit = sitNow; p.mat.map = sitNow ? sitTex : mv ? walkFrame(now / 1000) : standTex;
-        if(sitNow){ p.spr.scale.set(1.25, 1.58, 1); p.spr.position.y = 0; }
-        else { p.spr.scale.set(2.2 * p.d, 1.9, 1); p.spr.position.y = mv ? Math.abs(Math.sin(now / 111)) * .04 : 0; }
+        // 내 화면 기준으로 안쪽(위)으로 걸어가면 뒷모습, 달리면 달리는 그림
+        if(mv){ var vs = rotY(dx, dz, -view.yaw), vm = Math.hypot(vs[0], vs[1]) || 1; p.look = vs[1] / vm < -.38 && Math.abs(vs[1]) >= Math.abs(vs[0]) * .6 ? 'back' : 'front'; }
+        var pbk = !sitNow && p.look === 'back' && backTex, prun = !sitNow && mv && p.run && runTex && !pbk;
+        p.sit = sitNow; p.mat.map = sitNow ? sitTex : pbk ? backTex : prun ? runTex : mv ? walkFrame(now / 1000) : standTex;
+        if(sitNow){ p.spr.scale.set(TW, TH, 1); p.spr.position.y = 0; }
+        else if(pbk){ p.spr.scale.set(SH * .95 * aspect(backTex, .716) * p.d, SH * .95, 1); p.spr.position.y = mv ? Math.abs(Math.sin(now / 111)) * .04 : 0; }
+        else if(prun){ p.spr.scale.set(SH * .9 * aspect(runTex, 1.19) * p.d, SH * .9, 1); p.spr.position.y = Math.abs(Math.sin(now / 66)) * .1; }
+        else { p.spr.scale.set(SW * p.d, SH, 1); p.spr.position.y = mv ? Math.abs(Math.sin(now / 111)) * .04 : 0; }
         if(p.cheer > 0){ p.cheer -= dt; p.spr.position.y += Math.sin((1 - p.cheer) * Math.PI * 3) * .05; }
         p.label.position.y = sitNow ? 1.7 : 2.05; p.bb.s.position.y = sitNow ? 1.5 : 1.35;
         if(p.bb.t > 0){ p.bb.t -= dt; p.bb.s.visible = p.bb.t > 0; }
@@ -656,13 +908,13 @@
         p.badge.visible = p.tg > 0 && !p.bb.s.visible && !quiet; p.badge.position.y = (sitNow ? 1.7 : 2.05) + .27;
       }
       cushions.forEach(function(c, i){ c.visible = !taken(i); });
-      myLabel.position.y = seated ? 1.7 : 2.05;
+      myLabel.position.y = seated ? 1.7 : headBasket.visible ? 2.5 : 2.05;
     }
     var acc = 0, beat = 0, lastSent = '';
     var net = {
       push: function(force){
-        var m = {t: 'p', id: me.id, n: me.n, nm: me.nm, tg: bag.tea, bl: best ? best.leaf || 0 : 0, bp: best ? best.pour || 0 : 0, x: Math.round(pos.x * 100) / 100, z: Math.round(pos.z * 100) / 100, s: mySeat, d: spr.userData.dir === -1 ? -1 : 1};
-        var key = m.x + ',' + m.z + ',' + m.s + ',' + m.d;
+        var m = {t: 'p', id: me.id, n: me.n, nm: me.nm, tg: bag.tea, bl: best ? best.leaf || 0 : 0, bp: best ? best.pour || 0 : 0, x: Math.round(pos.x * 100) / 100, z: Math.round(pos.z * 100) / 100, s: mySeat, d: spr.userData.dir === -1 ? -1 : 1, r: spr.userData.run ? 1 : 0};
+        var key = m.x + ',' + m.z + ',' + m.s + ',' + m.d + ',' + m.r;
         if(force || key !== lastSent){ lastSent = key; send(m); beat = 0; }
       },
       tick: function(dt, moving){
@@ -686,14 +938,16 @@
       tg.textContent = emoOpen ? '×' : '+'; tg.setAttribute('aria-label', emoOpen ? '이모지 닫기' : '이모지 열기'); tg.title = '이모지';
       tg.addEventListener('click', function(){ emoOpen = !emoOpen; talkBar(); });
       box.appendChild(tg);
+      tg.title = '이모지 (T)';
+      var vr = document.createElement('button'); vr.type = 'button'; vr.className = 'view-rs'; vr.id = 'bgViewRs'; vr.textContent = '↺ 시점'; vr.title = '카메라 원래대로 (R)'; vr.hidden = !viewMoved();
+      vr.addEventListener('click', resetView); box.appendChild(vr);
+      var snd = document.createElement('button'); snd.type = 'button'; snd.className = 'snd'; snd.id = 'bgSnd'; snd.textContent = sfx.on() ? '🔊' : '🔇'; snd.title = '소리 켜기/끄기 (M)'; snd.setAttribute('aria-label', '소리 켜기/끄기');
+      snd.addEventListener('click', soundBtn); box.appendChild(snd);
       var cam = document.createElement('button'); cam.type = 'button'; cam.className = 'shot'; cam.textContent = '📷 인증샷'; cam.title = '인증샷 찍기 (P)';
       cam.addEventListener('click', takeShot); box.appendChild(cam);
       if(seated){
-        var c = document.createElement('button'); c.type = 'button'; c.className = 'cheers'; c.textContent = '다 같이 짠';
-        c.addEventListener('click', function(){
-          if(performance.now() - lastTalk < 1200) return; lastTalk = performance.now();
-          cheer = 1; bubble(myBubble, CHEER); send({t: 'cheer', id: me.id}); T('brew-cheer', '우려요: 짠');
-        });
+        var c = document.createElement('button'); c.type = 'button'; c.className = 'cheers'; c.textContent = '다 같이 짠'; c.title = '다 같이 짠 (C)';
+        c.addEventListener('click', doCheer);
         box.appendChild(c);
       }
       if(emoOpen){
@@ -708,6 +962,11 @@
         box.appendChild(grid);
       }
     }
+    function doCheer(){
+      if(performance.now() - lastTalk < 1200) return; lastTalk = performance.now();
+      cheer = 1; bubble(myBubble, CHEER); send({t: 'cheer', id: me.id}); T('brew-cheer', '우려요: 짠'); sfx.ding(1.2);
+    }
+    function soundBtn(){ sfx.toggle(); var b = $('bgSnd'); if(b) b.textContent = sfx.on() ? '🔊' : '🔇'; say(sfx.on() ? '설이: 소리를 켰어요.' : '설이: 소리를 껐어요.', 1.5); }
     addEventListener('pagehide', function(){ send({t: 'bye', id: me.id}); });
     var SUPA = window.SEOLI_SUPA || {};
     if(SUPA.url && SUPA.key){
@@ -724,7 +983,7 @@
       var bc = new BroadcastChannel('seoli-maru'); bc.onmessage = function(e){ onMsg(e.data); };
       send = function(m){ bc.postMessage(m); }; mode = 'local';
     }
-    $('bgHud').hidden = false; hud(); bagHud(); talkBar(); net.push(true);
+    $('bgHud').hidden = false; $('bgTalk').hidden = false; hud(); bagHud(); talkBar(); net.push(true);
 
     // ── 놀이: 눈 찻잎 받기 · 넘치지 않게 따르기 ─────────────────
     var LANE_Z = 6.4, SPOTS = [
@@ -797,7 +1056,7 @@
     function closeNpc(){ if(npcOpen){ npcOpen = null; if(!game) $('bgGame').hidden = true; } }
     function npcBox(kind, html){
       npcOpen = kind; $('bgPlay').hidden = true; $('bgSay').hidden = true; sayT = 0;
-      var b = gameBox(html + '<button type="button" class="bg-npc-x" id="bgNpcX" aria-label="닫기">×</button>');
+      var b = gameBox(html + '<button type="button" class="bg-npc-x" id="bgNpcX" aria-label="닫기" title="나가기 (Esc)">×</button>');
       $('bgNpcX').addEventListener('click', function(){ closeNpc(); if(nearSpot){ $('bgPlay').hidden = false; } });
       return b;
     }
@@ -812,7 +1071,7 @@
       var a = $('bgNpcA');
       if(a) a.addEventListener('click', function(){
         bagCheck(); if(bag.got >= LEAF_DAY) return sageTalk();
-        bag.got++; bag.have++; saveBag(); bagHud(); T('brew-leaf-get', '우려요: 차 신선 찻잎 받음', true);
+        bag.got++; bag.have++; saveBag(); bagHud(); sfx.leaf(); T('brew-leaf-get', '우려요: 차 신선 찻잎 받음', true);
         bubble(myBubble, EMO.indexOf('🍃'));
         sageTalk(bag.got >= LEAF_DAY ? '옜네, 오늘 마지막 잎일세. 귀하게 쓰게나.' : '옜네. 김이 오를 때 찻잎이 제일 기뻐한다네.');
       });
@@ -915,17 +1174,18 @@
     function startGame(kind){
       if(game || seated) return;
       if(kind === 'sage' || kind === 'omok') return npcTalk(kind);
-      closeNpc();
+      closeNpc(); $('bgMove').hidden = true;
       $('bgPlay').hidden = true; $('bgSit').hidden = true; $('bgSay').hidden = true; sayT = 0; near = -1;
       T('brew-game-' + kind, '우려요: ' + (kind === 'leaf' ? '찻잎 받기' : '따르기') + ' 시작');
       if(kind === 'leaf'){
         pos.set(0, 0, LANE_Z);
         game = {kind: 'leaf', t: 30, score: 0, items: [], next: .6, stun: 0};
-        gameBox('<p class="bg-g-top"><b id="bgGScore">찻잎 0</b><span id="bgGTime">30초</span></p><p class="bg-g-tip">← → 로 움직여 찻잎을 받아요. <b class="g">금빛 잎</b>은 3점, <b class="s">눈뭉치</b>는 -2점.</p>');
+        headBasket.visible = true; basketLeaves.forEach(function(l){ headBasket.remove(l); }); basketLeaves = [];
+        gameBox('<p class="bg-g-top"><b id="bgGScore">찻잎 0</b><span id="bgGTime">30초</span></p><button type="button" class="bg-g-x" id="bgGQuit" title="놀이 그만하고 나가기 (Esc)">나가기 <kbd>Esc</kbd></button><p class="bg-g-tip">머리에 인 <b>바구니</b>로 찻잎을 받아요. ← → (또는 화면 누르기)로 움직이고 <b>Space</b>로 뛰어올라요. <b class="g">금빛 잎</b>은 3점, <b class="s">눈뭉치</b>는 -2점.</p>');
       } else {
         pos.set(SPOTS[1].x + 1.15, 0, SPOTS[1].z - .75); spr.userData.dir = -1;
         game = {kind: 'pour', round: 0, total: 0, fill: 0, rate: 0, holding: false, drip: 0, line: 0, wait: 0, results: []};
-        gameBox('<p class="bg-g-top"><b id="bgGScore">0점</b><span id="bgGTime">1 / 3잔</span></p>' +
+        gameBox('<p class="bg-g-top"><b id="bgGScore">0점</b><span id="bgGTime">1 / 3잔</span></p><button type="button" class="bg-g-x" id="bgGQuit" title="놀이 그만하고 나가기 (Esc)">나가기 <kbd>Esc</kbd></button>' +
           '<div class="bg-cup"><i class="tea" id="bgCupTea"></i><i class="line" id="bgCupLine"></i></div>' +
           '<p class="bg-g-tip" id="bgGTip">꾹 누르고 있다가 <b>선</b>에서 떼요. 넘치면 0점이에요.</p>' +
           '<button type="button" class="bg-btn" id="bgPourBtn">꾹 눌러 따르기 <kbd>Space</kbd></button>');
@@ -936,6 +1196,16 @@
         game.down = down; game.up = up;
         pourRound();
       }
+    }
+    // 12/11 놀이 중간에 나가기 (버튼 · Esc): 기록 없이 끝내고 놀이 자리 앞에 선다
+    $('bgGame').addEventListener('click', function(e){ if(e.target.closest && e.target.closest('#bgGQuit')) quitGame(); });
+    function quitGame(){
+      if(!game) return; var kind = game.kind;
+      if(kind === 'leaf') game.items.forEach(function(it){ scene.remove(it.s); });
+      if(kind === 'pour' && game.up) game.up();
+      game = null; nearSpot = null; goTo = null; headBasket.visible = false; $('bgGame').hidden = true;
+      pos.set(SPOTS[kind === 'leaf' ? 0 : 1].x, 0, LANE_Z + .6); net.push(true);
+      say('설이: 놀이를 그만뒀어요. 언제든 다시 해요.', 2.5);
     }
     function pourRound(){
       game.fill = 0; game.rate = 0; game.drip = 0; game.holding = false; game.wait = 0;
@@ -954,7 +1224,7 @@
     function endGame(){
       var g = game, kind = g.kind, score = kind === 'leaf' ? g.score : g.total;
       if(kind === 'leaf') g.items.forEach(function(it){ scene.remove(it.s); });
-      game = null; nearSpot = null;
+      game = null; nearSpot = null; goTo = null; headBasket.visible = false;
       var isBest = score > (best[kind] || 0); if(isBest){ best[kind] = score; saveBest(); }
       send({t: 'score', id: me.id, g: kind, v: score}); net.push(true); board();
       T('brew-game-end', '우려요: 놀이 끝', true);
@@ -968,9 +1238,9 @@
     }
     addEventListener('keydown', function(e){
       if(!game || game.kind !== 'pour' || !document.body.classList.contains('view-brew')) return;
-      if(e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); if(!e.repeat) game.down(); }
+      var k = keyOf(e); if(k === ' ' || k === 'enter'){ e.preventDefault(); if(!e.repeat) game.down(); }
     });
-    addEventListener('keyup', function(e){ if(game && game.kind === 'pour' && (e.key === ' ' || e.key === 'Enter')) game.up(); });
+    addEventListener('keyup', function(e){ if(game && game.kind === 'pour' && (keyOf(e) === ' ' || keyOf(e) === 'enter')) game.up(); });
 
     function gameTick(dt){
       if(!game) return;
@@ -986,10 +1256,11 @@
         for(var i = game.items.length - 1; i >= 0; i--){
           var o = game.items[i]; o.s.position.y -= o.v * dt; o.s.position.x += Math.sin(time * 2 + o.w) * dt * .5;
           o.s.material.rotation = Math.sin(time * 3 + o.w) * .5;
-          var y = o.s.position.y;
-          if(y < 1.9 && y > .4 && Math.abs(o.s.position.x - pos.x) < .7){
+          // 바구니(머리 위) 높이에서 바구니 폭 안에 들어오면 받는다
+          var y = o.s.position.y, by = pos.y + HEAD_Y + .4;
+          if(y < by + .3 && y > by - .3 && Math.abs(o.s.position.x - pos.x) < .65){
             game.score = Math.max(0, game.score + ITEM[o.k].pts); scene.remove(o.s); game.items.splice(i, 1);
-            if(o.k === 'snow'){ game.stun = .6; bubble(myBubble, EMO.indexOf('😵')); } else if(o.k === 'gold') bubble(myBubble, EMO.indexOf('✨'));
+            if(o.k === 'snow'){ game.stun = .6; bubble(myBubble, EMO.indexOf('😵')); sfx.bump(); } else { if(o.k === 'gold') bubble(myBubble, EMO.indexOf('✨')); sfx.leafGot(o.k === 'gold'); if(basketLeaves.length < 14){ var bl = mesh(new THREE.SphereGeometry(.07, 6, 4), o.k === 'gold' ? M(0xe2b33c) : leafM, (Math.random() - .5) * .5, .26 + basketLeaves.length * .006, (Math.random() - .5) * .5, false); bl.scale.set(1, .35, 1.8); bl.rotation.y = Math.random() * 6; headBasket.add(bl); basketLeaves.push(bl); } }
             continue;
           }
           if(y < -.2){ scene.remove(o.s); game.items.splice(i, 1); }
@@ -1036,7 +1307,7 @@
       x.fillText(nameOf(me.nm, me.n) + (bag.tea ? ' · 받은 차 🍵' + bag.tea : '') + ' · ' + day, W - bar * .4, H + bar / 2);
       var file = 'seoli-maru-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds()) + '.png';
       var flash = document.createElement('div'); flash.className = 'bg-flash'; stage.appendChild(flash); setTimeout(function(){ flash.remove(); }, 450);
-      bubble(myBubble, EMO.indexOf('📸')); T('brew-photo', '우려요: 인증샷', true);
+      bubble(myBubble, EMO.indexOf('📸')); sfx.shutter(); T('brew-photo', '우려요: 인증샷', true);
       c.toBlob(function(blob){
         shotBusy = false; if(!blob){ say('설이: 사진을 못 찍었어요. 다시 한 번 눌러 봐요.', 2.5); return; }
         var iOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -1061,36 +1332,84 @@
     }
     var ro = new ResizeObserver(resize); ro.observe(stage); resize();
 
+    // 12/10 길잡이: 다음에 갈 곳 위에 빨간 표시. 찻잎이 없으면 차 신선, 있으면 가까운 빈 방석. 화면 밖이면 가장자리에 붙인다
+    var gV = new THREE.Vector3(), gEl = $('bgGuide'), gTx = $('bgGuideTxt');
+    function guideTick(){
+      var t = null, lbl = '';
+      if(ready && !seated && !game && !nearSpot && near < 0){
+        if(bag.have > 0){
+          var bi = -1, bd = 1e9;
+          SEATS.forEach(function(p, i){ if(taken(i)) return; var d = Math.hypot(pos.x - p[0], pos.z - p[1]); if(d < bd){ bd = d; bi = i; } });
+          if(bi > -1){ t = [SEATS[bi][0], 1.1, SEATS[bi][1]]; lbl = '여기 앉아 차 우리기'; }
+        } else if(bag.got < LEAF_DAY){ t = [NPCS.sage.x, NPCS.sage.h - .15, NPCS.sage.z]; lbl = '차 신선께 찻잎 받기'; }
+      }
+      if(!t){ gEl.hidden = true; return; }
+      gV.set(t[0], deckY(t[0], t[2]) + t[1], t[2]).project(camera);
+      var W = stage.clientWidth, H = stage.clientHeight, x = (gV.x + 1) / 2 * W, y = (1 - gV.y) / 2 * H, edge = false;
+      if(gV.z > 1){ x = W - x; y = H; }
+      if(x < 40 || x > W - 40 || y < 40 || y > H - 20){ edge = true; var left = x < W / 2; gTx.textContent = left ? '← ' + lbl : lbl + ' →'; var hw = gEl.offsetWidth / 2 || 80; x = left ? 12 + hw : W - 12 - hw; y = Math.max(H * .45, Math.min(H - 80, y)); }
+      else gTx.textContent = lbl;
+      gEl.classList.toggle('edge', edge); gEl.style.left = x + 'px'; gEl.style.top = y + 'px'; gEl.hidden = false;
+    }
+
+    // 12/11 설이 말풍선: 내 캐릭터 머리 위에 띄운다 (화면 밖으로 나가지 않게 가장자리에 붙인다)
+    var sayV = new THREE.Vector3();
+    function sayTick(){
+      var el = $('bgSay'); if(el.hidden) return;
+      var hy = headBasket.visible ? 2.45 : seated ? 1.75 : 2.1; hy += bag.tea > 0 ? .55 : .35;
+      sayV.set(pos.x, pos.y + hy, pos.z).project(camera);
+      var W = stage.clientWidth, H = stage.clientHeight, bw = el.offsetWidth, bh = el.offsetHeight;
+      var x = (sayV.x + 1) / 2 * W, y = (1 - sayV.y) / 2 * H;
+      var cx = Math.max(bw / 2 + 8, Math.min(W - bw / 2 - 8, x)), cy = Math.max(bh + 8, Math.min(H - 12, y));
+      el.style.left = cx + 'px'; el.style.top = cy + 'px';
+      el.style.setProperty('--tail', Math.max(16, Math.min(bw - 16, bw / 2 + (x - cx))) + 'px');
+    }
+
     // 돌리기
     var clock = new THREE.Clock(), time = 0, camPos = new THREE.Vector3(0, 6, 12), camLook = new THREE.Vector3(0, 1, 0);
     function tick(){
       requestAnimationFrame(tick);
-      if(!document.body.classList.contains('view-brew') || document.hidden){ clock.getDelta(); return; }
+      if(!document.body.classList.contains('view-brew') || document.hidden){ clock.getDelta(); sfx.boilStop(); return; }
       var dt = Math.min(.05, clock.getDelta()); time += dt;
 
       // 걷기
-      var mx = 0, mz = 0, moving = false;
+      // 12/11 방향키는 화면 기준 (카메라를 돌려도 ↑는 화면 안쪽). 마우스로 누른 곳으로도 걸어간다. Shift = 1.3배 달리기
+      var mx = 0, mz = 0, moving = false, running = false, sx2 = 0, sz2 = 0;
       if(ready && !seated && !(game && game.kind === 'pour')){
         if(keys['arrowleft'] || keys['a']) mx -= 1; if(keys['arrowright'] || keys['d']) mx += 1;
         if(keys['arrowup'] || keys['w']) mz -= 1; if(keys['arrowdown'] || keys['s']) mz += 1;
         mx += joy.x; mz += joy.y;
-        if(game){ mz = 0; if(game.stun > 0) mx *= .25; }
-        var m = Math.hypot(mx, mz);
-        if(m > .12){
-          moving = true; mx /= Math.max(1, m); mz /= Math.max(1, m);
-          var nx = pos.x + mx * 3.4 * dt, nz = pos.z + mz * 3.4 * dt;
-          OBST.forEach(function(o){ var dx = nx - o[0], dz = nz - o[1], d = Math.hypot(dx, dz); if(d < o[2]){ nx = o[0] + dx / d * o[2]; nz = o[1] + dz / d * o[2]; } });
+        var jm = Math.hypot(joy.x, joy.y), inp = Math.hypot(mx, mz) > .12, wx = 0, wz = 0;
+        if(game){
+          wx = mx;
+          if(!inp && goTo){ var gdx = goTo.x - pos.x; if(Math.abs(gdx) > .08) wx = gdx > 0 ? 1 : -1; else goTo = null; }
+          if(game.stun > 0) wx *= .25;
+        } else if(inp){ goTo = null; var r2 = rotY(mx, mz, view.yaw); wx = r2[0]; wz = r2[1]; }
+        else if(goTo){
+          var gx = goTo.x - pos.x, gz = goTo.z - pos.z, gd = Math.hypot(gx, gz);
+          goTo.t += dt; if(gd < goTo.best - .03){ goTo.best = gd; goTo.t = 0; }
+          if(gd < .1 || goTo.t > .7) goTo.done = true;
+          else { var sl = Math.min(1, gd * 3); wx = gx / gd * sl; wz = gz / gd * sl; }
+        }
+        var wm = Math.hypot(wx, wz);
+        if(wm > .12){
+          moving = true; wx /= Math.max(1, wm); wz /= Math.max(1, wm);
+          running = !!(keys['shift'] || jm > .96 || (goTo && goTo.run));
+          var spd = 3.4 * (running ? RUN_SPEED : 1);
+          var nx = pos.x + wx * spd * dt, nz = pos.z + wz * spd * dt;
+          // 나무 · 기둥 · 상 같은 구조물은 지나가지 못하고 둘레를 따라 미끄러진다
+          OBST.forEach(function(o){ var dx = nx - o[0], dz = nz - o[1], d = Math.hypot(dx, dz); if(d < o[2]){ d = d || .001; nx = o[0] + dx / d * o[2]; nz = o[1] + dz / d * o[2]; } });
           pos.x = Math.max(-25, Math.min(25, nx)); pos.z = Math.max(-6.5, Math.min(12, nz));
-                  }
+          var sc2 = game ? [wx, wz] : rotY(wx, wz, -view.yaw); sx2 = sc2[0]; sz2 = sc2[1];
+        }
         if(game){ pos.z = LANE_Z; pos.x = Math.max(-3.6, Math.min(3.6, pos.x)); }
-        pos.y = deckY(pos.x, pos.z);
         var z2 = zoneOf(pos.x, pos.z); if(z2 !== area){ area = z2; if(!game) say(area === 'solo' ? '설이: 대숲 정자예요. <b>차 신선</b> 스승님이 찻잎을 나눠 주셔요. 다른 사람은 흐리게 보여요.' : area === 'big' ? '설이: 여섯이 둘러앉는 큰 마루예요. 오른쪽 끝에 <b>집배원 오목눈이</b>가 있어요.' : '설이: 설이네 마루로 돌아왔어요.', 3); }
         var wasSpot = nearSpot; nearSpot = null;
         if(!game) SPOTS.forEach(function(s){ if(Math.hypot(pos.x - s.x, pos.z - s.z) < (s.r || 1.3)) nearSpot = s; });
         if(nearSpot !== wasSpot){
           var pb3 = $('bgPlay'); pb3.hidden = !nearSpot; if(wasSpot && wasSpot.npc) closeNpc();
           if(nearSpot){
-            pb3.innerHTML = (nearSpot.npc ? nearSpot.label : nearSpot.label + ' 시작') + ' <kbd>E</kbd>';
+            pb3.innerHTML = (nearSpot.npc ? nearSpot.label : nearSpot.label + ' 시작') + ' <kbd>E</kbd><kbd>Space</kbd>';
             say({leaf: '설이: 하늘에서 눈 찻잎이 내려와요. 받아 볼라요?', pour: '설이: 찻잔 선까지 딱 맞게 따라 볼라요?', sage: '설이: 스승님! 찻잎 좀 나눠 주셔요.', omok: '설이: 오목눈이한테 찻잎을 주면 산 아래 친구한테 초대장을 전해 줘요.'}[nearSpot.kind], 0);
           } else $('bgSay').hidden = true;
         }
@@ -1100,25 +1419,42 @@
         $('bgSit').hidden = near < 0;
         if(near > -1 && wasNear < 0) say('설이: 빈 방석이에요. 앉아서 한 잔 우려 볼라요?', 0);
         if(near < 0 && wasNear > -1) $('bgSay').hidden = true;
+        if(goTo){
+          if(goTo.seat != null && near === goTo.seat){ goTo = null; sit(); }
+          else if(goTo.spot && nearSpot === goTo.spot){ var gk = goTo.spot.kind; goTo = null; startGame(gk); }
+          else if(goTo.done && !game) goTo = null;
+        }
       }
-      // 설이 몸짓: 걸을 땐 통통 튀고 살짝 기우뚱, 서 있을 땐 숨쉬듯
-      var hop = moving ? Math.abs(Math.sin(time * 9)) * .12 : 0;
-      var breathe = Math.sin(time * 2.2) * .02;
+      // 점프
+      if(jumpV || jumpY > 0){ jumpV -= 14 * dt; jumpY = Math.max(0, jumpY + jumpV * dt); if(jumpY === 0 && jumpV < 0){ jumpV = 0; sfx.land(); } }
+      if(!seated) pos.y = deckY(pos.x, pos.z) + jumpY;
+      blob.position.y = .02 - jumpY;
+      markT = Math.max(0, markT - dt * 1.4); mark.material.opacity = markT * .8; mark.scale.setScalar(1 + (1 - markT) * .8); mark.visible = markT > 0;
+      // 설이 몸짓: 걸을 땐 통통 튀고 살짝 기우뚱, 달릴 땐 달리는 그림으로 더 크게, 위(화면 안쪽)로 갈 땐 뒷모습
+      var breathe = Math.sin(time * 2.2) * .02, ph = time * (running ? 15 : 9);
+      var hop = moving && !jumpY ? Math.abs(Math.sin(ph)) * (running ? .2 : .12) : 0;
+      if(moving && !game){ var sm = Math.hypot(sx2, sz2) || 1; look = sz2 / sm < -.38 && Math.abs(sz2) >= Math.abs(sx2) * .6 ? 'back' : 'front'; }
+      if(game || seated) look = 'front';
       if(seated){
         var sip = st.sip > 0 ? Math.sin(Math.min(1, 1.6 - st.sip) * Math.PI) * .06 : 0;
         if(st.sip > 0) st.sip -= dt;
-        spr.position.y = sip; spr.scale.set(1.25, 1.58 * (1 + breathe * .6), 1); sprMat.rotation = 0;
+        spr.position.y = sip; spr.scale.set(TW, TH * (1 + breathe * .6), 1); sprMat.rotation = 0;
       } else {
-        spr.position.y = hop * .3;
-        var dir = mx < -.1 ? -1 : mx > .1 ? 1 : (spr.userData.dir || 1); spr.userData.dir = dir;
-        spr.scale.set(2.2 * dir, 1.9 * (1 + (moving ? 0 : breathe)), 1);
-        sprMat.map = moving ? walkFrame(time) : standTex;
-        sprMat.rotation = 0;
+        var bk = look === 'back' && backTex, tx3, w3 = SW, h3 = SH;
+        if(bk){ tx3 = backTex; h3 = SH * .95; w3 = h3 * aspect(backTex, .716); }
+        else if(running && runTex){ tx3 = runTex; h3 = SH * .9; w3 = h3 * aspect(runTex, 1.19); }
+        else tx3 = moving ? walkFrame(time) : standTex;
+        spr.position.y = hop * (running ? .6 : .3);
+        var dir = sx2 < -.1 ? -1 : sx2 > .1 ? 1 : (spr.userData.dir || 1); spr.userData.dir = dir;
+        spr.scale.set(w3 * dir, h3 * (1 + (moving ? 0 : breathe)), 1);
+        sprMat.map = tx3;
+        sprMat.rotation = moving && (running || bk) ? Math.sin(ph) * (running ? .07 : .05) : 0;
       }
-      blob.scale.set(seated ? .9 : 1 - hop * 1.5, .6, 1);
+      spr.userData.run = running; spr.userData.look = look;
+      blob.scale.set(seated ? .9 : (1 - hop * 1.5) * (1 - Math.min(.5, jumpY * .4)), .6, 1);
 
       // 단계별 화면 (물 끓이기 · 우리기는 시간이 지나야 넘어간다)
-      var wr = teaTick();
+      var wr = teaTick(dt);
       cups.forEach(function(c){ c.tea.position.y = .01 + c.fill * .05; c.tea.material.color.copy(potTea.material.color); });
       var heat = step === 'boil' ? (st.wait ? wr : 0) : step === 'cool' ? 1 : step === 'leaf' ? .6 : .15;
       ember.material.emissiveIntensity = .5 + heat * 1.2 + Math.sin(time * 6) * .1;
@@ -1134,9 +1470,9 @@
       if(sayT > 0){ sayT -= dt; if(sayT <= 0) $('bgSay').hidden = true; }
       gameTick(dt); npcTick(dt, time);
       net.tick(dt, moving); others(dt, time);
-      if(myBubble.t > 0){ myBubble.t -= dt; myBubble.s.visible = myBubble.t > 0; myBubble.s.position.y = seated ? 1.5 : 1.35; }
+      if(myBubble.t > 0){ myBubble.t -= dt; myBubble.s.visible = myBubble.t > 0; myBubble.s.position.y = seated ? 1.5 : headBasket.visible ? 2.25 : 1.35; }
       myLabel.visible = !myBubble.s.visible;
-      myBadge.visible = bag.tea > 0 && !myBubble.s.visible; myBadge.position.y = (seated ? 1.7 : 2.05) + .27;
+      myBadge.visible = bag.tea > 0 && !myBubble.s.visible; myBadge.position.y = myLabel.position.y + .27;
       if(cheer > 0){ cheer -= dt; spr.position.y += Math.sin((1 - cheer) * Math.PI * 3) * .05; }
 
       // 카메라
@@ -1149,13 +1485,24 @@
       }
       else if(game && game.kind === 'leaf'){ var nar2 = stage.clientWidth < 600; wantPos = new THREE.Vector3(0, nar2 ? 3.6 : 2.9, LANE_Z + (nar2 ? 12.5 : 8.6)); wantLook = new THREE.Vector3(0, nar2 ? 2.6 : 2.3, LANE_Z); }
       else if(game && game.kind === 'pour'){ wantPos = new THREE.Vector3(SPOTS[1].x + .5, 2.2, SPOTS[1].z + 3.4); wantLook = new THREE.Vector3(SPOTS[1].x + .5, 2.0, SPOTS[1].z - .8); }
-      else { var far = stage.clientWidth < 600 ? 1.25 : 1; wantPos = new THREE.Vector3(pos.x * .9, pos.y + 2.9 * far, pos.z + 5.0 * far); wantLook = new THREE.Vector3(pos.x, pos.y + 1.0, pos.z - .8); }
-      camPos.lerp(wantPos, Math.min(1, dt * 4)); camLook.lerp(wantLook, Math.min(1, dt * 5));
+      else { var far = stage.clientWidth < 600 ? 1.25 : 1, py = pos.y - jumpY * .7; wantPos = new THREE.Vector3(pos.x * .9, py + 2.9 * far, pos.z + 5.0 * far); wantLook = new THREE.Vector3(pos.x, py + 1.0, pos.z - .8); }
+      // 12/11 사용자 시점: 끌어서 돌린 만큼(좌우 yaw · 위아래 pitch), 휠로 당긴 만큼(zoom) 기본 카메라를 바꾼다. 놀이 중에는 기본 시점
+      if(!game){
+        var ox = wantPos.x - wantLook.x, oy = wantPos.y - wantLook.y, oz = wantPos.z - wantLook.z, oh = Math.hypot(ox, oz) || 1, orr = Math.hypot(oh, oy);
+        var el2 = Math.max(.06, Math.min(1.45, Math.atan2(oy, oh) + view.pitch)), hz = rotY(ox / oh, oz / oh, view.yaw), rr = orr * view.zoom;
+        wantPos.set(wantLook.x + hz[0] * Math.cos(el2) * rr, Math.max(.4, wantLook.y + Math.sin(el2) * rr), wantLook.z + hz[1] * Math.cos(el2) * rr);
+      }
+      var vrb = $('bgViewRs'); if(vrb) vrb.hidden = !viewMoved();
+      camPos.lerp(wantPos, Math.min(1, dt * (drag || pinch ? 10 : 4))); camLook.lerp(wantLook, Math.min(1, dt * 5));
       camera.position.copy(camPos); camera.lookAt(camLook);
+      if(moving || seated) $('bgMove').hidden = true;
+      guideTick(); sayTick();
+      $('bgJump').hidden = !(touch && ready && !seated && !(game && game.kind === 'pour'));
       renderer.render(scene, camera);
     }
     tick();
     $('bgCover').hidden = true; ready = true; joyEl.hidden = !touch; canvas.tabIndex = 0;
-    say('설이: 어서 와요. <b>찻상 앞</b>까지 걸어와 보랑께요.', 5);
+    $('bgMove').innerHTML = touch ? '← 동그라미를 끌어서 걸어요 (끝까지 밀면 달려요)<br>화면을 끌면 둘러보고, 두 손가락으로 당기면 가까이 봐요' : '<kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> 걷기 · <kbd>Shift</kbd> 달리기 · <kbd>Space</kbd> 점프 · 누른 곳으로 걸어가기<br>끌어서 둘러보기 · 휠로 가까이/멀리 · <kbd>R</kbd> 시점 되돌리기'; $('bgMove').hidden = false;
+    say(bag.have > 0 ? '설이: 어서 와요. 빈 <b>방석</b>에 앉아 한 잔 우려요.' : '설이: 어서 와요. 찻잎부터 받으러 <b>차 신선</b> 스승님께 가 봐요.', 5);
   }
 })();

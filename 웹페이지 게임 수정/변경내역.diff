@@ -1,711 +1,910 @@
 diff --git "a/\352\266\214\354\204\261\354\234\244/mvp/brew/README.md" "b/\352\266\214\354\204\261\354\234\244/mvp/brew/README.md"
-index 05396dd..be9d242 100644
+index be9d242..b01a424 100644
 --- "a/\352\266\214\354\204\261\354\234\244/mvp/brew/README.md"
 +++ "b/\352\266\214\354\204\261\354\234\244/mvp/brew/README.md"
-@@ -1,6 +1,6 @@
- # 설이네 마루 (우려요 탭) 고치는 법
- 
--- 작성: 권성윤 · 2026-12-10
-+- 작성: 권성윤 · 2026-12-10 · 고침: 문화평 · 2026-12-10 (차 신선 · 오목눈이 · 차 우리기 단순화 · 인증샷)
- - 홈페이지 '우려요' 탭의 3D 마루 · 미니게임 원본이에요. `index.html`에 들어간 게임은 여기 파일을 합쳐 넣은 거예요.
- - **`index.html` 안의 게임 코드를 직접 고치지 말고, 이 폴더 파일을 고친 다음 합치기를 돌려 주세요.** 직접 고치면 다음 합치기 때 덮어써져요.
- 
-@@ -11,9 +11,10 @@
- | `game.js` | 3D 마루 전체 (three.js 0.160). 정자 · 자리 · 설이 · 같이 접속 · 미니게임 |
- | `section.html` | 우려요 탭 화면 (들어가기 버튼 · 안내 글) |
- | `style.css` | 우려요 탭 꾸밈 |
--| `inject.py` | 위 세 파일을 `index.html`에 합쳐 넣는 스크립트 |
-+| `inject.py` | 위 세 파일을 `index.html`에 합쳐 넣는 스크립트. `game.js` 안의 `'@img/파일'`은 `img/` 그림 데이터로 바꿔 넣는다 |
-+| `img/` | NPC 그림: `sage.png`(차 신선) · `omok.png`(집배원 오목눈이) |
- 
--## game.js에서 자주 고칠 곳 (줄 번호는 12/10 기준)
-+## game.js에서 자주 고칠 곳 ('찾을 말'로 찾아요)
- 
- | 고칠 것 | 찾을 말 | 줄 |
- |---|---|---|
-@@ -23,7 +24,16 @@
- | 단청 큰 마루 위치 | `var BX` | 278 |
- | 차 우리기 단계 · 설이 말 | `앉기 · 차 우리기 단계` | 391 |
- | 이모티콘 목록 | `var EMO_G` | 491 |
--| 미니게임 (눈 찻잎 받기 · 따르기) | `놀이: 눈 찻잎 받기` | 668 |
-+| 미니게임 (눈 찻잎 받기 · 따르기) | `놀이: 눈 찻잎 받기` | - |
-+| 찻잎 주머니 (하루 5번 · 가진 찻잎) | `var LEAF_DAY` | - |
-+| 차 우리기 6단계 · 물 30초 · 우리기 10초 | `var BOIL_SEC` | - |
-+| 마시기 · 다른 사람에게 주기 | `function doneStep` | - |
-+| 받은 차 숫자 (머리 위 🍵) | `function teaBadge` | - |
-+| 차 신선 · 오목눈이 위치 · 크기 | `var NPCS` | - |
-+| 차 신선 말 | `function sageTalk` | - |
-+| 오목눈이 보내기 (카카오톡 · 인스타 · 유튜브) | `var CH =` | - |
-+| 초대 링크 · UTM | `function inviteUrl` | - |
-+| 인증샷 | `function takeShot` | - |
+@@ -34,6 +34,16 @@
+ | 오목눈이 보내기 (카카오톡 · 인스타 · 유튜브) | `var CH =` | - |
+ | 초대 링크 · UTM | `function inviteUrl` | - |
+ | 인증샷 | `function takeShot` | - |
++| 마우스 커서 따라 뛰는 설이 (홈페이지 전체) | `function cursorSeoli` · CSS `.seoli-cur` | - |
++| 한/영 상관없이 키 읽기 | `function keyOf` | - |
++| 키보드 단축키 (E · Space · 숫자 · Esc · P · M · R · T · C) | `function actBtns` · `addEventListener('keydown'` | - |
++| 점프 · 달리기 빠르기(1.3배) | `function jump` · `var RUN_SPEED` | - |
++| 뒷모습 · 달리는 그림 | `var runTex` · `look = ` | - |
++| 카메라 휠 확대 · 끌어서 돌리기 · 클릭해서 걸어가기 | `var view =` · `function clickAt` | - |
++| 지나갈 수 없는 나무 · 구조물 | `var TREES` · `var OBST` | - |
++| 머리 위 설이 말풍선 | `function sayTick` | - |
++| 효과음 (물 끓는 소리 등) | `var sfx` | - |
++| 찻잎 받기 바구니 · 놀이 중 나가기 | `var headBasket` · `function quitGame` | - |
  
  ## 고치고 확인하는 순서
  
-@@ -34,7 +44,7 @@
-    ```
-    `ok 5606559`처럼 글자 수가 나오면 된 거예요.
- 3. 확인: `AXC_team7` 폴더에서 `py -m http.server 8765`를 켜고, 브라우저에서 `http://localhost:8765/권성윤/mvp/index.html#brew`를 열어요.
--   - 주소 끝에 `?dbg`를 붙이면 콘솔에서 `__seoli.go(x, z)` (순간 이동) · `__seoli.sit()` (앉기) · `__seoli.near()`를 쓸 수 있어요.
-+   - 주소 끝에 `?dbg`를 붙이면 콘솔에서 `__seoli.go(x, z)` (순간 이동) · `__seoli.sit()` (앉기) · `__seoli.near()` · `__seoli.bag()` (찻잎 주머니)를 쓸 수 있어요. 차 신선은 `__seoli.go(-16.8, 3.6)`, 오목눈이는 `__seoli.go(21.3, 3.2)`.
- 4. 고친 파일(`brew/*`와 `index.html`)을 커밋 · 푸시해요. 메시지 앞에 `문화평:`을 붙여 주세요.
- 5. **배포는 성윤에게 말해 주세요.** 사이트(swieotcha-mvp.vercel.app)는 성윤 Vercel 계정으로 올라가요.
- 
-@@ -44,3 +54,5 @@
- - 같이 접속은 위치 · 자리 · 이모티콘 번호만 주고받아요. 글(채팅)을 주고받게 바꾸려면 먼저 팀에 말해 주세요. 거친 말 거르기 · 신고가 필요해져요.
+@@ -55,4 +65,6 @@
  - 설이 말은 말끝만 사투리(~랑께, ~라요), 이모지 없이, 효능 · 재촉 없이 써요.
  - 자리 수(`SEATS`)를 바꾸면 같이 접속 검사(`s`가 자리 수보다 작은지)도 같이 맞춰져요. 따로 고칠 필요 없어요.
-+- 같이 접속 메시지에 '차 건네기'(`gift`: 받는 사람 id만)와 받은 차 수(`tg`)가 늘었어요. 글은 여전히 주고받지 않아요.
-+- 차 신선에게는 붉은색을 쓰지 않아요 (`brand/character-prompt.md`). 그림을 바꿀 때도 지켜 주세요.
+ - 같이 접속 메시지에 '차 건네기'(`gift`: 받는 사람 id만)와 받은 차 수(`tg`)가 늘었어요. 글은 여전히 주고받지 않아요.
++- 12/11: 같이 접속에 달리는 중(`r`: 0/1)과 점프(`jump`: id만)가 늘었어요. 역시 숫자뿐이에요.
++- 그림 `img/seoli-run.png`(진솔 달리는 설이 누끼) · `img/seoli-back.png`(문화평 3D 시트 뒷모습 누끼)도 합칠 때 index.html 안에 들어가요.
+ - 차 신선에게는 붉은색을 쓰지 않아요 (`brand/character-prompt.md`). 그림을 바꿀 때도 지켜 주세요.
 diff --git "a/\352\266\214\354\204\261\354\234\244/mvp/brew/game.js" "b/\352\266\214\354\204\261\354\234\244/mvp/brew/game.js"
-index f419eb8..3340644 100644
+index fdd49b7..a370adf 100644
 --- "a/\352\266\214\354\204\261\354\234\244/mvp/brew/game.js"
 +++ "b/\352\266\214\354\204\261\354\234\244/mvp/brew/game.js"
-@@ -307,7 +307,7 @@
+@@ -1,6 +1,46 @@
+ (function(){
+   // 우려요: 설이네 마루. 3D는 three.js (cdn.jsdelivr.net, 0.160.0)를 '들어가기'를 누를 때만 불러온다.
+   var $ = function(id){ return document.getElementById(id); };
++  // 12/11 달리는 설이(진솔/images/chunseol/seoli-run.png 누끼) · 뒷모습(문화평/brand/sheets/seori-sheet-3d.webp 오른쪽 위 누끼)
++  var RUN_IMG = '@img/seoli-run.png', BACK_IMG = '@img/seoli-back.png';
++
++  // ── 마우스 커서 밑을 따라 뛰어오는 설이 (홈페이지 전체, 마우스가 있는 화면에서만) ──
++  (function cursorSeoli(){
++    if(!RUN_IMG.indexOf('@img/') || !window.matchMedia || !matchMedia('(pointer: fine)').matches) return;
++    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
++    var el = new Image(); el.src = RUN_IMG; el.alt = ''; el.className = 'seoli-cur'; el.setAttribute('aria-hidden', 'true');
++    document.documentElement.classList.add('seoli-cur-on');
++    var tx = 0, ty = 0, x = 0, y = 0, d = 1, on = false, t = 0, run = 0;
++    addEventListener('pointermove', function(e){
++      if(e.pointerType && e.pointerType !== 'mouse') return;
++      tx = e.clientX; ty = e.clientY;
++      if(!on){ on = true; if(!el.parentNode){ x = tx; y = ty; document.body.appendChild(el); } el.style.opacity = '1'; }
++    }, {passive: true});
++    document.documentElement.addEventListener('mouseleave', function(){ on = false; el.style.opacity = '0'; });
++    addEventListener('blur', function(){ on = false; el.style.opacity = '0'; });
++    (function loop(){
++      requestAnimationFrame(loop); if(!on) return;
++      var dx = tx - x, dy = ty - y, k = still ? 1 : .16; x += dx * k; y += dy * k;
++      var sp = Math.hypot(dx, dy); if(Math.abs(dx) > 2) d = dx < 0 ? -1 : 1;
++      run += ((sp > 3 ? 1 : 0) - run) * .12; t += .2 + run * .25;
++      var bob = still ? 0 : -Math.abs(Math.sin(t)) * 7 * run, tilt = still ? 0 : Math.sin(t) * 5 * run;
++      el.style.transform = 'translate(' + (x + 8) + 'px,' + (y + 18 + bob) + 'px) scaleX(' + d + ') rotate(' + tilt.toFixed(2) + 'deg)';
++    })();
++  })();
++
++  // 12/11 한/영 상관없이: 한글 입력 상태에서는 e.key가 'ㄷ'이나 'Process'로 오므로, 자판 위치(e.code)로 읽는다
++  var HAN = {'ㅁ':'a','ㅠ':'b','ㅊ':'c','ㅇ':'d','ㄷ':'e','ㄸ':'e','ㄹ':'f','ㅎ':'g','ㅗ':'h','ㅑ':'i','ㅓ':'j','ㅏ':'k','ㅣ':'l','ㅡ':'m','ㅜ':'n','ㅐ':'o','ㅒ':'o','ㅔ':'p','ㅖ':'p','ㅂ':'q','ㅃ':'q','ㄱ':'r','ㄲ':'r','ㄴ':'s','ㅅ':'t','ㅆ':'t','ㅕ':'u','ㅍ':'v','ㅈ':'w','ㅉ':'w','ㅌ':'x','ㅛ':'y','ㅋ':'z'};
++  function keyOf(e){
++    var c = e.code || '';
++    if(/^Key[A-Z]$/.test(c)) return c.slice(3).toLowerCase();
++    if(/^(Digit|Numpad)[0-9]$/.test(c)) return c.slice(-1);
++    if(c === 'Space') return ' ';
++    if(c === 'ShiftLeft' || c === 'ShiftRight') return 'shift';
++    if(c === 'Enter' || c === 'NumpadEnter') return 'enter';
++    if(c === 'Escape') return 'escape';
++    if(/^Arrow/.test(c)) return c.toLowerCase();
++    var k = (e.key || '').toLowerCase(); return HAN[k] || k;
++  }
+   var stage = $('bgStage'); if(!stage) return;
+   var T = window.swTrack || function(){};
+   // 같이 접속: Supabase 프로젝트 주소와 공개 키(anon key)를 넣으면 켜진다. 비어 있으면 혼자 노는 모드.
+@@ -84,8 +124,10 @@
+     var hill = function(x, z, sx, sy, sz, c){ var m = mesh(new THREE.SphereGeometry(1, 32, 16), M(c, {roughness: 1}), x, 0, z, false); m.scale.set(sx, sy, sz); scene.add(m); };
+     hill(-6, -72, 46, 17, 14, 0x7d9188); hill(30, -66, 30, 11, 12, 0x8a9c90); hill(-40, -62, 28, 9, 12, 0x93a296);
+ 
+-    // 소나무
++    // 소나무 (12/11: 줄기 둘레를 못 지나가게 TREES에 넣는다)
++    var TREES = [];
+     function pine(x, z, s){
++      TREES.push([x, z, .55 * s]);
+       var t = new THREE.Group();
+       t.add(mesh(new THREE.CylinderGeometry(.12, .18, 1.6, 7), woodD, 0, .8, 0));
+       [[1.3, 1.6, 1.9], [1.0, 1.4, 2.7], [.65, 1.1, 3.4]].forEach(function(p){ t.add(mesh(new THREE.ConeGeometry(p[0], p[1], 8), M(0x3f5f3a), 0, p[2], 0)); });
+@@ -112,6 +154,7 @@
+       scene.add(mesh(new THREE.CylinderGeometry(.05, .05, 1.2, 6), woodD, p[0], .6, p[1]));
+       scene.add(mesh(new THREE.BoxGeometry(.42, .5, .42), lampM, p[0], 1.35, p[1]));
+       scene.add(mesh(new THREE.ConeGeometry(.36, .22, 4), roofM, p[0], 1.71, p[1]));
++      TREES.push([p[0], p[1], .3]);
+     });
+     var warm = new THREE.PointLight(0xffc98a, 6, 7, 1.6); warm.position.set(0, 2.2, -.6); scene.add(warm);
+ 
+@@ -233,7 +276,7 @@
+       panel.rotation.y = pi % 2 ? -.22 : .22; scene.add(panel);
+     }
+     var rugTex = canvasTex(256, 192, function(x, W, H){ x.fillStyle = '#2f5a4a'; x.fillRect(0, 0, W, H); x.fillStyle = '#8c2f2a'; x.fillRect(14, 14, W - 28, H - 28); x.strokeStyle = '#e3c27a'; x.lineWidth = 4; x.strokeRect(24, 24, W - 48, H - 48); x.strokeRect(36, 36, W - 72, H - 72); });
+-    var rug = mesh(new THREE.PlaneGeometry(4.6, 3.6), new THREE.MeshStandardMaterial({map: rugTex, roughness: 1}), 0, .305, -1.05, false); rug.rotation.x = -Math.PI / 2; rug.receiveShadow = true; scene.add(rug);
++    var rug = mesh(new THREE.PlaneGeometry(4.6, 3.6), new THREE.MeshStandardMaterial({map: rugTex, roughness: 1}), 0, .312, -1.05, false); rug.rotation.x = -Math.PI / 2; rug.receiveShadow = true; scene.add(rug);
+     plant(-4.1, .3, 3.1, true); plant(4.1, .3, 3.1, true); plant(-4.1, .3, -3.1, false);
+     bell(-4.6, 3.95, 3.6); bell(4.6, 3.95, 3.6);
+     OBST2.push([0, -3.3, .5], [-1.2, -3.3, .5], [1.2, -3.3, .5], [-4.1, 3.1, .35], [4.1, 3.1, .35], [-4.1, -3.1, .35]);
+@@ -253,7 +296,7 @@
+     for(k = 0; k < 70; k++){
+       var bx = SX - 3.2 - Math.random() * 4.5, bz = SZ - 5 + Math.random() * 10;
+       if(k % 3 === 0){ bx = SX - 2 + Math.random() * 3.5; bz = SZ - 3.4 - Math.random() * 2; if(Math.abs(bx - SX) < 1.1) continue; }
+-      var bh = 4 + Math.random() * 2.5; bam.push([bx, bz, bh]);
++      var bh = 4 + Math.random() * 2.5; bam.push([bx, bz, bh]); TREES.push([bx, bz, .28]);
+       for(var q2 = 0; q2 < 3; q2++) bamLeaf.push([bx + (Math.random() - .5) * .6, bh - .4 - q2 * .7, bz + (Math.random() - .5) * .6]);
+     }
+     var bamMesh = new THREE.InstancedMesh(new THREE.CylinderGeometry(.06, .07, 1, 6), M(0x6f9440, {roughness: .6}), bam.length);
+@@ -276,7 +319,8 @@
+ 
+     // ── 3. 단청 큰 마루 (여섯 자리) ──
+     var BX = 18, BZ = 0;
+-    scene.add(mesh(new THREE.BoxGeometry(9.4, .5, 7.4), stoneM, BX, .1, BZ));
++    // 12/11 바닥 깨짐 고침: 돌 기단과 마룻바닥 윗면이 같은 높이(.35)라 서로 겹쳐 깜빡였다. 기단을 낮추고 마루를 한 단 올린다
++    scene.add(mesh(new THREE.BoxGeometry(9.4, .44, 7.4), stoneM, BX, .07, BZ));
+     scene.add(mesh(new THREE.BoxGeometry(9, .3, 7), M(0x9a6a40), BX, .2, BZ));
+     var dan = M(0xa8392b, {roughness: .6}), danG = M(0x2f6b5a, {roughness: .6}), danB = M(0x3b6ea5);
+     [[-4.2, -3.2], [0, -3.2], [4.2, -3.2], [-4.2, 3.2], [0, 3.2], [4.2, 3.2]].forEach(function(p){ scene.add(mesh(new THREE.CylinderGeometry(.17, .19, 4.2, 12), dan, BX + p[0], 2.4, BZ + p[1])); OBST2.push([BX + p[0], BZ + p[1], .35]); });
+@@ -293,7 +337,7 @@
+     var bhyeon = hboard('여섯 자리 큰 마루', 3); bhyeon.position.set(BX, 4.05, BZ + 3.37); scene.add(bhyeon);
+     for(k = -3; k <= 3; k++){ chorong(BX + k * 1.25, 3.85, BZ + 3.2, .8); chorong(BX + k * 1.25, 3.85, BZ - 3.2, .8); }
+     var bigLight = new THREE.PointLight(0xffc98a, 7, 9, 1.5); bigLight.position.set(BX, 2.6, BZ); scene.add(bigLight);
+-    plant(BX - 4.4, .35, BZ + 3.5, false); plant(BX + 4.4, .35, BZ + 3.5, true);
++    plant(BX - 4.4, .35, BZ + 3.5, false); plant(BX + 4.4, .35, BZ + 3.5, true); TREES.push([BX - 4.4, BZ + 3.5, .35], [BX + 4.4, BZ + 3.5, .35]);
+     sign3d('여섯 자리 큰 마루', BX, 3.0, BZ + 4.2);
+     // 큰 상 위 자리마다 놓인 찻잔 (내가 앉은 자리는 내 다구가 대신 놓인다)
+     var statics = [];
+@@ -307,7 +351,7 @@
  
      // 지금 어느 마루에 있는지
      var area = 'main';
--    if(location.search.indexOf('dbg') >= 0) window.__seoli = {go: function(x, z){ pos.set(x, deckY(x, z), z); }, sit: function(){ sit(); }, near: function(){ return near; }};
-+    if(location.search.indexOf('dbg') >= 0) window.__seoli = {go: function(x, z){ pos.set(x, deckY(x, z), z); }, sit: function(){ sit(); }, near: function(){ return near; }, bag: function(){ return bag; }, push: function(){ net.push(true); }};
+-    if(location.search.indexOf('dbg') >= 0) window.__seoli = {go: function(x, z){ pos.set(x, deckY(x, z), z); }, sit: function(){ sit(); }, near: function(){ return near; }, bag: function(){ return bag; }, push: function(){ net.push(true); }};
++    if(location.search.indexOf('dbg') >= 0) window.__seoli = {go: function(x, z){ pos.set(x, deckY(x, z), z); }, sit: function(){ sit(); }, near: function(){ return near; }, bag: function(){ return bag; }, push: function(){ net.push(true); }, st: function(){ return {x: pos.x, y: pos.y, z: pos.z, look: look, run: !!spr.userData.run, jy: jumpY, view: view, goTo: !!goTo, seated: seated, game: game && game.kind, basket: headBasket.visible, npc: npcOpen, peersVis: Object.keys(peers).map(function(k){ return peers[k].g.visible; }), map: sprMat.map === backTex ? 'back' : sprMat.map === runTex ? 'run' : 'other'}; }};
      function zoneOf(x, z){ return Math.hypot(x - SX, z - SZ) < 6.5 ? 'solo' : (Math.abs(x - BX) < 6 && Math.abs(z - BZ) < 5.5) ? 'big' : 'main'; }
  
  
-@@ -371,6 +371,7 @@
-       if((k === 'e' || k === 'enter' || k === ' ') && !seated && !game && near > -1) sit();
-       else if((k === 'e' || k === 'enter') && !seated && !game && nearSpot) startGame(nearSpot.kind);
-       if(k === 'escape' && seated) standUp();
-+      if(k === 'p') takeShot();
+@@ -327,6 +371,10 @@
+     // 12/10 앉은 설이: 진솔/설이_차마시는_누끼.png (522×561, brew/img/seoli-sit.png). 그림이 없으면 예전 '21 힐링' 이모티콘
+     var SIT_IMG = '@img/seoli-sit.png', TW = 1.5, TH = 1.61;
+     var standTex = tex(heroImg.src), sitTex = SIT_IMG.indexOf('@img/') ? tex(SIT_IMG) : healImg ? tex(healImg.src, [0, 10, 142, 180]) : standTex;
++    // 12/11 Shift로 달릴 때 그림 · 위(화면 안쪽)로 걸어갈 때 뒷모습. 그림이 없으면 서 있는 그림을 쓴다
++    var runTex = RUN_IMG.indexOf('@img/') ? tex(RUN_IMG) : null, backTex = BACK_IMG.indexOf('@img/') ? tex(BACK_IMG) : null;
++    function aspect(t, def){ return t && t.image && t.image.width ? t.image.width / t.image.height : def; }
++    var RUN_SPEED = 1.3; // 달리기는 걷기의 1.3배
+     // 걷는 그림: 진짜 설이 그림에서 두 발을 오려 내 번갈아 들어 올린 8장 (모두가 같이 쓴다)
+     var walkTex = [];
+     function buildWalk(){
+@@ -361,23 +409,157 @@
+       if(sitting) spr.scale.set(TW, TH, 1); else spr.scale.set(SW, SH, 1);
+     }
+     seoli.position.set(0, .3, 4.2); scene.add(seoli);
++    // 12/11 찻잎 받기 놀이: 머리에 이는 대바구니
++    var HEAD_Y = 1.6, headBasket = new THREE.Group(); headBasket.position.set(0, HEAD_Y, .12); headBasket.rotation.x = .32; headBasket.scale.setScalar(1.3); headBasket.visible = false; seoli.add(headBasket);
++    (function(){
++      var bm = M(0xd9ae6a, {roughness: .9, side: THREE.DoubleSide, emissive: 0x3a2a10, emissiveIntensity: .35}), rim = M(0xa8783e, {roughness: .9});
++      headBasket.add(mesh(new THREE.CylinderGeometry(.46, .3, .3, 20, 1, true), bm, 0, .15, 0, false));
++      add(headBasket, mesh(new THREE.CircleGeometry(.3, 20), bm, 0, .005, 0, false)).rotation.x = -Math.PI / 2;
++      add(headBasket, mesh(new THREE.TorusGeometry(.46, .03, 6, 24), rim, 0, .3, 0, false)).rotation.x = Math.PI / 2;
++      for(var k = 0; k < 8; k++){ var a = k / 8 * Math.PI * 2; var st2 = mesh(new THREE.BoxGeometry(.02, .3, .02), rim, Math.cos(a) * .38, .15, Math.sin(a) * .38, false); st2.rotation.z = Math.cos(a) * .5; st2.rotation.x = -Math.sin(a) * .5; headBasket.add(st2); }
++    })();
++    var basketLeaves = [];
+ 
+     // 움직이기
+-    var keys = {}, joy = {x: 0, y: 0}, pos = seoli.position, face = Math.PI;
++    var keys = {}, joy = {x: 0, y: 0}, pos = seoli.position, face = Math.PI, look = 'front';
+     function deckY(x, z){ return (Math.abs(x) < 5 && Math.abs(z) < 4) || Math.hypot(x - SX, z - SZ) < 2.45 || (Math.abs(x - BX) < 4.5 && Math.abs(z - BZ) < 3.5) ? .3 : 0; }
+-    var OBST = [[TABLE.x, TABLE.z, 1.15], [KET.x, KET.z, .45], [-4.6, -3.6, .35], [4.6, -3.6, .35], [-4.6, 3.6, .35], [4.6, 3.6, .35]].concat(OBST2);
++    var OBST = [[TABLE.x, TABLE.z, 1.15], [KET.x, KET.z, .45], [-4.6, -3.6, .35], [4.6, -3.6, .35], [-4.6, 3.6, .35], [4.6, 3.6, .35]].concat(OBST2, TREES);
++    // 12/11 키보드와 마우스 둘 다: 모든 버튼은 누를 수 있고, E · Space · Enter = 첫 번째 버튼, 숫자 1~9 = 그 순서 버튼
++    // NPC · 방석 · 놀이 자리 앞에서는 E 또는 Space로 말 걸기/앉기, 아무것도 없으면 Space = 점프, Shift = 달리기
++    function actBtns(){
++      var box = seated ? $('bgActs') : !$('bgGame').hidden ? $('bgGame') : null; if(!box) return [];
++      return [].filter.call(box.querySelectorAll('button.bg-btn, a.bg-btn'), function(b){ return !b.disabled && b.id !== 'bgPourBtn' && b.offsetParent !== null; });
++    }
++    function pressNth(n){ var b = actBtns()[n - 1]; if(!b) return false; b.click(); return true; }
++    function hotkeys(){
++      actBtns().forEach(function(b, i){
++        if(i > 8 || b.querySelector('kbd')) return;
++        var k = document.createElement('kbd'); k.className = 'hk'; k.textContent = i ? String(i + 1) : 'E'; b.appendChild(k);
++      });
++    }
++    var hkWatch = new MutationObserver(function(){ hkWatch.disconnect(); hotkeys(); hkWatch.observe($('bgActs'), {childList: true}); hkWatch.observe($('bgGame'), {childList: true, subtree: true}); });
++    hkWatch.observe($('bgActs'), {childList: true}); hkWatch.observe($('bgGame'), {childList: true, subtree: true});
++    // 마우스로 누른 버튼은 바로 포커스를 놓는다 (그래야 다음 Space가 그 버튼을 또 누르지 않고 점프가 된다)
++    stage.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('button, a'); if(b && e.detail > 0) b.blur(); });
+     addEventListener('keydown', function(e){
+       if(!document.body.classList.contains('view-brew') || !ready) return;
+-      if(e.target.closest && e.target.closest('button, a, input, textarea')) return;
+-      var k = e.key.toLowerCase();
++      if(e.target.closest && e.target.closest('input, textarea, select')) return;
++      var k = keyOf(e);
++      // 키보드로 버튼에 옮겨 간 경우 Space · Enter는 그 버튼을 누른다 (브라우저 기본 동작)
++      if((k === ' ' || k === 'enter') && e.target.closest && e.target.closest('button, a')) return;
+       if(['arrowup','arrowdown','arrowleft','arrowright',' '].indexOf(k) > -1) e.preventDefault();
+       keys[k] = true;
+-      if((k === 'e' || k === 'enter' || k === ' ') && !seated && !game && near > -1) sit();
+-      else if((k === 'e' || k === 'enter') && !seated && !game && nearSpot) startGame(nearSpot.kind);
+-      if(k === 'escape' && seated) standUp();
++      if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].indexOf(k) > -1) goTo = null;
++      if(k === 'escape' && game){ quitGame(); return; }
++      if(e.repeat || (game && game.kind === 'pour')) return; // 따르기 놀이는 Space · Enter를 따로 쓴다
++      sfx.wake();
++      if(/^[1-9]$/.test(k)){ pressNth(+k); return; }
++      if(k === 'e' || k === ' ' || k === 'enter'){
++        if((seated || !$('bgGame').hidden) && pressNth(1)) return;
++        if(!seated && !game && near > -1){ sit(); return; }
++        if(!seated && !game && nearSpot){ startGame(nearSpot.kind); return; }
++        if(k === ' ' && !seated) jump();
++        return;
++      }
++      if(k === 'escape'){
++        if(seated) standUp();
++        else if(npcOpen){ closeNpc(); if(nearSpot) $('bgPlay').hidden = false; }
++        else if(!game && !$('bgGame').hidden) $('bgGame').hidden = true;
++        return;
++      }
+       if(k === 'p') takeShot();
++      if(k === 'm') soundBtn();
++      if(k === 'r') resetView();
++      if(k === 't'){ emoOpen = !emoOpen; talkBar(); }
++      if(k === 'c' && seated) doCheer();
++    });
++    addEventListener('keyup', function(e){ keys[keyOf(e)] = false; });
++    addEventListener('blur', function(){ keys = {}; });
++
++    // 점프 (Space · 휴대폰은 점프 버튼)
++    var jumpY = 0, jumpV = 0;
++    function jump(){
++      if(seated || jumpY > .001 || (game && game.kind === 'pour')) return;
++      jumpV = 4.8; sfx.jump(); send({t: 'jump', id: me.id});
++    }
++    $('bgJump').addEventListener('pointerdown', function(e){ e.preventDefault(); sfx.wake(); jump(); });
++
++    // ── 카메라: 휠(두 손가락 벌리기) = 가까이/멀리 · 끌기 = 좌우상하로 돌리기 · R = 원래대로 ──
++    // 클릭(살짝 누르기) = 그곳으로 걸어가기. NPC · 방석 · 놀이 자리를 누르면 걸어가서 바로 말 걸기/앉기/시작
++    var view = {yaw: 0, pitch: 0, zoom: 1}, ptrs = {}, drag = null, pinch = 0, goTo = null;
++    function rotY(x, z, a){ var c = Math.cos(a), s = Math.sin(a); return [x * c + z * s, -x * s + z * c]; }
++    function resetView(){ view.yaw = 0; view.pitch = 0; view.zoom = 1; }
++    function viewMoved(){ return Math.abs(view.yaw) > .02 || Math.abs(view.pitch) > .02 || Math.abs(view.zoom - 1) > .03; }
++    canvas.addEventListener('wheel', function(e){
++      if(!ready) return; e.preventDefault();
++      view.zoom = Math.max(.4, Math.min(2.6, view.zoom * Math.exp((e.deltaMode ? e.deltaY * 33 : e.deltaY) * .0012)));
++    }, {passive: false});
++    canvas.addEventListener('pointerdown', function(e){
++      if(!ready || (e.pointerType === 'mouse' && e.button !== 0)) return;
++      sfx.wake(); canvas.focus({preventScroll: true});
++      ptrs[e.pointerId] = {x: e.clientX, y: e.clientY}; canvas.setPointerCapture(e.pointerId);
++      var ids = Object.keys(ptrs);
++      if(ids.length === 1) drag = {id: e.pointerId, x0: e.clientX, y0: e.clientY, moved: false};
++      else { drag = null; var a = ptrs[ids[0]], b = ptrs[ids[1]]; pinch = Math.hypot(a.x - b.x, a.y - b.y); }
      });
-     addEventListener('keyup', function(e){ keys[e.key.toLowerCase()] = false; });
+-    addEventListener('keyup', function(e){ keys[e.key.toLowerCase()] = false; });
++    canvas.addEventListener('pointermove', function(e){
++      var p = ptrs[e.pointerId];
++      if(!p){ if(e.pointerType === 'mouse') hover(e); return; }
++      var dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
++      var ids = Object.keys(ptrs);
++      if(ids.length >= 2){
++        var a = ptrs[ids[0]], b = ptrs[ids[1]], d = Math.hypot(a.x - b.x, a.y - b.y);
++        if(pinch > 0) view.zoom = Math.max(.4, Math.min(2.6, view.zoom * pinch / Math.max(1, d))); pinch = d; return;
++      }
++      if(!drag || drag.id !== e.pointerId) return;
++      if(!drag.moved && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 6){ drag.moved = true; stage.classList.add('drag'); }
++      if(drag.moved){ view.yaw -= dx * .0065; view.pitch = Math.max(-.55, Math.min(.95, view.pitch + dy * .005)); }
++    });
++    function ptrEnd(e){
++      if(!ptrs[e.pointerId]) return;
++      delete ptrs[e.pointerId]; pinch = 0; stage.classList.remove('drag');
++      if(drag && drag.id === e.pointerId && !drag.moved && e.type === 'pointerup') clickAt(e.clientX, e.clientY);
++      if(drag && drag.id === e.pointerId) drag = null;
++    }
++    canvas.addEventListener('pointerup', ptrEnd); canvas.addEventListener('pointercancel', ptrEnd);
++    canvas.addEventListener('dblclick', function(){ if(goTo) goTo.run = true; });
++    var ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), floorPl = new THREE.Plane(new THREE.Vector3(0, 1, 0), -.3), hitV = new THREE.Vector3();
++    function pick(cx, cy){
++      var r = canvas.getBoundingClientRect(); ndc.set((cx - r.left) / r.width * 2 - 1, -(cy - r.top) / r.height * 2 + 1);
++      ray.setFromCamera(ndc, camera);
++      var objs = [], tag = [];
++      Object.keys(NPCS).forEach(function(k){ if(NPCS[k].spr){ objs.push(NPCS[k].spr); tag.push({spot: SPOTS.filter(function(s){ return s.kind === k; })[0]}); } });
++      SPOTS.forEach(function(s){ if(!s.npc && s.g){ objs.push(s.g); tag.push({spot: s}); } });
++      cushions.forEach(function(c, i){ if(c.visible){ objs.push(c); tag.push({seat: i}); } });
++      var hits = ray.intersectObjects(objs, true);
++      if(hits.length){
++        var o = hits[0].object;
++        for(var i = 0; i < objs.length; i++){ var q = o; while(q){ if(q === objs[i]) return tag[i]; q = q.parent; } }
++      }
++      if(ray.ray.intersectPlane(floorPl, hitV)) return {x: hitV.x, z: hitV.z};
++      return null;
++    }
++    var hoverT = 0;
++    function hover(e){
++      var now = performance.now(); if(now - hoverT < 90 || seated || game) return; hoverT = now;
++      var t = pick(e.clientX, e.clientY); stage.classList.toggle('hot', !!(t && (t.spot || t.seat != null)));
++    }
++    function clickAt(cx, cy){
++      if(seated || (game && game.kind === 'pour')) return;
++      var t = pick(cx, cy); if(!t) return;
++      if(game){ if(t.x != null) goTo = {x: t.x, z: pos.z}; return; } // 찻잎 받기: 누른 쪽으로 옆걸음
++      if(t.seat != null){
++        if(near === t.seat){ sit(); return; }
++        var s = SEATS[t.seat]; goTo = {x: s[0], z: s[1], seat: t.seat};
++      } else if(t.spot){
++        if(nearSpot === t.spot){ startGame(t.spot.kind); return; }
++        goTo = {x: t.spot.x, z: t.spot.z + (t.spot.npc ? 1.1 : 0), spot: t.spot};
++      } else goTo = {x: t.x, z: t.z};
++      goTo.t = 0; goTo.best = 1e9; marker(goTo.x, goTo.z);
++    }
++    var mark = mesh(new THREE.RingGeometry(.18, .26, 28), new THREE.MeshBasicMaterial({color: 0xffffff, transparent: true, opacity: 0, depthWrite: false}), 0, 0, 0, false);
++    mark.rotation.x = -Math.PI / 2; scene.add(mark); var markT = 0;
++    function marker(x, z){ mark.position.set(x, deckY(x, z) + .03, z); markT = 1; }
      var joyEl = $('bgJoy'), knob = joyEl.querySelector('i'), joyId = null;
-@@ -388,95 +389,128 @@
+     function joyMove(e){
+       var r = joyEl.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), m = Math.hypot(dx, dy), R = r.width / 2 - 10;
+@@ -393,6 +575,61 @@
      var sayT = 0;
      function say(html, sec){ var el = $('bgSay'); el.innerHTML = html; el.hidden = false; sayT = sec || 0; }
  
--    // 앉기 · 차 우리기 단계
-+    // ── 찻잎 주머니: 차 신선에게 하루 5번 받는다. 차 우리기 · 등산객 데려오기(오목눈이)에 쓴다 ──
-+    // have: 가진 찻잎(날을 넘겨도 남는다) · got: 오늘 받은 횟수 · tea: 오늘 다른 사람에게 받은 차 · omok: 오목눈이에게 이미 건넨 찻잎
-+    var LEAF_DAY = 5;
-+    function dayKey(){ var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
-+    var bag = (function(){
-+      var b = {}; try { b = JSON.parse(localStorage.getItem('seoli.bag') || '{}') || {}; } catch(e){}
-+      var o = {d: b.d, got: b.got | 0, have: Math.max(0, b.have | 0), tea: b.tea | 0, omok: b.omok | 0};
-+      if(o.d !== dayKey()){ o.d = dayKey(); o.got = 0; o.tea = 0; }
-+      return o;
++    // ── 12/11 효과음: 파일 없이 브라우저(Web Audio)로 만든다. 물 끓는 소리 · 따르는 소리 · 찻잎 · 종 · 점프 · 찰칵. M 키로 끄고 켠다 ──
++    var sfx = (function(){
++      var ac = null, out = null, nb = null, on = true, boil = null;
++      try { on = localStorage.getItem('seoli.sound') !== '0'; } catch(e){}
++      function ctx(){
++        if(!ac){ var A = window.AudioContext || window.webkitAudioContext; if(!A) return null; try { ac = new A(); } catch(e){ return null; } out = ac.createGain(); out.gain.value = on ? .9 : 0; out.connect(ac.destination); }
++        if(ac.state === 'suspended') ac.resume(); return ac;
++      }
++      function noiseBuf(){ if(!nb){ nb = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); var d = nb.getChannelData(0); for(var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } return nb; }
++      function noise(o){ // {dur, type, f0, f1, q, vol, at, wob}
++        var c = ctx(); if(!c || !on) return; var t = c.currentTime + (o.at || 0), dur = o.dur;
++        var src = c.createBufferSource(); src.buffer = noiseBuf(); src.loop = true;
++        var f = c.createBiquadFilter(); f.type = o.type || 'bandpass'; f.Q.value = o.q || 1; f.frequency.setValueAtTime(o.f0, t); f.frequency.exponentialRampToValueAtTime(o.f1 || o.f0, t + dur);
++        var g = c.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(o.vol, t + Math.min(.08, dur / 4)); g.gain.setValueAtTime(o.vol, t + dur * .7); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
++        src.connect(f); f.connect(g); g.connect(out);
++        if(o.wob){ var lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = o.wob; lg.gain.value = o.vol * .5; lfo.connect(lg); lg.connect(g.gain); lfo.start(t); lfo.stop(t + dur); }
++        src.start(t, Math.random()); src.stop(t + dur + .05);
++      }
++      function tone(f0, f1, dur, vol, type, at){
++        var c = ctx(); if(!c || !on) return; var t = c.currentTime + (at || 0);
++        var o = c.createOscillator(), g = c.createGain(); o.type = type || 'sine';
++        o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
++        g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
++        o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + .02);
++      }
++      function boilStop(){ if(!boil) return; try { boil.g.gain.setTargetAtTime(.0001, ac.currentTime, .2); boil.src.stop(ac.currentTime + 1); } catch(e){} boil = null; }
++      return {
++        wake: function(){ ctx(); },
++        on: function(){ return on; },
++        toggle: function(){ on = !on; try { localStorage.setItem('seoli.sound', on ? '1' : '0'); } catch(e){} if(ctx()) out.gain.value = on ? .9 : 0; if(!on) boilStop(); },
++        // 물 끓이기: 낮게 웅웅대는 소리가 점점 커지고, 보글보글 방울 소리가 점점 잦아진다 (r: 0~1)
++        boil: function(r, dt){
++          var c = ctx(); if(!c || !on) return;
++          if(!boil){
++            var src = c.createBufferSource(); src.buffer = noiseBuf(); src.loop = true;
++            var f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 380; var g = c.createGain(); g.gain.value = .0001;
++            src.connect(f); f.connect(g); g.connect(out); src.start(); boil = {src: src, f: f, g: g};
++          }
++          boil.g.gain.setTargetAtTime(.025 + r * .11, c.currentTime, .3); boil.f.frequency.setTargetAtTime(300 + r * 500, c.currentTime, .3);
++          if(Math.random() < dt * (1 + r * r * 26)){ var p = 260 + Math.random() * 520 * (.5 + r); tone(p, p * (1.6 + Math.random()), .05 + Math.random() * .05, .035 + r * .07); }
++        },
++        boilStop: boilStop,
++        pour: function(dur, hi){ noise({dur: dur || 1.2, type: 'bandpass', f0: hi ? 1500 : 1000, f1: hi ? 2300 : 1600, q: 2.2, vol: .22, wob: 13}); noise({dur: dur || 1.2, type: 'lowpass', f0: 500, f1: 700, vol: .05}); },
++        leaf: function(){ for(var i = 0; i < 4; i++) noise({dur: .09, type: 'highpass', f0: 3500, q: .7, vol: .08, at: i * .09 + Math.random() * .04}); },
++        ding: function(k){ k = k || 1; tone(1318 * k, 1310 * k, 1.4, .16); tone(2637 * k, 2630 * k, .8, .05); },
++        sip: function(){ noise({dur: .45, type: 'bandpass', f0: 2600, f1: 900, q: 3, vol: .12}); noise({dur: .35, type: 'bandpass', f0: 2200, f1: 800, q: 3, vol: .09, at: .5}); },
++        jump: function(){ tone(330, 660, .16, .07, 'triangle'); },
++        land: function(){ noise({dur: .08, type: 'lowpass', f0: 400, vol: .06}); },
++        step: function(){ noise({dur: .05, type: 'lowpass', f0: 650, vol: .025}); },
++        shutter: function(){ noise({dur: .05, type: 'highpass', f0: 2000, vol: .25}); noise({dur: .06, type: 'highpass', f0: 1500, vol: .2, at: .09}); },
++        leafGot: function(gold){ tone(gold ? 988 : 784, gold ? 1976 : 1175, .12, .07, 'triangle'); },
++        bump: function(){ tone(220, 110, .2, .08, 'square'); }
++      };
 +    })();
-+    function saveBag(){ try { localStorage.setItem('seoli.bag', JSON.stringify(bag)); } catch(e){} }
-+    function bagCheck(){ if(bag.d !== dayKey()){ bag.d = dayKey(); bag.got = 0; bag.tea = 0; saveBag(); bagHud(); teaBadge(myBadge, 0); } }
-+    function bagHud(){ var el = $('bgLeaf'); if(el){ el.textContent = '찻잎 ' + bag.have + '장 · 오늘 받은 찻잎 ' + bag.got + '/' + LEAF_DAY; el.hidden = false; } }
 +
-+    // 앉기 · 차 우리기 (6단계, 점수 없이 차례대로. 물 끓이기 30초 · 우리기 10초는 시간이 지나야 넘어간다)
-     var seated = false, near = -1, mySeat = -1, ready = false, step = null, st = {};
-     $('bgSit').addEventListener('click', function(){ sit(); });
-     $('bgUp').addEventListener('click', standUp);
-     function sit(){
-       if(near < 0 || taken(near)) return;
-       mySeat = near; seated = true; $('bgSit').hidden = true; $('bgSay').hidden = true; sayT = 0; joyEl.hidden = true; $('bgPanel').hidden = false;
-+      closeNpc();
-       pos.set(SEATS[mySeat][0], .3, SEATS[mySeat][1]); placeSet(mySeat); seoliPose(true); net.push(true); talkBar();
-       T('brew-sit', '우려요: 찻상에 앉음');
-       resetTea(); go('boil');
-     }
+     // ── 찻잎 주머니: 차 신선에게 하루 5번 받는다. 차 우리기 · 등산객 데려오기(오목눈이)에 쓴다 ──
+     // have: 가진 찻잎(날을 넘겨도 남는다) · got: 오늘 받은 횟수 · tea: 오늘 다른 사람에게 받은 차 · omok: 오목눈이에게 이미 건넨 찻잎
+     var LEAF_DAY = 5;
+@@ -422,6 +659,7 @@
      function standUp(){
--      seated = false; step = null; $('bgPanel').hidden = true; joyEl.hidden = !touch;
-+      // 찻잎을 넣고 아직 따르지 않았으면 찻잎을 돌려준다
-+      if(st.leafIn && !st.poured){ bag.have++; saveBag(); bagHud(); }
-+      seated = false; step = null; st.wait = null; $('bgPanel').hidden = true; joyEl.hidden = !touch;
+       // 찻잎을 넣고 아직 따르지 않았으면 찻잎을 돌려준다
+       if(st.leafIn && !st.poured){ bag.have++; saveBag(); bagHud(); }
++      sfx.boilStop(); goTo = null;
+       seated = false; step = null; st.wait = null; $('bgPanel').hidden = true; joyEl.hidden = !touch;
        var sx = SEATS[mySeat] || SEATS[0], away = Math.hypot(sx[0] - sx[2], sx[1] - sx[3]) || 1; pos.set(sx[0] + (sx[0] - sx[2]) / away * .9, .3, sx[1] + (sx[1] - sx[3]) / away * .9); mySeat = -1; placeSet(-1); seoliPose(false); net.push(true); talkBar(); say('언제든 다시 앉으면 돼라요.', 3);
      }
-     function resetTea(){
--      st = {heat: 0, temp: 1, spoons: 0, strength: 0, last: -1, result: ''};
-+      st = {wait: null, leafIn: false, poured: false, sip: 0};
-       sukWater.visible = false; potTea.visible = false; cups.forEach(function(c){ c.fill = 0; c.tea.visible = false; });
-+      potTea.material.color.copy(teaPale);
-       leaves.forEach(function(l){ setI.remove(l); }); leaves = [];
-     }
-     var meter = $('bgMeter'), fill = $('bgFill'), needle = $('bgNeedle'), zone = $('bgZone'), acts = $('bgActs');
--    function setMeter(show, z0, z1){ meter.hidden = !show; if(show){ zone.style.left = z0 * 100 + '%'; zone.style.width = (z1 - z0) * 100 + '%'; zone.hidden = z0 == null; } }
-+    var teaPale = new THREE.Color(0xeeeacb), teaGood = new THREE.Color(0xc8c76a);
-+    function setMeter(show){ meter.hidden = !show; zone.hidden = true; needle.style.display = 'none'; fill.style.width = '0'; }
-     function btn(label, fn, cls){ var b = document.createElement('button'); b.type = 'button'; b.className = 'bg-btn' + (cls ? ' ' + cls : ''); b.textContent = label; b.addEventListener('click', fn); acts.appendChild(b); return b; }
--    var STEPS = {boil: '물 끓이기', cool: '물 식히기', leaf: '찻잎 넣기', steep: '우리기', pour: '따르기', drink: '마시기'};
--    var ORDER = ['boil', 'cool', 'leaf', 'steep', 'pour', 'drink'];
-+    var STEPS = {boil: '물 끓이기', cool: '물 식히기', leaf: '찻잎 넣기', steep: '우리기', pour: '따르기', done: '마시기 · 건네기'};
-+    var ORDER = ['boil', 'cool', 'leaf', 'steep', 'pour', 'done'];
-+    var BOIL_SEC = 30, STEEP_SEC = 10;
-+    function stepLabel(extra){ $('bgStep').textContent = (ORDER.indexOf(step) + 1) + ' / 6 · ' + STEPS[step] + (extra || ''); }
-+    // 시간이 지나야 넘어가는 단계: 막대가 차오르고 남은 초를 보여 준다 (tick에서 확인)
-+    function wait(sec, next){ st.wait = {t0: performance.now(), sec: sec, next: next}; setMeter(true); stepLabel(' · ' + sec + '초'); }
+@@ -442,7 +680,7 @@
+     // 시간이 지나야 넘어가는 단계: 막대가 차오르고 남은 초를 보여 준다 (tick에서 확인)
+     function wait(sec, next){ st.wait = {t0: performance.now(), sec: sec, next: next}; setMeter(true); stepLabel(' · ' + sec + '초'); }
      function go(s){
--      step = s; acts.innerHTML = ''; fill.style.width = '0'; needle.style.display = 'none';
--      $('bgStep').textContent = (ORDER.indexOf(s) + 1) + ' / 6 · ' + STEPS[s];
-+      step = s; st.wait = null; acts.innerHTML = ''; setMeter(false); stepLabel();
+-      step = s; st.wait = null; acts.innerHTML = ''; setMeter(false); stepLabel();
++      step = s; st.wait = null; sfx.boilStop(); acts.innerHTML = ''; setMeter(false); stepLabel();
        var tip = $('bgTip');
        if(s === 'boil'){
--        tip.innerHTML = '설이: 물부터 끓여요. 버튼을 <b>꾹 누르고</b> 있으면 끓어요.';
--        setMeter(true, null, null); zone.hidden = true;
--        var b = btn('꾹 눌러 끓이기', function(){});
--        b.addEventListener('pointerdown', function(e){ st.holding = true; b.setPointerCapture(e.pointerId); });
--        ['pointerup', 'pointercancel', 'pointerleave'].forEach(function(t){ b.addEventListener(t, function(){ st.holding = false; }); });
--        b.addEventListener('keydown', function(e){ if(e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); st.holding = true; } });
--        b.addEventListener('keyup', function(){ st.holding = false; });
-+        if(bag.have < 1){
-+          tip.innerHTML = '설이: 찻잎이 없네요. 왼쪽 대숲 정자에 계신 <b>차 신선</b> 스승님께 찻잎을 받아 와요.';
-+          btn('일어나서 찻잎 받으러 가기', standUp); return;
-+        }
-+        tip.innerHTML = '설이: 화로에 물부터 올려요. 물이 끓으려면 <b>30초</b> 걸려요.';
-+        btn('물 올리기', function(){
-+          acts.innerHTML = ''; tip.innerHTML = '설이: 물 끓는 소리 들어 봐요. 잠깐 숨 돌리랑께요.';
-+          wait(BOIL_SEC, function(){ say('설이: 펄펄 끓었어요.', 1.6); go('cool'); });
-+        });
+         if(bag.have < 1){
+@@ -452,30 +690,30 @@
+         tip.innerHTML = '설이: 화로에 물부터 올려요. 물이 끓으려면 <b>30초</b> 걸려요.';
+         btn('물 올리기', function(){
+           acts.innerHTML = ''; tip.innerHTML = '설이: 물 끓는 소리 들어 봐요. 잠깐 숨 돌리랑께요.';
+-          wait(BOIL_SEC, function(){ say('설이: 펄펄 끓었어요.', 1.6); go('cool'); });
++          wait(BOIL_SEC, function(){ say('설이: 펄펄 끓었어요.', 1.6); sfx.ding(1); go('cool'); });
+         });
        }
        if(s === 'cool'){
--        tip.innerHTML = '설이: 펄펄 끓은 물은 <b>숙우</b>에 한 번 옮겨서 살짝 식혀요. 바늘이 초록 칸에 오면 눌러요.';
--        sukWater.visible = true; st.temp = 1; setMeter(true, .3, .52); needle.style.display = '';
--        btn('알맞게 식었어요', function(){
--          if(st.temp > .52){ say('설이: 아직 뜨겁당께요. 조금만 더 기다려요.', 2.2); return; }
--          if(st.temp < .3){ say('설이: 식어 부렀네요. 다시 데워 올게요.', 2.2); st.temp = 1; return; }
--          say('설이: 딱 좋아라요.', 1.6); go('leaf');
--        });
-+        tip.innerHTML = '설이: 끓은 물을 <b>숙우</b>에 옮겨 살짝 식혀요.';
-+        btn('숙우에 옮기기', function(){ sukWater.visible = true; go('leaf'); });
+         tip.innerHTML = '설이: 끓은 물을 <b>숙우</b>에 옮겨 살짝 식혀요.';
+-        btn('숙우에 옮기기', function(){ sukWater.visible = true; go('leaf'); });
++        btn('숙우에 옮기기', function(){ sukWater.visible = true; sfx.pour(1.1); go('leaf'); });
        }
        if(s === 'leaf'){
--        tip.innerHTML = '설이: 다관에 찻잎을 넣어요. <b>세 숟갈</b>이면 넉넉해라요.'; setMeter(false);
--        btn('찻잎 한 숟갈', function(){
--          st.spoons++; dropLeaves();
--          if(st.spoons >= 3){ acts.innerHTML = ''; setTimeout(function(){ if(step === 'leaf') go('steep'); }, 700); }
--          else $('bgTip').innerHTML = '설이: ' + st.spoons + '숟갈. ' + (3 - st.spoons) + '숟갈 더요.';
-+        tip.innerHTML = '설이: 다관에 스승님 찻잎을 넣어요. 찻잎 <b>1장</b>을 써요. (가진 찻잎 ' + bag.have + '장)';
-+        btn('찻잎 넣기', function(){
-+          if(bag.have < 1){ say('설이: 찻잎이 다 떨어졌어요.', 2); return; }
-+          bag.have--; saveBag(); bagHud(); st.leafIn = true; dropLeaves(); acts.innerHTML = '';
-+          setTimeout(function(){ if(step === 'leaf') go('steep'); }, 700);
+         tip.innerHTML = '설이: 다관에 스승님 찻잎을 넣어요. 찻잎 <b>1장</b>을 써요. (가진 찻잎 ' + bag.have + '장)';
+         btn('찻잎 넣기', function(){
+           if(bag.have < 1){ say('설이: 찻잎이 다 떨어졌어요.', 2); return; }
+-          bag.have--; saveBag(); bagHud(); st.leafIn = true; dropLeaves(); acts.innerHTML = '';
++          bag.have--; saveBag(); bagHud(); st.leafIn = true; dropLeaves(); sfx.leaf(); acts.innerHTML = '';
+           setTimeout(function(){ if(step === 'leaf') go('steep'); }, 700);
          });
        }
        if(s === 'steep'){
--        tip.innerHTML = '설이: 식힌 물을 다관에 부었어요. 찻물이 <b>맑은 연둣빛</b>이 되면 멈춰요.';
--        sukWater.visible = false; potTea.visible = true; st.strength = 0; setMeter(true, .45, .7); needle.style.display = '';
--        btn('멈추고 따를게요', function(){
--          var v = st.strength; st.result = v < .45 ? '연하게' : v > .7 ? '진하게' : '알맞게';
--          say(v < .45 ? '설이: 연하게 우러났네요. 가볍게 마시기 좋아라요.' : v > .7 ? '설이: 쪼까 진하게 우러났어요. 그래도 맛나요.' : '설이: 빛깔 곱다잉. 알맞게 우러났어요.', 2.4);
--          go('pour');
--        });
-+        tip.innerHTML = '설이: 식힌 물을 다관에 부었어요. <b>10초</b>만 우려요.';
-+        sukWater.visible = false; potTea.visible = true;
-+        wait(STEEP_SEC, function(){ say('설이: 빛깔 곱다잉. 잘 우러났어요.', 2); go('pour'); });
+         tip.innerHTML = '설이: 식힌 물을 다관에 부었어요. <b>10초</b>만 우려요.';
+-        sukWater.visible = false; potTea.visible = true;
+-        wait(STEEP_SEC, function(){ say('설이: 빛깔 곱다잉. 잘 우러났어요.', 2); go('pour'); });
++        sukWater.visible = false; potTea.visible = true; sfx.pour(1);
++        wait(STEEP_SEC, function(){ say('설이: 빛깔 곱다잉. 잘 우러났어요.', 2); sfx.ding(1.5); go('pour'); });
        }
        if(s === 'pour'){
--        tip.innerHTML = '설이: 두 잔에 <b>번갈아</b> 따라야 맛이 고르지라.'; setMeter(false);
--        ['왼쪽 잔', '오른쪽 잔'].forEach(function(label, i){
--          btn(label, function(){
--            var c = cups[i]; if(c.fill >= 1) return;
--            if(st.last === i) say('설이: 한쪽만 따르면 맛이 달라져요. 번갈아요.', 2);
--            st.last = i; c.fill = Math.min(1, c.fill + .34); c.tea.visible = true;
--            if(cups[0].fill >= 1 && cups[1].fill >= 1){ acts.innerHTML = ''; setTimeout(function(){ if(step === 'pour') go('drink'); }, 500); }
--          }, 'ghost');
-+        tip.innerHTML = '설이: 찻잔에 따라요.';
-+        btn('찻잔에 따르기', function(){
-+          st.poured = true; cups.forEach(function(c){ c.fill = 1; c.tea.visible = true; }); acts.innerHTML = '';
-+          setTimeout(function(){ if(step === 'pour') go('done'); }, 500);
+         tip.innerHTML = '설이: 찻잔에 따라요.';
+         btn('찻잔에 따르기', function(){
+-          st.poured = true; cups.forEach(function(c){ c.fill = 1; c.tea.visible = true; }); acts.innerHTML = '';
++          st.poured = true; cups.forEach(function(c){ c.fill = 1; c.tea.visible = true; }); sfx.pour(1.3, true); acts.innerHTML = '';
+           setTimeout(function(){ if(step === 'pour') go('done'); }, 500);
          });
        }
--      if(s === 'drink'){
--        tip.innerHTML = '설이: 다 됐어요. 따뜻할 때 한 모금 해요.'; setMeter(false);
--        btn('한 모금 마시기', function(){
--          st.sip = 1.6; T('brew-done', '우려요: 한 잔 다 우림', true);
--          say('설이: 후— 이제 좀 쉬어 가요.', 3);
--          acts.innerHTML = '';
--          var note = {'연하게': '맑고 가볍게 우러난 한 잔', '알맞게': '빛깔 고운 연둣빛 한 잔', '진하게': '진하고 깊게 우러난 한 잔'}[st.result] || '';
--          var p = document.createElement('p'); p.className = 'bg-result';
--          p.innerHTML = '<b>오늘 우린 한 잔: ' + st.result + '</b>' + note; acts.appendChild(p);
--          btn('한 번 더 우리기', function(){ resetTea(); go('boil'); }, 'ghost');
--          var a1 = document.createElement('a'); a1.className = 'bg-btn'; a1.href = '#walk'; a1.textContent = '진짜 춘설차 마시러 가기'; acts.appendChild(a1);
--          var a2 = document.createElement('a'); a2.className = 'bg-btn ghost'; a2.href = '#shop'; a2.textContent = '집에서 한 잔'; acts.appendChild(a2);
--        });
-+      if(s === 'done') doneStep();
-+    }
-+    function doneStep(){
-+      acts.innerHTML = '';
-+      $('bgTip').innerHTML = '설이: 한 잔 다 우렸어요. 내가 마셔도 되고, 마루에 있는 사람한테 <b>건네도</b> 돼요.';
-+      btn('내가 마시기', function(){
-+        st.sip = 1.6; T('brew-done', '우려요: 한 잔 마심', true);
-+        say('설이: 후— 이제 좀 쉬어 가요.', 3); afterTea('내가 마신 한 잔', '따뜻할 때 한 모금. 오늘도 수고했어요.');
-+      });
-+      btn('다른 사람에게 주기', giveList, 'ghost');
-+    }
-+    function giveList(){
-+      acts.innerHTML = ''; var ids = Object.keys(peers);
-+      if(!ids.length){
-+        $('bgTip').innerHTML = '설이: 지금 마루에 다른 사람이 없네요. 누가 들어오면 다시 눌러 봐요.';
-+        btn('다시 보기', giveList, 'ghost'); btn('뒤로', doneStep, 'ghost'); return;
-       }
-+      $('bgTip').innerHTML = '설이: 누구한테 건넬까요?';
-+      ids.slice(0, 8).forEach(function(id){ var p = peers[id]; btn(nameOf(p.nm, p.n) + (p.tg ? ' · 🍵' + p.tg : ''), function(){ giveTea(id); }, 'ghost'); });
-+      btn('뒤로', doneStep, 'ghost');
-+    }
-+    function giveTea(id){
-+      var p = peers[id]; if(!p){ giveList(); return; }
-+      send({t: 'gift', id: me.id, to: id}); T('brew-gift', '우려요: 차 건넴', true);
-+      bubble(myBubble, CHEER);
-+      var who = nameOf(p.nm, p.n);
-+      say('설이: ' + who + ' 님께 차 한 잔 건넸어요.', 3); afterTea(who + ' 님께 건넨 한 잔', '마음까지 따뜻하게 닿았을 거예요.');
-+    }
-+    function afterTea(title, note){
-+      cups.forEach(function(c){ c.fill = 0; c.tea.visible = false; });
-+      acts.innerHTML = ''; $('bgTip').innerHTML = '설이: 찻잎이 있으면 또 우릴 수 있어요. (가진 찻잎 ' + bag.have + '장)';
-+      var p = document.createElement('p'); p.className = 'bg-result';
-+      var b = document.createElement('b'); b.textContent = title; p.appendChild(b); p.appendChild(document.createTextNode(note)); acts.appendChild(p);
-+      btn('한 번 더 우리기', function(){ resetTea(); go('boil'); }, 'ghost');
-+      var a1 = document.createElement('a'); a1.className = 'bg-btn'; a1.href = '#walk'; a1.textContent = '진짜 춘설차 마시러 가기'; acts.appendChild(a1);
-+      var a2 = document.createElement('a'); a2.className = 'bg-btn ghost'; a2.href = '#shop'; a2.textContent = '집에서 한 잔'; acts.appendChild(a2);
+@@ -485,7 +723,7 @@
+       acts.innerHTML = '';
+       $('bgTip').innerHTML = '설이: 한 잔 다 우렸어요. 내가 마셔도 되고, 마루에 있는 사람한테 <b>건네도</b> 돼요.';
+       btn('내가 마시기', function(){
+-        st.sip = 1.6; T('brew-done', '우려요: 한 잔 마심', true);
++        st.sip = 1.6; sfx.sip(); T('brew-done', '우려요: 한 잔 마심', true);
+         say('설이: 후— 이제 좀 쉬어 가요.', 3); afterTea('내가 마신 한 잔', '따뜻할 때 한 모금. 오늘도 수고했어요.');
+       });
+       btn('다른 사람에게 주기', giveList, 'ghost');
+@@ -502,7 +740,7 @@
      }
-     function dropLeaves(){
-       for(var n = 0; n < 7; n++){
-@@ -484,6 +518,15 @@
-         l.scale.set(1, .4, 1.8); l.userData.v = 0; setI.add(l); leaves.push(l);
+     function giveTea(id){
+       var p = peers[id]; if(!p){ giveList(); return; }
+-      send({t: 'gift', id: me.id, to: id}); T('brew-gift', '우려요: 차 건넴', true);
++      send({t: 'gift', id: me.id, to: id}); sfx.ding(1.5); T('brew-gift', '우려요: 차 건넴', true);
+       bubble(myBubble, CHEER);
+       var who = nameOf(p.nm, p.n);
+       say('설이: ' + who + ' 님께 차 한 잔 건넸어요.', 3); afterTea(who + ' 님께 건넨 한 잔', '마음까지 따뜻하게 닿았을 거예요.');
+@@ -523,9 +761,10 @@
        }
      }
-+    // 차 단계 시간 흐름 (tick에서 부른다)
-+    function teaTick(){
-+      if(!st.wait) return 0;
-+      var el = (performance.now() - st.wait.t0) / 1000, r = Math.min(1, el / st.wait.sec);
-+      fill.style.width = r * 100 + '%'; stepLabel(' · ' + Math.max(0, Math.ceil(st.wait.sec - el)) + '초');
-+      if(step === 'steep') potTea.material.color.copy(teaPale).lerp(teaGood, r);
-+      if(r >= 1){ var nx = st.wait.next; st.wait = null; nx(); return 1; }
-+      return r;
-+    }
- 
-     // ── 같이 접속 (랜선 티타임) ──────────────────────────────
-     // 위치 · 앉은 자리 · 설이 이모티콘 번호만 주고받는다. 이름은 '설이 숫자'로 자동, 글은 보내지 않는다.
-@@ -494,7 +537,7 @@
-       ['마음', '❤️ 🧡 💛 💚 💙 💜 💕 💖 ✨ 💤 💬 💯'],
-       ['차 · 먹을 것', '🍵 ☕ 🍡 🍘 🍙 🍰 🍪 🍊 🍎 🍓 🍯 🥛 🍶'],
-       ['자연', '🌸 🌿 🍃 🍂 🍁 🌱 🌲 ⛰️ 🌙 ⭐ ☀️ 🌧️ ❄️ ⛄ 🐿️ 🐱 🐾'],
--      ['그 밖에', '🎉 🎁 📸 🎵 🔥 ✅ ❓ ❗']
-+      ['그 밖에', '🎉 🎁 📸 🎵 🔥 ✅ ❓ ❗ ✉️']
-     ];
-     var EMO = [], EMO_AT = [];
-     EMO_G.forEach(function(gp){ EMO_AT.push(EMO.length); gp[1].split(' ').forEach(function(e){ EMO.push(e); }); });
-@@ -534,7 +577,7 @@
-     }
-     function draw(s, text){
-       var u = s.userData, x = u.x; x.clearRect(0, 0, u.w, u.h);
--      x.font = '700 ' + u.fs + 'px "Noto Sans KR", system-ui, sans-serif';
-+      x.font = '700 ' + u.fs + 'px ' + (u.font || '"Noto Sans KR", system-ui, sans-serif');
-       var tw = Math.min(u.w - 8, x.measureText(text).width + u.fs * 1.4), bx = (u.w - tw) / 2, r = u.h * .45, bh = u.h * .82;
-       x.fillStyle = u.bg; x.beginPath(); x.roundRect ? x.roundRect(bx, 2, tw, bh, r) : x.rect(bx, 2, tw, bh); x.fill();
-       x.fillStyle = u.fg; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, u.w / 2, 2 + bh / 2 + 1);
-@@ -542,6 +585,10 @@
-     }
-     var myLabel = card(nameOf(me.nm, me.n) + ' (나)', 256, 56, 'rgba(62,91,69,.85)', '#fff', 26); myLabel.scale.set(1.3, .28, 1); myLabel.position.y = 2.05; seoli.add(myLabel);
-     var myBubble = emoBubble(); seoli.add(myBubble.s);
-+    // 받은 차 숫자: 다른 사람에게 차를 받으면 머리 위에 '🍵 숫자'가 뜬다 (오늘 받은 잔 수)
-+    function teaBadge(s, n){ n = n | 0; if(s.userData.n !== n){ s.userData.n = n; if(n > 0) draw(s, '🍵 ' + n); } }
-+    function badgeCard(){ var b = card('', 160, 56, 'rgba(201,138,58,.95)', '#fff', 30); b.userData.font = '"Noto Sans KR", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif'; b.scale.set(.62, .22, 1); b.visible = false; return b; }
-+    var myBadge = badgeCard(); seoli.add(myBadge); teaBadge(myBadge, bag.tea);
-     function taken(i){ if(mySeat === i) return true; for(var k in peers) if(peers[k].s === i) return true; return false; }
-     function bubble(b, i){ if(!EMO[i]) return; b.s.material.map = emoT(i); b.s.material.needsUpdate = true; b.t = 4; b.s.visible = true; }
- 
-@@ -551,8 +598,9 @@
-       var b = blob.clone(); g.add(b);
-       var label = card(nameOf(nm, n), 256, 56, 'rgba(36,35,31,.6)', '#fff', 26); label.scale.set(1.1, .24, 1); label.position.y = 2.05; g.add(label);
-       var bb = emoBubble(); g.add(bb.s);
-+      var badge = badgeCard(); g.add(badge);
-       scene.add(g);
--      return {g: g, spr: s, mat: mat, label: label, bb: bb, x: 0, z: 4, tx: 0, tz: 4, s: -1, d: 1, n: n, nm: nm, last: 0, sit: false, cheer: 0};
-+      return {g: g, spr: s, mat: mat, label: label, bb: bb, badge: badge, tg: 0, gotGift: 0, x: 0, z: 4, tx: 0, tz: 4, s: -1, d: 1, n: n, nm: nm, last: 0, sit: false, cheer: 0};
-     }
-     function dropPeer(id){ var p = peers[id]; if(!p) return; scene.remove(p.g); delete peers[id]; hud(); if(typeof board === 'function') board(); }
-     function num(v, lo, hi){ v = +v; return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : null; }
-@@ -569,6 +617,7 @@
-         var bl = num(m.bl, 0, 999), bp = num(m.bp, 0, 300), ob = p.b || {};
+     // 차 단계 시간 흐름 (tick에서 부른다)
+-    function teaTick(){
++    function teaTick(dt){
+       if(!st.wait) return 0;
+       var el = (performance.now() - st.wait.t0) / 1000, r = Math.min(1, el / st.wait.sec);
++      if(step === 'boil') sfx.boil(r, dt);
+       fill.style.width = r * 100 + '%'; stepLabel(' · ' + Math.max(0, Math.ceil(st.wait.sec - el)) + '초');
+       if(step === 'steep') potTea.material.color.copy(teaPale).lerp(teaGood, r);
+       if(r >= 1){ var nx = st.wait.next; st.wait = null; nx(); return 1; }
+@@ -622,17 +861,18 @@
          p.b = {leaf: bl == null ? 0 : Math.round(bl), pour: bp == null ? 0 : Math.round(bp)};
          if(p.b.leaf !== ob.leaf || p.b.pour !== ob.pour) board();
-+        var tg = num(m.tg, 0, 999); p.tg = tg == null ? 0 : Math.round(tg); teaBadge(p.badge, p.tg);
-         p.tx = x; p.tz = z; p.s = Math.round(s); p.d = m.d === -1 ? -1 : 1; p.last = performance.now();
+         var tg = num(m.tg, 0, 999); p.tg = tg == null ? 0 : Math.round(tg); teaBadge(p.badge, p.tg);
+-        p.tx = x; p.tz = z; p.s = Math.round(s); p.d = m.d === -1 ? -1 : 1; p.last = performance.now();
++        p.tx = x; p.tz = z; p.s = Math.round(s); p.d = m.d === -1 ? -1 : 1; p.run = m.r === 1; p.last = performance.now();
          if(seated && p.s === mySeat && m.id < me.id){ standUp(); say('설이: ' + nameOf(p.nm, p.n) + ' 님이 먼저 앉았네요. 다른 방석으로 가요.', 3); }
          return;
-@@ -576,6 +625,15 @@
+       }
        if(!p) return;
++      if(m.t === 'jump'){ if(!p.jy) p.jv = 4.8; return; }
        if(m.t === 'emo'){ var i = num(m.i, 0, EMO.length - 1); if(i != null) bubble(p.bb, Math.round(i)); }
        if(m.t === 'score'){ var sv = num(m.v, 0, m.g === 'pour' ? 300 : 999); if(sv != null && (m.g === 'leaf' || m.g === 'pour')){ p.b = p.b || {}; p.b[m.g] = Math.max(p.b[m.g] || 0, Math.round(sv)); board(); bubble(p.bb, EMO.indexOf('🎉')); } }
-+      if(m.t === 'gift' && m.to === me.id){
-+        // 같은 사람이 보낸 차는 20초에 한 번만 센다 (차 한 잔 우리는 데 40초 넘게 걸린다)
-+        var nowG = performance.now(); if(nowG - p.gotGift < 20000) return; p.gotGift = nowG;
-+        bagCheck(); bag.tea++; saveBag(); teaBadge(myBadge, bag.tea); bubble(myBubble, CHEER); bubble(p.bb, CHEER);
-+        say('설이: <b>' + nameOf(p.nm, p.n) + '</b> 님이 차 한 잔을 건넸어요. 오늘 받은 차 ' + bag.tea + '잔.', 4);
-+        net.push(true); T('brew-gift-got', '우려요: 차 받음');
-+        return;
-+      }
-+      if(m.t === 'gift'){ bubble(p.bb, CHEER); return; }
-       if(m.t === 'cheer'){ p.cheer = 1; bubble(p.bb, CHEER); if(seated && p.s > -1){ cheer = 1; bubble(myBubble, CHEER); } }
-     }
-     function others(dt){
-@@ -595,6 +653,7 @@
+       if(m.t === 'gift' && m.to === me.id){
+         // 같은 사람이 보낸 차는 20초에 한 번만 센다 (차 한 잔 우리는 데 40초 넘게 걸린다)
+         var nowG = performance.now(); if(nowG - p.gotGift < 20000) return; p.gotGift = nowG;
+-        bagCheck(); bag.tea++; saveBag(); teaBadge(myBadge, bag.tea); bubble(myBubble, CHEER); bubble(p.bb, CHEER);
++        bagCheck(); bag.tea++; saveBag(); teaBadge(myBadge, bag.tea); bubble(myBubble, CHEER); bubble(p.bb, CHEER); sfx.ding(1.5); sfx.ding(2);
+         say('설이: <b>' + nameOf(p.nm, p.n) + '</b> 님이 차 한 잔을 건넸어요. 오늘 받은 차 ' + bag.tea + '잔.', 4);
+         net.push(true); T('brew-gift-got', '우려요: 차 받음');
+         return;
+@@ -645,13 +885,21 @@
+       for(var id in peers){
+         var p = peers[id];
+         if(now - p.last > 8000){ dropPeer(id); continue; }
++        // 12/11 찻잎 받기 · 따르기 놀이 중에는 다른 사람을 숨긴다
++        p.g.visible = !game;
+         var dx = p.tx - p.x, dz = p.tz - p.z, mv = Math.hypot(dx, dz) > .03;
+         p.x += dx * Math.min(1, dt * 8); p.z += dz * Math.min(1, dt * 8);
+-        p.g.position.set(p.x, deckY(p.x, p.z), p.z);
++        if(p.jv || p.jy > 0){ p.jv = (p.jv || 0) - 14 * dt; p.jy = Math.max(0, (p.jy || 0) + p.jv * dt); if(!p.jy && p.jv < 0) p.jv = 0; }
++        p.g.position.set(p.x, deckY(p.x, p.z) + (p.jy || 0), p.z);
+         var quiet = area === 'solo' && !(Math.hypot(p.x - SX, p.z - SZ) < 6.5); p.mat.opacity = quiet ? .3 : 1; p.mat.transparent = true; p.label.visible = p.label.visible && !quiet; if(quiet) p.bb.s.visible = false;
+         var sitNow = p.s > -1;
+-        p.sit = sitNow; p.mat.map = sitNow ? sitTex : mv ? walkFrame(now / 1000) : standTex;
++        // 내 화면 기준으로 안쪽(위)으로 걸어가면 뒷모습, 달리면 달리는 그림
++        if(mv){ var vs = rotY(dx, dz, -view.yaw), vm = Math.hypot(vs[0], vs[1]) || 1; p.look = vs[1] / vm < -.38 && Math.abs(vs[1]) >= Math.abs(vs[0]) * .6 ? 'back' : 'front'; }
++        var pbk = !sitNow && p.look === 'back' && backTex, prun = !sitNow && mv && p.run && runTex && !pbk;
++        p.sit = sitNow; p.mat.map = sitNow ? sitTex : pbk ? backTex : prun ? runTex : mv ? walkFrame(now / 1000) : standTex;
+         if(sitNow){ p.spr.scale.set(TW, TH, 1); p.spr.position.y = 0; }
++        else if(pbk){ p.spr.scale.set(SH * .95 * aspect(backTex, .716) * p.d, SH * .95, 1); p.spr.position.y = mv ? Math.abs(Math.sin(now / 111)) * .04 : 0; }
++        else if(prun){ p.spr.scale.set(SH * .9 * aspect(runTex, 1.19) * p.d, SH * .9, 1); p.spr.position.y = Math.abs(Math.sin(now / 66)) * .1; }
+         else { p.spr.scale.set(SW * p.d, SH, 1); p.spr.position.y = mv ? Math.abs(Math.sin(now / 111)) * .04 : 0; }
+         if(p.cheer > 0){ p.cheer -= dt; p.spr.position.y += Math.sin((1 - p.cheer) * Math.PI * 3) * .05; }
          p.label.position.y = sitNow ? 1.7 : 2.05; p.bb.s.position.y = sitNow ? 1.5 : 1.35;
-         if(p.bb.t > 0){ p.bb.t -= dt; p.bb.s.visible = p.bb.t > 0; }
-         p.label.visible = !p.bb.s.visible;
-+        p.badge.visible = p.tg > 0 && !p.bb.s.visible && !quiet; p.badge.position.y = (sitNow ? 1.7 : 2.05) + .27;
+@@ -660,13 +908,13 @@
+         p.badge.visible = p.tg > 0 && !p.bb.s.visible && !quiet; p.badge.position.y = (sitNow ? 1.7 : 2.05) + .27;
        }
        cushions.forEach(function(c, i){ c.visible = !taken(i); });
-       myLabel.position.y = seated ? 1.7 : 2.05;
-@@ -602,7 +661,7 @@
+-      myLabel.position.y = seated ? 1.7 : 2.05;
++      myLabel.position.y = seated ? 1.7 : headBasket.visible ? 2.5 : 2.05;
+     }
      var acc = 0, beat = 0, lastSent = '';
      var net = {
        push: function(force){
--        var m = {t: 'p', id: me.id, n: me.n, nm: me.nm, bl: best ? best.leaf || 0 : 0, bp: best ? best.pour || 0 : 0, x: Math.round(pos.x * 100) / 100, z: Math.round(pos.z * 100) / 100, s: mySeat, d: spr.userData.dir === -1 ? -1 : 1};
-+        var m = {t: 'p', id: me.id, n: me.n, nm: me.nm, tg: bag.tea, bl: best ? best.leaf || 0 : 0, bp: best ? best.pour || 0 : 0, x: Math.round(pos.x * 100) / 100, z: Math.round(pos.z * 100) / 100, s: mySeat, d: spr.userData.dir === -1 ? -1 : 1};
-         var key = m.x + ',' + m.z + ',' + m.s + ',' + m.d;
+-        var m = {t: 'p', id: me.id, n: me.n, nm: me.nm, tg: bag.tea, bl: best ? best.leaf || 0 : 0, bp: best ? best.pour || 0 : 0, x: Math.round(pos.x * 100) / 100, z: Math.round(pos.z * 100) / 100, s: mySeat, d: spr.userData.dir === -1 ? -1 : 1};
+-        var key = m.x + ',' + m.z + ',' + m.s + ',' + m.d;
++        var m = {t: 'p', id: me.id, n: me.n, nm: me.nm, tg: bag.tea, bl: best ? best.leaf || 0 : 0, bp: best ? best.pour || 0 : 0, x: Math.round(pos.x * 100) / 100, z: Math.round(pos.z * 100) / 100, s: mySeat, d: spr.userData.dir === -1 ? -1 : 1, r: spr.userData.run ? 1 : 0};
++        var key = m.x + ',' + m.z + ',' + m.s + ',' + m.d + ',' + m.r;
          if(force || key !== lastSent){ lastSent = key; send(m); beat = 0; }
        },
-@@ -627,6 +686,8 @@
+       tick: function(dt, moving){
+@@ -690,14 +938,16 @@
        tg.textContent = emoOpen ? '×' : '+'; tg.setAttribute('aria-label', emoOpen ? '이모지 닫기' : '이모지 열기'); tg.title = '이모지';
        tg.addEventListener('click', function(){ emoOpen = !emoOpen; talkBar(); });
        box.appendChild(tg);
-+      var cam = document.createElement('button'); cam.type = 'button'; cam.className = 'shot'; cam.textContent = '📷 인증샷'; cam.title = '인증샷 찍기 (P)';
-+      cam.addEventListener('click', takeShot); box.appendChild(cam);
++      tg.title = '이모지 (T)';
++      var vr = document.createElement('button'); vr.type = 'button'; vr.className = 'view-rs'; vr.id = 'bgViewRs'; vr.textContent = '↺ 시점'; vr.title = '카메라 원래대로 (R)'; vr.hidden = !viewMoved();
++      vr.addEventListener('click', resetView); box.appendChild(vr);
++      var snd = document.createElement('button'); snd.type = 'button'; snd.className = 'snd'; snd.id = 'bgSnd'; snd.textContent = sfx.on() ? '🔊' : '🔇'; snd.title = '소리 켜기/끄기 (M)'; snd.setAttribute('aria-label', '소리 켜기/끄기');
++      snd.addEventListener('click', soundBtn); box.appendChild(snd);
+       var cam = document.createElement('button'); cam.type = 'button'; cam.className = 'shot'; cam.textContent = '📷 인증샷'; cam.title = '인증샷 찍기 (P)';
+       cam.addEventListener('click', takeShot); box.appendChild(cam);
        if(seated){
-         var c = document.createElement('button'); c.type = 'button'; c.className = 'cheers'; c.textContent = '다 같이 짠';
-         c.addEventListener('click', function(){
-@@ -663,7 +724,7 @@
+-        var c = document.createElement('button'); c.type = 'button'; c.className = 'cheers'; c.textContent = '다 같이 짠';
+-        c.addEventListener('click', function(){
+-          if(performance.now() - lastTalk < 1200) return; lastTalk = performance.now();
+-          cheer = 1; bubble(myBubble, CHEER); send({t: 'cheer', id: me.id}); T('brew-cheer', '우려요: 짠');
+-        });
++        var c = document.createElement('button'); c.type = 'button'; c.className = 'cheers'; c.textContent = '다 같이 짠'; c.title = '다 같이 짠 (C)';
++        c.addEventListener('click', doCheer);
+         box.appendChild(c);
+       }
+       if(emoOpen){
+@@ -712,6 +962,11 @@
+         box.appendChild(grid);
+       }
+     }
++    function doCheer(){
++      if(performance.now() - lastTalk < 1200) return; lastTalk = performance.now();
++      cheer = 1; bubble(myBubble, CHEER); send({t: 'cheer', id: me.id}); T('brew-cheer', '우려요: 짠'); sfx.ding(1.2);
++    }
++    function soundBtn(){ sfx.toggle(); var b = $('bgSnd'); if(b) b.textContent = sfx.on() ? '🔊' : '🔇'; say(sfx.on() ? '설이: 소리를 켰어요.' : '설이: 소리를 껐어요.', 1.5); }
+     addEventListener('pagehide', function(){ send({t: 'bye', id: me.id}); });
+     var SUPA = window.SEOLI_SUPA || {};
+     if(SUPA.url && SUPA.key){
+@@ -728,7 +983,7 @@
        var bc = new BroadcastChannel('seoli-maru'); bc.onmessage = function(e){ onMsg(e.data); };
        send = function(m){ bc.postMessage(m); }; mode = 'local';
      }
--    $('bgHud').hidden = false; hud(); talkBar(); net.push(true);
-+    $('bgHud').hidden = false; hud(); bagHud(); talkBar(); net.push(true);
+-    $('bgHud').hidden = false; hud(); bagHud(); talkBar(); net.push(true);
++    $('bgHud').hidden = false; $('bgTalk').hidden = false; hud(); bagHud(); talkBar(); net.push(true);
  
      // ── 놀이: 눈 찻잎 받기 · 넘치지 않게 따르기 ─────────────────
      var LANE_Z = 6.4, SPOTS = [
-@@ -688,6 +749,148 @@
-     });
-     OBST.push([SPOTS[0].x, SPOTS[0].z - .9, .55], [SPOTS[1].x, SPOTS[1].z - .9, .6]);
- 
-+    // ── NPC: 차 신선 (왼쪽 끝 대숲 정자) · 집배원 오목눈이 (오른쪽 끝 큰 마루) ─────────────
-+    // 그림은 brew/img/*.png. inject.py가 '@img/파일' 자리에 그림 데이터를 넣는다.
-+    var NPC_IMG = {sage: '@img/sage.png', omok: '@img/omok.png'};
-+    var NPCS = {
-+      sage: {x: SX - .5, z: SZ + 1.45, h: 2.5, name: '차 신선', btn: '차 신선과 이야기'},
-+      omok: {x: BX + 3.3, z: BZ + 1.9, h: 1.25, name: '집배원 오목눈이', btn: '오목눈이와 이야기', perch: .62}
-+    };
-+    function omokFallback(){
-+      // 그림을 못 불러올 때 쓰는 간단한 오목눈이 (흰 몸 · 긴 꼬리 · 초록 집배원 모자)
-+      var c = document.createElement('canvas'); c.width = 256; c.height = 220; var x = c.getContext('2d');
-+      x.strokeStyle = '#3a3a3a'; x.lineWidth = 10; x.lineCap = 'round'; x.beginPath(); x.moveTo(160, 140); x.lineTo(245, 70); x.stroke();
-+      x.fillStyle = '#fbfaf6'; x.beginPath(); x.ellipse(118, 130, 78, 74, 0, 0, Math.PI * 2); x.fill(); x.strokeStyle = '#cfc9bc'; x.lineWidth = 3; x.stroke();
-+      x.fillStyle = '#5b5752'; x.beginPath(); x.ellipse(165, 140, 26, 40, -.4, 0, Math.PI * 2); x.fill();
-+      x.fillStyle = '#222'; [[96, 120], [136, 120]].forEach(function(e){ x.beginPath(); x.arc(e[0], e[1], 6, 0, Math.PI * 2); x.fill(); });
-+      x.beginPath(); x.moveTo(110, 132); x.lineTo(122, 132); x.lineTo(116, 140); x.fill();
-+      x.fillStyle = '#3e5b45'; x.beginPath(); x.ellipse(116, 70, 62, 24, 0, Math.PI, 0); x.fill(); x.fillStyle = '#2a2a2a'; x.fillRect(58, 66, 118, 10);
-+      x.fillStyle = '#f3eee3'; x.fillRect(104, 48, 24, 15);
-+      x.strokeStyle = '#555'; x.lineWidth = 4; [[100, 200, 92, 214], [136, 200, 144, 214]].forEach(function(l){ x.beginPath(); x.moveTo(l[0], l[1]); x.lineTo(l[2], l[3]); x.stroke(); });
-+      return c;
-+    }
-+    Object.keys(NPCS).forEach(function(k){
-+      var n = NPCS[k], g8 = new THREE.Group(); g8.position.set(n.x, deckY(n.x, n.z), n.z);
-+      var base = 0;
-+      if(n.perch){
-+        // 오목눈이가 올라앉은 나무 우체통 기둥
-+        g8.add(mesh(new THREE.CylinderGeometry(.08, .1, n.perch, 8), woodD, 0, n.perch / 2, 0));
-+        g8.add(mesh(new THREE.BoxGeometry(.46, .1, .34), wood, 0, n.perch, 0));
-+        var box = mesh(new THREE.BoxGeometry(.36, .26, .3), M(0x3e5b45, {roughness: .6}), 0, n.perch - .2, .02); g8.add(box);
-+        base = n.perch + .05;
-+      }
-+      var mat = new THREE.SpriteMaterial({transparent: true, alphaTest: .2});
-+      var s = new THREE.Sprite(mat); s.center.set(.5, .02); s.position.y = base; s.scale.set(n.h * .6, n.h, 1); g8.add(s);
-+      var sh = blob.clone(); sh.scale.set(n.perch ? .6 : .9, .5, 1); g8.add(sh);
-+      var setTex = function(img){ var t = img.tagName === 'CANVAS' ? new THREE.CanvasTexture(img) : new THREE.Texture(img); t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; mat.map = t; mat.needsUpdate = true; s.scale.set(n.h * img.width / img.height, n.h, 1); };
-+      var src = NPC_IMG[k];
-+      if(src && src.indexOf('@img/') !== 0){ var im = new Image(); im.onload = function(){ setTex(im); }; im.onerror = function(){ if(k === 'omok') setTex(omokFallback()); }; im.src = src; }
-+      else if(k === 'omok') setTex(omokFallback());
-+      var lb = card(n.name, 320, 64, 'rgba(36,55,43,.85)', '#fff', 30); lb.scale.set(1.6, .32, 1); lb.position.y = base + n.h + .25; g8.add(lb);
-+      scene.add(g8); n.g = g8; n.spr = s; n.base = base; n.fly = 0;
-+      OBST.push([n.x, n.z, n.perch ? .35 : .4]);
-+      SPOTS.push({kind: k, x: n.x, z: n.z, r: 1.9, label: n.btn, npc: true});
-+    });
-+
-+    // 말 걸기 창 (bgGame 상자를 같이 쓴다)
-+    var npcOpen = null;
-+    function closeNpc(){ if(npcOpen){ npcOpen = null; if(!game) $('bgGame').hidden = true; } }
-+    function npcBox(kind, html){
-+      npcOpen = kind; $('bgPlay').hidden = true; $('bgSay').hidden = true; sayT = 0;
-+      var b = gameBox(html + '<button type="button" class="bg-npc-x" id="bgNpcX" aria-label="닫기">×</button>');
-+      $('bgNpcX').addEventListener('click', function(){ closeNpc(); if(nearSpot){ $('bgPlay').hidden = false; } });
-+      return b;
-+    }
-+    function npcTalk(kind){ bagCheck(); if(kind === 'sage') sageTalk(); else omokTalk(); }
-+    function sageTalk(msg){
-+      var left = Math.max(0, LEAF_DAY - bag.got);
-+      var line = msg || (left > 0 ? '먼 길 오느라 고생 많았네. 찻잎 한 줌 가져가게나. 우려 마셔도 좋고, 산 아래 벗에게 나눠도 좋지.' : '오늘 나눌 잎은 다 나눴네. 내일 또 들르게나. 차밭도 쉬어야 새순이 돋지.');
-+      npcBox('sage', '<p class="bg-g-top"><b>차 신선</b><span>오늘 ' + bag.got + ' / ' + LEAF_DAY + '번 받음</span></p>' +
-+        '<p class="bg-npc-say">“' + line + '”</p>' +
-+        '<p class="bg-g-tip">가진 찻잎 <b>' + bag.have + '장</b> · 찻잎은 하루 ' + LEAF_DAY + '번 받을 수 있어요.<br>쓰는 곳: 찻상에서 <b>차 우리기</b> · 오른쪽 큰 마루 오목눈이에게 건네 <b>등산객 데려오기</b></p>' +
-+        '<div class="bg-acts">' + (left > 0 ? '<button type="button" class="bg-btn" id="bgNpcA">찻잎 받기 (' + left + '번 남음)</button>' : '<button type="button" class="bg-btn" disabled>내일 다시 받을 수 있어요</button>') + '</div>');
-+      var a = $('bgNpcA');
-+      if(a) a.addEventListener('click', function(){
-+        bagCheck(); if(bag.got >= LEAF_DAY) return sageTalk();
-+        bag.got++; bag.have++; saveBag(); bagHud(); T('brew-leaf-get', '우려요: 차 신선 찻잎 받음', true);
-+        bubble(myBubble, EMO.indexOf('🍃'));
-+        sageTalk(bag.got >= LEAF_DAY ? '옜네, 오늘 마지막 잎일세. 귀하게 쓰게나.' : '옜네. 김이 오를 때 찻잎이 제일 기뻐한다네.');
-+      });
-+    }
-+
-+    // 등산객 데려오기: 오목눈이에게 찻잎 1장을 건네고, 보낼 곳(카카오톡 · 인스타그램 · 유튜브)을 고르면 초대 링크를 보낸다
-+    var SITE = 'https://swieotcha-mvp.vercel.app/';
-+    function inviteUrl(ch){
-+      var base = /^https?:$/.test(location.protocol) && !/^(localhost|127\.|192\.168\.)/.test(location.hostname) ? location.origin + location.pathname : SITE;
-+      return base + '?utm_source=' + ch + '&utm_medium=omok&utm_campaign=hiker#brew';
-+    }
-+    var INVITE_TXT = '무등산 설이네 마루에서 차 한 잔 같이 해요. 집배원 오목눈이가 초대장을 물어 왔어요.';
-+    var CH = {
-+      kakao: {name: '카카오톡', open: null, how: '카카오톡 대화방에 붙여 넣어 보내 주세요.'},
-+      insta: {name: '인스타그램', open: 'https://www.instagram.com/direct/inbox/', how: '인스타그램 DM 창에 붙여 넣어 보내 주세요.'},
-+      youtube: {name: '유튜브', open: 'https://www.youtube.com/', how: '유튜브 커뮤니티 글이나 댓글에 붙여 넣어 주세요.'}
-+    };
-+    function copyText(t){
-+      try { if(navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).then(function(){ return true; }, function(){ return legacyCopy(t); }); } catch(e){}
-+      return Promise.resolve(legacyCopy(t));
-+    }
-+    function legacyCopy(t){ try { var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); ta.remove(); return ok; } catch(e){ return false; } }
-+    function kakaoShare(url){
-+      // 카카오 디벨로퍼스 JavaScript 키(window.SEOLI_KAKAO_KEY)가 있으면 카카오톡 공유 창을 바로 연다
-+      var key = window.SEOLI_KAKAO_KEY; if(!key) return false;
-+      var doShare = function(){ try { if(!Kakao.isInitialized()) Kakao.init(key); Kakao.Share.sendDefault({objectType: 'text', text: INVITE_TXT, link: {mobileWebUrl: url, webUrl: url}, buttonTitle: '마루로 가기'}); } catch(e){} };
-+      if(window.Kakao) { doShare(); return true; }
-+      var sc = document.createElement('script'); sc.src = 'https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js'; sc.onload = doShare; document.head.appendChild(sc); return true;
-+    }
-+    function sendInvite(ch){
-+      var c = CH[ch], url = inviteUrl(ch), done = false;
-+      if(ch === 'kakao') done = kakaoShare(url);
-+      if(!done && touch && navigator.share){
-+        // 휴대폰: 공유 시트에서 카카오톡 · 인스타그램 · 유튜브를 고를 수 있다
-+        navigator.share({title: '설이네 마루', text: INVITE_TXT, url: url}).catch(function(){});
-+        done = true;
-+      }
-+      if(!done && c.open) window.open(c.open, '_blank', 'noopener');
-+      copyText(INVITE_TXT + ' ' + url);
-+      bag.omok = 0; saveBag(); NPCS.omok.fly = 3.2; T('brew-invite-' + ch, '우려요: 오목눈이 초대 (' + c.name + ')', true);
-+      bubble(myBubble, EMO.indexOf('✉️') > -1 ? EMO.indexOf('✉️') : EMO.indexOf('🎉'));
-+      npcBox('omok', '<p class="bg-g-top"><b>집배원 오목눈이</b><span>' + c.name + '</span></p>' +
-+        '<p class="bg-npc-say">“짹! 초대장 물고 다녀올게요. 산 아래 친구가 꼭 올라왔으면 좋겠어요.”</p>' +
-+        '<p class="bg-g-tip">초대 글과 링크를 복사했어요. ' + (done && ch !== 'kakao' ? '' : c.how) + '</p>' +
-+        '<input class="bg-npc-url" type="text" readonly value="' + url + '" aria-label="초대 링크">' +
-+        '<div class="bg-acts"><button type="button" class="bg-btn ghost" id="bgNpcA">링크 다시 복사</button></div>');
-+      $('bgNpcA').addEventListener('click', function(){ copyText(INVITE_TXT + ' ' + url).then(function(ok){ $('bgNpcA').textContent = ok ? '복사했어요' : '위 칸을 길게 눌러 복사해요'; }); });
-+    }
-+    function omokTalk(){
-+      if(!bag.omok){
-+        npcBox('omok', '<p class="bg-g-top"><b>집배원 오목눈이</b><span>가진 찻잎 ' + bag.have + '장</span></p>' +
-+          '<p class="bg-npc-say">“짹! 산 아래 등산객 친구에게 마루 초대장을 전해 드릴까요? 찻잎 한 장이면 훨훨 날아갈게요.”</p>' +
-+          (bag.have < 1 ? '<p class="bg-g-tip">찻잎이 없어요. 왼쪽 끝 대숲 정자의 <b>차 신선</b>께 받아 오세요.</p>' : '<p class="bg-g-tip">찻잎 1장을 건네면 보낼 곳을 고를 수 있어요.</p>') +
-+          '<div class="bg-acts"><button type="button" class="bg-btn" id="bgNpcA"' + (bag.have < 1 ? ' disabled' : '') + '>찻잎 1장 건네기</button></div>');
-+        var a = $('bgNpcA');
-+        a.addEventListener('click', function(){ if(bag.have < 1) return; bag.have--; bag.omok = 1; saveBag(); bagHud(); T('brew-omok-leaf', '우려요: 오목눈이에게 찻잎'); omokTalk(); });
-+        return;
-+      }
-+      npcBox('omok', '<p class="bg-g-top"><b>집배원 오목눈이</b><span>찻잎 받았어요</span></p>' +
-+        '<p class="bg-npc-say">“찻잎 고마워요! 어디로 날아갈까요?”</p>' +
-+        '<div class="bg-acts bg-ch"><button type="button" class="bg-btn ch-kakao" data-ch="kakao">카카오톡</button><button type="button" class="bg-btn ch-insta" data-ch="insta">인스타그램</button><button type="button" class="bg-btn ch-yt" data-ch="youtube">유튜브</button></div>' +
-+        '<p class="bg-g-tip">고른 곳으로 마루 링크를 보낼 수 있게 준비해 줘요.</p>');
-+      [].forEach.call(document.querySelectorAll('#bgGame [data-ch]'), function(b){ b.addEventListener('click', function(){ sendInvite(b.getAttribute('data-ch')); }); });
-+    }
-+    function npcTick(dt, time){
-+      Object.keys(NPCS).forEach(function(k){
-+        var n = NPCS[k]; if(!n.spr) return;
-+        if(k === 'sage'){ n.spr.position.y = n.base + Math.sin(time * 1.3) * .015; return; }
-+        if(n.fly > 0){
-+          // 날아갔다 돌아오기
-+          n.fly -= dt; var f = Math.max(0, n.fly), ph = 1 - f / 3.2, up = Math.sin(ph * Math.PI);
-+          n.spr.position.set(up * 2.5, n.base + up * 3.2, -up * 1.5); n.spr.material.opacity = 1 - up * .7;
-+        } else {
-+          n.spr.position.set(0, n.base + Math.abs(Math.sin(time * 2.4)) * (Math.sin(time * .7) > .6 ? .06 : 0), 0); n.spr.material.opacity = 1;
-+        }
-+      });
-+    }
-+
-     function leafTex(kind){
-       var c = document.createElement('canvas'); c.width = c.height = 64; var x = c.getContext('2d');
-       if(kind === 'snow'){
-@@ -711,6 +914,8 @@
-     function gameBox(html){ var b = $('bgGame'); b.innerHTML = html; b.hidden = false; return b; }
+@@ -801,7 +1056,7 @@
+     function closeNpc(){ if(npcOpen){ npcOpen = null; if(!game) $('bgGame').hidden = true; } }
+     function npcBox(kind, html){
+       npcOpen = kind; $('bgPlay').hidden = true; $('bgSay').hidden = true; sayT = 0;
+-      var b = gameBox(html + '<button type="button" class="bg-npc-x" id="bgNpcX" aria-label="닫기">×</button>');
++      var b = gameBox(html + '<button type="button" class="bg-npc-x" id="bgNpcX" aria-label="닫기" title="나가기 (Esc)">×</button>');
+       $('bgNpcX').addEventListener('click', function(){ closeNpc(); if(nearSpot){ $('bgPlay').hidden = false; } });
+       return b;
+     }
+@@ -816,7 +1071,7 @@
+       var a = $('bgNpcA');
+       if(a) a.addEventListener('click', function(){
+         bagCheck(); if(bag.got >= LEAF_DAY) return sageTalk();
+-        bag.got++; bag.have++; saveBag(); bagHud(); T('brew-leaf-get', '우려요: 차 신선 찻잎 받음', true);
++        bag.got++; bag.have++; saveBag(); bagHud(); sfx.leaf(); T('brew-leaf-get', '우려요: 차 신선 찻잎 받음', true);
+         bubble(myBubble, EMO.indexOf('🍃'));
+         sageTalk(bag.got >= LEAF_DAY ? '옜네, 오늘 마지막 잎일세. 귀하게 쓰게나.' : '옜네. 김이 오를 때 찻잎이 제일 기뻐한다네.');
+       });
+@@ -919,17 +1174,18 @@
      function startGame(kind){
        if(game || seated) return;
-+      if(kind === 'sage' || kind === 'omok') return npcTalk(kind);
-+      closeNpc();
+       if(kind === 'sage' || kind === 'omok') return npcTalk(kind);
+-      closeNpc();
++      closeNpc(); $('bgMove').hidden = true;
        $('bgPlay').hidden = true; $('bgSit').hidden = true; $('bgSay').hidden = true; sayT = 0; near = -1;
        T('brew-game-' + kind, '우려요: ' + (kind === 'leaf' ? '찻잎 받기' : '따르기') + ' 시작');
        if(kind === 'leaf'){
-@@ -811,6 +1016,43 @@
+         pos.set(0, 0, LANE_Z);
+         game = {kind: 'leaf', t: 30, score: 0, items: [], next: .6, stun: 0};
+-        gameBox('<p class="bg-g-top"><b id="bgGScore">찻잎 0</b><span id="bgGTime">30초</span></p><p class="bg-g-tip">← → 로 움직여 찻잎을 받아요. <b class="g">금빛 잎</b>은 3점, <b class="s">눈뭉치</b>는 -2점.</p>');
++        headBasket.visible = true; basketLeaves.forEach(function(l){ headBasket.remove(l); }); basketLeaves = [];
++        gameBox('<p class="bg-g-top"><b id="bgGScore">찻잎 0</b><span id="bgGTime">30초</span></p><button type="button" class="bg-g-x" id="bgGQuit" title="놀이 그만하고 나가기 (Esc)">나가기 <kbd>Esc</kbd></button><p class="bg-g-tip">머리에 인 <b>바구니</b>로 찻잎을 받아요. ← → (또는 화면 누르기)로 움직이고 <b>Space</b>로 뛰어올라요. <b class="g">금빛 잎</b>은 3점, <b class="s">눈뭉치</b>는 -2점.</p>');
+       } else {
+         pos.set(SPOTS[1].x + 1.15, 0, SPOTS[1].z - .75); spr.userData.dir = -1;
+         game = {kind: 'pour', round: 0, total: 0, fill: 0, rate: 0, holding: false, drip: 0, line: 0, wait: 0, results: []};
+-        gameBox('<p class="bg-g-top"><b id="bgGScore">0점</b><span id="bgGTime">1 / 3잔</span></p>' +
++        gameBox('<p class="bg-g-top"><b id="bgGScore">0점</b><span id="bgGTime">1 / 3잔</span></p><button type="button" class="bg-g-x" id="bgGQuit" title="놀이 그만하고 나가기 (Esc)">나가기 <kbd>Esc</kbd></button>' +
+           '<div class="bg-cup"><i class="tea" id="bgCupTea"></i><i class="line" id="bgCupLine"></i></div>' +
+           '<p class="bg-g-tip" id="bgGTip">꾹 누르고 있다가 <b>선</b>에서 떼요. 넘치면 0점이에요.</p>' +
+           '<button type="button" class="bg-btn" id="bgPourBtn">꾹 눌러 따르기 <kbd>Space</kbd></button>');
+@@ -941,6 +1197,16 @@
+         pourRound();
+       }
      }
-     board();
++    // 12/11 놀이 중간에 나가기 (버튼 · Esc): 기록 없이 끝내고 놀이 자리 앞에 선다
++    $('bgGame').addEventListener('click', function(e){ if(e.target.closest && e.target.closest('#bgGQuit')) quitGame(); });
++    function quitGame(){
++      if(!game) return; var kind = game.kind;
++      if(kind === 'leaf') game.items.forEach(function(it){ scene.remove(it.s); });
++      if(kind === 'pour' && game.up) game.up();
++      game = null; nearSpot = null; goTo = null; headBasket.visible = false; $('bgGame').hidden = true;
++      pos.set(SPOTS[kind === 'leaf' ? 0 : 1].x, 0, LANE_Z + .6); net.push(true);
++      say('설이: 놀이를 그만뒀어요. 언제든 다시 해요.', 2.5);
++    }
+     function pourRound(){
+       game.fill = 0; game.rate = 0; game.drip = 0; game.holding = false; game.wait = 0;
+       game.line = .55 + Math.random() * .3;
+@@ -958,7 +1224,7 @@
+     function endGame(){
+       var g = game, kind = g.kind, score = kind === 'leaf' ? g.score : g.total;
+       if(kind === 'leaf') g.items.forEach(function(it){ scene.remove(it.s); });
+-      game = null; nearSpot = null;
++      game = null; nearSpot = null; goTo = null; headBasket.visible = false;
+       var isBest = score > (best[kind] || 0); if(isBest){ best[kind] = score; saveBest(); }
+       send({t: 'score', id: me.id, g: kind, v: score}); net.push(true); board();
+       T('brew-game-end', '우려요: 놀이 끝', true);
+@@ -972,9 +1238,9 @@
+     }
+     addEventListener('keydown', function(e){
+       if(!game || game.kind !== 'pour' || !document.body.classList.contains('view-brew')) return;
+-      if(e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); if(!e.repeat) game.down(); }
++      var k = keyOf(e); if(k === ' ' || k === 'enter'){ e.preventDefault(); if(!e.repeat) game.down(); }
+     });
+-    addEventListener('keyup', function(e){ if(game && game.kind === 'pour' && (e.key === ' ' || e.key === 'Enter')) game.up(); });
++    addEventListener('keyup', function(e){ if(game && game.kind === 'pour' && (keyOf(e) === ' ' || keyOf(e) === 'enter')) game.up(); });
  
-+
-+    // ── 인증샷: 지금 화면을 찍어 날짜 · 이름 띠를 붙여 저장한다 ──
-+    // 컴퓨터: 다운로드 폴더에 바로 저장 · 안드로이드: 다운로드(갤러리 Download 앨범) · 아이폰: 공유 창에서 '이미지 저장'으로 사진 앱에 저장
-+    var shotBusy = false;
-+    function takeShot(){
-+      if(shotBusy || !ready) return; shotBusy = true;
-+      renderer.render(scene, camera); // 같은 순간에 읽어야 빈 화면이 안 나온다
-+      var W = canvas.width, H = canvas.height, bar = Math.round(Math.max(56, H * .09));
-+      var c = document.createElement('canvas'); c.width = W; c.height = H + bar; var x = c.getContext('2d');
-+      x.drawImage(canvas, 0, 0);
-+      x.fillStyle = '#f8f5ee'; x.fillRect(0, H, W, bar);
-+      var d = new Date(), pad = function(v){ return (v < 10 ? '0' : '') + v; };
-+      var day = d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate());
-+      var fs = Math.round(bar * .36);
-+      x.textBaseline = 'middle'; x.fillStyle = '#3e5b45'; x.font = '700 ' + fs + 'px "Noto Serif KR", serif'; x.textAlign = 'left';
-+      x.fillText('설이네 마루 · 무등산', bar * .4, H + bar / 2);
-+      x.fillStyle = '#6b6a5e'; x.font = '500 ' + Math.round(fs * .8) + 'px "Noto Sans KR", "Apple Color Emoji", "Segoe UI Emoji", sans-serif'; x.textAlign = 'right';
-+      x.fillText(nameOf(me.nm, me.n) + (bag.tea ? ' · 받은 차 🍵' + bag.tea : '') + ' · ' + day, W - bar * .4, H + bar / 2);
-+      var file = 'seoli-maru-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds()) + '.png';
-+      var flash = document.createElement('div'); flash.className = 'bg-flash'; stage.appendChild(flash); setTimeout(function(){ flash.remove(); }, 450);
-+      bubble(myBubble, EMO.indexOf('📸')); T('brew-photo', '우려요: 인증샷', true);
-+      c.toBlob(function(blob){
-+        shotBusy = false; if(!blob){ say('설이: 사진을 못 찍었어요. 다시 한 번 눌러 봐요.', 2.5); return; }
-+        var iOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-+        var f = null; try { f = new File([blob], file, {type: 'image/png'}); } catch(e){}
-+        if(iOS && f && navigator.canShare && navigator.canShare({files: [f]})){
-+          // 아이폰은 웹에서 사진 앱에 바로 넣을 수 없어 공유 창을 연다 ('이미지 저장'을 누르면 사진 앱에 들어간다)
-+          navigator.share({files: [f], title: '설이네 마루 인증샷'}).catch(function(){});
-+          say('설이: 찰칵! <b>이미지 저장</b>을 누르면 사진 앱에 들어가요.', 3.5); return;
-+        }
-+        var url = URL.createObjectURL(blob), a = document.createElement('a');
-+        a.href = url; a.download = file; document.body.appendChild(a); a.click(); a.remove();
-+        setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
-+        say('설이: 찰칵! ' + (touch ? '휴대폰 <b>갤러리(다운로드)</b>에' : '<b>다운로드 폴더</b>에') + ' 저장했어요.', 3);
-+      }, 'image/png');
+     function gameTick(dt){
+       if(!game) return;
+@@ -990,10 +1256,11 @@
+         for(var i = game.items.length - 1; i >= 0; i--){
+           var o = game.items[i]; o.s.position.y -= o.v * dt; o.s.position.x += Math.sin(time * 2 + o.w) * dt * .5;
+           o.s.material.rotation = Math.sin(time * 3 + o.w) * .5;
+-          var y = o.s.position.y;
+-          if(y < 1.9 && y > .4 && Math.abs(o.s.position.x - pos.x) < .7){
++          // 바구니(머리 위) 높이에서 바구니 폭 안에 들어오면 받는다
++          var y = o.s.position.y, by = pos.y + HEAD_Y + .4;
++          if(y < by + .3 && y > by - .3 && Math.abs(o.s.position.x - pos.x) < .65){
+             game.score = Math.max(0, game.score + ITEM[o.k].pts); scene.remove(o.s); game.items.splice(i, 1);
+-            if(o.k === 'snow'){ game.stun = .6; bubble(myBubble, EMO.indexOf('😵')); } else if(o.k === 'gold') bubble(myBubble, EMO.indexOf('✨'));
++            if(o.k === 'snow'){ game.stun = .6; bubble(myBubble, EMO.indexOf('😵')); sfx.bump(); } else { if(o.k === 'gold') bubble(myBubble, EMO.indexOf('✨')); sfx.leafGot(o.k === 'gold'); if(basketLeaves.length < 14){ var bl = mesh(new THREE.SphereGeometry(.07, 6, 4), o.k === 'gold' ? M(0xe2b33c) : leafM, (Math.random() - .5) * .5, .26 + basketLeaves.length * .006, (Math.random() - .5) * .5, false); bl.scale.set(1, .35, 1.8); bl.rotation.y = Math.random() * 6; headBasket.add(bl); basketLeaves.push(bl); } }
+             continue;
+           }
+           if(y < -.2){ scene.remove(o.s); game.items.splice(i, 1); }
+@@ -1040,7 +1307,7 @@
+       x.fillText(nameOf(me.nm, me.n) + (bag.tea ? ' · 받은 차 🍵' + bag.tea : '') + ' · ' + day, W - bar * .4, H + bar / 2);
+       var file = 'seoli-maru-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds()) + '.png';
+       var flash = document.createElement('div'); flash.className = 'bg-flash'; stage.appendChild(flash); setTimeout(function(){ flash.remove(); }, 450);
+-      bubble(myBubble, EMO.indexOf('📸')); T('brew-photo', '우려요: 인증샷', true);
++      bubble(myBubble, EMO.indexOf('📸')); sfx.shutter(); T('brew-photo', '우려요: 인증샷', true);
+       c.toBlob(function(blob){
+         shotBusy = false; if(!blob){ say('설이: 사진을 못 찍었어요. 다시 한 번 눌러 봐요.', 2.5); return; }
+         var iOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+@@ -1085,36 +1352,64 @@
+       gEl.classList.toggle('edge', edge); gEl.style.left = x + 'px'; gEl.style.top = y + 'px'; gEl.hidden = false;
+     }
+ 
++    // 12/11 설이 말풍선: 내 캐릭터 머리 위에 띄운다 (화면 밖으로 나가지 않게 가장자리에 붙인다)
++    var sayV = new THREE.Vector3();
++    function sayTick(){
++      var el = $('bgSay'); if(el.hidden) return;
++      var hy = headBasket.visible ? 2.45 : seated ? 1.75 : 2.1; hy += bag.tea > 0 ? .55 : .35;
++      sayV.set(pos.x, pos.y + hy, pos.z).project(camera);
++      var W = stage.clientWidth, H = stage.clientHeight, bw = el.offsetWidth, bh = el.offsetHeight;
++      var x = (sayV.x + 1) / 2 * W, y = (1 - sayV.y) / 2 * H;
++      var cx = Math.max(bw / 2 + 8, Math.min(W - bw / 2 - 8, x)), cy = Math.max(bh + 8, Math.min(H - 12, y));
++      el.style.left = cx + 'px'; el.style.top = cy + 'px';
++      el.style.setProperty('--tail', Math.max(16, Math.min(bw - 16, bw / 2 + (x - cx))) + 'px');
 +    }
 +
-     // 크기 맞추기
-     function resize(){
-       var w = stage.clientWidth, h = stage.clientHeight; if(!w || !h) return;
-@@ -821,7 +1063,6 @@
- 
      // 돌리기
      var clock = new THREE.Clock(), time = 0, camPos = new THREE.Vector3(0, 6, 12), camLook = new THREE.Vector3(0, 1, 0);
--    var teaPale = new THREE.Color(0xeeeacb), teaGood = new THREE.Color(0xc8c76a), teaDeep = new THREE.Color(0x9c8a3a);
      function tick(){
        requestAnimationFrame(tick);
-       if(!document.body.classList.contains('view-brew') || document.hidden){ clock.getDelta(); return; }
-@@ -843,10 +1084,16 @@
-                   }
-         if(game){ pos.z = LANE_Z; pos.x = Math.max(-3.6, Math.min(3.6, pos.x)); }
-         pos.y = deckY(pos.x, pos.z);
--        var z2 = zoneOf(pos.x, pos.z); if(z2 !== area){ area = z2; if(!game) say(area === 'solo' ? '설이: 여기는 혼자 조용히 쉬는 자리예요. 다른 사람은 흐리게 보여요.' : area === 'big' ? '설이: 여섯이 둘러앉는 큰 마루예요.' : '설이: 설이네 마루로 돌아왔어요.', 3); }
-+        var z2 = zoneOf(pos.x, pos.z); if(z2 !== area){ area = z2; if(!game) say(area === 'solo' ? '설이: 대숲 정자예요. <b>차 신선</b> 스승님이 찻잎을 나눠 주셔요. 다른 사람은 흐리게 보여요.' : area === 'big' ? '설이: 여섯이 둘러앉는 큰 마루예요. 오른쪽 끝에 <b>집배원 오목눈이</b>가 있어요.' : '설이: 설이네 마루로 돌아왔어요.', 3); }
-         var wasSpot = nearSpot; nearSpot = null;
--        if(!game) SPOTS.forEach(function(s){ if(Math.hypot(pos.x - s.x, pos.z - s.z) < 1.3) nearSpot = s; });
--        if(nearSpot !== wasSpot){ var pb3 = $('bgPlay'); pb3.hidden = !nearSpot; if(nearSpot){ pb3.innerHTML = nearSpot.label + ' 시작 <kbd>E</kbd>'; say(nearSpot.kind === 'leaf' ? '설이: 하늘에서 눈 찻잎이 내려와요. 받아 볼라요?' : '설이: 찻잔 선까지 딱 맞게 따라 볼라요?', 0); } else $('bgSay').hidden = true; }
-+        if(!game) SPOTS.forEach(function(s){ if(Math.hypot(pos.x - s.x, pos.z - s.z) < (s.r || 1.3)) nearSpot = s; });
-+        if(nearSpot !== wasSpot){
-+          var pb3 = $('bgPlay'); pb3.hidden = !nearSpot; if(wasSpot && wasSpot.npc) closeNpc();
-+          if(nearSpot){
-+            pb3.innerHTML = (nearSpot.npc ? nearSpot.label : nearSpot.label + ' 시작') + ' <kbd>E</kbd>';
-+            say({leaf: '설이: 하늘에서 눈 찻잎이 내려와요. 받아 볼라요?', pour: '설이: 찻잔 선까지 딱 맞게 따라 볼라요?', sage: '설이: 스승님! 찻잎 좀 나눠 주셔요.', omok: '설이: 오목눈이한테 찻잎을 주면 산 아래 친구한테 초대장을 전해 줘요.'}[nearSpot.kind], 0);
-+          } else $('bgSay').hidden = true;
-+        }
-         var wasNear = near; near = -1;
-         if(game) wasNear = -1; else
-         SEATS.forEach(function(p, i){ if(!taken(i) && Math.hypot(pos.x - p[0], pos.z - p[1]) < 1.1 && (near < 0 || Math.hypot(pos.x - p[0], pos.z - p[1]) < Math.hypot(pos.x - SEATS[near][0], pos.z - SEATS[near][1]))) near = i; });
-@@ -870,19 +1117,10 @@
-       }
-       blob.scale.set(seated ? .9 : 1 - hop * 1.5, .6, 1);
+-      if(!document.body.classList.contains('view-brew') || document.hidden){ clock.getDelta(); return; }
++      if(!document.body.classList.contains('view-brew') || document.hidden){ clock.getDelta(); sfx.boilStop(); return; }
+       var dt = Math.min(.05, clock.getDelta()); time += dt;
  
--      // 단계별 화면
--      if(step === 'boil'){
--        st.heat = Math.max(0, Math.min(100, st.heat + (st.holding ? 38 : -6) * dt));
--        fill.style.width = st.heat + '%';
--        if(st.heat >= 100){ step = 'boiled'; say('설이: 펄펄 끓었어요.', 1.6); setTimeout(function(){ if(step === 'boiled') go('cool'); }, 900); }
--      }
--      if(step === 'cool'){ st.temp = Math.max(0, st.temp - dt * .085); needle.style.left = st.temp * 100 + '%'; if(st.temp <= 0){ say('설이: 식어 부렀네요. 다시 데워 올게요.', 2); st.temp = 1; } }
--      if(step === 'steep'){
--        st.strength = Math.min(1, st.strength + dt * .075); needle.style.left = st.strength * 100 + '%';
--        potTea.material.color.copy(teaPale).lerp(st.strength < .6 ? teaGood : teaDeep, st.strength < .6 ? st.strength / .6 : (st.strength - .6) / .4);
--      }
-+      // 단계별 화면 (물 끓이기 · 우리기는 시간이 지나야 넘어간다)
-+      var wr = teaTick();
+       // 걷기
+-      var mx = 0, mz = 0, moving = false;
++      // 12/11 방향키는 화면 기준 (카메라를 돌려도 ↑는 화면 안쪽). 마우스로 누른 곳으로도 걸어간다. Shift = 1.3배 달리기
++      var mx = 0, mz = 0, moving = false, running = false, sx2 = 0, sz2 = 0;
+       if(ready && !seated && !(game && game.kind === 'pour')){
+         if(keys['arrowleft'] || keys['a']) mx -= 1; if(keys['arrowright'] || keys['d']) mx += 1;
+         if(keys['arrowup'] || keys['w']) mz -= 1; if(keys['arrowdown'] || keys['s']) mz += 1;
+         mx += joy.x; mz += joy.y;
+-        if(game){ mz = 0; if(game.stun > 0) mx *= .25; }
+-        var m = Math.hypot(mx, mz);
+-        if(m > .12){
+-          moving = true; mx /= Math.max(1, m); mz /= Math.max(1, m);
+-          var nx = pos.x + mx * 3.4 * dt, nz = pos.z + mz * 3.4 * dt;
+-          OBST.forEach(function(o){ var dx = nx - o[0], dz = nz - o[1], d = Math.hypot(dx, dz); if(d < o[2]){ nx = o[0] + dx / d * o[2]; nz = o[1] + dz / d * o[2]; } });
++        var jm = Math.hypot(joy.x, joy.y), inp = Math.hypot(mx, mz) > .12, wx = 0, wz = 0;
++        if(game){
++          wx = mx;
++          if(!inp && goTo){ var gdx = goTo.x - pos.x; if(Math.abs(gdx) > .08) wx = gdx > 0 ? 1 : -1; else goTo = null; }
++          if(game.stun > 0) wx *= .25;
++        } else if(inp){ goTo = null; var r2 = rotY(mx, mz, view.yaw); wx = r2[0]; wz = r2[1]; }
++        else if(goTo){
++          var gx = goTo.x - pos.x, gz = goTo.z - pos.z, gd = Math.hypot(gx, gz);
++          goTo.t += dt; if(gd < goTo.best - .03){ goTo.best = gd; goTo.t = 0; }
++          if(gd < .1 || goTo.t > .7) goTo.done = true;
++          else { var sl = Math.min(1, gd * 3); wx = gx / gd * sl; wz = gz / gd * sl; }
++        }
++        var wm = Math.hypot(wx, wz);
++        if(wm > .12){
++          moving = true; wx /= Math.max(1, wm); wz /= Math.max(1, wm);
++          running = !!(keys['shift'] || jm > .96 || (goTo && goTo.run));
++          var spd = 3.4 * (running ? RUN_SPEED : 1);
++          var nx = pos.x + wx * spd * dt, nz = pos.z + wz * spd * dt;
++          // 나무 · 기둥 · 상 같은 구조물은 지나가지 못하고 둘레를 따라 미끄러진다
++          OBST.forEach(function(o){ var dx = nx - o[0], dz = nz - o[1], d = Math.hypot(dx, dz); if(d < o[2]){ d = d || .001; nx = o[0] + dx / d * o[2]; nz = o[1] + dz / d * o[2]; } });
+           pos.x = Math.max(-25, Math.min(25, nx)); pos.z = Math.max(-6.5, Math.min(12, nz));
+-                  }
++          var sc2 = game ? [wx, wz] : rotY(wx, wz, -view.yaw); sx2 = sc2[0]; sz2 = sc2[1];
++        }
+         if(game){ pos.z = LANE_Z; pos.x = Math.max(-3.6, Math.min(3.6, pos.x)); }
+-        pos.y = deckY(pos.x, pos.z);
+         var z2 = zoneOf(pos.x, pos.z); if(z2 !== area){ area = z2; if(!game) say(area === 'solo' ? '설이: 대숲 정자예요. <b>차 신선</b> 스승님이 찻잎을 나눠 주셔요. 다른 사람은 흐리게 보여요.' : area === 'big' ? '설이: 여섯이 둘러앉는 큰 마루예요. 오른쪽 끝에 <b>집배원 오목눈이</b>가 있어요.' : '설이: 설이네 마루로 돌아왔어요.', 3); }
+         var wasSpot = nearSpot; nearSpot = null;
+         if(!game) SPOTS.forEach(function(s){ if(Math.hypot(pos.x - s.x, pos.z - s.z) < (s.r || 1.3)) nearSpot = s; });
+         if(nearSpot !== wasSpot){
+           var pb3 = $('bgPlay'); pb3.hidden = !nearSpot; if(wasSpot && wasSpot.npc) closeNpc();
+           if(nearSpot){
+-            pb3.innerHTML = (nearSpot.npc ? nearSpot.label : nearSpot.label + ' 시작') + ' <kbd>E</kbd>';
++            pb3.innerHTML = (nearSpot.npc ? nearSpot.label : nearSpot.label + ' 시작') + ' <kbd>E</kbd><kbd>Space</kbd>';
+             say({leaf: '설이: 하늘에서 눈 찻잎이 내려와요. 받아 볼라요?', pour: '설이: 찻잔 선까지 딱 맞게 따라 볼라요?', sage: '설이: 스승님! 찻잎 좀 나눠 주셔요.', omok: '설이: 오목눈이한테 찻잎을 주면 산 아래 친구한테 초대장을 전해 줘요.'}[nearSpot.kind], 0);
+           } else $('bgSay').hidden = true;
+         }
+@@ -1124,25 +1419,42 @@
+         $('bgSit').hidden = near < 0;
+         if(near > -1 && wasNear < 0) say('설이: 빈 방석이에요. 앉아서 한 잔 우려 볼라요?', 0);
+         if(near < 0 && wasNear > -1) $('bgSay').hidden = true;
++        if(goTo){
++          if(goTo.seat != null && near === goTo.seat){ goTo = null; sit(); }
++          else if(goTo.spot && nearSpot === goTo.spot){ var gk = goTo.spot.kind; goTo = null; startGame(gk); }
++          else if(goTo.done && !game) goTo = null;
++        }
+       }
+-      // 설이 몸짓: 걸을 땐 통통 튀고 살짝 기우뚱, 서 있을 땐 숨쉬듯
+-      var hop = moving ? Math.abs(Math.sin(time * 9)) * .12 : 0;
+-      var breathe = Math.sin(time * 2.2) * .02;
++      // 점프
++      if(jumpV || jumpY > 0){ jumpV -= 14 * dt; jumpY = Math.max(0, jumpY + jumpV * dt); if(jumpY === 0 && jumpV < 0){ jumpV = 0; sfx.land(); } }
++      if(!seated) pos.y = deckY(pos.x, pos.z) + jumpY;
++      blob.position.y = .02 - jumpY;
++      markT = Math.max(0, markT - dt * 1.4); mark.material.opacity = markT * .8; mark.scale.setScalar(1 + (1 - markT) * .8); mark.visible = markT > 0;
++      // 설이 몸짓: 걸을 땐 통통 튀고 살짝 기우뚱, 달릴 땐 달리는 그림으로 더 크게, 위(화면 안쪽)로 갈 땐 뒷모습
++      var breathe = Math.sin(time * 2.2) * .02, ph = time * (running ? 15 : 9);
++      var hop = moving && !jumpY ? Math.abs(Math.sin(ph)) * (running ? .2 : .12) : 0;
++      if(moving && !game){ var sm = Math.hypot(sx2, sz2) || 1; look = sz2 / sm < -.38 && Math.abs(sz2) >= Math.abs(sx2) * .6 ? 'back' : 'front'; }
++      if(game || seated) look = 'front';
+       if(seated){
+         var sip = st.sip > 0 ? Math.sin(Math.min(1, 1.6 - st.sip) * Math.PI) * .06 : 0;
+         if(st.sip > 0) st.sip -= dt;
+         spr.position.y = sip; spr.scale.set(TW, TH * (1 + breathe * .6), 1); sprMat.rotation = 0;
+       } else {
+-        spr.position.y = hop * .3;
+-        var dir = mx < -.1 ? -1 : mx > .1 ? 1 : (spr.userData.dir || 1); spr.userData.dir = dir;
+-        spr.scale.set(SW * dir, SH * (1 + (moving ? 0 : breathe)), 1);
+-        sprMat.map = moving ? walkFrame(time) : standTex;
+-        sprMat.rotation = 0;
++        var bk = look === 'back' && backTex, tx3, w3 = SW, h3 = SH;
++        if(bk){ tx3 = backTex; h3 = SH * .95; w3 = h3 * aspect(backTex, .716); }
++        else if(running && runTex){ tx3 = runTex; h3 = SH * .9; w3 = h3 * aspect(runTex, 1.19); }
++        else tx3 = moving ? walkFrame(time) : standTex;
++        spr.position.y = hop * (running ? .6 : .3);
++        var dir = sx2 < -.1 ? -1 : sx2 > .1 ? 1 : (spr.userData.dir || 1); spr.userData.dir = dir;
++        spr.scale.set(w3 * dir, h3 * (1 + (moving ? 0 : breathe)), 1);
++        sprMat.map = tx3;
++        sprMat.rotation = moving && (running || bk) ? Math.sin(ph) * (running ? .07 : .05) : 0;
+       }
+-      blob.scale.set(seated ? .9 : 1 - hop * 1.5, .6, 1);
++      spr.userData.run = running; spr.userData.look = look;
++      blob.scale.set(seated ? .9 : (1 - hop * 1.5) * (1 - Math.min(.5, jumpY * .4)), .6, 1);
+ 
+       // 단계별 화면 (물 끓이기 · 우리기는 시간이 지나야 넘어간다)
+-      var wr = teaTick();
++      var wr = teaTick(dt);
        cups.forEach(function(c){ c.tea.position.y = .01 + c.fill * .05; c.tea.material.color.copy(potTea.material.color); });
--      var heat = step === 'boil' ? st.heat / 100 : step === 'boiled' ? 1 : step === 'cool' ? .6 : .15;
-+      var heat = step === 'boil' ? (st.wait ? wr : 0) : step === 'cool' ? 1 : step === 'leaf' ? .6 : .15;
+       var heat = step === 'boil' ? (st.wait ? wr : 0) : step === 'cool' ? 1 : step === 'leaf' ? .6 : .15;
        ember.material.emissiveIntensity = .5 + heat * 1.2 + Math.sin(time * 6) * .1;
-       var spa = steam.geometry.attributes.position.array;
-       for(var q = 0; q < 40; q++){
-@@ -894,10 +1132,11 @@
-       for(q = 0; q < 500; q++){ sp[q * 3 + 1] -= dt * (.35 + (q % 5) * .06); sp[q * 3] += Math.sin(time + q) * dt * .1; if(sp[q * 3 + 1] < 0) sp[q * 3 + 1] = 14; }
-       snow.geometry.attributes.position.needsUpdate = true;
+@@ -1158,9 +1470,9 @@
        if(sayT > 0){ sayT -= dt; if(sayT <= 0) $('bgSay').hidden = true; }
--      gameTick(dt);
-+      gameTick(dt); npcTick(dt, time);
+       gameTick(dt); npcTick(dt, time);
        net.tick(dt, moving); others(dt, time);
-       if(myBubble.t > 0){ myBubble.t -= dt; myBubble.s.visible = myBubble.t > 0; myBubble.s.position.y = seated ? 1.5 : 1.35; }
+-      if(myBubble.t > 0){ myBubble.t -= dt; myBubble.s.visible = myBubble.t > 0; myBubble.s.position.y = seated ? 1.5 : 1.35; }
++      if(myBubble.t > 0){ myBubble.t -= dt; myBubble.s.visible = myBubble.t > 0; myBubble.s.position.y = seated ? 1.5 : headBasket.visible ? 2.25 : 1.35; }
        myLabel.visible = !myBubble.s.visible;
-+      myBadge.visible = bag.tea > 0 && !myBubble.s.visible; myBadge.position.y = (seated ? 1.7 : 2.05) + .27;
+-      myBadge.visible = bag.tea > 0 && !myBubble.s.visible; myBadge.position.y = (seated ? 1.7 : 2.05) + .27;
++      myBadge.visible = bag.tea > 0 && !myBubble.s.visible; myBadge.position.y = myLabel.position.y + .27;
        if(cheer > 0){ cheer -= dt; spr.position.y += Math.sin((1 - cheer) * Math.PI * 3) * .05; }
  
        // 카메라
-diff --git "a/\352\266\214\354\204\261\354\234\244/mvp/brew/inject.py" "b/\352\266\214\354\204\261\354\234\244/mvp/brew/inject.py"
-index 9ea4101..fa8fbf8 100644
---- "a/\352\266\214\354\204\261\354\234\244/mvp/brew/inject.py"
-+++ "b/\352\266\214\354\204\261\354\234\244/mvp/brew/inject.py"
-@@ -14,7 +14,13 @@ def put(s, start, end, body, anchor):
- 
- s = put(s, '<!-- brew:style -->', '<!-- /brew:style -->', '<style>\n' + read('style.css') + '</style>', '</head>')
- s = put(s, '  <!-- brew:section -->', '  <!-- /brew:section -->', read('section.html'), '</main>')
--s = put(s, '<!-- brew:script -->', '<!-- /brew:script -->', '<script>\n' + read('game.js') + '</script>', '</body>')
-+import base64
-+def img(m):
-+    f = os.path.join(HERE, 'img', m.group(1))
-+    if not os.path.exists(f): return m.group(0)
-+    return "'data:image/png;base64," + base64.b64encode(open(f, 'rb').read()).decode() + "'"
-+game = re.sub(r"'@img/([\w.-]+)'", img, read('game.js'))
-+s = put(s, '<!-- brew:script -->', '<!-- /brew:script -->', '<script>\n' + game + '</script>', '</body>')
- 
- nav = '      <a href="#shop">데려가요</a>\n    </nav>'
- if 'href="#brew">우려요' not in s:
+@@ -1173,16 +1485,24 @@
+       }
+       else if(game && game.kind === 'leaf'){ var nar2 = stage.clientWidth < 600; wantPos = new THREE.Vector3(0, nar2 ? 3.6 : 2.9, LANE_Z + (nar2 ? 12.5 : 8.6)); wantLook = new THREE.Vector3(0, nar2 ? 2.6 : 2.3, LANE_Z); }
+       else if(game && game.kind === 'pour'){ wantPos = new THREE.Vector3(SPOTS[1].x + .5, 2.2, SPOTS[1].z + 3.4); wantLook = new THREE.Vector3(SPOTS[1].x + .5, 2.0, SPOTS[1].z - .8); }
+-      else { var far = stage.clientWidth < 600 ? 1.25 : 1; wantPos = new THREE.Vector3(pos.x * .9, pos.y + 2.9 * far, pos.z + 5.0 * far); wantLook = new THREE.Vector3(pos.x, pos.y + 1.0, pos.z - .8); }
+-      camPos.lerp(wantPos, Math.min(1, dt * 4)); camLook.lerp(wantLook, Math.min(1, dt * 5));
++      else { var far = stage.clientWidth < 600 ? 1.25 : 1, py = pos.y - jumpY * .7; wantPos = new THREE.Vector3(pos.x * .9, py + 2.9 * far, pos.z + 5.0 * far); wantLook = new THREE.Vector3(pos.x, py + 1.0, pos.z - .8); }
++      // 12/11 사용자 시점: 끌어서 돌린 만큼(좌우 yaw · 위아래 pitch), 휠로 당긴 만큼(zoom) 기본 카메라를 바꾼다. 놀이 중에는 기본 시점
++      if(!game){
++        var ox = wantPos.x - wantLook.x, oy = wantPos.y - wantLook.y, oz = wantPos.z - wantLook.z, oh = Math.hypot(ox, oz) || 1, orr = Math.hypot(oh, oy);
++        var el2 = Math.max(.06, Math.min(1.45, Math.atan2(oy, oh) + view.pitch)), hz = rotY(ox / oh, oz / oh, view.yaw), rr = orr * view.zoom;
++        wantPos.set(wantLook.x + hz[0] * Math.cos(el2) * rr, Math.max(.4, wantLook.y + Math.sin(el2) * rr), wantLook.z + hz[1] * Math.cos(el2) * rr);
++      }
++      var vrb = $('bgViewRs'); if(vrb) vrb.hidden = !viewMoved();
++      camPos.lerp(wantPos, Math.min(1, dt * (drag || pinch ? 10 : 4))); camLook.lerp(wantLook, Math.min(1, dt * 5));
+       camera.position.copy(camPos); camera.lookAt(camLook);
+       if(moving || seated) $('bgMove').hidden = true;
+-      guideTick();
++      guideTick(); sayTick();
++      $('bgJump').hidden = !(touch && ready && !seated && !(game && game.kind === 'pour'));
+       renderer.render(scene, camera);
+     }
+     tick();
+     $('bgCover').hidden = true; ready = true; joyEl.hidden = !touch; canvas.tabIndex = 0;
+-    $('bgMove').innerHTML = touch ? '← 동그라미를 끌어서 걸어요' : '<kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> 로 걸어요'; $('bgMove').hidden = false;
++    $('bgMove').innerHTML = touch ? '← 동그라미를 끌어서 걸어요 (끝까지 밀면 달려요)<br>화면을 끌면 둘러보고, 두 손가락으로 당기면 가까이 봐요' : '<kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> 걷기 · <kbd>Shift</kbd> 달리기 · <kbd>Space</kbd> 점프 · 누른 곳으로 걸어가기<br>끌어서 둘러보기 · 휠로 가까이/멀리 · <kbd>R</kbd> 시점 되돌리기'; $('bgMove').hidden = false;
+     say(bag.have > 0 ? '설이: 어서 와요. 빈 <b>방석</b>에 앉아 한 잔 우려요.' : '설이: 어서 와요. 찻잎부터 받으러 <b>차 신선</b> 스승님께 가 봐요.', 5);
+   }
+ })();
 diff --git "a/\352\266\214\354\204\261\354\234\244/mvp/brew/section.html" "b/\352\266\214\354\204\261\354\234\244/mvp/brew/section.html"
-index 83d9a25..337521a 100644
+index b5cb1e7..36f9d50 100644
 --- "a/\352\266\214\354\204\261\354\234\244/mvp/brew/section.html"
 +++ "b/\352\266\214\354\204\261\354\234\244/mvp/brew/section.html"
-@@ -4,7 +4,7 @@
-       <div class="brew-head">
-         <p class="brew-kicker">설이네 마루</p>
-         <h2>랜선 티타임,<br>설이네 마루에서 같이 한 잔</h2>
--        <p class="brew-how">방향키 · WASD로 걸어요 (휴대폰은 왼쪽 아래를 끌어요). 빈 방석 앞에서 <b>E</b>나 앉기 버튼을 누르면 차를 우려요. 같이 들어온 사람과 이모지로만 이야기하고, 앉아서 다 같이 짠 해요. 마루 앞 풀밭에서는 <b>찻잎 받기</b> · <b>따르기 놀이</b>를 할 수 있어요. 왼쪽 대숲에는 <b>혼자 쉬는 자리</b>, 오른쪽에는 <b>여섯 자리 큰 마루</b>가 있어요.</p>
-+        <p class="brew-how">방향키 · WASD로 걸어요 (휴대폰은 왼쪽 아래를 끌어요). 왼쪽 끝 대숲 정자의 <b>차 신선</b>께 말을 걸면 찻잎을 받아요 (하루 5번). 빈 방석 앞에서 <b>E</b>나 앉기 버튼을 누르면 찻잎으로 차를 우려 내가 마시거나 다른 사람에게 건넬 수 있어요. 오른쪽 끝 큰 마루의 <b>집배원 오목눈이</b>에게 찻잎을 건네면 산 아래 친구에게 초대 링크를 보내요. 왼쪽 위 <b>📷 인증샷</b> 버튼(또는 <b>P</b>)으로 사진을 찍어 저장할 수 있어요. 같이 들어온 사람과 이모지로만 이야기하고, 앉아서 다 같이 짠 해요. 마루 앞 풀밭에서는 <b>찻잎 받기</b> · <b>따르기 놀이</b>를 할 수 있어요. 왼쪽 대숲에는 <b>혼자 쉬는 자리</b>, 오른쪽에는 <b>여섯 자리 큰 마루</b>가 있어요.</p>
-       </div>
-       <div class="bg-stage" id="bgStage">
-         <canvas id="bgCanvas" aria-label="설이네 마루 3D 화면"></canvas>
-@@ -17,7 +17,7 @@
-           <small id="bgLoad">3D 화면이라 처음 여는 데 몇 초 걸려요</small>
-         </div>
-         <p class="bg-say" id="bgSay" hidden></p>
--        <div class="bg-hud" id="bgHud" hidden><span id="bgCount"></span><span class="bg-board" id="bgBoard" hidden></span><div class="bg-talk" id="bgTalk"></div></div>
-+        <div class="bg-hud" id="bgHud" hidden><span id="bgCount"></span><span class="bg-leaf" id="bgLeaf" hidden></span><span class="bg-board" id="bgBoard" hidden></span><div class="bg-talk" id="bgTalk"></div></div>
+@@ -19,10 +19,13 @@
+         <!-- 12/10: 위 설명글 대신 게임 안에서 이끈다. 다음에 갈 곳 위에 표시, 처음 걷는 법은 한 번만 -->
+         <div class="bg-guide" id="bgGuide" hidden><span class="lbl" id="bgGuideTxt"></span><i class="arw" aria-hidden="true"></i></div>
+         <p class="bg-move" id="bgMove" hidden></p>
+-        <div class="bg-hud" id="bgHud" hidden><span id="bgCount"></span><span class="bg-leaf" id="bgLeaf" hidden></span><span class="bg-board" id="bgBoard" hidden></span><div class="bg-talk" id="bgTalk"></div></div>
++        <div class="bg-hud" id="bgHud" hidden><span id="bgCount"></span><span class="bg-leaf" id="bgLeaf" hidden></span><span class="bg-board" id="bgBoard" hidden></span></div>
++        <!-- 12/11 이모지 · 인증샷 · 다 같이 짠 · 소리: 오른쪽 위로 옮김 -->
++        <div class="bg-talk" id="bgTalk" hidden></div>
++        <button type="button" class="bg-jump" id="bgJump" hidden>점프</button>
          <button type="button" class="bg-btn bg-sit" id="bgPlay" hidden></button>
          <div class="bg-game" id="bgGame" hidden></div>
-         <button type="button" class="bg-btn bg-sit" id="bgSit" hidden>찻상에 앉기 <kbd>E</kbd></button>
+-        <button type="button" class="bg-btn bg-sit" id="bgSit" hidden>찻상에 앉기 <kbd>E</kbd></button>
++        <button type="button" class="bg-btn bg-sit" id="bgSit" hidden>찻상에 앉기 <kbd>E</kbd><kbd>Space</kbd></button>
+         <div class="bg-joy" id="bgJoy" hidden><i></i></div>
+         <div class="bg-panel" id="bgPanel" hidden>
+           <div class="bg-top"><span id="bgStep"></span><button type="button" class="bg-up" id="bgUp">일어나기</button></div>
 diff --git "a/\352\266\214\354\204\261\354\234\244/mvp/brew/style.css" "b/\352\266\214\354\204\261\354\234\244/mvp/brew/style.css"
-index f1f6002..d9d2623 100644
+index da71747..6f681f6 100644
 --- "a/\352\266\214\354\204\261\354\234\244/mvp/brew/style.css"
 +++ "b/\352\266\214\354\204\261\354\234\244/mvp/brew/style.css"
-@@ -86,3 +86,21 @@
-   .bg-cup .line{position:absolute;left:-4px;right:-4px;height:0;border-top:2px dashed #c0392b}
-   .bg-game #bgPourBtn{margin-top:10px;width:100%;touch-action:none;user-select:none;-webkit-user-select:none}
-   @media (max-width:600px){.bg-game{top:auto;bottom:12px}}
-+  /* 찻잎 주머니 · NPC(차 신선 · 오목눈이) 말 걸기 창 */
-+  .bg-hud > span.bg-leaf{background:rgba(95,138,62,.9)}
-+  .bg-npc-say{margin:8px 0 0;font-family:var(--serif);font-size:15.5px;line-height:1.6;color:var(--ink)}
-+  .bg-game .bg-npc-x{position:absolute;right:6px;top:4px;width:36px;height:36px;border:0;background:none;font-size:22px;line-height:1;color:var(--muted,#6b6a5e);cursor:pointer;border-radius:50%}
-+  .bg-game .bg-npc-x:hover{background:rgba(0,0,0,.06)}
-+  .bg-game .bg-npc-x:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
-+  .bg-game .bg-g-top{padding-right:30px}
-+  .bg-game .bg-acts{flex-wrap:wrap}
-+  .bg-ch .bg-btn{flex:1 1 30%;font-size:14px;padding:0 10px}
-+  .bg-btn.ch-kakao{background:#fee500;color:#191919}.bg-btn.ch-kakao:hover{background:#f2d900}
-+  .bg-btn.ch-insta{background:linear-gradient(45deg,#f58529,#dd2a7b 55%,#8134af)}.bg-btn.ch-insta:hover{filter:brightness(.95)}
-+  .bg-btn.ch-yt{background:#ff0000}.bg-btn.ch-yt:hover{background:#d90000}
-+  .bg-npc-url{width:100%;box-sizing:border-box;margin:8px 0 0;font:inherit;font-size:12px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)}
-+  /* 인증샷 */
-+  .bg-talk button.shot{font-weight:700}
-+  .bg-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9;animation:bgFlash .45s ease-out}
-+  @keyframes bgFlash{0%{opacity:.85}100%{opacity:0}}
-+  @media (prefers-reduced-motion:reduce){.bg-flash{animation:none}}
+@@ -114,3 +114,40 @@
+   .bg-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9;animation:bgFlash .45s ease-out}
+   @keyframes bgFlash{0%{opacity:.85}100%{opacity:0}}
+   @media (prefers-reduced-motion:reduce){.bg-flash{animation:none}}
++  /* 12/11 이모지 · 인증샷 · 다 같이 짠 · 소리 줄: 오른쪽 위 */
++  .bg-stage > .bg-talk{position:absolute;right:12px;top:12px;left:auto;z-index:3;max-width:min(62%,380px);justify-content:flex-end}
++  .bg-stage > .bg-talk[hidden]{display:none}
++  .bg-stage > .bg-talk .bg-emo{order:9}
++  .bg-talk button.view-rs[hidden]{display:none}
++  @media (max-width:600px){.bg-stage > .bg-talk{right:8px;top:8px;max-width:calc(100% - 16px)}.bg-hud{top:52px}}
++  /* 12/11 설이 말: 오른쪽 위 상자 대신 내 캐릭터 머리 위 말풍선 (위치는 game.js가 매 장면 맞춘다) */
++  .bg-stage .bg-say{right:auto;left:50%;top:40%;transform:translate(-50%,-100%);max-width:min(78%,300px);padding:8px 13px;font-size:14px;line-height:1.45;border-radius:14px;z-index:2;pointer-events:none;box-shadow:0 3px 12px rgba(0,0,0,.16)}
++  .bg-stage .bg-say::after{content:"";position:absolute;left:var(--tail,50%);bottom:-8px;margin-left:-8px;border-left:8px solid transparent;border-right:8px solid transparent;border-top:9px solid rgba(248,245,238,.95)}
++  @media (max-width:600px){.bg-stage .bg-say{left:50%;right:auto;top:40%;max-width:min(82%,280px);font-size:13.5px}}
++  /* 버튼마다 붙는 단축키 표시 */
++  .bg-btn kbd.hk{font-size:11px;background:rgba(255,255,255,.22);border-radius:5px;padding:0 5px;margin-left:2px}
++  .bg-btn.ghost kbd.hk{background:rgba(62,91,69,.12)}
++  @media (pointer:coarse){.bg-btn kbd.hk,.bg-sit kbd{display:none}}
++  /* 휴대폰 점프 버튼 (조이스틱을 끝까지 밀면 달린다) */
++  .bg-jump{position:absolute;right:18px;bottom:26px;width:72px;height:72px;border-radius:50%;border:1.5px solid rgba(248,245,238,.85);background:rgba(36,55,43,.55);color:#fff;font:inherit;font-weight:700;font-size:15px;z-index:2}
++  .bg-jump[hidden]{display:none}
++  .bg-stage.hot canvas{cursor:pointer}
++  .bg-stage.drag canvas{cursor:grabbing}
++  /* 12/11 마우스 커서 밑을 따라 뛰는 설이 (홈페이지 전체, 마우스가 있는 화면만) */
++  .seoli-cur{position:fixed;left:0;top:0;width:60px;height:auto;z-index:2147483000;pointer-events:none;opacity:0;transition:opacity .2s;transform-origin:50% 90%;will-change:transform;filter:drop-shadow(0 0 .6px rgba(70,50,30,.9)) drop-shadow(0 0 .6px rgba(70,50,30,.6)) drop-shadow(0 3px 3px rgba(0,0,0,.22))}
++  @media (pointer:fine){
++    html.seoli-cur-on, html.seoli-cur-on body, html.seoli-cur-on *{cursor:default}
++    html.seoli-cur-on :is(a,button,[role=tab],label,summary,select,.cup,.good,.door){cursor:pointer}
++    html.seoli-cur-on :is(input,textarea){cursor:text}
++    html.seoli-cur-on .bg-stage canvas{cursor:grab}
++    html.seoli-cur-on .bg-stage.hot canvas{cursor:pointer}
++    html.seoli-cur-on .bg-stage.drag canvas{cursor:grabbing}
++  }
++  .bg-move{white-space:normal;text-align:center;line-height:1.7;max-width:calc(100% - 24px)}
++  /* 12/11 놀이 중 나가기 버튼 */
++  .bg-g-top{position:relative}
++  .bg-g-x{position:absolute;right:-4px;top:-6px;font:inherit;font-size:12.5px;font-weight:700;min-height:32px;padding:0 10px;border-radius:99px;border:1px solid var(--line,#d8d1bf);background:#fff;color:var(--ink);cursor:pointer}
++  .bg-g-x:hover{background:#f3efe6}
++  .bg-g-x kbd{font:inherit;font-size:11px;background:rgba(62,91,69,.12);border-radius:5px;padding:0 5px;margin-left:2px}
++  @media (pointer:coarse){.bg-g-x kbd{display:none}}
++  .bg-g-top:has(.bg-g-x) span{margin-right:84px}
