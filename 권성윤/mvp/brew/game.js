@@ -324,7 +324,9 @@
       };
       im.src = src; return t;
     }
-    var standTex = tex(heroImg.src), sitTex = healImg ? tex(healImg.src, [0, 10, 142, 180]) : standTex;
+    // 12/10 앉은 설이: 진솔/설이_차마시는_누끼.png (522×561, brew/img/seoli-sit.png). 그림이 없으면 예전 '21 힐링' 이모티콘
+    var SIT_IMG = '@img/seoli-sit.png', TW = 1.5, TH = 1.61;
+    var standTex = tex(heroImg.src), sitTex = SIT_IMG.indexOf('@img/') ? tex(SIT_IMG) : healImg ? tex(healImg.src, [0, 10, 142, 180]) : standTex;
     // 걷는 그림: 진짜 설이 그림에서 두 발을 오려 내 번갈아 들어 올린 8장 (모두가 같이 쓴다)
     var walkTex = [];
     function buildWalk(){
@@ -356,7 +358,7 @@
     blob.rotation.x = -Math.PI / 2; blob.scale.set(1, .6, 1); seoli.add(blob);
     function seoliPose(sitting){
       sprMat.map = sitting ? sitTex : standTex; sprMat.needsUpdate = true;
-      if(sitting) spr.scale.set(1.25, 1.58, 1); else spr.scale.set(SW, SH, 1);
+      if(sitting) spr.scale.set(TW, TH, 1); else spr.scale.set(SW, SH, 1);
     }
     seoli.position.set(0, .3, 4.2); scene.add(seoli);
 
@@ -649,7 +651,7 @@
         var quiet = area === 'solo' && !(Math.hypot(p.x - SX, p.z - SZ) < 6.5); p.mat.opacity = quiet ? .3 : 1; p.mat.transparent = true; p.label.visible = p.label.visible && !quiet; if(quiet) p.bb.s.visible = false;
         var sitNow = p.s > -1;
         p.sit = sitNow; p.mat.map = sitNow ? sitTex : mv ? walkFrame(now / 1000) : standTex;
-        if(sitNow){ p.spr.scale.set(1.25, 1.58, 1); p.spr.position.y = 0; }
+        if(sitNow){ p.spr.scale.set(TW, TH, 1); p.spr.position.y = 0; }
         else { p.spr.scale.set(SW * p.d, SH, 1); p.spr.position.y = mv ? Math.abs(Math.sin(now / 111)) * .04 : 0; }
         if(p.cheer > 0){ p.cheer -= dt; p.spr.position.y += Math.sin((1 - p.cheer) * Math.PI * 3) * .05; }
         p.label.position.y = sitNow ? 1.7 : 2.05; p.bb.s.position.y = sitNow ? 1.5 : 1.35;
@@ -1129,7 +1131,7 @@
       if(seated){
         var sip = st.sip > 0 ? Math.sin(Math.min(1, 1.6 - st.sip) * Math.PI) * .06 : 0;
         if(st.sip > 0) st.sip -= dt;
-        spr.position.y = sip; spr.scale.set(1.25, 1.58 * (1 + breathe * .6), 1); sprMat.rotation = 0;
+        spr.position.y = sip; spr.scale.set(TW, TH * (1 + breathe * .6), 1); sprMat.rotation = 0;
       } else {
         spr.position.y = hop * .3;
         var dir = mx < -.1 ? -1 : mx > .1 ? 1 : (spr.userData.dir || 1); spr.userData.dir = dir;
@@ -1174,7 +1176,7 @@
       else { var far = stage.clientWidth < 600 ? 1.25 : 1; wantPos = new THREE.Vector3(pos.x * .9, pos.y + 2.9 * far, pos.z + 5.0 * far); wantLook = new THREE.Vector3(pos.x, pos.y + 1.0, pos.z - .8); }
       camPos.lerp(wantPos, Math.min(1, dt * 4)); camLook.lerp(wantLook, Math.min(1, dt * 5));
       camera.position.copy(camPos); camera.lookAt(camLook);
-      if(moving) $('bgMove').hidden = true;
+      if(moving || seated) $('bgMove').hidden = true;
       guideTick();
       renderer.render(scene, camera);
     }
