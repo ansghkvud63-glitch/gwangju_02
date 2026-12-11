@@ -151,3 +151,22 @@
   .bg-g-x kbd{font:inherit;font-size:11px;background:rgba(62,91,69,.12);border-radius:5px;padding:0 5px;margin-left:2px}
   @media (pointer:coarse){.bg-g-x kbd{display:none}}
   .bg-g-top:has(.bg-g-x) span{margin-right:84px}
+
+  /* 12/11(3차) 나가기 버튼: 오른쪽 위 · 놀이 설명 접기 · 배경음악 · 모습 바꾸기 */
+  .bg-stage > .bg-exit{position:absolute;right:12px;top:12px;z-index:5;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:99px;border:0;background:rgba(31,42,36,.86);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+  .bg-stage > .bg-exit:hover{background:rgba(31,42,36,.96)}
+  .bg-stage > .bg-exit:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  .bg-stage > .bg-exit[hidden]{display:none}
+  .bg-stage > .bg-exit kbd{display:inline-block;min-width:22px;padding:1px 5px;border-radius:5px;background:#fff;color:#1f2a24;font:700 11px/16px sans-serif}
+  @media (max-width:600px){.bg-stage > .bg-exit{right:8px;top:8px}}
+  .bg-game .bg-g-how{display:block;width:100%;margin:6px 0 0;padding:0;border:0;background:none;font:inherit;font-size:13px;line-height:1.5;color:inherit;text-align:center;cursor:pointer}
+  .bg-game .bg-g-how .how-mini{display:none}
+  .bg-game .bg-g-how.fold .how-full{display:none}
+  .bg-game .bg-g-how.fold .how-mini{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;background:rgba(62,91,69,.1);color:var(--pine);font-size:12.5px;font-weight:700}
+  .bg-game .bg-g-how .how-mini kbd{display:inline-block;min-width:18px;padding:0 4px;border-radius:4px;background:#fff;color:#1f2a24;font:700 11px/16px sans-serif;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+  .bg-game .bg-g-how:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:8px}
+  .bg-game .bg-g-tip:empty{display:none}
+  .bg-talk button.bgm{font-size:17px;width:38px;padding:0}
+  .bg-talk button.bgm.off{opacity:.5;text-decoration:line-through}
+  .bg-talk button.skin{font-weight:700;color:#8a5a1c;border-color:rgba(201,138,58,.8)}
+  .bg-npc-say + .bg-g-tip kbd, .bg-g-tip kbd{display:inline-block;min-width:18px;padding:0 4px;border-radius:4px;background:#fff;color:#1f2a24;font:700 11px/16px sans-serif;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
