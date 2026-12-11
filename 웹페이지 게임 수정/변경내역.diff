@@ -1,910 +1,727 @@
-diff --git "a/\352\266\214\354\204\261\354\234\244/mvp/brew/README.md" "b/\352\266\214\354\204\261\354\234\244/mvp/brew/README.md"
-index be9d242..b01a424 100644
+diff --git "a/\352\266\214\354\204\261\354\234\244/mvp/brew/README.md" "b/\354\233\271\355\216\230\354\235\264\354\247\200 \352\262\214\354\236\204 \354\210\230\354\240\225/brew/README.md"
+index b01a424..72c18ec 100644
 --- "a/\352\266\214\354\204\261\354\234\244/mvp/brew/README.md"
-+++ "b/\352\266\214\354\204\261\354\234\244/mvp/brew/README.md"
-@@ -34,6 +34,16 @@
- | 오목눈이 보내기 (카카오톡 · 인스타 · 유튜브) | `var CH =` | - |
- | 초대 링크 · UTM | `function inviteUrl` | - |
- | 인증샷 | `function takeShot` | - |
-+| 마우스 커서 따라 뛰는 설이 (홈페이지 전체) | `function cursorSeoli` · CSS `.seoli-cur` | - |
-+| 한/영 상관없이 키 읽기 | `function keyOf` | - |
-+| 키보드 단축키 (E · Space · 숫자 · Esc · P · M · R · T · C) | `function actBtns` · `addEventListener('keydown'` | - |
-+| 점프 · 달리기 빠르기(1.3배) | `function jump` · `var RUN_SPEED` | - |
-+| 뒷모습 · 달리는 그림 | `var runTex` · `look = ` | - |
-+| 카메라 휠 확대 · 끌어서 돌리기 · 클릭해서 걸어가기 | `var view =` · `function clickAt` | - |
-+| 지나갈 수 없는 나무 · 구조물 | `var TREES` · `var OBST` | - |
-+| 머리 위 설이 말풍선 | `function sayTick` | - |
-+| 효과음 (물 끓는 소리 등) | `var sfx` | - |
-+| 찻잎 받기 바구니 · 놀이 중 나가기 | `var headBasket` · `function quitGame` | - |
++++ "b/\354\233\271\355\216\230\354\235\264\354\247\200 \352\262\214\354\236\204 \354\210\230\354\240\225/brew/README.md"	
+@@ -12,7 +12,7 @@
+ | `section.html` | 우려요 탭 화면 (들어가기 버튼 · 안내 글) |
+ | `style.css` | 우려요 탭 꾸밈 |
+ | `inject.py` | 위 세 파일을 `index.html`에 합쳐 넣는 스크립트. `game.js` 안의 `'@img/파일'`은 `img/` 그림 데이터로 바꿔 넣는다 |
+-| `img/` | NPC 그림: `sage.png`(차 신선) · `omok.png`(집배원 오목눈이) |
++| `img/` | NPC 그림: `sage.png`(차 신선) · `omok.png`(집배원 오목눈이). 설이 그림: `seoli-sit.png` · `seoli-run.png` · `seoli-run-left.png` · `seoli-back.png` · `seoli-bowl.png` · `seoli-bowl-left.png` |
+ 
+ ## game.js에서 자주 고칠 곳 ('찾을 말'로 찾아요)
+ 
+@@ -44,6 +44,12 @@
+ | 머리 위 설이 말풍선 | `function sayTick` | - |
+ | 효과음 (물 끓는 소리 등) | `var sfx` | - |
+ | 찻잎 받기 바구니 · 놀이 중 나가기 | `var headBasket` · `function quitGame` | - |
++| 배경음악 (가락 · 화음 · 빠르기) | `배경음악:` (`var MEL` · `var CHORD` · `BPM`) | - |
++| 왼쪽 달리기 그림 · 밥그릇 설이 그림 | `var RUN_L_IMG` | - |
++| 밥그릇 설이 (차 3번 받으면 · Z) | `var SKIN_TEA` · `function toggleSkin` | - |
++| 통나무집 위치 · 크기 | `var CX = 31` | - |
++| 모닥불 모양 · 소리 · 불멍 | `function fireTick` · `function fireStart` · `fire: function` | - |
++| 놀이 설명 접기 (3초) · 오른쪽 위 나가기 | `function howTip` · `#bgExit` | - |
  
  ## 고치고 확인하는 순서
  
-@@ -55,4 +65,6 @@
- - 설이 말은 말끝만 사투리(~랑께, ~라요), 이모지 없이, 효능 · 재촉 없이 써요.
+@@ -54,7 +60,7 @@
+    ```
+    `ok 5606559`처럼 글자 수가 나오면 된 거예요.
+ 3. 확인: `AXC_team7` 폴더에서 `py -m http.server 8765`를 켜고, 브라우저에서 `http://localhost:8765/권성윤/mvp/index.html#brew`를 열어요.
+-   - 주소 끝에 `?dbg`를 붙이면 콘솔에서 `__seoli.go(x, z)` (순간 이동) · `__seoli.sit()` (앉기) · `__seoli.near()` · `__seoli.bag()` (찻잎 주머니)를 쓸 수 있어요. 차 신선은 `__seoli.go(-16.8, 3.6)`, 오목눈이는 `__seoli.go(21.3, 3.2)`.
++   - 주소 끝에 `?dbg`를 붙이면 콘솔에서 `__seoli.go(x, z)` (순간 이동) · `__seoli.sit()` (앉기) · `__seoli.near()` · `__seoli.bag()` (찻잎 주머니, `bag().tt = 3`이면 새 모습을 받을 수 있어요) · `__seoli.st()` (지금 상태)를 쓸 수 있어요. 통나무집 모닥불은 `__seoli.go(30.1, .5)`. 차 신선은 `__seoli.go(-16.8, 3.6)`, 오목눈이는 `__seoli.go(21.3, 3.2)`.
+ 4. 고친 파일(`brew/*`와 `index.html`)을 커밋 · 푸시해요. 메시지 앞에 `문화평:`을 붙여 주세요.
+ 5. **배포는 성윤에게 말해 주세요.** 사이트(swieotcha-mvp.vercel.app)는 성윤 Vercel 계정으로 올라가요.
+ 
+@@ -66,5 +72,7 @@
  - 자리 수(`SEATS`)를 바꾸면 같이 접속 검사(`s`가 자리 수보다 작은지)도 같이 맞춰져요. 따로 고칠 필요 없어요.
  - 같이 접속 메시지에 '차 건네기'(`gift`: 받는 사람 id만)와 받은 차 수(`tg`)가 늘었어요. 글은 여전히 주고받지 않아요.
-+- 12/11: 같이 접속에 달리는 중(`r`: 0/1)과 점프(`jump`: id만)가 늘었어요. 역시 숫자뿐이에요.
-+- 그림 `img/seoli-run.png`(진솔 달리는 설이 누끼) · `img/seoli-back.png`(문화평 3D 시트 뒷모습 누끼)도 합칠 때 index.html 안에 들어가요.
+ - 12/11: 같이 접속에 달리는 중(`r`: 0/1)과 점프(`jump`: id만)가 늘었어요. 역시 숫자뿐이에요.
++- 12/11(3차): 같이 접속에 밥그릇 설이 모습(`k`: 0/1)과 불멍 중(`f`: 0/1)이 늘었어요. 역시 숫자뿐이에요.
++- 그림 `img/seoli-run-left.png`(달리기 좌우반전) · `img/seoli-bowl.png` · `img/seoli-bowl-left.png`(진솔 `emoticons/seoli_20.png` 누끼)도 합칠 때 들어가요. three.js 스프라이트는 크기를 음수로 줘도 뒤집히지 않아서 왼쪽 그림을 따로 둬요.
+ - 그림 `img/seoli-run.png`(진솔 달리는 설이 누끼) · `img/seoli-back.png`(문화평 3D 시트 뒷모습 누끼)도 합칠 때 index.html 안에 들어가요.
  - 차 신선에게는 붉은색을 쓰지 않아요 (`brand/character-prompt.md`). 그림을 바꿀 때도 지켜 주세요.
-diff --git "a/\352\266\214\354\204\261\354\234\244/mvp/brew/game.js" "b/\352\266\214\354\204\261\354\234\244/mvp/brew/game.js"
-index fdd49b7..a370adf 100644
+diff --git "a/\352\266\214\354\204\261\354\234\244/mvp/brew/game.js" "b/\354\233\271\355\216\230\354\235\264\354\247\200 \352\262\214\354\236\204 \354\210\230\354\240\225/brew/game.js"
+index 8cde337..5a23cbd 100644
 --- "a/\352\266\214\354\204\261\354\234\244/mvp/brew/game.js"
-+++ "b/\352\266\214\354\204\261\354\234\244/mvp/brew/game.js"
-@@ -1,6 +1,46 @@
- (function(){
-   // 우려요: 설이네 마루. 3D는 three.js (cdn.jsdelivr.net, 0.160.0)를 '들어가기'를 누를 때만 불러온다.
++++ "b/\354\233\271\355\216\230\354\235\264\354\247\200 \352\262\214\354\236\204 \354\210\230\354\240\225/brew/game.js"	
+@@ -3,6 +3,9 @@
    var $ = function(id){ return document.getElementById(id); };
-+  // 12/11 달리는 설이(진솔/images/chunseol/seoli-run.png 누끼) · 뒷모습(문화평/brand/sheets/seori-sheet-3d.webp 오른쪽 위 누끼)
-+  var RUN_IMG = '@img/seoli-run.png', BACK_IMG = '@img/seoli-back.png';
-+
-+  // ── 마우스 커서 밑을 따라 뛰어오는 설이 (홈페이지 전체, 마우스가 있는 화면에서만) ──
-+  (function cursorSeoli(){
-+    if(!RUN_IMG.indexOf('@img/') || !window.matchMedia || !matchMedia('(pointer: fine)').matches) return;
-+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-+    var el = new Image(); el.src = RUN_IMG; el.alt = ''; el.className = 'seoli-cur'; el.setAttribute('aria-hidden', 'true');
-+    document.documentElement.classList.add('seoli-cur-on');
-+    var tx = 0, ty = 0, x = 0, y = 0, d = 1, on = false, t = 0, run = 0;
-+    addEventListener('pointermove', function(e){
-+      if(e.pointerType && e.pointerType !== 'mouse') return;
-+      tx = e.clientX; ty = e.clientY;
-+      if(!on){ on = true; if(!el.parentNode){ x = tx; y = ty; document.body.appendChild(el); } el.style.opacity = '1'; }
-+    }, {passive: true});
-+    document.documentElement.addEventListener('mouseleave', function(){ on = false; el.style.opacity = '0'; });
-+    addEventListener('blur', function(){ on = false; el.style.opacity = '0'; });
-+    (function loop(){
-+      requestAnimationFrame(loop); if(!on) return;
-+      var dx = tx - x, dy = ty - y, k = still ? 1 : .16; x += dx * k; y += dy * k;
-+      var sp = Math.hypot(dx, dy); if(Math.abs(dx) > 2) d = dx < 0 ? -1 : 1;
-+      run += ((sp > 3 ? 1 : 0) - run) * .12; t += .2 + run * .25;
-+      var bob = still ? 0 : -Math.abs(Math.sin(t)) * 7 * run, tilt = still ? 0 : Math.sin(t) * 5 * run;
-+      el.style.transform = 'translate(' + (x + 8) + 'px,' + (y + 18 + bob) + 'px) scaleX(' + d + ') rotate(' + tilt.toFixed(2) + 'deg)';
-+    })();
-+  })();
-+
-+  // 12/11 한/영 상관없이: 한글 입력 상태에서는 e.key가 'ㄷ'이나 'Process'로 오므로, 자판 위치(e.code)로 읽는다
-+  var HAN = {'ㅁ':'a','ㅠ':'b','ㅊ':'c','ㅇ':'d','ㄷ':'e','ㄸ':'e','ㄹ':'f','ㅎ':'g','ㅗ':'h','ㅑ':'i','ㅓ':'j','ㅏ':'k','ㅣ':'l','ㅡ':'m','ㅜ':'n','ㅐ':'o','ㅒ':'o','ㅔ':'p','ㅖ':'p','ㅂ':'q','ㅃ':'q','ㄱ':'r','ㄲ':'r','ㄴ':'s','ㅅ':'t','ㅆ':'t','ㅕ':'u','ㅍ':'v','ㅈ':'w','ㅉ':'w','ㅌ':'x','ㅛ':'y','ㅋ':'z'};
-+  function keyOf(e){
-+    var c = e.code || '';
-+    if(/^Key[A-Z]$/.test(c)) return c.slice(3).toLowerCase();
-+    if(/^(Digit|Numpad)[0-9]$/.test(c)) return c.slice(-1);
-+    if(c === 'Space') return ' ';
-+    if(c === 'ShiftLeft' || c === 'ShiftRight') return 'shift';
-+    if(c === 'Enter' || c === 'NumpadEnter') return 'enter';
-+    if(c === 'Escape') return 'escape';
-+    if(/^Arrow/.test(c)) return c.toLowerCase();
-+    var k = (e.key || '').toLowerCase(); return HAN[k] || k;
-+  }
-   var stage = $('bgStage'); if(!stage) return;
-   var T = window.swTrack || function(){};
-   // 같이 접속: Supabase 프로젝트 주소와 공개 키(anon key)를 넣으면 켜진다. 비어 있으면 혼자 노는 모드.
-@@ -84,8 +124,10 @@
-     var hill = function(x, z, sx, sy, sz, c){ var m = mesh(new THREE.SphereGeometry(1, 32, 16), M(c, {roughness: 1}), x, 0, z, false); m.scale.set(sx, sy, sz); scene.add(m); };
-     hill(-6, -72, 46, 17, 14, 0x7d9188); hill(30, -66, 30, 11, 12, 0x8a9c90); hill(-40, -62, 28, 9, 12, 0x93a296);
+   // 12/11 달리는 설이(진솔/images/chunseol/seoli-run.png 누끼) · 뒷모습(문화평/brand/sheets/seori-sheet-3d.webp 오른쪽 위 누끼)
+   var RUN_IMG = '@img/seoli-run.png', BACK_IMG = '@img/seoli-back.png';
++  // 12/11(3차) 왼쪽으로 달리는 그림(달리기 그림 좌우반전) · 밥그릇 물고 가는 설이(진솔/emoticons/seoli_20.png 누끼. -left가 원본 방향)
++  // three.js 스프라이트는 크기를 음수로 줘도 뒤집히지 않아서, 왼쪽/오른쪽 그림을 따로 둔다
++  var RUN_L_IMG = '@img/seoli-run-left.png', BOWL_IMG = '@img/seoli-bowl.png', BOWL_L_IMG = '@img/seoli-bowl-left.png';
  
--    // 소나무
-+    // 소나무 (12/11: 줄기 둘레를 못 지나가게 TREES에 넣는다)
-+    var TREES = [];
-     function pine(x, z, s){
-+      TREES.push([x, z, .55 * s]);
-       var t = new THREE.Group();
-       t.add(mesh(new THREE.CylinderGeometry(.12, .18, 1.6, 7), woodD, 0, .8, 0));
-       [[1.3, 1.6, 1.9], [1.0, 1.4, 2.7], [.65, 1.1, 3.4]].forEach(function(p){ t.add(mesh(new THREE.ConeGeometry(p[0], p[1], 8), M(0x3f5f3a), 0, p[2], 0)); });
-@@ -112,6 +154,7 @@
-       scene.add(mesh(new THREE.CylinderGeometry(.05, .05, 1.2, 6), woodD, p[0], .6, p[1]));
-       scene.add(mesh(new THREE.BoxGeometry(.42, .5, .42), lampM, p[0], 1.35, p[1]));
-       scene.add(mesh(new THREE.ConeGeometry(.36, .22, 4), roofM, p[0], 1.71, p[1]));
-+      TREES.push([p[0], p[1], .3]);
+   // ── 마우스 커서 밑을 따라 뛰어오는 설이 (홈페이지 전체, 마우스가 있는 화면에서만) ──
+   // 12/11 성윤: 커서 따라오는 설이는 끔 (예전 설이 얼굴 커서로 되돌림). 다시 켜려면 아래 return 한 줄을 지운다
+@@ -81,11 +84,11 @@
+ 
+     var camera = new THREE.PerspectiveCamera(48, 1, 0.1, 200);
+ 
+-    scene.add(new THREE.HemisphereLight(0xf4ead2, 0x5c7448, 0.95));
++    var hemi = new THREE.HemisphereLight(0xf4ead2, 0x5c7448, 0.95); scene.add(hemi);
+     var sun = new THREE.DirectionalLight(0xffe2b0, 1.6);
+     sun.position.set(-9, 14, 7); sun.castShadow = true;
+     sun.shadow.mapSize.set(2048, 2048);
+-    var sc = sun.shadow.camera; sc.left = -28; sc.right = 28; sc.top = 18; sc.bottom = -18; sc.near = 1; sc.far = 50;
++    var sc = sun.shadow.camera; sc.left = -28; sc.right = 28; sc.top = 27; sc.bottom = -18; sc.near = 1; sc.far = 50;
+     sun.shadow.bias = -0.0006;
+     scene.add(sun);
+ 
+@@ -351,10 +354,83 @@
      });
-     var warm = new THREE.PointLight(0xffc98a, 6, 7, 1.6); warm.position.set(0, 2.2, -.6); scene.add(warm);
+     var potB = mesh(new THREE.SphereGeometry(.15, 16, 12), clay, BX + .6, TOP + .12, BZ); potB.scale.y = .8; scene.add(potB);
  
-@@ -233,7 +276,7 @@
-       panel.rotation.y = pi % 2 ? -.22 : .22; scene.add(panel);
-     }
-     var rugTex = canvasTex(256, 192, function(x, W, H){ x.fillStyle = '#2f5a4a'; x.fillRect(0, 0, W, H); x.fillStyle = '#8c2f2a'; x.fillRect(14, 14, W - 28, H - 28); x.strokeStyle = '#e3c27a'; x.lineWidth = 4; x.strokeRect(24, 24, W - 48, H - 48); x.strokeRect(36, 36, W - 72, H - 72); });
--    var rug = mesh(new THREE.PlaneGeometry(4.6, 3.6), new THREE.MeshStandardMaterial({map: rugTex, roughness: 1}), 0, .305, -1.05, false); rug.rotation.x = -Math.PI / 2; rug.receiveShadow = true; scene.add(rug);
-+    var rug = mesh(new THREE.PlaneGeometry(4.6, 3.6), new THREE.MeshStandardMaterial({map: rugTex, roughness: 1}), 0, .312, -1.05, false); rug.rotation.x = -Math.PI / 2; rug.receiveShadow = true; scene.add(rug);
-     plant(-4.1, .3, 3.1, true); plant(4.1, .3, 3.1, true); plant(-4.1, .3, -3.1, false);
-     bell(-4.6, 3.95, 3.6); bell(4.6, 3.95, 3.6);
-     OBST2.push([0, -3.3, .5], [-1.2, -3.3, .5], [1.2, -3.3, .5], [-4.1, 3.1, .35], [4.1, 3.1, .35], [-4.1, -3.1, .35]);
-@@ -253,7 +296,7 @@
-     for(k = 0; k < 70; k++){
-       var bx = SX - 3.2 - Math.random() * 4.5, bz = SZ - 5 + Math.random() * 10;
-       if(k % 3 === 0){ bx = SX - 2 + Math.random() * 3.5; bz = SZ - 3.4 - Math.random() * 2; if(Math.abs(bx - SX) < 1.1) continue; }
--      var bh = 4 + Math.random() * 2.5; bam.push([bx, bz, bh]);
-+      var bh = 4 + Math.random() * 2.5; bam.push([bx, bz, bh]); TREES.push([bx, bz, .28]);
-       for(var q2 = 0; q2 < 3; q2++) bamLeaf.push([bx + (Math.random() - .5) * .6, bh - .4 - q2 * .7, bz + (Math.random() - .5) * .6]);
-     }
-     var bamMesh = new THREE.InstancedMesh(new THREE.CylinderGeometry(.06, .07, 1, 6), M(0x6f9440, {roughness: .6}), bam.length);
-@@ -276,7 +319,8 @@
- 
-     // ── 3. 단청 큰 마루 (여섯 자리) ──
-     var BX = 18, BZ = 0;
--    scene.add(mesh(new THREE.BoxGeometry(9.4, .5, 7.4), stoneM, BX, .1, BZ));
-+    // 12/11 바닥 깨짐 고침: 돌 기단과 마룻바닥 윗면이 같은 높이(.35)라 서로 겹쳐 깜빡였다. 기단을 낮추고 마루를 한 단 올린다
-+    scene.add(mesh(new THREE.BoxGeometry(9.4, .44, 7.4), stoneM, BX, .07, BZ));
-     scene.add(mesh(new THREE.BoxGeometry(9, .3, 7), M(0x9a6a40), BX, .2, BZ));
-     var dan = M(0xa8392b, {roughness: .6}), danG = M(0x2f6b5a, {roughness: .6}), danB = M(0x3b6ea5);
-     [[-4.2, -3.2], [0, -3.2], [4.2, -3.2], [-4.2, 3.2], [0, 3.2], [4.2, 3.2]].forEach(function(p){ scene.add(mesh(new THREE.CylinderGeometry(.17, .19, 4.2, 12), dan, BX + p[0], 2.4, BZ + p[1])); OBST2.push([BX + p[0], BZ + p[1], .35]); });
-@@ -293,7 +337,7 @@
-     var bhyeon = hboard('여섯 자리 큰 마루', 3); bhyeon.position.set(BX, 4.05, BZ + 3.37); scene.add(bhyeon);
-     for(k = -3; k <= 3; k++){ chorong(BX + k * 1.25, 3.85, BZ + 3.2, .8); chorong(BX + k * 1.25, 3.85, BZ - 3.2, .8); }
-     var bigLight = new THREE.PointLight(0xffc98a, 7, 9, 1.5); bigLight.position.set(BX, 2.6, BZ); scene.add(bigLight);
--    plant(BX - 4.4, .35, BZ + 3.5, false); plant(BX + 4.4, .35, BZ + 3.5, true);
-+    plant(BX - 4.4, .35, BZ + 3.5, false); plant(BX + 4.4, .35, BZ + 3.5, true); TREES.push([BX - 4.4, BZ + 3.5, .35], [BX + 4.4, BZ + 3.5, .35]);
-     sign3d('여섯 자리 큰 마루', BX, 3.0, BZ + 4.2);
-     // 큰 상 위 자리마다 놓인 찻잔 (내가 앉은 자리는 내 다구가 대신 놓인다)
-     var statics = [];
-@@ -307,7 +351,7 @@
- 
++    // ── 4. 12/11(3차) 통나무집 (큰 마루 오른쪽 너머). 안에 들어가면 지붕 · 앞벽을 걷어 내고 모닥불을 본다 ──
++    var CX = 31, CZ = -1, CW = 7, CD = 6, WALL_H = 2.9;
++    var cabinHide = new THREE.Group(); scene.add(cabinHide); // 안에 들어가면 숨기는 것: 지붕 · 박공 · 굴뚝 · 앞벽 · 간판
++    var logM = M(0x8b5e3a, {roughness: .9}), logL = M(0x9e6e45, {roughness: .9});
++    for(i = 0; i < 15; i++) scene.add(mesh(new THREE.BoxGeometry(CW, .3, .4), i % 3 ? M(0x7d5535) : woodL, CX, .15, CZ - CD / 2 + .2 + i * .4));
++    function logRun(x0, z0, x1, z1, y, parent){
++      var len = Math.hypot(x1 - x0, z1 - z0), lg = mesh(new THREE.CylinderGeometry(.2, .2, len, 10), (Math.round(y * 10) % 2) ? logM : logL, (x0 + x1) / 2, y, (z0 + z1) / 2);
++      if(Math.abs(x1 - x0) > Math.abs(z1 - z0)) lg.rotation.z = Math.PI / 2; else lg.rotation.x = Math.PI / 2;
++      (parent || scene).add(lg); return lg;
++    }
++    var cL = CX - CW / 2, cR = CX + CW / 2, cB = CZ - CD / 2, cF = CZ + CD / 2, DOOR = .95;
++    for(var ly = .5; ly < WALL_H; ly += .38){
++      logRun(cL - .2, cB, cR + .2, cB, ly); logRun(cL, cB - .2, cL, cF + .2, ly + .19); logRun(cR, cB - .2, cR, cF + .2, ly + .19);
++      if(ly < 2.3){ logRun(cL - .2, cF, CX - DOOR, cF, ly, cabinHide); logRun(CX + DOOR, cF, cR + .2, cF, ly, cabinHide); }
++      else logRun(cL - .2, cF, cR + .2, cF, ly, cabinHide);
++    }
++    [-1, 1].forEach(function(sd){ cabinHide.add(mesh(new THREE.BoxGeometry(.16, 2.2, .5), woodD, CX + sd * DOOR, 1.4, cF)); });
++    // 창: 안에 불이 있으니 따뜻하게 빛난다
++    var winM = M(0xffe2a8, {emissive: 0xffa94d, emissiveIntensity: .8, roughness: .6});
++    [[cL - .22, CZ, Math.PI / 2], [cR + .22, CZ, Math.PI / 2], [CX - 1.9, cB - .22, 0]].forEach(function(w){
++      var wg = new THREE.Group(); wg.position.set(w[0], 1.55, w[1]); wg.rotation.y = w[2];
++      wg.add(mesh(new THREE.BoxGeometry(.9, .75, .06), winM, 0, 0, 0, false)); wg.add(mesh(new THREE.BoxGeometry(1.02, .08, .1), woodD, 0, 0, 0, false)); wg.add(mesh(new THREE.BoxGeometry(.08, .87, .1), woodD, 0, 0, 0, false));
++      scene.add(wg);
++    });
++    // 박공지붕 (앞뒤로 기운 두 장) · 양 끝 세모 벽 · 굴뚝
++    var RISE = 1.55, pitch = Math.atan2(RISE, CD / 2), slab = Math.hypot(RISE, CD / 2) + .7, roofW = M(0x5a3d2a, {roughness: .8});
++    [-1, 1].forEach(function(sd){ var r3 = mesh(new THREE.BoxGeometry(CW + 1, .18, slab), roofW, CX, WALL_H + RISE / 2 + .12, CZ + sd * (CD / 4 + .1)); r3.rotation.x = sd * pitch; cabinHide.add(r3); });
++    var tri = new THREE.Shape(); tri.moveTo(-CD / 2, 0); tri.lineTo(CD / 2, 0); tri.lineTo(0, RISE); tri.lineTo(-CD / 2, 0);
++    [cL, cR].forEach(function(x){ var gb = mesh(new THREE.ShapeGeometry(tri), M(0x7d5535, {side: THREE.DoubleSide}), x, WALL_H, CZ); gb.rotation.y = Math.PI / 2; cabinHide.add(gb); });
++    cabinHide.add(mesh(new THREE.BoxGeometry(.6, 1.4, .6), stoneM, CX + 1.6, WALL_H + RISE, CZ - .6));
++    var csign = card('통나무집 · 모닥불', 320, 64, 'rgba(36,55,43,.82)', '#fff', 30); csign.scale.set(1.9, .38, 1); csign.position.set(CX, 3.55, cF + .5); cabinHide.add(csign);
++    // 안: 화덕(돌 둘레 · 장작) · 통나무 의자 · 장작더미 · 찻잎 선반 · 깔개
++    var FX = CX, FZ = CZ - .4, fireG = new THREE.Group(); fireG.position.set(FX, .3, FZ); scene.add(fireG);
++    for(k = 0; k < 11; k++){ var a2 = k / 11 * Math.PI * 2, st3 = mesh(new THREE.SphereGeometry(.16, 8, 6), stoneM, Math.cos(a2) * .6, .07, Math.sin(a2) * .6); st3.scale.set(1.2, .6, 1); fireG.add(st3); }
++    fireG.add(mesh(new THREE.CircleGeometry(.55, 20), M(0x2a2420, {roughness: 1}), 0, .015, 0, false)).rotation.x = -Math.PI / 2;
++    for(k = 0; k < 5; k++){ var fl = mesh(new THREE.CylinderGeometry(.055, .07, .8, 7), M(0x5a3a22, {roughness: 1}), 0, .2, 0); fl.rotation.set(.75, k / 5 * Math.PI * 2, 0, 'YXZ'); fl.position.set(Math.sin(k / 5 * Math.PI * 2) * .17, .2, Math.cos(k / 5 * Math.PI * 2) * .17); fireG.add(fl); }
++    var coal = mesh(new THREE.SphereGeometry(.26, 12, 8), M(0xff6a1a, {emissive: 0xff4a10, emissiveIntensity: 1.4, roughness: 1}), 0, .04, 0, false); coal.scale.y = .3; fireG.add(coal);
++    var flameTex = canvasTex(64, 128, function(x, W, H){
++      var g9 = x.createRadialGradient(W / 2, H * .72, 2, W / 2, H * .68, H * .62);
++      g9.addColorStop(0, 'rgba(255,246,200,1)'); g9.addColorStop(.25, 'rgba(255,196,80,.95)'); g9.addColorStop(.55, 'rgba(255,110,30,.6)'); g9.addColorStop(1, 'rgba(200,40,10,0)');
++      x.fillStyle = g9; x.beginPath(); x.moveTo(W / 2, 0); x.bezierCurveTo(W * .95, H * .45, W, H * .8, W / 2, H); x.bezierCurveTo(0, H * .8, W * .05, H * .45, W / 2, 0); x.fill();
++    });
++    var flames = [];
++    for(k = 0; k < 7; k++){
++      var fs3 = new THREE.Sprite(new THREE.SpriteMaterial({map: flameTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending}));
++      fs3.center.set(.5, 0); var big = k < 3; fs3.userData = {x: big ? (k - 1) * .12 : (Math.random() - .5) * .45, z: big ? 0 : (Math.random() - .5) * .45, h: big ? 1.3 + Math.random() * .25 : .6 + Math.random() * .3, w: big ? .62 : .34, ph: Math.random() * 9, sp: 7 + Math.random() * 6};
++      fs3.position.set(fs3.userData.x, .08, fs3.userData.z); fireG.add(fs3); flames.push(fs3);
++    }
++    var sparks = dots(36, .07, 0xffb050, 1); sparks.material.blending = THREE.AdditiveBlending; var spT = [];
++    for(k = 0; k < 36; k++) spT.push({t: Math.random(), x: (Math.random() - .5) * .4, z: (Math.random() - .5) * .4, w: Math.random() * 6, v: .6 + Math.random() * .8});
++    fireG.add(sparks);
++    var fireLight = new THREE.PointLight(0xffa050, 5, 9, 1.4); fireLight.position.set(0, 1, 0); fireG.add(fireLight);
++    // 굴뚝 연기 (밖에서 보면 집에 불이 있는 걸 안다)
++    var smoke = dots(24, .55, 0xd8d4cc, .45), smT = []; for(k = 0; k < 24; k++) smT.push(Math.random()); cabinHide.add(smoke);
++    [[-1.5, 0], [1.5, 0]].forEach(function(p){ var stl = mesh(new THREE.CylinderGeometry(.28, .3, .42, 12), logL, FX + p[0], .51, FZ + p[1]); scene.add(stl); OBST2.push([FX + p[0], FZ + p[1], .4]); });
++    var FSEAT = [FX - .9, FZ + 1.35], fCush = mesh(new THREE.BoxGeometry(.8, .08, .8), M(0x7a8f6a, {roughness: 1}), FSEAT[0], .34, FSEAT[1]); scene.add(fCush);
++    var crug = mesh(new THREE.PlaneGeometry(4.2, 3.4), new THREE.MeshStandardMaterial({map: rugTex, roughness: 1}), FX, .305, FZ + .5, false); crug.rotation.x = -Math.PI / 2; crug.receiveShadow = true; scene.add(crug);
++    for(k = 0; k < 9; k++){ var wl = mesh(new THREE.CylinderGeometry(.12, .12, .9, 8), k % 2 ? logM : logL, cL + .75 + (k % 3) * .26, .42 + Math.floor(k / 3) * .22, cB + .5); wl.rotation.x = Math.PI / 2; scene.add(wl); }
++    OBST2.push([cL + 1, cB + .55, .7]);
++    var shelf = new THREE.Group(); shelf.position.set(cR - .9, .3, cB + .35); scene.add(shelf);
++    [.5, 1.1, 1.7].forEach(function(y){ shelf.add(mesh(new THREE.BoxGeometry(1.3, .06, .4), woodD, 0, y, 0)); });
++    [-.6, .6].forEach(function(x){ shelf.add(mesh(new THREE.BoxGeometry(.06, 1.8, .4), woodD, x, .9, 0)); });
++    [[-.35, .65, 0x3e5b45], [0, .65, 0x8e5a3f], [.35, .65, 0x3e5b45], [-.2, 1.25, 0xf1ede3], [.25, 1.25, 0xb9cdb4]].forEach(function(j){ shelf.add(mesh(new THREE.CylinderGeometry(.09, .09, .22, 12), M(j[2], {roughness: .5}), j[0], j[1] + .11, 0)); });
++    OBST2.push([cR - .9, cB + .4, .75]);
++    // 벽: 문(앞 가운데)만 빼고 지나가지 못한다
++    for(var wx2 = cL; wx2 <= cR + .01; wx2 += .45){ OBST2.push([wx2, cB, .38]); if(Math.abs(wx2 - CX) > DOOR + .1) OBST2.push([wx2, cF, .38]); }
++    for(var wz2 = cB; wz2 <= cF + .01; wz2 += .45){ OBST2.push([cL, wz2, .38], [cR, wz2, .38]); }
++    OBST2.push([FX, FZ, .85]);
++    // 큰 마루에서 통나무집까지 디딤돌
++    [[23.4, .6], [24.6, 1.2], [25.9, 1.5], [27.2, 2.1], [28.5, 2.6], [29.8, 2.6]].forEach(function(p){ var r2 = mesh(new THREE.SphereGeometry(.32, 8, 6), stoneM, p[0], .03, p[1]); r2.scale.y = .3; scene.add(r2); });
++    pine(36.5, -5, 1.3); pine(37.5, 2.5, 1.1); pine(26, -5.2, 1);
++
      // 지금 어느 마루에 있는지
      var area = 'main';
--    if(location.search.indexOf('dbg') >= 0) window.__seoli = {go: function(x, z){ pos.set(x, deckY(x, z), z); }, sit: function(){ sit(); }, near: function(){ return near; }, bag: function(){ return bag; }, push: function(){ net.push(true); }};
-+    if(location.search.indexOf('dbg') >= 0) window.__seoli = {go: function(x, z){ pos.set(x, deckY(x, z), z); }, sit: function(){ sit(); }, near: function(){ return near; }, bag: function(){ return bag; }, push: function(){ net.push(true); }, st: function(){ return {x: pos.x, y: pos.y, z: pos.z, look: look, run: !!spr.userData.run, jy: jumpY, view: view, goTo: !!goTo, seated: seated, game: game && game.kind, basket: headBasket.visible, npc: npcOpen, peersVis: Object.keys(peers).map(function(k){ return peers[k].g.visible; }), map: sprMat.map === backTex ? 'back' : sprMat.map === runTex ? 'run' : 'other'}; }};
-     function zoneOf(x, z){ return Math.hypot(x - SX, z - SZ) < 6.5 ? 'solo' : (Math.abs(x - BX) < 6 && Math.abs(z - BZ) < 5.5) ? 'big' : 'main'; }
+-    if(location.search.indexOf('dbg') >= 0) window.__seoli = {go: function(x, z){ pos.set(x, deckY(x, z), z); }, sit: function(){ sit(); }, near: function(){ return near; }, bag: function(){ return bag; }, push: function(){ net.push(true); }, st: function(){ return {x: pos.x, y: pos.y, z: pos.z, look: look, run: !!spr.userData.run, jy: jumpY, view: view, goTo: !!goTo, seated: seated, game: game && game.kind, basket: headBasket.visible, npc: npcOpen, peersVis: Object.keys(peers).map(function(k){ return peers[k].g.visible; }), map: sprMat.map === backTex ? 'back' : sprMat.map === runTex ? 'run' : 'other'}; }};
+-    function zoneOf(x, z){ return Math.hypot(x - SX, z - SZ) < 6.5 ? 'solo' : (Math.abs(x - BX) < 6 && Math.abs(z - BZ) < 5.5) ? 'big' : 'main'; }
++    if(location.search.indexOf('dbg') >= 0) window.__seoli = {go: function(x, z){ pos.set(x, deckY(x, z), z); }, sit: function(){ sit(); }, near: function(){ return near; }, bag: function(){ return bag; }, push: function(){ net.push(true); }, st: function(){ return {x: pos.x, y: pos.y, z: pos.z, look: look, run: !!spr.userData.run, jy: jumpY, view: view, goTo: !!goTo, seated: seated, game: game && game.kind, basket: headBasket.visible, npc: npcOpen, peersVis: Object.keys(peers).map(function(k){ return peers[k].g.visible; }), map: sprMat.map === backTex ? 'back' : sprMat.map === runTex ? 'run' : sprMat.map === runLTex ? 'runL' : sprMat.map === bowlTex ? 'bowl' : sprMat.map === bowlLTex ? 'bowlL' : 'other', area: area, fire: !!fireOn, skin: skin, tt: bag.tt, cabinHidden: !cabinHide.visible, exit: !$('bgExit').hidden, how: $('bgHow') ? $('bgHow').className : null}; }, skin: function(){ return skin; }};
++    function inCabin(x, z){ return Math.abs(x - CX) < CW / 2 - .1 && Math.abs(z - CZ) < CD / 2 - .05; }
++    function zoneOf(x, z){ return inCabin(x, z) ? 'cabin' : Math.hypot(x - SX, z - SZ) < 6.5 ? 'solo' : (Math.abs(x - BX) < 6 && Math.abs(z - BZ) < 5.5) ? 'big' : 'main'; }
  
  
-@@ -327,6 +371,10 @@
-     // 12/10 앉은 설이: 진솔/설이_차마시는_누끼.png (522×561, brew/img/seoli-sit.png). 그림이 없으면 예전 '21 힐링' 이모티콘
-     var SIT_IMG = '@img/seoli-sit.png', TW = 1.5, TH = 1.61;
+     // 설이: 홈페이지에 있는 진짜 설이 그림을 3D 마루 위에 세운다 (항상 화면을 보는 종이 인형 방식)
+@@ -375,6 +451,12 @@
      var standTex = tex(heroImg.src), sitTex = SIT_IMG.indexOf('@img/') ? tex(SIT_IMG) : healImg ? tex(healImg.src, [0, 10, 142, 180]) : standTex;
-+    // 12/11 Shift로 달릴 때 그림 · 위(화면 안쪽)로 걸어갈 때 뒷모습. 그림이 없으면 서 있는 그림을 쓴다
-+    var runTex = RUN_IMG.indexOf('@img/') ? tex(RUN_IMG) : null, backTex = BACK_IMG.indexOf('@img/') ? tex(BACK_IMG) : null;
-+    function aspect(t, def){ return t && t.image && t.image.width ? t.image.width / t.image.height : def; }
-+    var RUN_SPEED = 1.3; // 달리기는 걷기의 1.3배
+     // 12/11 Shift로 달릴 때 그림 · 위(화면 안쪽)로 걸어갈 때 뒷모습. 그림이 없으면 서 있는 그림을 쓴다
+     var runTex = RUN_IMG.indexOf('@img/') ? tex(RUN_IMG) : null, backTex = BACK_IMG.indexOf('@img/') ? tex(BACK_IMG) : null;
++    var runLTex = RUN_L_IMG.indexOf('@img/') ? tex(RUN_L_IMG) : runTex;
++    // 12/11(3차) 밥그릇 설이: 다른 사람에게 차를 3번 받으면 차 신선께 받는 모습. Z로 기본 모습과 바꾼다
++    var bowlTex = BOWL_IMG.indexOf('@img/') ? tex(BOWL_IMG) : null, bowlLTex = BOWL_L_IMG.indexOf('@img/') ? tex(BOWL_L_IMG) : bowlTex;
++    var SKIN_TEA = 3, skin = (function(){ try { return JSON.parse(localStorage.getItem('seoli.skin') || '{}') || {}; } catch(e){ return {}; } })();
++    function saveSkin(){ try { localStorage.setItem('seoli.skin', JSON.stringify({has: skin.has ? 1 : 0, on: skin.on ? 1 : 0})); } catch(e){} }
++    function bowlOn(){ return !!(skin.has && skin.on && bowlTex); }
+     function aspect(t, def){ return t && t.image && t.image.width ? t.image.width / t.image.height : def; }
+     var RUN_SPEED = 1.3; // 달리기는 걷기의 1.3배
      // 걷는 그림: 진짜 설이 그림에서 두 발을 오려 내 번갈아 들어 올린 8장 (모두가 같이 쓴다)
-     var walkTex = [];
-     function buildWalk(){
-@@ -361,23 +409,157 @@
-       if(sitting) spr.scale.set(TW, TH, 1); else spr.scale.set(SW, SH, 1);
-     }
-     seoli.position.set(0, .3, 4.2); scene.add(seoli);
-+    // 12/11 찻잎 받기 놀이: 머리에 이는 대바구니
-+    var HEAD_Y = 1.6, headBasket = new THREE.Group(); headBasket.position.set(0, HEAD_Y, .12); headBasket.rotation.x = .32; headBasket.scale.setScalar(1.3); headBasket.visible = false; seoli.add(headBasket);
-+    (function(){
-+      var bm = M(0xd9ae6a, {roughness: .9, side: THREE.DoubleSide, emissive: 0x3a2a10, emissiveIntensity: .35}), rim = M(0xa8783e, {roughness: .9});
-+      headBasket.add(mesh(new THREE.CylinderGeometry(.46, .3, .3, 20, 1, true), bm, 0, .15, 0, false));
-+      add(headBasket, mesh(new THREE.CircleGeometry(.3, 20), bm, 0, .005, 0, false)).rotation.x = -Math.PI / 2;
-+      add(headBasket, mesh(new THREE.TorusGeometry(.46, .03, 6, 24), rim, 0, .3, 0, false)).rotation.x = Math.PI / 2;
-+      for(var k = 0; k < 8; k++){ var a = k / 8 * Math.PI * 2; var st2 = mesh(new THREE.BoxGeometry(.02, .3, .02), rim, Math.cos(a) * .38, .15, Math.sin(a) * .38, false); st2.rotation.z = Math.cos(a) * .5; st2.rotation.x = -Math.sin(a) * .5; headBasket.add(st2); }
-+    })();
-+    var basketLeaves = [];
+@@ -424,7 +506,7 @@
  
      // 움직이기
--    var keys = {}, joy = {x: 0, y: 0}, pos = seoli.position, face = Math.PI;
-+    var keys = {}, joy = {x: 0, y: 0}, pos = seoli.position, face = Math.PI, look = 'front';
-     function deckY(x, z){ return (Math.abs(x) < 5 && Math.abs(z) < 4) || Math.hypot(x - SX, z - SZ) < 2.45 || (Math.abs(x - BX) < 4.5 && Math.abs(z - BZ) < 3.5) ? .3 : 0; }
--    var OBST = [[TABLE.x, TABLE.z, 1.15], [KET.x, KET.z, .45], [-4.6, -3.6, .35], [4.6, -3.6, .35], [-4.6, 3.6, .35], [4.6, 3.6, .35]].concat(OBST2);
-+    var OBST = [[TABLE.x, TABLE.z, 1.15], [KET.x, KET.z, .45], [-4.6, -3.6, .35], [4.6, -3.6, .35], [-4.6, 3.6, .35], [4.6, 3.6, .35]].concat(OBST2, TREES);
-+    // 12/11 키보드와 마우스 둘 다: 모든 버튼은 누를 수 있고, E · Space · Enter = 첫 번째 버튼, 숫자 1~9 = 그 순서 버튼
-+    // NPC · 방석 · 놀이 자리 앞에서는 E 또는 Space로 말 걸기/앉기, 아무것도 없으면 Space = 점프, Shift = 달리기
-+    function actBtns(){
-+      var box = seated ? $('bgActs') : !$('bgGame').hidden ? $('bgGame') : null; if(!box) return [];
-+      return [].filter.call(box.querySelectorAll('button.bg-btn, a.bg-btn'), function(b){ return !b.disabled && b.id !== 'bgPourBtn' && b.offsetParent !== null; });
-+    }
-+    function pressNth(n){ var b = actBtns()[n - 1]; if(!b) return false; b.click(); return true; }
-+    function hotkeys(){
-+      actBtns().forEach(function(b, i){
-+        if(i > 8 || b.querySelector('kbd')) return;
-+        var k = document.createElement('kbd'); k.className = 'hk'; k.textContent = i ? String(i + 1) : 'E'; b.appendChild(k);
-+      });
-+    }
-+    var hkWatch = new MutationObserver(function(){ hkWatch.disconnect(); hotkeys(); hkWatch.observe($('bgActs'), {childList: true}); hkWatch.observe($('bgGame'), {childList: true, subtree: true}); });
-+    hkWatch.observe($('bgActs'), {childList: true}); hkWatch.observe($('bgGame'), {childList: true, subtree: true});
-+    // 마우스로 누른 버튼은 바로 포커스를 놓는다 (그래야 다음 Space가 그 버튼을 또 누르지 않고 점프가 된다)
-+    stage.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('button, a'); if(b && e.detail > 0) b.blur(); });
-     addEventListener('keydown', function(e){
-       if(!document.body.classList.contains('view-brew') || !ready) return;
--      if(e.target.closest && e.target.closest('button, a, input, textarea')) return;
--      var k = e.key.toLowerCase();
-+      if(e.target.closest && e.target.closest('input, textarea, select')) return;
-+      var k = keyOf(e);
-+      // 키보드로 버튼에 옮겨 간 경우 Space · Enter는 그 버튼을 누른다 (브라우저 기본 동작)
-+      if((k === ' ' || k === 'enter') && e.target.closest && e.target.closest('button, a')) return;
-       if(['arrowup','arrowdown','arrowleft','arrowright',' '].indexOf(k) > -1) e.preventDefault();
+     var keys = {}, joy = {x: 0, y: 0}, pos = seoli.position, face = Math.PI, look = 'front';
+-    function deckY(x, z){ return (Math.abs(x) < 5 && Math.abs(z) < 4) || Math.hypot(x - SX, z - SZ) < 2.45 || (Math.abs(x - BX) < 4.5 && Math.abs(z - BZ) < 3.5) ? .3 : 0; }
++    function deckY(x, z){ return (Math.abs(x) < 5 && Math.abs(z) < 4) || Math.hypot(x - SX, z - SZ) < 2.45 || (Math.abs(x - BX) < 4.5 && Math.abs(z - BZ) < 3.5) || (Math.abs(x - CX) < CW / 2 && Math.abs(z - CZ) < CD / 2) ? .3 : 0; }
+     var OBST = [[TABLE.x, TABLE.z, 1.15], [KET.x, KET.z, .45], [-4.6, -3.6, .35], [4.6, -3.6, .35], [-4.6, 3.6, .35], [4.6, 3.6, .35]].concat(OBST2, TREES);
+     // 12/11 키보드와 마우스 둘 다: 모든 버튼은 누를 수 있고, E · Space · Enter = 첫 번째 버튼, 숫자 1~9 = 그 순서 버튼
+     // NPC · 방석 · 놀이 자리 앞에서는 E 또는 Space로 말 걸기/앉기, 아무것도 없으면 Space = 점프, Shift = 달리기
+@@ -453,6 +535,10 @@
        keys[k] = true;
--      if((k === 'e' || k === 'enter' || k === ' ') && !seated && !game && near > -1) sit();
--      else if((k === 'e' || k === 'enter') && !seated && !game && nearSpot) startGame(nearSpot.kind);
--      if(k === 'escape' && seated) standUp();
-+      if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].indexOf(k) > -1) goTo = null;
-+      if(k === 'escape' && game){ quitGame(); return; }
-+      if(e.repeat || (game && game.kind === 'pour')) return; // 따르기 놀이는 Space · Enter를 따로 쓴다
-+      sfx.wake();
-+      if(/^[1-9]$/.test(k)){ pressNth(+k); return; }
-+      if(k === 'e' || k === ' ' || k === 'enter'){
-+        if((seated || !$('bgGame').hidden) && pressNth(1)) return;
-+        if(!seated && !game && near > -1){ sit(); return; }
-+        if(!seated && !game && nearSpot){ startGame(nearSpot.kind); return; }
-+        if(k === ' ' && !seated) jump();
-+        return;
-+      }
-+      if(k === 'escape'){
-+        if(seated) standUp();
-+        else if(npcOpen){ closeNpc(); if(nearSpot) $('bgPlay').hidden = false; }
-+        else if(!game && !$('bgGame').hidden) $('bgGame').hidden = true;
-+        return;
-+      }
-       if(k === 'p') takeShot();
-+      if(k === 'm') soundBtn();
-+      if(k === 'r') resetView();
-+      if(k === 't'){ emoOpen = !emoOpen; talkBar(); }
-+      if(k === 'c' && seated) doCheer();
-+    });
-+    addEventListener('keyup', function(e){ keys[keyOf(e)] = false; });
-+    addEventListener('blur', function(){ keys = {}; });
-+
-+    // 점프 (Space · 휴대폰은 점프 버튼)
-+    var jumpY = 0, jumpV = 0;
-+    function jump(){
-+      if(seated || jumpY > .001 || (game && game.kind === 'pour')) return;
-+      jumpV = 4.8; sfx.jump(); send({t: 'jump', id: me.id});
-+    }
-+    $('bgJump').addEventListener('pointerdown', function(e){ e.preventDefault(); sfx.wake(); jump(); });
-+
-+    // ── 카메라: 휠(두 손가락 벌리기) = 가까이/멀리 · 끌기 = 좌우상하로 돌리기 · R = 원래대로 ──
-+    // 클릭(살짝 누르기) = 그곳으로 걸어가기. NPC · 방석 · 놀이 자리를 누르면 걸어가서 바로 말 걸기/앉기/시작
-+    var view = {yaw: 0, pitch: 0, zoom: 1}, ptrs = {}, drag = null, pinch = 0, goTo = null;
-+    function rotY(x, z, a){ var c = Math.cos(a), s = Math.sin(a); return [x * c + z * s, -x * s + z * c]; }
-+    function resetView(){ view.yaw = 0; view.pitch = 0; view.zoom = 1; }
-+    function viewMoved(){ return Math.abs(view.yaw) > .02 || Math.abs(view.pitch) > .02 || Math.abs(view.zoom - 1) > .03; }
-+    canvas.addEventListener('wheel', function(e){
-+      if(!ready) return; e.preventDefault();
-+      view.zoom = Math.max(.4, Math.min(2.6, view.zoom * Math.exp((e.deltaMode ? e.deltaY * 33 : e.deltaY) * .0012)));
-+    }, {passive: false});
-+    canvas.addEventListener('pointerdown', function(e){
-+      if(!ready || (e.pointerType === 'mouse' && e.button !== 0)) return;
-+      sfx.wake(); canvas.focus({preventScroll: true});
-+      ptrs[e.pointerId] = {x: e.clientX, y: e.clientY}; canvas.setPointerCapture(e.pointerId);
-+      var ids = Object.keys(ptrs);
-+      if(ids.length === 1) drag = {id: e.pointerId, x0: e.clientX, y0: e.clientY, moved: false};
-+      else { drag = null; var a = ptrs[ids[0]], b = ptrs[ids[1]]; pinch = Math.hypot(a.x - b.x, a.y - b.y); }
+       if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].indexOf(k) > -1) goTo = null;
+       if(k === 'escape' && game){ quitGame(); return; }
++      // 불멍 중: 걷기 키 · Esc = 일어나기, E · Space는 아무 일도 안 한다
++      if(fireOn && (k === 'escape' || ['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].indexOf(k) > -1)){ fireStop(); return; }
++      if(fireOn && (k === 'e' || k === ' ' || k === 'enter')) return;
++      if(k === 'h' && !e.repeat){ foldHow(); return; }
+       if(e.repeat || (game && game.kind === 'pour')) return; // 따르기 놀이는 Space · Enter를 따로 쓴다
+       sfx.wake();
+       if(/^[1-9]$/.test(k)){ pressNth(+k); return; }
+@@ -474,6 +560,8 @@
+       if(k === 'r') resetView();
+       if(k === 't'){ emoOpen = !emoOpen; talkBar(); }
+       if(k === 'c' && seated) doCheer();
++      if(k === 'z') toggleSkin();
++      if(k === 'b') bgmBtn();
      });
--    addEventListener('keyup', function(e){ keys[e.key.toLowerCase()] = false; });
-+    canvas.addEventListener('pointermove', function(e){
-+      var p = ptrs[e.pointerId];
-+      if(!p){ if(e.pointerType === 'mouse') hover(e); return; }
-+      var dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
-+      var ids = Object.keys(ptrs);
-+      if(ids.length >= 2){
-+        var a = ptrs[ids[0]], b = ptrs[ids[1]], d = Math.hypot(a.x - b.x, a.y - b.y);
-+        if(pinch > 0) view.zoom = Math.max(.4, Math.min(2.6, view.zoom * pinch / Math.max(1, d))); pinch = d; return;
+     addEventListener('keyup', function(e){ keys[keyOf(e)] = false; });
+     addEventListener('blur', function(){ keys = {}; });
+@@ -481,7 +569,7 @@
+     // 점프 (Space · 휴대폰은 점프 버튼)
+     var jumpY = 0, jumpV = 0;
+     function jump(){
+-      if(seated || jumpY > .001 || (game && game.kind === 'pour')) return;
++      if(seated || fireOn || jumpY > .001 || (game && game.kind === 'pour')) return;
+       jumpV = 4.8; sfx.jump(); send({t: 'jump', id: me.id});
+     }
+     $('bgJump').addEventListener('pointerdown', function(e){ e.preventDefault(); sfx.wake(); jump(); });
+@@ -547,6 +635,7 @@
+       var t = pick(e.clientX, e.clientY); stage.classList.toggle('hot', !!(t && (t.spot || t.seat != null)));
+     }
+     function clickAt(cx, cy){
++      if(fireOn){ var t0 = pick(cx, cy); if(t0 && t0.spot && t0.spot.kind === 'fire') return; fireStop(); } // 불멍 중에 다른 곳을 누르면 일어나 그리로 간다
+       if(seated || (game && game.kind === 'pour')) return;
+       var t = pick(cx, cy); if(!t) return;
+       if(game){ if(t.x != null) goTo = {x: t.x, z: pos.z}; return; } // 찻잎 받기: 누른 쪽으로 옆걸음
+@@ -602,6 +691,70 @@
+         g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+         o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + .02);
+       }
++      // ── 12/11(3차) 배경음악: 파일 없이 만든 느긋한 마을 노래 (설이네 마루용으로 새로 지은 가락). 마림바 같은 가락 · 전자피아노 · 베이스 · 셰이커 ──
++      var bgmOn = true, bgmG = null, bar = 0, nextBar = 0, BPM = 84, SPB = 60 / BPM, duck = 1;
++      try { bgmOn = localStorage.getItem('seoli.bgm') !== '0'; } catch(e){}
++      var CHORD = [[53, 57, 60, 64], [50, 53, 57, 60], [55, 58, 62, 65], [48, 52, 55, 58], [57, 60, 64, 67], [50, 53, 57, 60], [55, 58, 62, 65], [53, 57, 60, 64]];
++      var BASS = [41, 38, 43, 36, 45, 38, 43, 41];
++      var MEL = [
++        [[0, 69, .5], [.5, 72, .5], [1, 76, 1], [2, 74, .5], [2.5, 72, .5], [3, 69, 1]],
++        [[0, 65, .5], [.5, 69, .5], [1, 74, 1.5], [2.5, 72, .5], [3, 69, 1]],
++        [[0, 70, .5], [.5, 74, .5], [1, 77, 1], [2, 76, .5], [2.5, 74, .5], [3, 70, .5], [3.5, 69, .5]],
++        [[0, 67, 1], [1, 70, .5], [1.5, 72, .5], [2, 76, 2]],
++        [[0, 76, .5], [.5, 72, .5], [1, 69, 1], [2, 67, .5], [2.5, 69, .5], [3, 72, 1]],
++        [[0, 74, 1.5], [1.5, 77, .5], [2, 76, .5], [2.5, 74, .5], [3, 72, 1]],
++        [[0, 70, .5], [.5, 69, .5], [1, 67, 1], [2, 64, .5], [2.5, 67, .5], [3, 70, 1]],
++        [[0, 69, 1], [1, 67, .5], [1.5, 65, 2.5]]
++      ];
++      function hz(m){ return 440 * Math.pow(2, (m - 69) / 12); }
++      function sw(b){ var f = b % 1; return (Math.floor(b) + (Math.abs(f - .5) < .01 ? .6 : f)) * SPB; } // 살짝 통통 튀는 리듬(스윙)
++      function voice(t, f, dur, vol, type, partial, pv, lp){
++        var o = ac.createOscillator(), g2 = ac.createGain(), end = t + dur; o.type = type; o.frequency.value = f;
++        g2.gain.setValueAtTime(.0001, t); g2.gain.exponentialRampToValueAtTime(vol, t + .012); g2.gain.exponentialRampToValueAtTime(.0001, end);
++        var last = g2; if(lp){ var fl = ac.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = lp; g2.connect(fl); last = fl; }
++        o.connect(g2); last.connect(bgmG); o.start(t); o.stop(end + .05);
++        if(partial){ var o2 = ac.createOscillator(), g3 = ac.createGain(); o2.frequency.value = f * partial; g3.gain.setValueAtTime(.0001, t); g3.gain.exponentialRampToValueAtTime(vol * pv, t + .006); g3.gain.exponentialRampToValueAtTime(.0001, t + Math.min(dur, .35)); o2.connect(g3); g3.connect(bgmG); o2.start(t); o2.stop(t + dur + .05); }
 +      }
-+      if(!drag || drag.id !== e.pointerId) return;
-+      if(!drag.moved && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 6){ drag.moved = true; stage.classList.add('drag'); }
-+      if(drag.moved){ view.yaw -= dx * .0065; view.pitch = Math.max(-.55, Math.min(.95, view.pitch + dy * .005)); }
-+    });
-+    function ptrEnd(e){
-+      if(!ptrs[e.pointerId]) return;
-+      delete ptrs[e.pointerId]; pinch = 0; stage.classList.remove('drag');
-+      if(drag && drag.id === e.pointerId && !drag.moved && e.type === 'pointerup') clickAt(e.clientX, e.clientY);
-+      if(drag && drag.id === e.pointerId) drag = null;
-+    }
-+    canvas.addEventListener('pointerup', ptrEnd); canvas.addEventListener('pointercancel', ptrEnd);
-+    canvas.addEventListener('dblclick', function(){ if(goTo) goTo.run = true; });
-+    var ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), floorPl = new THREE.Plane(new THREE.Vector3(0, 1, 0), -.3), hitV = new THREE.Vector3();
-+    function pick(cx, cy){
-+      var r = canvas.getBoundingClientRect(); ndc.set((cx - r.left) / r.width * 2 - 1, -(cy - r.top) / r.height * 2 + 1);
-+      ray.setFromCamera(ndc, camera);
-+      var objs = [], tag = [];
-+      Object.keys(NPCS).forEach(function(k){ if(NPCS[k].spr){ objs.push(NPCS[k].spr); tag.push({spot: SPOTS.filter(function(s){ return s.kind === k; })[0]}); } });
-+      SPOTS.forEach(function(s){ if(!s.npc && s.g){ objs.push(s.g); tag.push({spot: s}); } });
-+      cushions.forEach(function(c, i){ if(c.visible){ objs.push(c); tag.push({seat: i}); } });
-+      var hits = ray.intersectObjects(objs, true);
-+      if(hits.length){
-+        var o = hits[0].object;
-+        for(var i = 0; i < objs.length; i++){ var q = o; while(q){ if(q === objs[i]) return tag[i]; q = q.parent; } }
++      function shaker(t, vol){
++        var src = ac.createBufferSource(); src.buffer = noiseBuf(); var f = ac.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 6500;
++        var g2 = ac.createGain(); g2.gain.setValueAtTime(.0001, t); g2.gain.exponentialRampToValueAtTime(vol, t + .008); g2.gain.exponentialRampToValueAtTime(.0001, t + .07);
++        src.connect(f); f.connect(g2); g2.connect(bgmG); src.start(t, Math.random()); src.stop(t + .1);
 +      }
-+      if(ray.ray.intersectPlane(floorPl, hitV)) return {x: hitV.x, z: hitV.z};
-+      return null;
-+    }
-+    var hoverT = 0;
-+    function hover(e){
-+      var now = performance.now(); if(now - hoverT < 90 || seated || game) return; hoverT = now;
-+      var t = pick(e.clientX, e.clientY); stage.classList.toggle('hot', !!(t && (t.spot || t.seat != null)));
-+    }
-+    function clickAt(cx, cy){
-+      if(seated || (game && game.kind === 'pour')) return;
-+      var t = pick(cx, cy); if(!t) return;
-+      if(game){ if(t.x != null) goTo = {x: t.x, z: pos.z}; return; } // 찻잎 받기: 누른 쪽으로 옆걸음
-+      if(t.seat != null){
-+        if(near === t.seat){ sit(); return; }
-+        var s = SEATS[t.seat]; goTo = {x: s[0], z: s[1], seat: t.seat};
-+      } else if(t.spot){
-+        if(nearSpot === t.spot){ startGame(t.spot.kind); return; }
-+        goTo = {x: t.spot.x, z: t.spot.z + (t.spot.npc ? 1.1 : 0), spot: t.spot};
-+      } else goTo = {x: t.x, z: t.z};
-+      goTo.t = 0; goTo.best = 1e9; marker(goTo.x, goTo.z);
-+    }
-+    var mark = mesh(new THREE.RingGeometry(.18, .26, 28), new THREE.MeshBasicMaterial({color: 0xffffff, transparent: true, opacity: 0, depthWrite: false}), 0, 0, 0, false);
-+    mark.rotation.x = -Math.PI / 2; scene.add(mark); var markT = 0;
-+    function marker(x, z){ mark.position.set(x, deckY(x, z) + .03, z); markT = 1; }
-     var joyEl = $('bgJoy'), knob = joyEl.querySelector('i'), joyId = null;
-     function joyMove(e){
-       var r = joyEl.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), m = Math.hypot(dx, dy), R = r.width / 2 - 10;
-@@ -393,6 +575,61 @@
-     var sayT = 0;
-     function say(html, sec){ var el = $('bgSay'); el.innerHTML = html; el.hidden = false; sayT = sec || 0; }
- 
-+    // ── 12/11 효과음: 파일 없이 브라우저(Web Audio)로 만든다. 물 끓는 소리 · 따르는 소리 · 찻잎 · 종 · 점프 · 찰칵. M 키로 끄고 켠다 ──
-+    var sfx = (function(){
-+      var ac = null, out = null, nb = null, on = true, boil = null;
-+      try { on = localStorage.getItem('seoli.sound') !== '0'; } catch(e){}
-+      function ctx(){
-+        if(!ac){ var A = window.AudioContext || window.webkitAudioContext; if(!A) return null; try { ac = new A(); } catch(e){ return null; } out = ac.createGain(); out.gain.value = on ? .9 : 0; out.connect(ac.destination); }
-+        if(ac.state === 'suspended') ac.resume(); return ac;
++      function playBar(i, t){
++        var b = i % 8, second = i >= 8, ch = CHORD[b];
++        // 가락: 첫 바퀴는 마림바, 둘째 바퀴는 한 옥타브 위 종소리로 성기게
++        MEL[b].forEach(function(n){
++          if(second && n[0] % 1) return;
++          if(second) voice(t + sw(n[0]), hz(n[1] + 12), 1.4, .045, 'sine', 2.76, .3);
++          else voice(t + sw(n[0]), hz(n[1]), Math.min(.9, n[2] * SPB + .2), .09, 'triangle', 4, .12, 2600);
++        });
++        // 전자피아노: 2 · 4박에 짧게 통통
++        var ch2 = b === 6 ? CHORD[3] : ch; // 일곱째 마디는 3박에서 C7로 넘어간다
++        ch.forEach(function(m){ voice(t + SPB, hz(m), .32, .022, 'sine', 2, .25); });
++        ch2.forEach(function(m){ voice(t + 3 * SPB, hz(m), .32, .022, 'sine', 2, .25); voice(t + sw(2.5), hz(m), .22, .014, 'sine'); });
++        // 베이스: 1박 뿌리음, 3박 다섯째 음
++        voice(t, hz(BASS[b]), SPB * .9, .11, 'triangle', 0, 0, 500);
++        voice(t + 2 * SPB, hz(b === 6 ? 36 : BASS[b] + 7), SPB * .9, .09, 'triangle', 0, 0, 500);
++        for(var e = 0; e < 8; e++) shaker(t + sw(e / 2), e % 2 ? .02 : .011);
 +      }
-+      function noiseBuf(){ if(!nb){ nb = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); var d = nb.getChannelData(0); for(var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } return nb; }
-+      function noise(o){ // {dur, type, f0, f1, q, vol, at, wob}
-+        var c = ctx(); if(!c || !on) return; var t = c.currentTime + (o.at || 0), dur = o.dur;
-+        var src = c.createBufferSource(); src.buffer = noiseBuf(); src.loop = true;
-+        var f = c.createBiquadFilter(); f.type = o.type || 'bandpass'; f.Q.value = o.q || 1; f.frequency.setValueAtTime(o.f0, t); f.frequency.exponentialRampToValueAtTime(o.f1 || o.f0, t + dur);
-+        var g = c.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(o.vol, t + Math.min(.08, dur / 4)); g.gain.setValueAtTime(o.vol, t + dur * .7); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-+        src.connect(f); f.connect(g); g.connect(out);
-+        if(o.wob){ var lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = o.wob; lg.gain.value = o.vol * .5; lfo.connect(lg); lg.connect(g.gain); lfo.start(t); lfo.stop(t + dur); }
-+        src.start(t, Math.random()); src.stop(t + dur + .05);
++      function bgmTick(want){
++        var c = ac; if(!c || c.state !== 'running') return;
++        if(!bgmG){ bgmG = c.createGain(); bgmG.gain.value = .0001; bgmG.connect(out); }
++        var target = on && bgmOn && want > 0 ? .9 * want : .0001;
++        bgmG.gain.setTargetAtTime(target, c.currentTime, .6);
++        if(target < .001){ nextBar = 0; return; }
++        if(nextBar < c.currentTime) nextBar = c.currentTime + .15;
++        while(nextBar < c.currentTime + .5){ playBar(bar, nextBar); bar = (bar + 1) % 16; nextBar += 4 * SPB; }
 +      }
-+      function tone(f0, f1, dur, vol, type, at){
-+        var c = ctx(); if(!c || !on) return; var t = c.currentTime + (at || 0);
-+        var o = c.createOscillator(), g = c.createGain(); o.type = type || 'sine';
-+        o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
-+        g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-+        o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + .02);
++      // ── 모닥불: 낮게 우는 불 소리 + 타닥타닥 튀는 소리 (lv: 0~1, 가까울수록 크다) ──
++      var fire = null;
++      function crack(vol){
++        var t = ac.currentTime + Math.random() * .02, src = ac.createBufferSource(); src.buffer = noiseBuf();
++        var f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1200 + Math.random() * 3800; f.Q.value = .8 + Math.random() * 2;
++        var g2 = ac.createGain(), d = .008 + Math.random() * .035; g2.gain.setValueAtTime(.0001, t); g2.gain.exponentialRampToValueAtTime(vol, t + .002); g2.gain.exponentialRampToValueAtTime(.0001, t + d);
++        src.connect(f); f.connect(g2); g2.connect(out); src.start(t, Math.random() * 1.5); src.stop(t + d + .02);
 +      }
-+      function boilStop(){ if(!boil) return; try { boil.g.gain.setTargetAtTime(.0001, ac.currentTime, .2); boil.src.stop(ac.currentTime + 1); } catch(e){} boil = null; }
-+      return {
-+        wake: function(){ ctx(); },
-+        on: function(){ return on; },
-+        toggle: function(){ on = !on; try { localStorage.setItem('seoli.sound', on ? '1' : '0'); } catch(e){} if(ctx()) out.gain.value = on ? .9 : 0; if(!on) boilStop(); },
-+        // 물 끓이기: 낮게 웅웅대는 소리가 점점 커지고, 보글보글 방울 소리가 점점 잦아진다 (r: 0~1)
-+        boil: function(r, dt){
-+          var c = ctx(); if(!c || !on) return;
-+          if(!boil){
++      function fireStop(){ if(!fire) return; try { fire.g.gain.setTargetAtTime(.0001, ac.currentTime, .3); fire.src.stop(ac.currentTime + 1.5); } catch(e){} fire = null; }
+       function boilStop(){ if(!boil) return; try { boil.g.gain.setTargetAtTime(.0001, ac.currentTime, .2); boil.src.stop(ac.currentTime + 1); } catch(e){} boil = null; }
+       return {
+         wake: function(){ ctx(); },
+@@ -619,6 +772,21 @@
+           if(Math.random() < dt * (1 + r * r * 26)){ var p = 260 + Math.random() * 520 * (.5 + r); tone(p, p * (1.6 + Math.random()), .05 + Math.random() * .05, .035 + r * .07); }
+         },
+         boilStop: boilStop,
++        bgm: function(want){ bgmTick(want); },
++        bgmOn: function(){ return bgmOn; },
++        bgmToggle: function(){ bgmOn = !bgmOn; try { localStorage.setItem('seoli.bgm', bgmOn ? '1' : '0'); } catch(e){} ctx(); },
++        fire: function(lv, dt){
++          var c = ctx(); if(!c || !on || lv <= .01){ fireStop(); return; }
++          if(!fire){
 +            var src = c.createBufferSource(); src.buffer = noiseBuf(); src.loop = true;
-+            var f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 380; var g = c.createGain(); g.gain.value = .0001;
-+            src.connect(f); f.connect(g); g.connect(out); src.start(); boil = {src: src, f: f, g: g};
++            var f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 420; var g2 = c.createGain(); g2.gain.value = .0001;
++            src.connect(f); f.connect(g2); g2.connect(out); src.start(); fire = {src: src, g: g2};
 +          }
-+          boil.g.gain.setTargetAtTime(.025 + r * .11, c.currentTime, .3); boil.f.frequency.setTargetAtTime(300 + r * 500, c.currentTime, .3);
-+          if(Math.random() < dt * (1 + r * r * 26)){ var p = 260 + Math.random() * 520 * (.5 + r); tone(p, p * (1.6 + Math.random()), .05 + Math.random() * .05, .035 + r * .07); }
++          fire.g.gain.setTargetAtTime(.05 * lv * (.8 + Math.random() * .4), c.currentTime, .15);
++          if(Math.random() < dt * (3 + lv * 9)) crack((.05 + Math.random() * .16) * lv);
++          if(Math.random() < dt * .25 * lv){ crack(.28 * lv); setTimeout(function(){ if(fire) crack(.12 * lv); }, 60); } // 가끔 크게 '탁'
 +        },
-+        boilStop: boilStop,
-+        pour: function(dur, hi){ noise({dur: dur || 1.2, type: 'bandpass', f0: hi ? 1500 : 1000, f1: hi ? 2300 : 1600, q: 2.2, vol: .22, wob: 13}); noise({dur: dur || 1.2, type: 'lowpass', f0: 500, f1: 700, vol: .05}); },
-+        leaf: function(){ for(var i = 0; i < 4; i++) noise({dur: .09, type: 'highpass', f0: 3500, q: .7, vol: .08, at: i * .09 + Math.random() * .04}); },
-+        ding: function(k){ k = k || 1; tone(1318 * k, 1310 * k, 1.4, .16); tone(2637 * k, 2630 * k, .8, .05); },
-+        sip: function(){ noise({dur: .45, type: 'bandpass', f0: 2600, f1: 900, q: 3, vol: .12}); noise({dur: .35, type: 'bandpass', f0: 2200, f1: 800, q: 3, vol: .09, at: .5}); },
-+        jump: function(){ tone(330, 660, .16, .07, 'triangle'); },
-+        land: function(){ noise({dur: .08, type: 'lowpass', f0: 400, vol: .06}); },
-+        step: function(){ noise({dur: .05, type: 'lowpass', f0: 650, vol: .025}); },
-+        shutter: function(){ noise({dur: .05, type: 'highpass', f0: 2000, vol: .25}); noise({dur: .06, type: 'highpass', f0: 1500, vol: .2, at: .09}); },
-+        leafGot: function(gold){ tone(gold ? 988 : 784, gold ? 1976 : 1175, .12, .07, 'triangle'); },
-+        bump: function(){ tone(220, 110, .2, .08, 'square'); }
-+      };
-+    })();
-+
++        fireStop: fireStop,
+         pour: function(dur, hi){ noise({dur: dur || 1.2, type: 'bandpass', f0: hi ? 1500 : 1000, f1: hi ? 2300 : 1600, q: 2.2, vol: .22, wob: 13}); noise({dur: dur || 1.2, type: 'lowpass', f0: 500, f1: 700, vol: .05}); },
+         leaf: function(){ for(var i = 0; i < 4; i++) noise({dur: .09, type: 'highpass', f0: 3500, q: .7, vol: .08, at: i * .09 + Math.random() * .04}); },
+         ding: function(k){ k = k || 1; tone(1318 * k, 1310 * k, 1.4, .16); tone(2637 * k, 2630 * k, .8, .05); },
+@@ -633,12 +801,12 @@
+     })();
+ 
      // ── 찻잎 주머니: 차 신선에게 하루 5번 받는다. 차 우리기 · 등산객 데려오기(오목눈이)에 쓴다 ──
-     // have: 가진 찻잎(날을 넘겨도 남는다) · got: 오늘 받은 횟수 · tea: 오늘 다른 사람에게 받은 차 · omok: 오목눈이에게 이미 건넨 찻잎
+-    // have: 가진 찻잎(날을 넘겨도 남는다) · got: 오늘 받은 횟수 · tea: 오늘 다른 사람에게 받은 차 · omok: 오목눈이에게 이미 건넨 찻잎
++    // have: 가진 찻잎(날을 넘겨도 남는다) · got: 오늘 받은 횟수 · tea: 오늘 다른 사람에게 받은 차 · omok: 오목눈이에게 이미 건넨 찻잎 · tt: 지금까지 받은 차 (날을 넘겨도 남는다, 3잔이면 새 모습)
      var LEAF_DAY = 5;
-@@ -422,6 +659,7 @@
-     function standUp(){
-       // 찻잎을 넣고 아직 따르지 않았으면 찻잎을 돌려준다
-       if(st.leafIn && !st.poured){ bag.have++; saveBag(); bagHud(); }
-+      sfx.boilStop(); goTo = null;
-       seated = false; step = null; st.wait = null; $('bgPanel').hidden = true; joyEl.hidden = !touch;
-       var sx = SEATS[mySeat] || SEATS[0], away = Math.hypot(sx[0] - sx[2], sx[1] - sx[3]) || 1; pos.set(sx[0] + (sx[0] - sx[2]) / away * .9, .3, sx[1] + (sx[1] - sx[3]) / away * .9); mySeat = -1; placeSet(-1); seoliPose(false); net.push(true); talkBar(); say('언제든 다시 앉으면 돼라요.', 3);
-     }
-@@ -442,7 +680,7 @@
-     // 시간이 지나야 넘어가는 단계: 막대가 차오르고 남은 초를 보여 준다 (tick에서 확인)
-     function wait(sec, next){ st.wait = {t0: performance.now(), sec: sec, next: next}; setMeter(true); stepLabel(' · ' + sec + '초'); }
-     function go(s){
--      step = s; st.wait = null; acts.innerHTML = ''; setMeter(false); stepLabel();
-+      step = s; st.wait = null; sfx.boilStop(); acts.innerHTML = ''; setMeter(false); stepLabel();
-       var tip = $('bgTip');
-       if(s === 'boil'){
-         if(bag.have < 1){
-@@ -452,30 +690,30 @@
-         tip.innerHTML = '설이: 화로에 물부터 올려요. 물이 끓으려면 <b>30초</b> 걸려요.';
-         btn('물 올리기', function(){
-           acts.innerHTML = ''; tip.innerHTML = '설이: 물 끓는 소리 들어 봐요. 잠깐 숨 돌리랑께요.';
--          wait(BOIL_SEC, function(){ say('설이: 펄펄 끓었어요.', 1.6); go('cool'); });
-+          wait(BOIL_SEC, function(){ say('설이: 펄펄 끓었어요.', 1.6); sfx.ding(1); go('cool'); });
-         });
-       }
-       if(s === 'cool'){
-         tip.innerHTML = '설이: 끓은 물을 <b>숙우</b>에 옮겨 살짝 식혀요.';
--        btn('숙우에 옮기기', function(){ sukWater.visible = true; go('leaf'); });
-+        btn('숙우에 옮기기', function(){ sukWater.visible = true; sfx.pour(1.1); go('leaf'); });
-       }
-       if(s === 'leaf'){
-         tip.innerHTML = '설이: 다관에 스승님 찻잎을 넣어요. 찻잎 <b>1장</b>을 써요. (가진 찻잎 ' + bag.have + '장)';
-         btn('찻잎 넣기', function(){
-           if(bag.have < 1){ say('설이: 찻잎이 다 떨어졌어요.', 2); return; }
--          bag.have--; saveBag(); bagHud(); st.leafIn = true; dropLeaves(); acts.innerHTML = '';
-+          bag.have--; saveBag(); bagHud(); st.leafIn = true; dropLeaves(); sfx.leaf(); acts.innerHTML = '';
-           setTimeout(function(){ if(step === 'leaf') go('steep'); }, 700);
-         });
-       }
-       if(s === 'steep'){
-         tip.innerHTML = '설이: 식힌 물을 다관에 부었어요. <b>10초</b>만 우려요.';
--        sukWater.visible = false; potTea.visible = true;
--        wait(STEEP_SEC, function(){ say('설이: 빛깔 곱다잉. 잘 우러났어요.', 2); go('pour'); });
-+        sukWater.visible = false; potTea.visible = true; sfx.pour(1);
-+        wait(STEEP_SEC, function(){ say('설이: 빛깔 곱다잉. 잘 우러났어요.', 2); sfx.ding(1.5); go('pour'); });
-       }
-       if(s === 'pour'){
-         tip.innerHTML = '설이: 찻잔에 따라요.';
-         btn('찻잔에 따르기', function(){
--          st.poured = true; cups.forEach(function(c){ c.fill = 1; c.tea.visible = true; }); acts.innerHTML = '';
-+          st.poured = true; cups.forEach(function(c){ c.fill = 1; c.tea.visible = true; }); sfx.pour(1.3, true); acts.innerHTML = '';
-           setTimeout(function(){ if(step === 'pour') go('done'); }, 500);
-         });
-       }
-@@ -485,7 +723,7 @@
-       acts.innerHTML = '';
-       $('bgTip').innerHTML = '설이: 한 잔 다 우렸어요. 내가 마셔도 되고, 마루에 있는 사람한테 <b>건네도</b> 돼요.';
-       btn('내가 마시기', function(){
--        st.sip = 1.6; T('brew-done', '우려요: 한 잔 마심', true);
-+        st.sip = 1.6; sfx.sip(); T('brew-done', '우려요: 한 잔 마심', true);
-         say('설이: 후— 이제 좀 쉬어 가요.', 3); afterTea('내가 마신 한 잔', '따뜻할 때 한 모금. 오늘도 수고했어요.');
-       });
-       btn('다른 사람에게 주기', giveList, 'ghost');
-@@ -502,7 +740,7 @@
-     }
-     function giveTea(id){
-       var p = peers[id]; if(!p){ giveList(); return; }
--      send({t: 'gift', id: me.id, to: id}); T('brew-gift', '우려요: 차 건넴', true);
-+      send({t: 'gift', id: me.id, to: id}); sfx.ding(1.5); T('brew-gift', '우려요: 차 건넴', true);
-       bubble(myBubble, CHEER);
-       var who = nameOf(p.nm, p.n);
-       say('설이: ' + who + ' 님께 차 한 잔 건넸어요.', 3); afterTea(who + ' 님께 건넨 한 잔', '마음까지 따뜻하게 닿았을 거예요.');
-@@ -523,9 +761,10 @@
-       }
-     }
-     // 차 단계 시간 흐름 (tick에서 부른다)
--    function teaTick(){
-+    function teaTick(dt){
-       if(!st.wait) return 0;
-       var el = (performance.now() - st.wait.t0) / 1000, r = Math.min(1, el / st.wait.sec);
-+      if(step === 'boil') sfx.boil(r, dt);
-       fill.style.width = r * 100 + '%'; stepLabel(' · ' + Math.max(0, Math.ceil(st.wait.sec - el)) + '초');
-       if(step === 'steep') potTea.material.color.copy(teaPale).lerp(teaGood, r);
-       if(r >= 1){ var nx = st.wait.next; st.wait = null; nx(); return 1; }
-@@ -622,17 +861,18 @@
+     function dayKey(){ var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+     var bag = (function(){
+       var b = {}; try { b = JSON.parse(localStorage.getItem('seoli.bag') || '{}') || {}; } catch(e){}
+-      var o = {d: b.d, got: b.got | 0, have: Math.max(0, b.have | 0), tea: b.tea | 0, omok: b.omok | 0};
++      var o = {d: b.d, got: b.got | 0, have: Math.max(0, b.have | 0), tea: b.tea | 0, omok: b.omok | 0, tt: Math.max(b.tt | 0, b.tea | 0)};
+       if(o.d !== dayKey()){ o.d = dayKey(); o.got = 0; o.tea = 0; }
+       return o;
+     })();
+@@ -854,7 +1022,7 @@
+       if(m.t === 'bye') return dropPeer(m.id);
+       var p = peers[m.id];
+       if(m.t === 'p'){
+-        var n = num(m.n, 1, 99), x = num(m.x, -26, 26), z = num(m.z, -7, 13), s = num(m.s, -1, SEATS.length - 1);
++        var n = num(m.n, 1, 99), x = num(m.x, -26, 37), z = num(m.z, -7, 13), s = num(m.s, -1, SEATS.length - 1);
+         if(n == null || x == null || z == null || s == null) return;
+         var nm = cleanName(m.nm);
+         if(!p){ p = peers[m.id] = addPeer(m.id, Math.round(n), nm); p.x = p.tx = x; p.z = p.tz = z; hud(); }
+@@ -863,7 +1031,7 @@
          p.b = {leaf: bl == null ? 0 : Math.round(bl), pour: bp == null ? 0 : Math.round(bp)};
          if(p.b.leaf !== ob.leaf || p.b.pour !== ob.pour) board();
          var tg = num(m.tg, 0, 999); p.tg = tg == null ? 0 : Math.round(tg); teaBadge(p.badge, p.tg);
--        p.tx = x; p.tz = z; p.s = Math.round(s); p.d = m.d === -1 ? -1 : 1; p.last = performance.now();
-+        p.tx = x; p.tz = z; p.s = Math.round(s); p.d = m.d === -1 ? -1 : 1; p.run = m.r === 1; p.last = performance.now();
+-        p.tx = x; p.tz = z; p.s = Math.round(s); p.d = m.d === -1 ? -1 : 1; p.run = m.r === 1; p.last = performance.now();
++        p.tx = x; p.tz = z; p.s = Math.round(s); p.d = m.d === -1 ? -1 : 1; p.run = m.r === 1; p.skin = m.k === 1; p.fire = m.f === 1; p.last = performance.now();
          if(seated && p.s === mySeat && m.id < me.id){ standUp(); say('설이: ' + nameOf(p.nm, p.n) + ' 님이 먼저 앉았네요. 다른 방석으로 가요.', 3); }
          return;
        }
-       if(!p) return;
-+      if(m.t === 'jump'){ if(!p.jy) p.jv = 4.8; return; }
-       if(m.t === 'emo'){ var i = num(m.i, 0, EMO.length - 1); if(i != null) bubble(p.bb, Math.round(i)); }
-       if(m.t === 'score'){ var sv = num(m.v, 0, m.g === 'pour' ? 300 : 999); if(sv != null && (m.g === 'leaf' || m.g === 'pour')){ p.b = p.b || {}; p.b[m.g] = Math.max(p.b[m.g] || 0, Math.round(sv)); board(); bubble(p.bb, EMO.indexOf('🎉')); } }
+@@ -874,8 +1042,8 @@
        if(m.t === 'gift' && m.to === me.id){
          // 같은 사람이 보낸 차는 20초에 한 번만 센다 (차 한 잔 우리는 데 40초 넘게 걸린다)
          var nowG = performance.now(); if(nowG - p.gotGift < 20000) return; p.gotGift = nowG;
--        bagCheck(); bag.tea++; saveBag(); teaBadge(myBadge, bag.tea); bubble(myBubble, CHEER); bubble(p.bb, CHEER);
-+        bagCheck(); bag.tea++; saveBag(); teaBadge(myBadge, bag.tea); bubble(myBubble, CHEER); bubble(p.bb, CHEER); sfx.ding(1.5); sfx.ding(2);
-         say('설이: <b>' + nameOf(p.nm, p.n) + '</b> 님이 차 한 잔을 건넸어요. 오늘 받은 차 ' + bag.tea + '잔.', 4);
+-        bagCheck(); bag.tea++; saveBag(); teaBadge(myBadge, bag.tea); bubble(myBubble, CHEER); bubble(p.bb, CHEER); sfx.ding(1.5); sfx.ding(2);
+-        say('설이: <b>' + nameOf(p.nm, p.n) + '</b> 님이 차 한 잔을 건넸어요. 오늘 받은 차 ' + bag.tea + '잔.', 4);
++        bagCheck(); bag.tea++; bag.tt++; saveBag(); teaBadge(myBadge, bag.tea); bubble(myBubble, CHEER); bubble(p.bb, CHEER); sfx.ding(1.5); sfx.ding(2);
++        say('설이: <b>' + nameOf(p.nm, p.n) + '</b> 님이 차 한 잔을 건넸어요. 오늘 받은 차 ' + bag.tea + '잔.' + (!skin.has && bag.tt >= SKIN_TEA ? '<br>차를 ' + SKIN_TEA + '번 받았네요. <b>차 신선</b> 스승님께 가 봐요.' : ''), 5);
          net.push(true); T('brew-gift-got', '우려요: 차 받음');
          return;
-@@ -645,13 +885,21 @@
-       for(var id in peers){
-         var p = peers[id];
-         if(now - p.last > 8000){ dropPeer(id); continue; }
-+        // 12/11 찻잎 받기 · 따르기 놀이 중에는 다른 사람을 숨긴다
-+        p.g.visible = !game;
-         var dx = p.tx - p.x, dz = p.tz - p.z, mv = Math.hypot(dx, dz) > .03;
-         p.x += dx * Math.min(1, dt * 8); p.z += dz * Math.min(1, dt * 8);
--        p.g.position.set(p.x, deckY(p.x, p.z), p.z);
-+        if(p.jv || p.jy > 0){ p.jv = (p.jv || 0) - 14 * dt; p.jy = Math.max(0, (p.jy || 0) + p.jv * dt); if(!p.jy && p.jv < 0) p.jv = 0; }
-+        p.g.position.set(p.x, deckY(p.x, p.z) + (p.jy || 0), p.z);
-         var quiet = area === 'solo' && !(Math.hypot(p.x - SX, p.z - SZ) < 6.5); p.mat.opacity = quiet ? .3 : 1; p.mat.transparent = true; p.label.visible = p.label.visible && !quiet; if(quiet) p.bb.s.visible = false;
+       }
+@@ -897,12 +1065,15 @@
          var sitNow = p.s > -1;
--        p.sit = sitNow; p.mat.map = sitNow ? sitTex : mv ? walkFrame(now / 1000) : standTex;
-+        // 내 화면 기준으로 안쪽(위)으로 걸어가면 뒷모습, 달리면 달리는 그림
-+        if(mv){ var vs = rotY(dx, dz, -view.yaw), vm = Math.hypot(vs[0], vs[1]) || 1; p.look = vs[1] / vm < -.38 && Math.abs(vs[1]) >= Math.abs(vs[0]) * .6 ? 'back' : 'front'; }
-+        var pbk = !sitNow && p.look === 'back' && backTex, prun = !sitNow && mv && p.run && runTex && !pbk;
-+        p.sit = sitNow; p.mat.map = sitNow ? sitTex : pbk ? backTex : prun ? runTex : mv ? walkFrame(now / 1000) : standTex;
+         // 내 화면 기준으로 안쪽(위)으로 걸어가면 뒷모습, 달리면 달리는 그림
+         if(mv){ var vs = rotY(dx, dz, -view.yaw), vm = Math.hypot(vs[0], vs[1]) || 1; p.look = vs[1] / vm < -.38 && Math.abs(vs[1]) >= Math.abs(vs[0]) * .6 ? 'back' : 'front'; }
+-        var pbk = !sitNow && p.look === 'back' && backTex, prun = !sitNow && mv && p.run && runTex && !pbk;
+-        p.sit = sitNow; p.mat.map = sitNow ? sitTex : pbk ? backTex : prun ? runTex : mv ? walkFrame(now / 1000) : standTex;
++        if(p.fire) p.look = 'back';
++        // 스프라이트는 음수 크기로 뒤집히지 않으니 왼쪽(p.d = -1)이면 왼쪽 그림을 쓴다
++        var pbw = !sitNow && p.skin && bowlTex, pbk = !sitNow && !pbw && p.look === 'back' && backTex, prun = !sitNow && !pbw && mv && p.run && runTex && !pbk;
++        p.sit = sitNow; p.mat.map = sitNow ? sitTex : pbw ? (p.d < 0 ? bowlLTex : bowlTex) : pbk ? backTex : prun ? (p.d < 0 ? runLTex : runTex) : mv ? walkFrame(now / 1000) : standTex;
          if(sitNow){ p.spr.scale.set(TW, TH, 1); p.spr.position.y = 0; }
-+        else if(pbk){ p.spr.scale.set(SH * .95 * aspect(backTex, .716) * p.d, SH * .95, 1); p.spr.position.y = mv ? Math.abs(Math.sin(now / 111)) * .04 : 0; }
-+        else if(prun){ p.spr.scale.set(SH * .9 * aspect(runTex, 1.19) * p.d, SH * .9, 1); p.spr.position.y = Math.abs(Math.sin(now / 66)) * .1; }
-         else { p.spr.scale.set(SW * p.d, SH, 1); p.spr.position.y = mv ? Math.abs(Math.sin(now / 111)) * .04 : 0; }
+-        else if(pbk){ p.spr.scale.set(SH * .95 * aspect(backTex, .716) * p.d, SH * .95, 1); p.spr.position.y = mv ? Math.abs(Math.sin(now / 111)) * .04 : 0; }
+-        else if(prun){ p.spr.scale.set(SH * .9 * aspect(runTex, 1.19) * p.d, SH * .9, 1); p.spr.position.y = Math.abs(Math.sin(now / 66)) * .1; }
+-        else { p.spr.scale.set(SW * p.d, SH, 1); p.spr.position.y = mv ? Math.abs(Math.sin(now / 111)) * .04 : 0; }
++        else if(pbw){ p.spr.scale.set(SH * .8 * aspect(bowlTex, 1.1), SH * .8, 1); p.spr.position.y = mv ? Math.abs(Math.sin(now / (p.run ? 66 : 95))) * .08 : 0; }
++        else if(pbk){ p.spr.scale.set(SH * .95 * aspect(backTex, .716), SH * .95, 1); p.spr.position.y = mv ? Math.abs(Math.sin(now / 111)) * .04 : 0; }
++        else if(prun){ p.spr.scale.set(SH * .9 * aspect(runTex, 1.19), SH * .9, 1); p.spr.position.y = Math.abs(Math.sin(now / 66)) * .1; }
++        else { p.spr.scale.set(SW, SH, 1); p.spr.position.y = mv ? Math.abs(Math.sin(now / 111)) * .04 : 0; }
          if(p.cheer > 0){ p.cheer -= dt; p.spr.position.y += Math.sin((1 - p.cheer) * Math.PI * 3) * .05; }
          p.label.position.y = sitNow ? 1.7 : 2.05; p.bb.s.position.y = sitNow ? 1.5 : 1.35;
-@@ -660,13 +908,13 @@
-         p.badge.visible = p.tg > 0 && !p.bb.s.visible && !quiet; p.badge.position.y = (sitNow ? 1.7 : 2.05) + .27;
-       }
-       cushions.forEach(function(c, i){ c.visible = !taken(i); });
--      myLabel.position.y = seated ? 1.7 : 2.05;
-+      myLabel.position.y = seated ? 1.7 : headBasket.visible ? 2.5 : 2.05;
-     }
+         if(p.bb.t > 0){ p.bb.t -= dt; p.bb.s.visible = p.bb.t > 0; }
+@@ -915,8 +1086,8 @@
      var acc = 0, beat = 0, lastSent = '';
      var net = {
        push: function(force){
--        var m = {t: 'p', id: me.id, n: me.n, nm: me.nm, tg: bag.tea, bl: best ? best.leaf || 0 : 0, bp: best ? best.pour || 0 : 0, x: Math.round(pos.x * 100) / 100, z: Math.round(pos.z * 100) / 100, s: mySeat, d: spr.userData.dir === -1 ? -1 : 1};
--        var key = m.x + ',' + m.z + ',' + m.s + ',' + m.d;
-+        var m = {t: 'p', id: me.id, n: me.n, nm: me.nm, tg: bag.tea, bl: best ? best.leaf || 0 : 0, bp: best ? best.pour || 0 : 0, x: Math.round(pos.x * 100) / 100, z: Math.round(pos.z * 100) / 100, s: mySeat, d: spr.userData.dir === -1 ? -1 : 1, r: spr.userData.run ? 1 : 0};
-+        var key = m.x + ',' + m.z + ',' + m.s + ',' + m.d + ',' + m.r;
+-        var m = {t: 'p', id: me.id, n: me.n, nm: me.nm, tg: bag.tea, bl: best ? best.leaf || 0 : 0, bp: best ? best.pour || 0 : 0, x: Math.round(pos.x * 100) / 100, z: Math.round(pos.z * 100) / 100, s: mySeat, d: spr.userData.dir === -1 ? -1 : 1, r: spr.userData.run ? 1 : 0};
+-        var key = m.x + ',' + m.z + ',' + m.s + ',' + m.d + ',' + m.r;
++        var m = {t: 'p', id: me.id, n: me.n, nm: me.nm, tg: bag.tea, bl: best ? best.leaf || 0 : 0, bp: best ? best.pour || 0 : 0, x: Math.round(pos.x * 100) / 100, z: Math.round(pos.z * 100) / 100, s: mySeat, d: spr.userData.dir === -1 ? -1 : 1, r: spr.userData.run ? 1 : 0, k: bowlOn() ? 1 : 0, f: fireOn ? 1 : 0};
++        var key = m.x + ',' + m.z + ',' + m.s + ',' + m.d + ',' + m.r + ',' + m.k + ',' + m.f;
          if(force || key !== lastSent){ lastSent = key; send(m); beat = 0; }
        },
        tick: function(dt, moving){
-@@ -690,14 +938,16 @@
-       tg.textContent = emoOpen ? '×' : '+'; tg.setAttribute('aria-label', emoOpen ? '이모지 닫기' : '이모지 열기'); tg.title = '이모지';
-       tg.addEventListener('click', function(){ emoOpen = !emoOpen; talkBar(); });
-       box.appendChild(tg);
-+      tg.title = '이모지 (T)';
-+      var vr = document.createElement('button'); vr.type = 'button'; vr.className = 'view-rs'; vr.id = 'bgViewRs'; vr.textContent = '↺ 시점'; vr.title = '카메라 원래대로 (R)'; vr.hidden = !viewMoved();
-+      vr.addEventListener('click', resetView); box.appendChild(vr);
-+      var snd = document.createElement('button'); snd.type = 'button'; snd.className = 'snd'; snd.id = 'bgSnd'; snd.textContent = sfx.on() ? '🔊' : '🔇'; snd.title = '소리 켜기/끄기 (M)'; snd.setAttribute('aria-label', '소리 켜기/끄기');
-+      snd.addEventListener('click', soundBtn); box.appendChild(snd);
+@@ -945,6 +1116,9 @@
+       vr.addEventListener('click', resetView); box.appendChild(vr);
+       var snd = document.createElement('button'); snd.type = 'button'; snd.className = 'snd'; snd.id = 'bgSnd'; snd.textContent = sfx.on() ? '🔊' : '🔇'; snd.title = '소리 켜기/끄기 (M)'; snd.setAttribute('aria-label', '소리 켜기/끄기');
+       snd.addEventListener('click', soundBtn); box.appendChild(snd);
++      var mu = document.createElement('button'); mu.type = 'button'; mu.className = 'snd bgm' + (sfx.bgmOn() ? '' : ' off'); mu.id = 'bgBgm'; mu.textContent = '♪'; mu.title = '배경음악 켜기/끄기 (B)'; mu.setAttribute('aria-label', '배경음악 켜기/끄기'); mu.setAttribute('aria-pressed', sfx.bgmOn());
++      mu.addEventListener('click', bgmBtn); box.appendChild(mu);
++      if(skin.has){ var sb = document.createElement('button'); sb.type = 'button'; sb.className = 'skin'; sb.textContent = skin.on ? '기본 설이' : '밥그릇 설이'; sb.title = '모습 바꾸기 (Z)'; sb.addEventListener('click', toggleSkin); box.appendChild(sb); }
        var cam = document.createElement('button'); cam.type = 'button'; cam.className = 'shot'; cam.textContent = '📷 인증샷'; cam.title = '인증샷 찍기 (P)';
        cam.addEventListener('click', takeShot); box.appendChild(cam);
        if(seated){
--        var c = document.createElement('button'); c.type = 'button'; c.className = 'cheers'; c.textContent = '다 같이 짠';
--        c.addEventListener('click', function(){
--          if(performance.now() - lastTalk < 1200) return; lastTalk = performance.now();
--          cheer = 1; bubble(myBubble, CHEER); send({t: 'cheer', id: me.id}); T('brew-cheer', '우려요: 짠');
--        });
-+        var c = document.createElement('button'); c.type = 'button'; c.className = 'cheers'; c.textContent = '다 같이 짠'; c.title = '다 같이 짠 (C)';
-+        c.addEventListener('click', doCheer);
-         box.appendChild(c);
-       }
-       if(emoOpen){
-@@ -712,6 +962,11 @@
-         box.appendChild(grid);
-       }
+@@ -968,6 +1142,7 @@
+       if(performance.now() - lastTalk < 1200) return; lastTalk = performance.now();
+       cheer = 1; bubble(myBubble, CHEER); send({t: 'cheer', id: me.id}); T('brew-cheer', '우려요: 짠'); sfx.ding(1.2);
      }
-+    function doCheer(){
-+      if(performance.now() - lastTalk < 1200) return; lastTalk = performance.now();
-+      cheer = 1; bubble(myBubble, CHEER); send({t: 'cheer', id: me.id}); T('brew-cheer', '우려요: 짠'); sfx.ding(1.2);
-+    }
-+    function soundBtn(){ sfx.toggle(); var b = $('bgSnd'); if(b) b.textContent = sfx.on() ? '🔊' : '🔇'; say(sfx.on() ? '설이: 소리를 켰어요.' : '설이: 소리를 껐어요.', 1.5); }
++    function bgmBtn(){ sfx.bgmToggle(); var b = $('bgBgm'); if(b){ b.classList.toggle('off', !sfx.bgmOn()); b.setAttribute('aria-pressed', sfx.bgmOn()); } say(sfx.bgmOn() ? '설이: 노래를 틀었어요.' : '설이: 노래를 껐어요.', 1.5); }
+     function soundBtn(){ sfx.toggle(); var b = $('bgSnd'); if(b) b.textContent = sfx.on() ? '🔊' : '🔇'; say(sfx.on() ? '설이: 소리를 켰어요.' : '설이: 소리를 껐어요.', 1.5); }
      addEventListener('pagehide', function(){ send({t: 'bye', id: me.id}); });
      var SUPA = window.SEOLI_SUPA || {};
-     if(SUPA.url && SUPA.key){
-@@ -728,7 +983,7 @@
-       var bc = new BroadcastChannel('seoli-maru'); bc.onmessage = function(e){ onMsg(e.data); };
-       send = function(m){ bc.postMessage(m); }; mode = 'local';
-     }
--    $('bgHud').hidden = false; hud(); bagHud(); talkBar(); net.push(true);
-+    $('bgHud').hidden = false; $('bgTalk').hidden = false; hud(); bagHud(); talkBar(); net.push(true);
+@@ -1009,6 +1184,7 @@
+       scene.add(g2); s.g = g2;
+     });
+     OBST.push([SPOTS[0].x, SPOTS[0].z - .9, .55], [SPOTS[1].x, SPOTS[1].z - .9, .6]);
++    SPOTS.push({kind: 'fire', x: FSEAT[0], z: FSEAT[1], r: 1.1, label: '모닥불 앞에서 불멍하기', g: fireG, talk: true});
  
-     // ── 놀이: 눈 찻잎 받기 · 넘치지 않게 따르기 ─────────────────
-     var LANE_Z = 6.4, SPOTS = [
-@@ -801,7 +1056,7 @@
-     function closeNpc(){ if(npcOpen){ npcOpen = null; if(!game) $('bgGame').hidden = true; } }
-     function npcBox(kind, html){
-       npcOpen = kind; $('bgPlay').hidden = true; $('bgSay').hidden = true; sayT = 0;
--      var b = gameBox(html + '<button type="button" class="bg-npc-x" id="bgNpcX" aria-label="닫기">×</button>');
-+      var b = gameBox(html + '<button type="button" class="bg-npc-x" id="bgNpcX" aria-label="닫기" title="나가기 (Esc)">×</button>');
-       $('bgNpcX').addEventListener('click', function(){ closeNpc(); if(nearSpot){ $('bgPlay').hidden = false; } });
-       return b;
-     }
-@@ -816,7 +1071,7 @@
+     // ── NPC: 차 신선 (왼쪽 끝 대숲 정자) · 집배원 오목눈이 (오른쪽 끝 큰 마루) ─────────────
+     // 그림은 brew/img/*.png. inject.py가 '@img/파일' 자리에 그림 데이터를 넣는다.
+@@ -1069,7 +1245,15 @@
+       npcBox('sage', '<p class="bg-g-top"><b>차 신선</b><span>오늘 ' + bag.got + ' / ' + LEAF_DAY + '번 받음</span></p>' +
+         '<p class="bg-npc-say">“' + line + '”</p>' +
+         '<p class="bg-g-tip">가진 찻잎 <b>' + bag.have + '장</b> · 찻잎은 하루 ' + LEAF_DAY + '번 받을 수 있어요.<br>쓰는 곳: 찻상에서 <b>차 우리기</b> · 오른쪽 큰 마루 오목눈이에게 건네 <b>등산객 데려오기</b></p>' +
+-        '<div class="bg-acts">' + (left > 0 ? '<button type="button" class="bg-btn" id="bgNpcA">찻잎 받기 (' + left + '번 남음)</button>' : '<button type="button" class="bg-btn" disabled>내일 다시 받을 수 있어요</button>') + '</div>');
++        (skin.has ? '<p class="bg-g-tip">새 모습 <b>밥그릇 설이</b>를 받았어요. <kbd>Z</kbd>로 언제든 바꿔요.</p>' : bag.tt >= SKIN_TEA ? '<p class="bg-g-tip">차를 ' + SKIN_TEA + '번 받았어요. 스승님이 <b>새 모습</b>을 주신대요.</p>' : '<p class="bg-g-tip">다른 사람에게 차를 <b>' + SKIN_TEA + '번</b> 받으면 새 모습을 받을 수 있어요. (지금 ' + bag.tt + ' / ' + SKIN_TEA + ')</p>') +
++        '<div class="bg-acts">' + (left > 0 ? '<button type="button" class="bg-btn" id="bgNpcA">찻잎 받기 (' + left + '번 남음)</button>' : '<button type="button" class="bg-btn" disabled>내일 다시 받을 수 있어요</button>') +
++        (skin.has ? '<button type="button" class="bg-btn ghost" id="bgNpcSkin">' + (skin.on ? '원래 모습으로' : '밥그릇 설이로 바꾸기') + '</button>' : bag.tt >= SKIN_TEA ? '<button type="button" class="bg-btn" id="bgNpcSkin">새 모습 받기</button>' : '') + '</div>');
++      var sk = $('bgNpcSkin');
++      if(sk) sk.addEventListener('click', function(){
++        if(skin.has) return toggleSkin();
++        skin.has = 1; skin.on = 1; saveSkin(); net.push(true); talkBar(); bubble(myBubble, EMO.indexOf('✨')); sfx.ding(1.5); T('brew-skin', '우려요: 새 모습 받음', true);
++        sageTalk('차를 세 잔이나 받았구먼. 나눔을 아는 이에게 주는 선물일세. 밥그릇 하나 물고 다녀 보게. Z를 누르면 언제든 바꿔 입을 수 있다네.');
++      });
        var a = $('bgNpcA');
        if(a) a.addEventListener('click', function(){
          bagCheck(); if(bag.got >= LEAF_DAY) return sageTalk();
--        bag.got++; bag.have++; saveBag(); bagHud(); T('brew-leaf-get', '우려요: 차 신선 찻잎 받음', true);
-+        bag.got++; bag.have++; saveBag(); bagHud(); sfx.leaf(); T('brew-leaf-get', '우려요: 차 신선 찻잎 받음', true);
-         bubble(myBubble, EMO.indexOf('🍃'));
-         sageTalk(bag.got >= LEAF_DAY ? '옜네, 오늘 마지막 잎일세. 귀하게 쓰게나.' : '옜네. 김이 오를 때 찻잎이 제일 기뻐한다네.');
-       });
-@@ -919,17 +1174,18 @@
+@@ -1174,22 +1358,23 @@
+ 
+     function gameBox(html){ var b = $('bgGame'); b.innerHTML = html; b.hidden = false; return b; }
      function startGame(kind){
-       if(game || seated) return;
+-      if(game || seated) return;
++      if(game || seated || fireOn) return;
        if(kind === 'sage' || kind === 'omok') return npcTalk(kind);
--      closeNpc();
-+      closeNpc(); $('bgMove').hidden = true;
++      if(kind === 'fire') return fireStart();
+       closeNpc(); $('bgMove').hidden = true;
        $('bgPlay').hidden = true; $('bgSit').hidden = true; $('bgSay').hidden = true; sayT = 0; near = -1;
        T('brew-game-' + kind, '우려요: ' + (kind === 'leaf' ? '찻잎 받기' : '따르기') + ' 시작');
        if(kind === 'leaf'){
          pos.set(0, 0, LANE_Z);
          game = {kind: 'leaf', t: 30, score: 0, items: [], next: .6, stun: 0};
--        gameBox('<p class="bg-g-top"><b id="bgGScore">찻잎 0</b><span id="bgGTime">30초</span></p><p class="bg-g-tip">← → 로 움직여 찻잎을 받아요. <b class="g">금빛 잎</b>은 3점, <b class="s">눈뭉치</b>는 -2점.</p>');
-+        headBasket.visible = true; basketLeaves.forEach(function(l){ headBasket.remove(l); }); basketLeaves = [];
-+        gameBox('<p class="bg-g-top"><b id="bgGScore">찻잎 0</b><span id="bgGTime">30초</span></p><button type="button" class="bg-g-x" id="bgGQuit" title="놀이 그만하고 나가기 (Esc)">나가기 <kbd>Esc</kbd></button><p class="bg-g-tip">머리에 인 <b>바구니</b>로 찻잎을 받아요. ← → (또는 화면 누르기)로 움직이고 <b>Space</b>로 뛰어올라요. <b class="g">금빛 잎</b>은 3점, <b class="s">눈뭉치</b>는 -2점.</p>');
+-        headBasket.visible = true; basketLeaves.forEach(function(l){ headBasket.remove(l); }); basketLeaves = [];
+-        gameBox('<p class="bg-g-top"><b id="bgGScore">찻잎 0</b><span id="bgGTime">30초</span></p><button type="button" class="bg-g-x" id="bgGQuit" title="놀이 그만하고 나가기 (Esc)">나가기 <kbd>Esc</kbd></button><p class="bg-g-tip">머리에 인 <b>바구니</b>로 찻잎을 받아요. ← → (또는 화면 누르기)로 움직이고 <b>Space</b>로 뛰어올라요. <b class="g">금빛 잎</b>은 3점, <b class="s">눈뭉치</b>는 -2점.</p>');
++        headBasket.position.y = bowlOn() ? 1.25 : HEAD_Y; headBasket.visible = true; basketLeaves.forEach(function(l){ headBasket.remove(l); }); basketLeaves = [];
++        gameBox('<p class="bg-g-top"><b id="bgGScore">찻잎 0</b><span id="bgGTime">30초</span></p>' + howTip('머리에 인 <b>바구니</b>로 찻잎을 받아요. ← → (또는 화면 누르기)로 움직이고 <b>Space</b>로 뛰어올라요. <b class="g">금빛 잎</b>은 3점, <b class="s">눈뭉치</b>는 -2점.'));
        } else {
          pos.set(SPOTS[1].x + 1.15, 0, SPOTS[1].z - .75); spr.userData.dir = -1;
          game = {kind: 'pour', round: 0, total: 0, fill: 0, rate: 0, holding: false, drip: 0, line: 0, wait: 0, results: []};
--        gameBox('<p class="bg-g-top"><b id="bgGScore">0점</b><span id="bgGTime">1 / 3잔</span></p>' +
-+        gameBox('<p class="bg-g-top"><b id="bgGScore">0점</b><span id="bgGTime">1 / 3잔</span></p><button type="button" class="bg-g-x" id="bgGQuit" title="놀이 그만하고 나가기 (Esc)">나가기 <kbd>Esc</kbd></button>' +
+-        gameBox('<p class="bg-g-top"><b id="bgGScore">0점</b><span id="bgGTime">1 / 3잔</span></p><button type="button" class="bg-g-x" id="bgGQuit" title="놀이 그만하고 나가기 (Esc)">나가기 <kbd>Esc</kbd></button>' +
++        gameBox('<p class="bg-g-top"><b id="bgGScore">0점</b><span id="bgGTime">1 / 3잔</span></p>' +
            '<div class="bg-cup"><i class="tea" id="bgCupTea"></i><i class="line" id="bgCupLine"></i></div>' +
-           '<p class="bg-g-tip" id="bgGTip">꾹 누르고 있다가 <b>선</b>에서 떼요. 넘치면 0점이에요.</p>' +
+-          '<p class="bg-g-tip" id="bgGTip">꾹 누르고 있다가 <b>선</b>에서 떼요. 넘치면 0점이에요.</p>' +
++          howTip('꾹 누르고 있다가 <b>선</b>에서 떼요. 넘치면 0점이에요.') + '<p class="bg-g-tip" id="bgGTip"></p>' +
            '<button type="button" class="bg-btn" id="bgPourBtn">꾹 눌러 따르기 <kbd>Space</kbd></button>');
-@@ -941,6 +1197,16 @@
-         pourRound();
+         var btn = $('bgPourBtn');
+         var down = function(e){ if(e) e.preventDefault(); if(game && game.kind === 'pour' && !game.wait && !game.holding && !game.drip){ game.holding = true; } };
+@@ -1200,7 +1385,20 @@
        }
      }
-+    // 12/11 놀이 중간에 나가기 (버튼 · Esc): 기록 없이 끝내고 놀이 자리 앞에 선다
-+    $('bgGame').addEventListener('click', function(e){ if(e.target.closest && e.target.closest('#bgGQuit')) quitGame(); });
-+    function quitGame(){
-+      if(!game) return; var kind = game.kind;
-+      if(kind === 'leaf') game.items.forEach(function(it){ scene.remove(it.s); });
-+      if(kind === 'pour' && game.up) game.up();
-+      game = null; nearSpot = null; goTo = null; headBasket.visible = false; $('bgGame').hidden = true;
-+      pos.set(SPOTS[kind === 'leaf' ? 0 : 1].x, 0, LANE_Z + .6); net.push(true);
-+      say('설이: 놀이를 그만뒀어요. 언제든 다시 해요.', 2.5);
+     // 12/11 놀이 중간에 나가기 (버튼 · Esc): 기록 없이 끝내고 놀이 자리 앞에 선다
+-    $('bgGame').addEventListener('click', function(e){ if(e.target.closest && e.target.closest('#bgGQuit')) quitGame(); });
++    // 12/11(3차) 나가기는 화면 오른쪽 위 버튼 하나로 (놀이 · 불멍 둘 다)
++    $('bgExit').addEventListener('click', function(){ if(game) quitGame(); else if(fireOn) fireStop(); });
++    // 놀이 설명: 3초 뒤 저절로 접히고, 누르면(또는 H) 다시 펼친다
++    function howTip(html){
++      clearTimeout(howT); howT = setTimeout(function(){ var h = $('bgHow'); if(h && !h.dataset.touched) foldHow(true); }, 3000);
++      return '<button type="button" class="bg-g-how" id="bgHow" aria-expanded="true" title="놀이 방법 접기/펴기 (H)"><span class="how-full">' + html + '</span><span class="how-mini">? 놀이 방법 보기 <kbd>H</kbd></span></button>';
++    }
++    var howT = 0;
++    function foldHow(auto){
++      var h = $('bgHow'); if(!h) return;
++      var fold = auto === true ? true : !h.classList.contains('fold'); if(auto !== true) h.dataset.touched = '1';
++      h.classList.toggle('fold', fold); h.setAttribute('aria-expanded', !fold);
++    }
++    $('bgGame').addEventListener('click', function(e){ if(e.target.closest && e.target.closest('#bgHow')) foldHow(); });
+     function quitGame(){
+       if(!game) return; var kind = game.kind;
+       if(kind === 'leaf') game.items.forEach(function(it){ scene.remove(it.s); });
+@@ -1209,6 +1407,27 @@
+       pos.set(SPOTS[kind === 'leaf' ? 0 : 1].x, 0, LANE_Z + .6); net.push(true);
+       say('설이: 놀이를 그만뒀어요. 언제든 다시 해요.', 2.5);
+     }
++    // ── 12/11(3차) 불멍: 통나무집 모닥불 앞 방석에 앉아 불을 본다. 걷기 키 · Esc · 나가기 버튼으로 일어난다 ──
++    var fireOn = null, FIRE_LINES = [[25, '설이: 불꽃이 춤추는 것 좀 봐요잉.'], [60, '설이: 벌써 1분이나 멍때렸어요. 더 있어도 돼요.'], [120, '설이: 타닥타닥 소리만 남았네요.']];
++    function fireStart(){
++      if(fireOn || seated || game) return;
++      closeNpc(); goTo = null; near = -1; nearSpot = null; $('bgPlay').hidden = true; $('bgSit').hidden = true; $('bgMove').hidden = true;
++      fireOn = {t: 0, line: 0}; pos.set(FSEAT[0], .3, FSEAT[1]); jumpV = 0; jumpY = 0; net.push(true);
++      T('brew-fire', '우려요: 불멍');
++      say('설이: 타닥타닥. 아무 생각 말고 불만 봐요.', 4);
++    }
++    function fireStop(){
++      if(!fireOn) return; fireOn = null;
++      pos.set(FSEAT[0] + .3, .3, FSEAT[1] + 1.3); net.push(true);
++      say('설이: 몸이 노곤노곤해졌어요. 또 와요.', 2.5);
++    }
++    // 밥그릇 설이 ↔ 기본 모습 (Z)
++    function toggleSkin(){
++      if(!skin.has){ say('설이: 다른 사람에게 차를 ' + SKIN_TEA + '번 받으면 <b>차 신선</b> 스승님이 새 모습을 주셔요. (지금 ' + Math.min(bag.tt, SKIN_TEA) + ' / ' + SKIN_TEA + ')', 3.5); return; }
++      skin.on = !skin.on; saveSkin(); net.push(true); talkBar(); bubble(myBubble, EMO.indexOf('✨')); sfx.leafGot(true);
++      say(skin.on ? '설이: 밥그릇 물고 출발해요.' : '설이: 원래 모습으로 돌아왔어요.', 2);
++      if(npcOpen === 'sage') sageTalk();
 +    }
      function pourRound(){
        game.fill = 0; game.rate = 0; game.drip = 0; game.holding = false; game.wait = 0;
        game.line = .55 + Math.random() * .3;
-@@ -958,7 +1224,7 @@
-     function endGame(){
-       var g = game, kind = g.kind, score = kind === 'leaf' ? g.score : g.total;
-       if(kind === 'leaf') g.items.forEach(function(it){ scene.remove(it.s); });
--      game = null; nearSpot = null;
-+      game = null; nearSpot = null; goTo = null; headBasket.visible = false;
-       var isBest = score > (best[kind] || 0); if(isBest){ best[kind] = score; saveBest(); }
-       send({t: 'score', id: me.id, g: kind, v: score}); net.push(true); board();
-       T('brew-game-end', '우려요: 놀이 끝', true);
-@@ -972,9 +1238,9 @@
-     }
-     addEventListener('keydown', function(e){
-       if(!game || game.kind !== 'pour' || !document.body.classList.contains('view-brew')) return;
--      if(e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); if(!e.repeat) game.down(); }
-+      var k = keyOf(e); if(k === ' ' || k === 'enter'){ e.preventDefault(); if(!e.repeat) game.down(); }
-     });
--    addEventListener('keyup', function(e){ if(game && game.kind === 'pour' && (e.key === ' ' || e.key === 'Enter')) game.up(); });
-+    addEventListener('keyup', function(e){ if(game && game.kind === 'pour' && (keyOf(e) === ' ' || keyOf(e) === 'enter')) game.up(); });
- 
-     function gameTick(dt){
-       if(!game) return;
-@@ -990,10 +1256,11 @@
-         for(var i = game.items.length - 1; i >= 0; i--){
+@@ -1259,7 +1478,7 @@
            var o = game.items[i]; o.s.position.y -= o.v * dt; o.s.position.x += Math.sin(time * 2 + o.w) * dt * .5;
            o.s.material.rotation = Math.sin(time * 3 + o.w) * .5;
--          var y = o.s.position.y;
--          if(y < 1.9 && y > .4 && Math.abs(o.s.position.x - pos.x) < .7){
-+          // 바구니(머리 위) 높이에서 바구니 폭 안에 들어오면 받는다
-+          var y = o.s.position.y, by = pos.y + HEAD_Y + .4;
-+          if(y < by + .3 && y > by - .3 && Math.abs(o.s.position.x - pos.x) < .65){
+           // 바구니(머리 위) 높이에서 바구니 폭 안에 들어오면 받는다
+-          var y = o.s.position.y, by = pos.y + HEAD_Y + .4;
++          var y = o.s.position.y, by = pos.y + headBasket.position.y + .4;
+           if(y < by + .3 && y > by - .3 && Math.abs(o.s.position.x - pos.x) < .65){
              game.score = Math.max(0, game.score + ITEM[o.k].pts); scene.remove(o.s); game.items.splice(i, 1);
--            if(o.k === 'snow'){ game.stun = .6; bubble(myBubble, EMO.indexOf('😵')); } else if(o.k === 'gold') bubble(myBubble, EMO.indexOf('✨'));
-+            if(o.k === 'snow'){ game.stun = .6; bubble(myBubble, EMO.indexOf('😵')); sfx.bump(); } else { if(o.k === 'gold') bubble(myBubble, EMO.indexOf('✨')); sfx.leafGot(o.k === 'gold'); if(basketLeaves.length < 14){ var bl = mesh(new THREE.SphereGeometry(.07, 6, 4), o.k === 'gold' ? M(0xe2b33c) : leafM, (Math.random() - .5) * .5, .26 + basketLeaves.length * .006, (Math.random() - .5) * .5, false); bl.scale.set(1, .35, 1.8); bl.rotation.y = Math.random() * 6; headBasket.add(bl); basketLeaves.push(bl); } }
-             continue;
-           }
-           if(y < -.2){ scene.remove(o.s); game.items.splice(i, 1); }
-@@ -1040,7 +1307,7 @@
-       x.fillText(nameOf(me.nm, me.n) + (bag.tea ? ' · 받은 차 🍵' + bag.tea : '') + ' · ' + day, W - bar * .4, H + bar / 2);
-       var file = 'seoli-maru-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds()) + '.png';
-       var flash = document.createElement('div'); flash.className = 'bg-flash'; stage.appendChild(flash); setTimeout(function(){ flash.remove(); }, 450);
--      bubble(myBubble, EMO.indexOf('📸')); T('brew-photo', '우려요: 인증샷', true);
-+      bubble(myBubble, EMO.indexOf('📸')); sfx.shutter(); T('brew-photo', '우려요: 인증샷', true);
-       c.toBlob(function(blob){
-         shotBusy = false; if(!blob){ say('설이: 사진을 못 찍었어요. 다시 한 번 눌러 봐요.', 2.5); return; }
-         var iOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-@@ -1085,36 +1352,64 @@
-       gEl.classList.toggle('edge', edge); gEl.style.left = x + 'px'; gEl.style.top = y + 'px'; gEl.hidden = false;
+             if(o.k === 'snow'){ game.stun = .6; bubble(myBubble, EMO.indexOf('😵')); sfx.bump(); } else { if(o.k === 'gold') bubble(myBubble, EMO.indexOf('✨')); sfx.leafGot(o.k === 'gold'); if(basketLeaves.length < 14){ var bl = mesh(new THREE.SphereGeometry(.07, 6, 4), o.k === 'gold' ? M(0xe2b33c) : leafM, (Math.random() - .5) * .5, .26 + basketLeaves.length * .006, (Math.random() - .5) * .5, false); bl.scale.set(1, .35, 1.8); bl.rotation.y = Math.random() * 6; headBasket.add(bl); basketLeaves.push(bl); } }
+@@ -1338,8 +1557,9 @@
+     var gV = new THREE.Vector3(), gEl = $('bgGuide'), gTx = $('bgGuideTxt');
+     function guideTick(){
+       var t = null, lbl = '';
+-      if(ready && !seated && !game && !nearSpot && near < 0){
+-        if(bag.have > 0){
++      if(ready && !seated && !game && !fireOn && !nearSpot && near < 0){
++        if(!skin.has && bag.tt >= SKIN_TEA){ t = [NPCS.sage.x, NPCS.sage.h - .15, NPCS.sage.z]; lbl = '차 신선께 새 모습 받기'; }
++        else if(bag.have > 0){
+           var bi = -1, bd = 1e9;
+           SEATS.forEach(function(p, i){ if(taken(i)) return; var d = Math.hypot(pos.x - p[0], pos.z - p[1]); if(d < bd){ bd = d; bi = i; } });
+           if(bi > -1){ t = [SEATS[bi][0], 1.1, SEATS[bi][1]]; lbl = '여기 앉아 차 우리기'; }
+@@ -1367,17 +1587,52 @@
+       el.style.setProperty('--tail', Math.max(16, Math.min(bw - 16, bw / 2 + (x - cx))) + 'px');
      }
  
-+    // 12/11 설이 말풍선: 내 캐릭터 머리 위에 띄운다 (화면 밖으로 나가지 않게 가장자리에 붙인다)
-+    var sayV = new THREE.Vector3();
-+    function sayTick(){
-+      var el = $('bgSay'); if(el.hidden) return;
-+      var hy = headBasket.visible ? 2.45 : seated ? 1.75 : 2.1; hy += bag.tea > 0 ? .55 : .35;
-+      sayV.set(pos.x, pos.y + hy, pos.z).project(camera);
-+      var W = stage.clientWidth, H = stage.clientHeight, bw = el.offsetWidth, bh = el.offsetHeight;
-+      var x = (sayV.x + 1) / 2 * W, y = (1 - sayV.y) / 2 * H;
-+      var cx = Math.max(bw / 2 + 8, Math.min(W - bw / 2 - 8, x)), cy = Math.max(bh + 8, Math.min(H - 12, y));
-+      el.style.left = cx + 'px'; el.style.top = cy + 'px';
-+      el.style.setProperty('--tail', Math.max(16, Math.min(bw - 16, bw / 2 + (x - cx))) + 'px');
++    // ── 12/11(3차) 모닥불 · 통나무집: 불꽃 일렁임, 불티, 불빛 깜빡임, 굴뚝 연기, 소리. 집 안에선 지붕 · 앞벽을 걷고 바깥 빛을 줄인다 ──
++    var cozy = 0, wasBusy = false;
++    function fireTick(dt){
++      var inside = area === 'cabin' || !!fireOn;
++      cabinHide.visible = !inside;
++      cozy += ((inside ? 1 : 0) - cozy) * Math.min(1, dt * 2.5);
++      sun.intensity = 1.6 - cozy * 1.05; hemi.intensity = .95 - cozy * .55;
++      var fl = .8 + Math.sin(time * 9.3) * .08 + Math.sin(time * 23.7) * .06 + Math.random() * .08;
++      fireLight.intensity = (3 + cozy * 3.5) * fl; coal.material.emissiveIntensity = 1.1 + fl * .5;
++      flames.forEach(function(f, i){
++        var u = f.userData, w = Math.sin(time * u.sp + u.ph), w2 = Math.sin(time * u.sp * 1.7 + u.ph * 2);
++        f.scale.set(u.w * (1 + w2 * .12), u.h * (1 + w * .22 + Math.random() * .05), 1);
++        f.position.x = u.x + w2 * .03; f.material.opacity = .75 + w * .2; f.material.rotation = w2 * .08;
++      });
++      var sa = sparks.geometry.attributes.position.array;
++      spT.forEach(function(p, i){
++        p.t += dt * p.v * .5; if(p.t > 1){ p.t = 0; p.x = (Math.random() - .5) * .4; p.z = (Math.random() - .5) * .4; }
++        sa[i * 3] = p.x + Math.sin(time * 3 + p.w) * .12 * p.t; sa[i * 3 + 1] = .2 + p.t * 2.2; sa[i * 3 + 2] = p.z + Math.cos(time * 2 + p.w) * .1 * p.t;
++      });
++      sparks.geometry.attributes.position.needsUpdate = true; sparks.material.opacity = .9;
++      var ma = smoke.geometry.attributes.position.array;
++      for(var q = 0; q < 24; q++){ smT[q] = (smT[q] + dt * .12) % 1; var tq = smT[q]; ma[q * 3] = CX + 1.6 + Math.sin(q * 5 + time * .5) * .3 * tq + tq * .8; ma[q * 3 + 1] = WALL_H + RISE + .8 + tq * 3; ma[q * 3 + 2] = CZ - .6 + Math.cos(q * 3) * .2 * tq; }
++      smoke.geometry.attributes.position.needsUpdate = true;
++      // 소리: 불멍 중엔 가장 크게, 집 안은 크게, 밖은 문에서 멀어질수록 작게
++      var d = Math.hypot(pos.x - FX, pos.z - FZ), lv = fireOn ? 1 : inside ? Math.max(.55, 1 - d * .08) : Math.max(0, .5 - (d - 3) * .08);
++      if(ready) sfx.fire(lv, dt);
++      if(fireOn){
++        fireOn.t += dt; var ln = FIRE_LINES[fireOn.line];
++        if(ln && fireOn.t > ln[0]){ fireOn.line++; say(ln[1], 4); }
++        else if(!ln && fireOn.t > 60 * fireOn.line){ fireOn.line++; say('설이: ' + Math.floor(fireOn.t / 60) + '분째 불멍 중이에요.', 3); }
++      }
++      // 배경음악: 집 안에서는 작게, 불멍 중엔 아주 작게 (불 소리가 들리게). 차 끓일 땐 조금 작게
++      if(ready) sfx.bgm(fireOn ? .12 : inside ? .35 : seated ? .6 : 1);
 +    }
 +
      // 돌리기
      var clock = new THREE.Clock(), time = 0, camPos = new THREE.Vector3(0, 6, 12), camLook = new THREE.Vector3(0, 1, 0);
      function tick(){
        requestAnimationFrame(tick);
--      if(!document.body.classList.contains('view-brew') || document.hidden){ clock.getDelta(); return; }
-+      if(!document.body.classList.contains('view-brew') || document.hidden){ clock.getDelta(); sfx.boilStop(); return; }
+-      if(!document.body.classList.contains('view-brew') || document.hidden){ clock.getDelta(); sfx.boilStop(); return; }
++      if(!document.body.classList.contains('view-brew') || document.hidden){ clock.getDelta(); sfx.boilStop(); sfx.fireStop(); sfx.bgm(0); return; }
        var dt = Math.min(.05, clock.getDelta()); time += dt;
  
        // 걷기
--      var mx = 0, mz = 0, moving = false;
-+      // 12/11 방향키는 화면 기준 (카메라를 돌려도 ↑는 화면 안쪽). 마우스로 누른 곳으로도 걸어간다. Shift = 1.3배 달리기
-+      var mx = 0, mz = 0, moving = false, running = false, sx2 = 0, sz2 = 0;
-       if(ready && !seated && !(game && game.kind === 'pour')){
+       // 12/11 방향키는 화면 기준 (카메라를 돌려도 ↑는 화면 안쪽). 마우스로 누른 곳으로도 걸어간다. Shift = 1.3배 달리기
+       var mx = 0, mz = 0, moving = false, running = false, sx2 = 0, sz2 = 0;
+-      if(ready && !seated && !(game && game.kind === 'pour')){
++      if(ready && !seated && !fireOn && !(game && game.kind === 'pour')){
          if(keys['arrowleft'] || keys['a']) mx -= 1; if(keys['arrowright'] || keys['d']) mx += 1;
          if(keys['arrowup'] || keys['w']) mz -= 1; if(keys['arrowdown'] || keys['s']) mz += 1;
          mx += joy.x; mz += joy.y;
--        if(game){ mz = 0; if(game.stun > 0) mx *= .25; }
--        var m = Math.hypot(mx, mz);
--        if(m > .12){
--          moving = true; mx /= Math.max(1, m); mz /= Math.max(1, m);
--          var nx = pos.x + mx * 3.4 * dt, nz = pos.z + mz * 3.4 * dt;
--          OBST.forEach(function(o){ var dx = nx - o[0], dz = nz - o[1], d = Math.hypot(dx, dz); if(d < o[2]){ nx = o[0] + dx / d * o[2]; nz = o[1] + dz / d * o[2]; } });
-+        var jm = Math.hypot(joy.x, joy.y), inp = Math.hypot(mx, mz) > .12, wx = 0, wz = 0;
-+        if(game){
-+          wx = mx;
-+          if(!inp && goTo){ var gdx = goTo.x - pos.x; if(Math.abs(gdx) > .08) wx = gdx > 0 ? 1 : -1; else goTo = null; }
-+          if(game.stun > 0) wx *= .25;
-+        } else if(inp){ goTo = null; var r2 = rotY(mx, mz, view.yaw); wx = r2[0]; wz = r2[1]; }
-+        else if(goTo){
-+          var gx = goTo.x - pos.x, gz = goTo.z - pos.z, gd = Math.hypot(gx, gz);
-+          goTo.t += dt; if(gd < goTo.best - .03){ goTo.best = gd; goTo.t = 0; }
-+          if(gd < .1 || goTo.t > .7) goTo.done = true;
-+          else { var sl = Math.min(1, gd * 3); wx = gx / gd * sl; wz = gz / gd * sl; }
-+        }
-+        var wm = Math.hypot(wx, wz);
-+        if(wm > .12){
-+          moving = true; wx /= Math.max(1, wm); wz /= Math.max(1, wm);
-+          running = !!(keys['shift'] || jm > .96 || (goTo && goTo.run));
-+          var spd = 3.4 * (running ? RUN_SPEED : 1);
-+          var nx = pos.x + wx * spd * dt, nz = pos.z + wz * spd * dt;
-+          // 나무 · 기둥 · 상 같은 구조물은 지나가지 못하고 둘레를 따라 미끄러진다
-+          OBST.forEach(function(o){ var dx = nx - o[0], dz = nz - o[1], d = Math.hypot(dx, dz); if(d < o[2]){ d = d || .001; nx = o[0] + dx / d * o[2]; nz = o[1] + dz / d * o[2]; } });
-           pos.x = Math.max(-25, Math.min(25, nx)); pos.z = Math.max(-6.5, Math.min(12, nz));
--                  }
-+          var sc2 = game ? [wx, wz] : rotY(wx, wz, -view.yaw); sx2 = sc2[0]; sz2 = sc2[1];
-+        }
+@@ -1401,18 +1656,18 @@
+           var nx = pos.x + wx * spd * dt, nz = pos.z + wz * spd * dt;
+           // 나무 · 기둥 · 상 같은 구조물은 지나가지 못하고 둘레를 따라 미끄러진다
+           OBST.forEach(function(o){ var dx = nx - o[0], dz = nz - o[1], d = Math.hypot(dx, dz); if(d < o[2]){ d = d || .001; nx = o[0] + dx / d * o[2]; nz = o[1] + dz / d * o[2]; } });
+-          pos.x = Math.max(-25, Math.min(25, nx)); pos.z = Math.max(-6.5, Math.min(12, nz));
++          pos.x = Math.max(-25, Math.min(36, nx)); pos.z = Math.max(-6.5, Math.min(12, nz));
+           var sc2 = game ? [wx, wz] : rotY(wx, wz, -view.yaw); sx2 = sc2[0]; sz2 = sc2[1];
+         }
          if(game){ pos.z = LANE_Z; pos.x = Math.max(-3.6, Math.min(3.6, pos.x)); }
--        pos.y = deckY(pos.x, pos.z);
-         var z2 = zoneOf(pos.x, pos.z); if(z2 !== area){ area = z2; if(!game) say(area === 'solo' ? '설이: 대숲 정자예요. <b>차 신선</b> 스승님이 찻잎을 나눠 주셔요. 다른 사람은 흐리게 보여요.' : area === 'big' ? '설이: 여섯이 둘러앉는 큰 마루예요. 오른쪽 끝에 <b>집배원 오목눈이</b>가 있어요.' : '설이: 설이네 마루로 돌아왔어요.', 3); }
+-        var z2 = zoneOf(pos.x, pos.z); if(z2 !== area){ area = z2; if(!game) say(area === 'solo' ? '설이: 대숲 정자예요. <b>차 신선</b> 스승님이 찻잎을 나눠 주셔요. 다른 사람은 흐리게 보여요.' : area === 'big' ? '설이: 여섯이 둘러앉는 큰 마루예요. 오른쪽 끝에 <b>집배원 오목눈이</b>가 있어요.' : '설이: 설이네 마루로 돌아왔어요.', 3); }
++        var z2 = zoneOf(pos.x, pos.z); if(z2 !== area){ area = z2; if(!game) say(area === 'solo' ? '설이: 대숲 정자예요. <b>차 신선</b> 스승님이 찻잎을 나눠 주셔요. 다른 사람은 흐리게 보여요.' : area === 'big' ? '설이: 여섯이 둘러앉는 큰 마루예요. 오른쪽 끝에 <b>집배원 오목눈이</b>가 있어요. 더 가면 <b>통나무집</b>이에요.' : area === 'cabin' ? '설이: 통나무집이에요. 모닥불 소리 들려요?' : '설이: 설이네 마루로 돌아왔어요.', 3); }
          var wasSpot = nearSpot; nearSpot = null;
          if(!game) SPOTS.forEach(function(s){ if(Math.hypot(pos.x - s.x, pos.z - s.z) < (s.r || 1.3)) nearSpot = s; });
          if(nearSpot !== wasSpot){
            var pb3 = $('bgPlay'); pb3.hidden = !nearSpot; if(wasSpot && wasSpot.npc) closeNpc();
            if(nearSpot){
--            pb3.innerHTML = (nearSpot.npc ? nearSpot.label : nearSpot.label + ' 시작') + ' <kbd>E</kbd>';
-+            pb3.innerHTML = (nearSpot.npc ? nearSpot.label : nearSpot.label + ' 시작') + ' <kbd>E</kbd><kbd>Space</kbd>';
-             say({leaf: '설이: 하늘에서 눈 찻잎이 내려와요. 받아 볼라요?', pour: '설이: 찻잔 선까지 딱 맞게 따라 볼라요?', sage: '설이: 스승님! 찻잎 좀 나눠 주셔요.', omok: '설이: 오목눈이한테 찻잎을 주면 산 아래 친구한테 초대장을 전해 줘요.'}[nearSpot.kind], 0);
+-            pb3.innerHTML = (nearSpot.npc ? nearSpot.label : nearSpot.label + ' 시작') + ' <kbd>E</kbd><kbd>Space</kbd>';
+-            say({leaf: '설이: 하늘에서 눈 찻잎이 내려와요. 받아 볼라요?', pour: '설이: 찻잔 선까지 딱 맞게 따라 볼라요?', sage: '설이: 스승님! 찻잎 좀 나눠 주셔요.', omok: '설이: 오목눈이한테 찻잎을 주면 산 아래 친구한테 초대장을 전해 줘요.'}[nearSpot.kind], 0);
++            pb3.innerHTML = (nearSpot.npc || nearSpot.talk ? nearSpot.label : nearSpot.label + ' 시작') + ' <kbd>E</kbd><kbd>Space</kbd>';
++            say({leaf: '설이: 하늘에서 눈 찻잎이 내려와요. 받아 볼라요?', pour: '설이: 찻잔 선까지 딱 맞게 따라 볼라요?', sage: '설이: 스승님! 찻잎 좀 나눠 주셔요.', omok: '설이: 오목눈이한테 찻잎을 주면 산 아래 친구한테 초대장을 전해 줘요.', fire: '설이: 모닥불이에요. 앉아서 불 보며 멍때려 볼라요?'}[nearSpot.kind], 0);
            } else $('bgSay').hidden = true;
          }
-@@ -1124,25 +1419,42 @@
-         $('bgSit').hidden = near < 0;
-         if(near > -1 && wasNear < 0) say('설이: 빈 방석이에요. 앉아서 한 잔 우려 볼라요?', 0);
-         if(near < 0 && wasNear > -1) $('bgSay').hidden = true;
-+        if(goTo){
-+          if(goTo.seat != null && near === goTo.seat){ goTo = null; sit(); }
-+          else if(goTo.spot && nearSpot === goTo.spot){ var gk = goTo.spot.kind; goTo = null; startGame(gk); }
-+          else if(goTo.done && !game) goTo = null;
-+        }
-       }
--      // 설이 몸짓: 걸을 땐 통통 튀고 살짝 기우뚱, 서 있을 땐 숨쉬듯
--      var hop = moving ? Math.abs(Math.sin(time * 9)) * .12 : 0;
--      var breathe = Math.sin(time * 2.2) * .02;
-+      // 점프
-+      if(jumpV || jumpY > 0){ jumpV -= 14 * dt; jumpY = Math.max(0, jumpY + jumpV * dt); if(jumpY === 0 && jumpV < 0){ jumpV = 0; sfx.land(); } }
-+      if(!seated) pos.y = deckY(pos.x, pos.z) + jumpY;
-+      blob.position.y = .02 - jumpY;
-+      markT = Math.max(0, markT - dt * 1.4); mark.material.opacity = markT * .8; mark.scale.setScalar(1 + (1 - markT) * .8); mark.visible = markT > 0;
-+      // 설이 몸짓: 걸을 땐 통통 튀고 살짝 기우뚱, 달릴 땐 달리는 그림으로 더 크게, 위(화면 안쪽)로 갈 땐 뒷모습
-+      var breathe = Math.sin(time * 2.2) * .02, ph = time * (running ? 15 : 9);
-+      var hop = moving && !jumpY ? Math.abs(Math.sin(ph)) * (running ? .2 : .12) : 0;
-+      if(moving && !game){ var sm = Math.hypot(sx2, sz2) || 1; look = sz2 / sm < -.38 && Math.abs(sz2) >= Math.abs(sx2) * .6 ? 'back' : 'front'; }
-+      if(game || seated) look = 'front';
+         var wasNear = near; near = -1;
+@@ -1437,20 +1692,23 @@
+       var hop = moving && !jumpY ? Math.abs(Math.sin(ph)) * (running ? .2 : .12) : 0;
+       if(moving && !game){ var sm = Math.hypot(sx2, sz2) || 1; look = sz2 / sm < -.38 && Math.abs(sz2) >= Math.abs(sx2) * .6 ? 'back' : 'front'; }
+       if(game || seated) look = 'front';
++      if(fireOn) look = 'back';
        if(seated){
          var sip = st.sip > 0 ? Math.sin(Math.min(1, 1.6 - st.sip) * Math.PI) * .06 : 0;
          if(st.sip > 0) st.sip -= dt;
          spr.position.y = sip; spr.scale.set(TW, TH * (1 + breathe * .6), 1); sprMat.rotation = 0;
        } else {
--        spr.position.y = hop * .3;
--        var dir = mx < -.1 ? -1 : mx > .1 ? 1 : (spr.userData.dir || 1); spr.userData.dir = dir;
--        spr.scale.set(SW * dir, SH * (1 + (moving ? 0 : breathe)), 1);
--        sprMat.map = moving ? walkFrame(time) : standTex;
--        sprMat.rotation = 0;
-+        var bk = look === 'back' && backTex, tx3, w3 = SW, h3 = SH;
-+        if(bk){ tx3 = backTex; h3 = SH * .95; w3 = h3 * aspect(backTex, .716); }
-+        else if(running && runTex){ tx3 = runTex; h3 = SH * .9; w3 = h3 * aspect(runTex, 1.19); }
+-        var bk = look === 'back' && backTex, tx3, w3 = SW, h3 = SH;
+-        if(bk){ tx3 = backTex; h3 = SH * .95; w3 = h3 * aspect(backTex, .716); }
+-        else if(running && runTex){ tx3 = runTex; h3 = SH * .9; w3 = h3 * aspect(runTex, 1.19); }
+-        else tx3 = moving ? walkFrame(time) : standTex;
+-        spr.position.y = hop * (running ? .6 : .3);
++        // 12/11(3차) 스프라이트는 음수 크기로 뒤집히지 않는다: 왼쪽으로 갈 땐 왼쪽 그림(달리기 · 밥그릇 설이)을 쓴다
+         var dir = sx2 < -.1 ? -1 : sx2 > .1 ? 1 : (spr.userData.dir || 1); spr.userData.dir = dir;
+-        spr.scale.set(w3 * dir, h3 * (1 + (moving ? 0 : breathe)), 1);
++        var bw = bowlOn(), bk = !bw && look === 'back' && backTex, tx3, w3 = SW, h3 = SH;
++        if(bw){ tx3 = dir < 0 ? bowlLTex : bowlTex; h3 = SH * .8; w3 = h3 * aspect(bowlTex, 1.1); }
++        else if(bk){ tx3 = backTex; h3 = SH * .95; w3 = h3 * aspect(backTex, .716); }
++        else if(running && runTex){ tx3 = dir < 0 ? runLTex : runTex; h3 = SH * .9; w3 = h3 * aspect(runTex, 1.19); }
 +        else tx3 = moving ? walkFrame(time) : standTex;
-+        spr.position.y = hop * (running ? .6 : .3);
-+        var dir = sx2 < -.1 ? -1 : sx2 > .1 ? 1 : (spr.userData.dir || 1); spr.userData.dir = dir;
-+        spr.scale.set(w3 * dir, h3 * (1 + (moving ? 0 : breathe)), 1);
-+        sprMat.map = tx3;
-+        sprMat.rotation = moving && (running || bk) ? Math.sin(ph) * (running ? .07 : .05) : 0;
++        spr.position.y = hop * (running ? .6 : bw ? .5 : .3);
++        spr.scale.set(w3, h3 * (1 + (moving ? 0 : breathe)), 1);
+         sprMat.map = tx3;
+-        sprMat.rotation = moving && (running || bk) ? Math.sin(ph) * (running ? .07 : .05) : 0;
++        sprMat.rotation = moving && (running || bk || bw) ? Math.sin(ph) * (running ? .07 : .05) * (bw ? dir * .6 : 1) : 0;
        }
--      blob.scale.set(seated ? .9 : 1 - hop * 1.5, .6, 1);
-+      spr.userData.run = running; spr.userData.look = look;
-+      blob.scale.set(seated ? .9 : (1 - hop * 1.5) * (1 - Math.min(.5, jumpY * .4)), .6, 1);
- 
-       // 단계별 화면 (물 끓이기 · 우리기는 시간이 지나야 넘어간다)
--      var wr = teaTick();
-+      var wr = teaTick(dt);
-       cups.forEach(function(c){ c.tea.position.y = .01 + c.fill * .05; c.tea.material.color.copy(potTea.material.color); });
-       var heat = step === 'boil' ? (st.wait ? wr : 0) : step === 'cool' ? 1 : step === 'leaf' ? .6 : .15;
-       ember.material.emissiveIntensity = .5 + heat * 1.2 + Math.sin(time * 6) * .1;
-@@ -1158,9 +1470,9 @@
+       spr.userData.run = running; spr.userData.look = look;
+       blob.scale.set(seated ? .9 : (1 - hop * 1.5) * (1 - Math.min(.5, jumpY * .4)), .6, 1);
+@@ -1470,11 +1728,11 @@
+       for(q = 0; q < 500; q++){ sp[q * 3 + 1] -= dt * (.35 + (q % 5) * .06); sp[q * 3] += Math.sin(time + q) * dt * .1; if(sp[q * 3 + 1] < 0) sp[q * 3 + 1] = 14; }
+       snow.geometry.attributes.position.needsUpdate = true;
        if(sayT > 0){ sayT -= dt; if(sayT <= 0) $('bgSay').hidden = true; }
-       gameTick(dt); npcTick(dt, time);
+-      gameTick(dt); npcTick(dt, time);
++      gameTick(dt); npcTick(dt, time); fireTick(dt);
        net.tick(dt, moving); others(dt, time);
--      if(myBubble.t > 0){ myBubble.t -= dt; myBubble.s.visible = myBubble.t > 0; myBubble.s.position.y = seated ? 1.5 : 1.35; }
-+      if(myBubble.t > 0){ myBubble.t -= dt; myBubble.s.visible = myBubble.t > 0; myBubble.s.position.y = seated ? 1.5 : headBasket.visible ? 2.25 : 1.35; }
-       myLabel.visible = !myBubble.s.visible;
--      myBadge.visible = bag.tea > 0 && !myBubble.s.visible; myBadge.position.y = (seated ? 1.7 : 2.05) + .27;
-+      myBadge.visible = bag.tea > 0 && !myBubble.s.visible; myBadge.position.y = myLabel.position.y + .27;
+       if(myBubble.t > 0){ myBubble.t -= dt; myBubble.s.visible = myBubble.t > 0; myBubble.s.position.y = seated ? 1.5 : headBasket.visible ? 2.25 : 1.35; }
+-      myLabel.visible = !myBubble.s.visible;
+-      myBadge.visible = bag.tea > 0 && !myBubble.s.visible; myBadge.position.y = myLabel.position.y + .27;
++      myLabel.visible = !myBubble.s.visible && !fireOn; // 불멍 중엔 이름표를 숨겨 불을 가리지 않는다
++      myBadge.visible = bag.tea > 0 && !myBubble.s.visible && !fireOn; myBadge.position.y = myLabel.position.y + .27;
        if(cheer > 0){ cheer -= dt; spr.position.y += Math.sin((1 - cheer) * Math.PI * 3) * .05; }
  
        // 카메라
-@@ -1173,16 +1485,24 @@
+@@ -1486,6 +1744,7 @@
+         wantLook = new THREE.Vector3((se[0] + TX) / 2, nar ? .6 : .75, (se[1] + TZ) / 2);
        }
        else if(game && game.kind === 'leaf'){ var nar2 = stage.clientWidth < 600; wantPos = new THREE.Vector3(0, nar2 ? 3.6 : 2.9, LANE_Z + (nar2 ? 12.5 : 8.6)); wantLook = new THREE.Vector3(0, nar2 ? 2.6 : 2.3, LANE_Z); }
++      else if(fireOn){ wantPos = new THREE.Vector3(FX + 1.3, 2.4, FZ + 4.6); wantLook = new THREE.Vector3(FX - .2, .85, FZ); } // 왼쪽 앞에 앉은 설이 너머로 불이 보이게
        else if(game && game.kind === 'pour'){ wantPos = new THREE.Vector3(SPOTS[1].x + .5, 2.2, SPOTS[1].z + 3.4); wantLook = new THREE.Vector3(SPOTS[1].x + .5, 2.0, SPOTS[1].z - .8); }
--      else { var far = stage.clientWidth < 600 ? 1.25 : 1; wantPos = new THREE.Vector3(pos.x * .9, pos.y + 2.9 * far, pos.z + 5.0 * far); wantLook = new THREE.Vector3(pos.x, pos.y + 1.0, pos.z - .8); }
--      camPos.lerp(wantPos, Math.min(1, dt * 4)); camLook.lerp(wantLook, Math.min(1, dt * 5));
-+      else { var far = stage.clientWidth < 600 ? 1.25 : 1, py = pos.y - jumpY * .7; wantPos = new THREE.Vector3(pos.x * .9, py + 2.9 * far, pos.z + 5.0 * far); wantLook = new THREE.Vector3(pos.x, py + 1.0, pos.z - .8); }
-+      // 12/11 사용자 시점: 끌어서 돌린 만큼(좌우 yaw · 위아래 pitch), 휠로 당긴 만큼(zoom) 기본 카메라를 바꾼다. 놀이 중에는 기본 시점
-+      if(!game){
-+        var ox = wantPos.x - wantLook.x, oy = wantPos.y - wantLook.y, oz = wantPos.z - wantLook.z, oh = Math.hypot(ox, oz) || 1, orr = Math.hypot(oh, oy);
-+        var el2 = Math.max(.06, Math.min(1.45, Math.atan2(oy, oh) + view.pitch)), hz = rotY(ox / oh, oz / oh, view.yaw), rr = orr * view.zoom;
-+        wantPos.set(wantLook.x + hz[0] * Math.cos(el2) * rr, Math.max(.4, wantLook.y + Math.sin(el2) * rr), wantLook.z + hz[1] * Math.cos(el2) * rr);
-+      }
-+      var vrb = $('bgViewRs'); if(vrb) vrb.hidden = !viewMoved();
-+      camPos.lerp(wantPos, Math.min(1, dt * (drag || pinch ? 10 : 4))); camLook.lerp(wantLook, Math.min(1, dt * 5));
+       else { var far = stage.clientWidth < 600 ? 1.25 : 1, py = pos.y - jumpY * .7; wantPos = new THREE.Vector3(pos.x * .9, py + 2.9 * far, pos.z + 5.0 * far); wantLook = new THREE.Vector3(pos.x, py + 1.0, pos.z - .8); }
+       // 12/11 사용자 시점: 끌어서 돌린 만큼(좌우 yaw · 위아래 pitch), 휠로 당긴 만큼(zoom) 기본 카메라를 바꾼다. 놀이 중에는 기본 시점
+@@ -1499,12 +1758,13 @@
        camera.position.copy(camPos); camera.lookAt(camLook);
        if(moving || seated) $('bgMove').hidden = true;
--      guideTick();
-+      guideTick(); sayTick();
-+      $('bgJump').hidden = !(touch && ready && !seated && !(game && game.kind === 'pour'));
+       guideTick(); sayTick();
++      var busy = !!(game || fireOn); if(busy !== wasBusy){ wasBusy = busy; $('bgExit').hidden = !busy; $('bgTalk').hidden = busy; }
+       $('bgJump').hidden = !(touch && ready && !seated && !(game && game.kind === 'pour'));
        renderer.render(scene, camera);
      }
      tick();
      $('bgCover').hidden = true; ready = true; joyEl.hidden = !touch; canvas.tabIndex = 0;
--    $('bgMove').innerHTML = touch ? '← 동그라미를 끌어서 걸어요' : '<kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> 로 걸어요'; $('bgMove').hidden = false;
-+    $('bgMove').innerHTML = touch ? '← 동그라미를 끌어서 걸어요 (끝까지 밀면 달려요)<br>화면을 끌면 둘러보고, 두 손가락으로 당기면 가까이 봐요' : '<kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> 걷기 · <kbd>Shift</kbd> 달리기 · <kbd>Space</kbd> 점프 · 누른 곳으로 걸어가기<br>끌어서 둘러보기 · 휠로 가까이/멀리 · <kbd>R</kbd> 시점 되돌리기'; $('bgMove').hidden = false;
+-    $('bgMove').innerHTML = touch ? '← 동그라미를 끌어서 걸어요 (끝까지 밀면 달려요)<br>화면을 끌면 둘러보고, 두 손가락으로 당기면 가까이 봐요' : '<kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> 걷기 · <kbd>Shift</kbd> 달리기 · <kbd>Space</kbd> 점프 · 누른 곳으로 걸어가기<br>끌어서 둘러보기 · 휠로 가까이/멀리 · <kbd>R</kbd> 시점 되돌리기'; $('bgMove').hidden = false;
++    $('bgMove').innerHTML = touch ? '← 동그라미를 끌어서 걸어요 (끝까지 밀면 달려요)<br>화면을 끌면 둘러보고, 두 손가락으로 당기면 가까이 봐요' : '<kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> 걷기 · <kbd>Shift</kbd> 달리기 · <kbd>Space</kbd> 점프 · 누른 곳으로 걸어가기<br>끌어서 둘러보기 · 휠로 가까이/멀리 · <kbd>R</kbd> 시점 되돌리기 · <kbd>B</kbd> 노래'; $('bgMove').hidden = false;
      say(bag.have > 0 ? '설이: 어서 와요. 빈 <b>방석</b>에 앉아 한 잔 우려요.' : '설이: 어서 와요. 찻잎부터 받으러 <b>차 신선</b> 스승님께 가 봐요.', 5);
    }
  })();
-diff --git "a/\352\266\214\354\204\261\354\234\244/mvp/brew/section.html" "b/\352\266\214\354\204\261\354\234\244/mvp/brew/section.html"
-index b5cb1e7..36f9d50 100644
+diff --git "a/\354\233\271\355\216\230\354\235\264\354\247\200 \352\262\214\354\236\204 \354\210\230\354\240\225/brew/img/seoli-bowl-left.png" "b/\354\233\271\355\216\230\354\235\264\354\247\200 \352\262\214\354\236\204 \354\210\230\354\240\225/brew/img/seoli-bowl-left.png"
+new file mode 100644
+index 0000000..7f0f7d6
+Binary files /dev/null and "b/\354\233\271\355\216\230\354\235\264\354\247\200 \352\262\214\354\236\204 \354\210\230\354\240\225/brew/img/seoli-bowl-left.png" differ
+diff --git "a/\354\233\271\355\216\230\354\235\264\354\247\200 \352\262\214\354\236\204 \354\210\230\354\240\225/brew/img/seoli-bowl.png" "b/\354\233\271\355\216\230\354\235\264\354\247\200 \352\262\214\354\236\204 \354\210\230\354\240\225/brew/img/seoli-bowl.png"
+new file mode 100644
+index 0000000..d4dacfe
+Binary files /dev/null and "b/\354\233\271\355\216\230\354\235\264\354\247\200 \352\262\214\354\236\204 \354\210\230\354\240\225/brew/img/seoli-bowl.png" differ
+diff --git "a/\354\233\271\355\216\230\354\235\264\354\247\200 \352\262\214\354\236\204 \354\210\230\354\240\225/brew/img/seoli-run-left.png" "b/\354\233\271\355\216\230\354\235\264\354\247\200 \352\262\214\354\236\204 \354\210\230\354\240\225/brew/img/seoli-run-left.png"
+new file mode 100644
+index 0000000..7149b11
+Binary files /dev/null and "b/\354\233\271\355\216\230\354\235\264\354\247\200 \352\262\214\354\236\204 \354\210\230\354\240\225/brew/img/seoli-run-left.png" differ
+diff --git "a/\352\266\214\354\204\261\354\234\244/mvp/brew/section.html" "b/\354\233\271\355\216\230\354\235\264\354\247\200 \352\262\214\354\236\204 \354\210\230\354\240\225/brew/section.html"
+index 36f9d50..90a17a9 100644
 --- "a/\352\266\214\354\204\261\354\234\244/mvp/brew/section.html"
-+++ "b/\352\266\214\354\204\261\354\234\244/mvp/brew/section.html"
-@@ -19,10 +19,13 @@
-         <!-- 12/10: 위 설명글 대신 게임 안에서 이끈다. 다음에 갈 곳 위에 표시, 처음 걷는 법은 한 번만 -->
-         <div class="bg-guide" id="bgGuide" hidden><span class="lbl" id="bgGuideTxt"></span><i class="arw" aria-hidden="true"></i></div>
-         <p class="bg-move" id="bgMove" hidden></p>
--        <div class="bg-hud" id="bgHud" hidden><span id="bgCount"></span><span class="bg-leaf" id="bgLeaf" hidden></span><span class="bg-board" id="bgBoard" hidden></span><div class="bg-talk" id="bgTalk"></div></div>
-+        <div class="bg-hud" id="bgHud" hidden><span id="bgCount"></span><span class="bg-leaf" id="bgLeaf" hidden></span><span class="bg-board" id="bgBoard" hidden></span></div>
-+        <!-- 12/11 이모지 · 인증샷 · 다 같이 짠 · 소리: 오른쪽 위로 옮김 -->
-+        <div class="bg-talk" id="bgTalk" hidden></div>
-+        <button type="button" class="bg-jump" id="bgJump" hidden>점프</button>
++++ "b/\354\233\271\355\216\230\354\235\264\354\247\200 \352\262\214\354\236\204 \354\210\230\354\240\225/brew/section.html"	
+@@ -23,6 +23,8 @@
+         <!-- 12/11 이모지 · 인증샷 · 다 같이 짠 · 소리: 오른쪽 위로 옮김 -->
+         <div class="bg-talk" id="bgTalk" hidden></div>
+         <button type="button" class="bg-jump" id="bgJump" hidden>점프</button>
++        <!-- 12/11(3차) 놀이 · 불멍 중 나가기: 오른쪽 위 (그동안 이모지 · 인증샷 줄은 숨긴다) -->
++        <button type="button" class="bg-exit" id="bgExit" hidden>나가기 <kbd>Esc</kbd></button>
          <button type="button" class="bg-btn bg-sit" id="bgPlay" hidden></button>
          <div class="bg-game" id="bgGame" hidden></div>
--        <button type="button" class="bg-btn bg-sit" id="bgSit" hidden>찻상에 앉기 <kbd>E</kbd></button>
-+        <button type="button" class="bg-btn bg-sit" id="bgSit" hidden>찻상에 앉기 <kbd>E</kbd><kbd>Space</kbd></button>
-         <div class="bg-joy" id="bgJoy" hidden><i></i></div>
-         <div class="bg-panel" id="bgPanel" hidden>
-           <div class="bg-top"><span id="bgStep"></span><button type="button" class="bg-up" id="bgUp">일어나기</button></div>
-diff --git "a/\352\266\214\354\204\261\354\234\244/mvp/brew/style.css" "b/\352\266\214\354\204\261\354\234\244/mvp/brew/style.css"
-index da71747..6f681f6 100644
+         <button type="button" class="bg-btn bg-sit" id="bgSit" hidden>찻상에 앉기 <kbd>E</kbd><kbd>Space</kbd></button>
+diff --git "a/\352\266\214\354\204\261\354\234\244/mvp/brew/style.css" "b/\354\233\271\355\216\230\354\235\264\354\247\200 \352\262\214\354\236\204 \354\210\230\354\240\225/brew/style.css"
+index 6f681f6..1df8cb8 100644
 --- "a/\352\266\214\354\204\261\354\234\244/mvp/brew/style.css"
-+++ "b/\352\266\214\354\204\261\354\234\244/mvp/brew/style.css"
-@@ -114,3 +114,40 @@
-   .bg-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9;animation:bgFlash .45s ease-out}
-   @keyframes bgFlash{0%{opacity:.85}100%{opacity:0}}
-   @media (prefers-reduced-motion:reduce){.bg-flash{animation:none}}
-+  /* 12/11 이모지 · 인증샷 · 다 같이 짠 · 소리 줄: 오른쪽 위 */
-+  .bg-stage > .bg-talk{position:absolute;right:12px;top:12px;left:auto;z-index:3;max-width:min(62%,380px);justify-content:flex-end}
-+  .bg-stage > .bg-talk[hidden]{display:none}
-+  .bg-stage > .bg-talk .bg-emo{order:9}
-+  .bg-talk button.view-rs[hidden]{display:none}
-+  @media (max-width:600px){.bg-stage > .bg-talk{right:8px;top:8px;max-width:calc(100% - 16px)}.bg-hud{top:52px}}
-+  /* 12/11 설이 말: 오른쪽 위 상자 대신 내 캐릭터 머리 위 말풍선 (위치는 game.js가 매 장면 맞춘다) */
-+  .bg-stage .bg-say{right:auto;left:50%;top:40%;transform:translate(-50%,-100%);max-width:min(78%,300px);padding:8px 13px;font-size:14px;line-height:1.45;border-radius:14px;z-index:2;pointer-events:none;box-shadow:0 3px 12px rgba(0,0,0,.16)}
-+  .bg-stage .bg-say::after{content:"";position:absolute;left:var(--tail,50%);bottom:-8px;margin-left:-8px;border-left:8px solid transparent;border-right:8px solid transparent;border-top:9px solid rgba(248,245,238,.95)}
-+  @media (max-width:600px){.bg-stage .bg-say{left:50%;right:auto;top:40%;max-width:min(82%,280px);font-size:13.5px}}
-+  /* 버튼마다 붙는 단축키 표시 */
-+  .bg-btn kbd.hk{font-size:11px;background:rgba(255,255,255,.22);border-radius:5px;padding:0 5px;margin-left:2px}
-+  .bg-btn.ghost kbd.hk{background:rgba(62,91,69,.12)}
-+  @media (pointer:coarse){.bg-btn kbd.hk,.bg-sit kbd{display:none}}
-+  /* 휴대폰 점프 버튼 (조이스틱을 끝까지 밀면 달린다) */
-+  .bg-jump{position:absolute;right:18px;bottom:26px;width:72px;height:72px;border-radius:50%;border:1.5px solid rgba(248,245,238,.85);background:rgba(36,55,43,.55);color:#fff;font:inherit;font-weight:700;font-size:15px;z-index:2}
-+  .bg-jump[hidden]{display:none}
-+  .bg-stage.hot canvas{cursor:pointer}
-+  .bg-stage.drag canvas{cursor:grabbing}
-+  /* 12/11 마우스 커서 밑을 따라 뛰는 설이 (홈페이지 전체, 마우스가 있는 화면만) */
-+  .seoli-cur{position:fixed;left:0;top:0;width:60px;height:auto;z-index:2147483000;pointer-events:none;opacity:0;transition:opacity .2s;transform-origin:50% 90%;will-change:transform;filter:drop-shadow(0 0 .6px rgba(70,50,30,.9)) drop-shadow(0 0 .6px rgba(70,50,30,.6)) drop-shadow(0 3px 3px rgba(0,0,0,.22))}
-+  @media (pointer:fine){
-+    html.seoli-cur-on, html.seoli-cur-on body, html.seoli-cur-on *{cursor:default}
-+    html.seoli-cur-on :is(a,button,[role=tab],label,summary,select,.cup,.good,.door){cursor:pointer}
-+    html.seoli-cur-on :is(input,textarea){cursor:text}
-+    html.seoli-cur-on .bg-stage canvas{cursor:grab}
-+    html.seoli-cur-on .bg-stage.hot canvas{cursor:pointer}
-+    html.seoli-cur-on .bg-stage.drag canvas{cursor:grabbing}
-+  }
-+  .bg-move{white-space:normal;text-align:center;line-height:1.7;max-width:calc(100% - 24px)}
-+  /* 12/11 놀이 중 나가기 버튼 */
-+  .bg-g-top{position:relative}
-+  .bg-g-x{position:absolute;right:-4px;top:-6px;font:inherit;font-size:12.5px;font-weight:700;min-height:32px;padding:0 10px;border-radius:99px;border:1px solid var(--line,#d8d1bf);background:#fff;color:var(--ink);cursor:pointer}
-+  .bg-g-x:hover{background:#f3efe6}
-+  .bg-g-x kbd{font:inherit;font-size:11px;background:rgba(62,91,69,.12);border-radius:5px;padding:0 5px;margin-left:2px}
-+  @media (pointer:coarse){.bg-g-x kbd{display:none}}
-+  .bg-g-top:has(.bg-g-x) span{margin-right:84px}
++++ "b/\354\233\271\355\216\230\354\235\264\354\247\200 \352\262\214\354\236\204 \354\210\230\354\240\225/brew/style.css"	
+@@ -151,3 +151,22 @@
+   .bg-g-x kbd{font:inherit;font-size:11px;background:rgba(62,91,69,.12);border-radius:5px;padding:0 5px;margin-left:2px}
+   @media (pointer:coarse){.bg-g-x kbd{display:none}}
+   .bg-g-top:has(.bg-g-x) span{margin-right:84px}
++
++  /* 12/11(3차) 나가기 버튼: 오른쪽 위 · 놀이 설명 접기 · 배경음악 · 모습 바꾸기 */
++  .bg-stage > .bg-exit{position:absolute;right:12px;top:12px;z-index:5;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:99px;border:0;background:rgba(31,42,36,.86);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.18)}
++  .bg-stage > .bg-exit:hover{background:rgba(31,42,36,.96)}
++  .bg-stage > .bg-exit:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
++  .bg-stage > .bg-exit[hidden]{display:none}
++  .bg-stage > .bg-exit kbd{display:inline-block;min-width:22px;padding:1px 5px;border-radius:5px;background:#fff;color:#1f2a24;font:700 11px/16px sans-serif}
++  @media (max-width:600px){.bg-stage > .bg-exit{right:8px;top:8px}}
++  .bg-game .bg-g-how{display:block;width:100%;margin:6px 0 0;padding:0;border:0;background:none;font:inherit;font-size:13px;line-height:1.5;color:inherit;text-align:center;cursor:pointer}
++  .bg-game .bg-g-how .how-mini{display:none}
++  .bg-game .bg-g-how.fold .how-full{display:none}
++  .bg-game .bg-g-how.fold .how-mini{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;background:rgba(62,91,69,.1);color:var(--pine);font-size:12.5px;font-weight:700}
++  .bg-game .bg-g-how .how-mini kbd{display:inline-block;min-width:18px;padding:0 4px;border-radius:4px;background:#fff;color:#1f2a24;font:700 11px/16px sans-serif;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
++  .bg-game .bg-g-how:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:8px}
++  .bg-game .bg-g-tip:empty{display:none}
++  .bg-talk button.bgm{font-size:17px;width:38px;padding:0}
++  .bg-talk button.bgm.off{opacity:.5;text-decoration:line-through}
++  .bg-talk button.skin{font-weight:700;color:#8a5a1c;border-color:rgba(201,138,58,.8)}
++  .bg-npc-say + .bg-g-tip kbd, .bg-g-tip kbd{display:inline-block;min-width:18px;padding:0 4px;border-radius:4px;background:#fff;color:#1f2a24;font:700 11px/16px sans-serif;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
