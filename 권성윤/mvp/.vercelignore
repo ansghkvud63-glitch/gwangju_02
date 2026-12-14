@@ -8,3 +8,7 @@
 # 12/14 만나요 웹툰 그림 (index.html에 넣지 않고 따로 올림)
 !webtoon
 !webtoon/**
+
+# 12/14 맛봐요 사진 (상품 2 · 차밭 1)
+!taste
+!taste/**

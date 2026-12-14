@@ -1173,6 +1173,41 @@ body.view-shop #shop .sub-links,body.view-shop #shop .main-back{display:none}
 .hero .hero-art{display:none!important}
 /* 12/10 성윤: 상품(데려가요)은 첫 페이지에서 빼고 메뉴 데려가요(#shop)를 눌렀을 때만. QR ?from=card#shop 도 그 화면으로 열림 */
 body:not(.sub-mode) main > section#shop{display:none}
+/* 12/14 성윤: 맛봐요 시안 C (Rishi 느낌) */
+#taste{--gold:#B08A3A}
+#taste .tc-head{text-align:center;margin-bottom:44px}
+#taste .tc-title{font-family:var(--serif);font-size:clamp(40px,6vw,64px);font-weight:700;color:var(--deep);margin:0 0 10px;line-height:1.2;letter-spacing:.04em}
+#taste .tc-head p{margin:0;color:var(--muted);font-size:15px;word-break:keep-all}
+#taste .tc-head p b{color:var(--deep);font-weight:600}
+#taste .tc-pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:980px;margin:0 auto}
+#taste .tc-item{text-align:center}
+#taste .tc-ph{background:#EDE6D6;border-radius:4px;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
+#taste .tc-ph img{width:86%;height:auto;mix-blend-mode:multiply}
+#taste .tc-kind{font-size:12px;letter-spacing:.14em;margin:20px 0 4px;color:var(--pine)}
+#taste .tc-item.ferm .tc-kind,#taste .tc-item.ferm .tc-words{color:var(--gold)}
+#taste .tc-item h3{font-family:var(--serif);font-size:26px;color:var(--deep);margin:0 0 10px}
+#taste .tc-words{font-size:13px;letter-spacing:.12em;color:var(--pine);font-weight:500;margin:0}
+#taste .tc-words i{font-style:normal;color:var(--line);margin:0 8px}
+#taste .tc-line{font-size:14px;color:var(--ink);max-width:340px;margin:12px auto 0;line-height:1.7;word-break:keep-all}
+#taste .tc-origin{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;max-width:980px;margin:88px auto 40px;padding-top:56px;border-top:1px solid var(--line);text-align:left}
+#taste .tc-origin figure{margin:0}
+#taste .tc-origin img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px;display:block}
+#taste .tc-origin figcaption{font-size:11px;color:var(--muted);margin-top:8px}
+#taste .tc-lab{font-size:12px;letter-spacing:.3em;color:var(--jade-d);margin:0 0 10px}
+#taste .tc-place{font-family:var(--serif);font-size:40px;font-weight:700;color:var(--deep);line-height:1.2;margin:0}
+#taste .tc-region{font-size:13px;letter-spacing:.2em;color:var(--muted);margin:8px 0 22px}
+#taste .tc-origin ul{list-style:none;padding:0;margin:0 0 24px;border-top:1px solid var(--line)}
+#taste .tc-origin li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+#taste .tc-origin li span{color:var(--muted)}
+#taste .tc-origin li b{font-weight:600;color:var(--deep);text-align:right}
+#taste .tc-q{font-family:var(--serif);font-size:17px;color:var(--deep);line-height:1.6;margin:0;word-break:keep-all}
+#taste .tc-q cite{display:block;font-family:var(--sans,sans-serif);font-style:normal;font-size:12px;color:var(--muted);margin-top:6px}
+@media (max-width:700px){
+  #taste .tc-pair{grid-template-columns:1fr;gap:44px}
+  #taste .tc-origin{grid-template-columns:1fr;gap:28px;margin-top:64px}
+  #taste .tc-place{font-size:32px}
+}
+
 /* 12/14 성윤: 한 잔 기록 칸 */
 #shop .cup-note{max-width:640px;margin:8px auto 56px;padding:28px 24px;background:#fbf8f1;border:1px solid var(--line);border-radius:14px;text-align:left}
 #shop .cup-note h3{font-family:var(--serif);font-size:22px;color:var(--deep);margin:0 0 6px}
@@ -1494,26 +1529,42 @@ footer .ig-foot:hover{color:#fff}
   <!-- 3-1. 맛 미리 보기: 컵 색으로 차이를, 눌러서 맛을 -->
   <section id="taste">
     <div class="wrap">
-      <!-- 12/11 성윤: 부제 '설이가 마시던 그 차, 무슨 맛일까요?' 뺌 -->
-      <div class="tea-name rv"><strong>춘설차</strong></div>
+      <!-- 12/14 성윤: 맛봐요를 시안 C(Rishi 느낌)로. 소개 한 문장 → 산지 칸, 녹차 · 발효차 뒤집기 카드 → 사진 + 세 단어로 나란히 (권성윤/drafts/taste-mock.html). 이전 칸은 커밋 89ec01c에 있어요 -->
       <!-- 12/10: 춘설차 소개 · 허백련 한 줄. 사실은 진솔/official-note.md (출처 4 · 1 · 2 · 6). 허백련 말씀은 광주MBC 1991 다큐 31:20 제자 증언을 풀어 씀 (권성윤/from-길이지/reviews/transcript-test.md). 따옴표 안은 증언 원문에서 군말(만이 · 참 · 그)만 뺐다 -->
-      <div class="tea-intro rv">
-        <!-- 12/11 성윤: 소개 첫머리를 이름 뜻으로 시작 (전: 이름은 봄눈이 녹기 전 돋은 여린 잎이라는 뜻이에요. 무등산 증심사 둘레 차밭에서 ...) -->
-        <p><b>봄눈이 녹기 전 돋은 여린 잎</b>이라는 뜻을 가진 춘설차는 무등산 증심사 둘레 차밭에서 해마다 4~5월에 새순을 손으로 따서 만드는, <b>광주광역시 특산품 제1호</b> 차예요.</p>
-        <blockquote class="heo-q">&ldquo;춘설차로 속기(俗氣)를 씻어내야 붓 끝이 깨끗해지거든.&rdquo;</blockquote>
-        <p class="heo-by">&mdash; 의재 허백련</p>
-        <p class="heo">선생은 그림을 그리기 전에 늘 춘설차를 마시며 마음을 가라앉히고 붓을 들었대요. 버려진 이 차밭을 되살린 분이기도 해요.</p>
-        <!-- 출처: 인용 · 붓 들기 전 이야기는 오피니언뉴스 칼럼 https://www.opinionnews.co.kr/news/articleView.html?idxno=49802 (11/23 성윤이 브랜드 스토리로 고름). 칼럼이 전한 말이라 원 기록은 미확인. 차 소개는 디지털광주문화대전 · 광주 동구청 -->
+      <!-- 출처: 인용 · 붓 들기 전 이야기는 오피니언뉴스 칼럼 https://www.opinionnews.co.kr/news/articleView.html?idxno=49802 (11/23 성윤이 브랜드 스토리로 고름). 칼럼이 전한 말이라 원 기록은 미확인. 차 소개는 디지털광주문화대전 · 광주 동구청 -->
+      <div class="tc-head rv">
+        <h2 class="tc-title">춘설차</h2>
+        <p><b>봄눈이 녹기 전 돋은 여린 잎</b>, 두 가지로 마셔요</p>
       </div>
-      <div class="cups">
-        <button type="button" class="cup rv" data-tea="green" aria-label="춘설녹차, 무슨 맛일까요">
-          <span class="face front"><svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="132" rx="70" ry="10" fill="rgba(0,0,0,.06)"/><path d="M30 50 Q32 128 100 128 Q168 128 170 50 Z" fill="#fbf8f1" stroke="#d8cfbf" stroke-width="2"/><ellipse cx="100" cy="50" rx="70" ry="16" fill="#fbf8f1" stroke="#d8cfbf" stroke-width="2"/><ellipse cx="100" cy="53" rx="60" ry="11" fill="#C9D38A"/><g class="vapor" fill="none" stroke="#b9b2a4" stroke-width="3" stroke-linecap="round"><path d="M80 34 q-8 -12 0 -24"/><path d="M100 30 q-8 -12 0 -24"/><path d="M120 34 q-8 -12 0 -24"/></g></svg><b>녹차</b><i class="tap" aria-hidden="true">+</i></span>
-          <span class="face back"><b>녹차</b><em>풋풋한 향</em><em>덜 떫은 맛</em><em>부드러운 목 넘김</em></span>
-        </button>
-        <button type="button" class="cup rv" data-tea="fermented" aria-label="춘설발효차, 무슨 맛일까요">
-          <span class="face front"><svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="132" rx="70" ry="10" fill="rgba(0,0,0,.06)"/><path d="M30 50 Q32 128 100 128 Q168 128 170 50 Z" fill="#fbf8f1" stroke="#d8cfbf" stroke-width="2"/><ellipse cx="100" cy="50" rx="70" ry="16" fill="#fbf8f1" stroke="#d8cfbf" stroke-width="2"/><ellipse cx="100" cy="53" rx="60" ry="11" fill="#B9773E"/><g class="vapor" fill="none" stroke="#b9b2a4" stroke-width="3" stroke-linecap="round"><path d="M80 34 q-8 -12 0 -24"/><path d="M100 30 q-8 -12 0 -24"/><path d="M120 34 q-8 -12 0 -24"/></g></svg><b>발효차</b><i class="tap" aria-hidden="true">+</i></span>
-          <span class="face back"><b>발효차</b><em>구수한 향</em><em>끝에 단맛</em><em>둥근 목 넘김</em></span>
-        </button>
+      <div class="tc-pair">
+        <article class="tc-item green rv">
+          <div class="tc-ph"><img src="taste/green.webp" width="800" height="600" loading="lazy" alt="춘설녹차 티백"></div>
+          <p class="tc-kind">녹차</p>
+          <h3>춘설녹차</h3>
+          <p class="tc-words">풋풋한 향<i>|</i>덜 떫은 맛<i>|</i>부드러운 목 넘김</p>
+          <p class="tc-line">갓 딴 잎을 그대로 살려 맑고 가볍게 넘어가요.</p>
+        </article>
+        <article class="tc-item ferm rv">
+          <div class="tc-ph"><img src="taste/fermented.webp" width="800" height="600" loading="lazy" alt="춘설발효차 티백 상자"></div>
+          <p class="tc-kind">발효차</p>
+          <h3>춘설발효차</h3>
+          <p class="tc-words">구수한 향<i>|</i>끝에 단맛<i>|</i>둥근 목 넘김</p>
+          <p class="tc-line">잎을 발효시켜 구수하고, 끝에 단맛이 남아요.</p>
+        </article>
+      </div>
+      <div class="tc-origin rv">
+        <figure><img src="taste/teafield.webp" width="1000" height="563" loading="lazy" alt="무등산 자락 차밭 풍경"><figcaption>차밭 분위기를 보여 주는 이미지예요</figcaption></figure>
+        <div>
+          <p class="tc-lab">산지</p>
+          <p class="tc-place">무등산<br>증심사 차밭</p>
+          <p class="tc-region">광주광역시</p>
+          <ul>
+            <li><span>따는 때</span><b>해마다 4~5월</b></li>
+            <li><span>따는 법</span><b>새순을 손으로</b></li>
+            <li><span>이름</span><b>광주광역시 특산품 제1호</b></li>
+          </ul>
+          <blockquote class="tc-q">&ldquo;춘설차로 속기(俗氣)를 씻어내야 붓 끝이 깨끗해지거든.&rdquo;<cite>&mdash; 의재 허백련, 버려진 이 차밭을 되살린 화가</cite></blockquote>
+        </div>
       </div>
       <p class="sub-links"><a href="#outro">봄눈을 마시는 일</a></p>
       <p class="story-back main-back"><a href="#top">← 처음으로</a></p>
