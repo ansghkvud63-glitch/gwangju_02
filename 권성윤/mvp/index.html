@@ -1173,6 +1173,16 @@ body.view-shop #shop .sub-links,body.view-shop #shop .main-back{display:none}
 .hero .hero-art{display:none!important}
 /* 12/10 성윤: 상품(데려가요)은 첫 페이지에서 빼고 메뉴 데려가요(#shop)를 눌렀을 때만. QR ?from=card#shop 도 그 화면으로 열림 */
 body:not(.sub-mode) main > section#shop{display:none}
+/* 12/14 성윤: 쉬어요 제목을 한 줄로 (좁은 폰에서는 글자를 화면 폭에 맞춰 줄임) */
+#walk .walk-title{white-space:nowrap;max-width:var(--walk-w);margin-left:auto;margin-right:auto}
+@media (max-width:400px){#walk .walk-title{font-size:min(28px,7.3vw)!important}}
+
+/* 12/14 성윤: 쉬어요 "설이 따라 마실 나가 볼까요?" 아래 칸들(네 컷 · 쉼터 고르기 · 쉼터 카드 · 잇는 줄)을 네 컷과 같은 폭으로, 가운데 정렬 */
+#walk{--walk-w:860px}
+#walk .walk-comic,#walk .place-tabs,#walk .masil.places,#walk .home-next{width:100%!important;max-width:var(--walk-w)!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+#walk .place-tabs{display:grid!important;grid-template-columns:1fr 1fr}
+#walk .masil.places .place-card{max-width:none!important;width:100%!important;margin-left:0!important;margin-right:0!important}
+
 /* 12/14 성윤: 맛봐요 시안 C (Rishi 느낌) */
 #taste{--gold:#B08A3A}
 #taste .tc-head{text-align:center;margin-bottom:44px}
@@ -1575,8 +1585,8 @@ footer .ig-foot:hover{color:#fff}
   <section id="walk">
     <div class="wrap">
       <div class="rv">
-        <h2>설이 따라<br>마실 나가 볼까요?</h2>
-        <p class="muted poem rest-lead">오르막에 숨이 차오를 즈음, <br>따뜻한 한 잔이 기다리는 자리가 두 군데 있어요.</p>
+        <h2 class="walk-title">설이 따라 마실 나가 볼까요?</h2>
+        <!-- 12/14 성윤: 제목 아래 소개 두 줄 뺌 (전: 오르막에 숨이 차오를 즈음, 따뜻한 한 잔이 기다리는 자리가 두 군데 있어요.) -->
       </div>
       <!-- 12/4 진솔: 네 컷 미리 보기 한 줄 (누르면 #day 네 컷 칸이 크게 열림). 카드 아래 "이렇게 쉬어 가요" 글자 링크는 이걸로 바꿈 -->
       <!-- 12/10 성윤: 미리 보기 줄 + "크게 보기" 대신 네 컷을 처음부터 크게 -->
