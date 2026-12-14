@@ -47,9 +47,14 @@
 | 배경음악 (가락 · 화음 · 빠르기) | `배경음악:` (`var MEL` · `var CHORD` · `BPM`) | - |
 | 왼쪽 달리기 그림 · 밥그릇 설이 그림 | `var RUN_L_IMG` | - |
 | 밥그릇 설이 (차 3번 받으면 · Z) | `var SKIN_TEA` · `function toggleSkin` | - |
-| 통나무집 위치 · 크기 | `var CX = 31` | - |
+| 통나무집 위치 · 크기 · 낮은 화덕 · 지붕 안쪽 | `var CX = 32` (`PIT_R` · `roofPiece` · `ceilAt`) | - |
 | 모닥불 모양 · 소리 · 불멍 | `function fireTick` · `function fireStart` · `fire: function` | - |
 | 놀이 설명 접기 (3초) · 오른쪽 위 나가기 | `function howTip` · `#bgExit` | - |
+| 눈 쌓인 겨울 (땅 · 지붕 · 나무 위 눈) | `var snowM` · `function snowCap` · `var snowTex` | - |
+| 크리스마스 트리 위치 · 크기 | `var TRX` (`TREE_T` · `TREE_S`) | - |
+| 겨울 선물 8가지 · 얻는 조건 | `var XM` · `function gainX` | - |
+| 눈 굴리기 · 눈사람 크기(3층) · 쌓기 · 회수 | `var SM_R` · `function rollTick` · `function snowTalk` · `function snowOk` | - |
+| 트리 장식 모양 (전구 · 별 · 방울 · 지팡이 사탕) | `function decoBuild` | - |
 
 ## 고치고 확인하는 순서
 
@@ -73,6 +78,9 @@
 - 같이 접속 메시지에 '차 건네기'(`gift`: 받는 사람 id만)와 받은 차 수(`tg`)가 늘었어요. 글은 여전히 주고받지 않아요.
 - 12/11: 같이 접속에 달리는 중(`r`: 0/1)과 점프(`jump`: id만)가 늘었어요. 역시 숫자뿐이에요.
 - 12/11(3차): 같이 접속에 밥그릇 설이 모습(`k`: 0/1)과 불멍 중(`f`: 0/1)이 늘었어요. 역시 숫자뿐이에요.
+- 12/14(4차): 같이 접속에 트리에 단 장식(`xt`: 0~15) · 내 눈사람(`sm`: [x, z, 층, 장식 번호, 놓였는지]) · 굴리는 눈덩이(`sb`: [x, z, 크기])가 늘었어요. 받는 쪽에서 범위를 다시 확인해요.
+- 12/14(4차): **눈사람 이름(`sn`)은 글이에요.** 사람 이름(`nm`)과 똑같이 `cleanName`(한글 · 영문 · 숫자 8자, 거친 말 막기)으로 보내는 쪽 · 받는 쪽 둘 다 걸러요. 이름 말고 다른 글은 여전히 주고받지 않아요.
+- 12/14(4차): 겨울 선물(`seoli.xmas`) · 내 눈사람(`seoli.snowman`)은 기기에 저장돼요. 다른 사람의 눈사람 · 장식은 그 사람이 접속해 있을 때만 보여요.
 - 그림 `img/seoli-run-left.png`(달리기 좌우반전) · `img/seoli-bowl.png` · `img/seoli-bowl-left.png`(진솔 `emoticons/seoli_20.png` 누끼)도 합칠 때 들어가요. three.js 스프라이트는 크기를 음수로 줘도 뒤집히지 않아서 왼쪽 그림을 따로 둬요.
 - 그림 `img/seoli-run.png`(진솔 달리는 설이 누끼) · `img/seoli-back.png`(문화평 3D 시트 뒷모습 누끼)도 합칠 때 index.html 안에 들어가요.
 - 차 신선에게는 붉은색을 쓰지 않아요 (`brand/character-prompt.md`). 그림을 바꿀 때도 지켜 주세요.
