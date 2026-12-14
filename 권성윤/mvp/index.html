@@ -4082,5 +4082,36 @@ footer .ig-foot:hover{color:#fff}
 })();
 </script>
 <!-- /brew:script -->
+<!-- 12/14 성윤: 데려가요 · 설이 굿즈 카드 글을 Supabase items 표에서 불러옴 (권성윤/db/setup.sql · seed.sql).
+     사진은 카드에 있는 그대로 쓰고, 이름 · 설명 · 가격 · 링크만 표 값으로 바꿔요. 불러오지 못하면 지금 적힌 글이 그대로 보여요.
+     키는 공개(anon) 키예요. items는 읽기만, likes는 넣기만 열려 있어요 -->
+<script>
+(function(){
+  var SB = 'https://xylwyawnssappapbxbhd.supabase.co', KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh5bHd5YXduc3NhcHBhcGJ4YmhkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3OTczNzksImV4cCI6MjExMjM3MzM3OX0.swR1V4zqcRWwKF831HX2KZAz6JG7k5fnZveVjfPMUzw';
+  var shop = [].slice.call(document.querySelectorAll('#shop .goods .good'));
+  var goods = [].slice.call(document.querySelectorAll('#goods .goods .good'));
+  if(!shop.length && !goods.length) return;
+  function won(n){ return Number(n).toLocaleString('ko-KR') + '원'; }
+  function fill(el, it){
+    var tx = el.querySelector('.tx'); if(!tx) return;
+    var b = tx.querySelector('b'); if(b && it.name) b.textContent = it.name;
+    var d = tx.querySelector(':scope > span');
+    if(it.description){ if(!d){ d = document.createElement('span'); b.after(d); } d.textContent = it.description; }
+    var pr = tx.querySelector('.price'); if(pr && it.price_won != null) pr.textContent = won(it.price_won);
+    if(it.url && el.tagName === 'A') el.href = it.url;
+    el.dataset.itemId = it.id;
+  }
+  fetch(SB + '/rest/v1/items?select=id,name,description,price_won,url,section&order=id', {headers: {apikey: KEY, Authorization: 'Bearer ' + KEY}})
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(rows){
+      var tea = rows.filter(function(x){ return x.section === '춘설차'; });
+      var gd  = rows.filter(function(x){ return x.section === '설이 굿즈'; });
+      tea.forEach(function(it, i){ if(shop[i]) fill(shop[i], it); });
+      gd.forEach(function(it, i){ if(goods[i]) fill(goods[i], it); });
+      document.documentElement.dataset.items = 'db:' + rows.length;
+    })
+    .catch(function(e){ document.documentElement.dataset.items = 'static'; if(/[?&]track=debug/.test(location.search)) console.log('[items] 표를 못 불러와 적힌 글 그대로', e); });
+})();
+</script>
 </body>
 </html>
