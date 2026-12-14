@@ -1155,6 +1155,10 @@ body.view-shop #shop .sub-links,body.view-shop #shop .main-back{display:none}
   .bg-game .bg-acc .bg-btn:disabled{opacity:.45}
 </style>
 <!-- /brew:style -->
+<!-- 12/14 성윤: 웹툰 레터링 글꼴 (진솔 seorine-webtoon과 같은 것) -->
+<link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/nanum-square-round.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&display=swap">
+<style>@font-face{font-family:"UhBeeSe_hyun";src:url("https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_five@.2.0/UhBeeSe_hyun.woff") format("woff");font-display:swap}@font-face{font-family:"KyoboHand";src:url("https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@1.0/KyoboHand.woff") format("woff");font-display:swap}</style>
 <style id="review-1210">
 /* 12/10 디시 리뷰 반영: 첫 화면에서 무슨 사이트인지 · 설이 누끼 · 마루 입구 */
 .hero-art .seoli.cut{mix-blend-mode:normal!important;filter:drop-shadow(0 8px 14px rgba(36,55,43,.16))}
@@ -1169,6 +1173,39 @@ body.view-shop #shop .sub-links,body.view-shop #shop .main-back{display:none}
 .hero .hero-art{display:none!important}
 /* 12/10 성윤: 상품(데려가요)은 첫 페이지에서 빼고 메뉴 데려가요(#shop)를 눌렀을 때만. QR ?from=card#shop 도 그 화면으로 열림 */
 body:not(.sub-mode) main > section#shop{display:none}
+/* 12/14 성윤: (전역 .comic은 마실 네 컷이 써서 웹툰 컷은 wt-comic) 만나요 설이네 이야기를 진솔 웹툰(seorine-webtoon/)으로. 아래는 웹툰 레터링 스타일을 #lore 안에서만 쓰게 옮긴 것 */
+#lore .wt-comic{position:relative;isolation:isolate;container-type:inline-size;margin:0;background:#f4e7d3}
+#lore .wt-comic+.wt-comic{margin-top:clamp(.5rem,2vw,1.4rem)}
+#lore .wt-comic img{display:block;width:100%;height:auto}
+/* ── 레터링: 역할별 폰트 · 그림자 없음 · 글 길이에 맞춘 말풍선 ── */
+#lore .letter{position:absolute;left:var(--left);top:var(--top);width:fit-content;max-width:var(--width);margin:0;line-height:1.36;letter-spacing:-.02em;word-break:keep-all;text-wrap:balance;color:#1f1a15}
+/* 나레이션: 각진 종이 칸 + 고운바탕 */
+#lore .caption{padding:1.3cqw 1.8cqw;border:max(1px,.14cqw) solid #3a3026;background:#fbf6ea;font-family:"Gowun Batang",serif;font-size:3.05cqw;font-weight:400;line-height:1.55;letter-spacing:-.02em}
+/* 대사: 타원 말풍선 + 둥근 고딕 */
+#lore .speech,#lore .think{--edge:#211c17;--fill:#fff;padding:2cqw 4cqw 2.2cqw;border:max(1px,.22cqw) solid var(--edge);border-radius:50%;background:var(--fill);font-family:"NanumSquareRound",sans-serif;font-size:2.8cqw;font-weight:700;text-align:center}
+/* 인물별 말풍선: 신선 = 연녹차색 + 짙은 녹색 선 + 고운돋움 / 설이 = 흰색 + 검은 선 + 둥근 고딕 */
+#lore .speech.sage{--fill:#e8f0da;--edge:#3f5a35;color:#26331f;font-family:"Gowun Dodum",sans-serif;font-weight:400;font-size:2.9cqw}
+#lore .speech.seori{--fill:#fff;--edge:#211c17}
+/* 꼬리: 흰 면 + 양옆 선만 그린 SVG (말하는 사람 쪽으로 --tail 위치 조정) */
+#lore .speech::after{position:absolute;content:"";left:var(--tail,26%);top:calc(100% - 1cqw);width:4cqw;height:4cqw;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M8 0H30L2 38Z' fill='%23fff'/%3E%3Cpath d='M7.2 5L2 38L26.3 5' fill='none' stroke='%23211c17' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+/* 같은 사람이 이어서 하는 말: 앞 말풍선은 꼬리 없이, 뒤 말풍선과 겹쳐 붙임 */
+#lore .speech.sage::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M8 0H30L2 38Z' fill='%23e8f0da'/%3E%3Cpath d='M7.2 5L2 38L26.3 5' fill='none' stroke='%233f5a35' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E")}
+#lore .speech.no-tail::after{display:none}
+/* 말하는 사람이 말풍선 왼쪽 옆에 있을 때: 꼬리를 왼쪽 옆에서 아래로 */
+#lore .speech.tail-side::after{left:-3cqw;top:calc(50% - 1.6cqw);width:4.5cqw;height:4.5cqw;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M40 4V22L0 34Z' fill='%23fff'/%3E%3Cpath d='M28 13L0 34L28 25.6' fill='none' stroke='%23211c17' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E")}
+#lore .speech.sage.tail-side::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M40 4V22L0 34Z' fill='%23e8f0da'/%3E%3Cpath d='M28 13L0 34L28 25.6' fill='none' stroke='%233f5a35' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E")}
+/* 외침: 말풍선 없이 손글씨 + 흰 테두리, 효과음과 같은 초록 (어비 세현체) */
+#lore .shout{font-family:"UhBeeSe_hyun",cursive;font-size:5.6cqw;line-height:1.1;text-align:center;white-space:nowrap;max-width:none;color:#1f3524;transform:rotate(-8deg);-webkit-text-stroke:.7cqw #fffaf0;paint-order:stroke fill}
+/* 속마음: 교보손글씨 + 점선 구름 */
+#lore .think{--edge:#4a4237;border-style:dashed;color:#3b3329;font-family:"KyoboHand",cursive;font-size:3.9cqw;line-height:1.3;letter-spacing:-.02em;font-weight:700;padding:2cqw 4.2cqw 2.2cqw}
+#lore .think::after{position:absolute;content:"";left:24%;top:calc(100% + .5cqw);width:1.4cqw;height:1.4cqw;border:max(1px,.18cqw) solid var(--edge);border-radius:50%;background:var(--fill);box-shadow:-1cqw 1.5cqw 0 -.3cqw var(--fill),-1cqw 1.5cqw 0 -.12cqw var(--edge)}
+/* 효과음: 나눔손글씨 붓 */
+#lore .sfx{font-family:"Nanum Brush Script",cursive;font-size:7.6cqw;line-height:1;font-weight:400;text-align:center;color:#1f3524;transform:rotate(-8deg);-webkit-text-stroke:.55cqw #fffaf0;paint-order:stroke fill;letter-spacing:.02em}
+#lore .lore-page.webtoon{padding:0;overflow:hidden}
+#lore .lore-page.webtoon .lp-title{padding:34px 20px 22px}
+#lore .lore-page.webtoon .lp-after,#lore .lore-page.webtoon .lp-next{padding:0 20px 28px}
+#lore .wt{max-width:720px;margin:0 auto}
+
 /* 12/11 성윤: 춘설차 소개 · 허백련 인용 · 선생 이야기 사이 여백 넓힘 */
 .tea-intro .heo-q{margin-top:38px!important}
 .tea-intro .heo-by{margin-bottom:34px!important}
@@ -1330,6 +1367,7 @@ footer .ig-foot:hover{color:#fff}
       </div>
       <!-- 12/10 성윤: 영상 아래 'AI로 만든 영상이에요' 줄 지움 -->
       <!-- 12/10 문화평: 세계관 소개글 (프롤로그 · 1화). 레퍼런스 그림이 정해지기 전이라 글과 글씨 장식만, 1화 그림은 쉼터 칸 '붓 꼬리 설이'를 불러와 씀 -->
+      <!-- 12/14 성윤: 글 대신 진솔 웹툰 컷으로 바꿈 (그림 webtoon/*.webp, 원본 seorine-webtoon/art). 탭 · 이어 읽기 버튼은 그대로 -->
       <div class="lore" id="lore">
         <div class="lore-head rv">
           <p class="lore-kicker">설이네 이야기</p>
@@ -1343,79 +1381,86 @@ footer .ig-foot:hover{color:#fff}
           <span class="lore-soon" aria-hidden="true"><small>2화</small><b>곧 이어져요</b></span>
         </div>
 
-        <article class="lore-page" role="tabpanel" id="lp-0" aria-labelledby="lt-0" data-ch="0">
+        <article class="lore-page webtoon" role="tabpanel" id="lp-0" aria-labelledby="lt-0" data-ch="0">
           <header class="lp-title">
-            <span class="lp-glyph" aria-hidden="true">序</span>
             <p class="lp-no">프롤로그</p>
             <h4>봄눈이 녹기 전</h4>
           </header>
-          <div class="lp-body">
-            <p>무등산 자락에 흰 수염의 어르신이 살았다.</p>
-            <p>어르신은 산을 넘는 사람이면 누구든 불러 세웠다. 나무꾼이든, 장에 가는 아낙이든, 길을 잃은 나그네든 가리지 않았다.</p>
-            <p class="say">"어이, 양반. 차 한 잔 허고 가소."</p>
-            <p>어르신은 이름을 묻지 않았다. 어디서 왔는지도, 왜 그리 얼굴이 어두운지도 묻지 않았다. 그저 물을 끓이고, 식히고, 찻잎을 넣고, 기다렸다. 찻잔이 비면 사람들은 신기하게도 올라올 때보다 가벼운 걸음으로 산을 내려갔다.</p>
-            <p>그렇게 수십 해가 흘렀다.</p>
-            <hr class="lp-break">
-            <p>어느 봄날 새벽, 차밭에 늦은 눈이 내렸다. 갓 돋은 첫 잎 끝에 눈이 하얗게 앉았다. 어르신은 그 잎으로 마지막 차를 우렸고, 찻잔을 내려놓았을 때 그 자리에는 아무도 없었다.</p>
-            <p class="still">김이 오르는 찻잔 하나만 남아 있었다.<span class="lp-steam" aria-hidden="true"><i></i><i></i><i></i></span></p>
-            <p>사람들은 어르신이 신선이 되었다고 했다.</p>
-            <hr class="lp-break">
-            <p>하늘 위의 시간은 느리게 흘렀다. 신선은 구름 위에서 차를 마셨고, 그곳의 차는 언제나 알맞게 따뜻했다.</p>
-            <p>그런데 언제부터인가 찻물 소리가 이상해졌다.</p>
-            <p class="sfx">끄르륵.</p>
-            <p>보글보글 맑게 끓던 물이 무겁게 가라앉았다. 신선은 찻주전자에 귀를 댔다. 물소리 사이로 아주 작은 소리가 섞여 있었다.</p>
-            <p>한숨이었다. 산 아래에서 올라오는, 셀 수 없이 많은 한숨.</p>
-            <p class="say">"……허허. 요것들이 쉬는 법을 잊어부렀구마잉."</p>
-            <p>신선은 찻잔을 내려놓았다.</p>
-            <hr class="lp-break">
-            <p class="end">그해 봄, 무등산 차밭에 흰 수염 노인이 다시 나타났다. 잡초가 무릎까지 자란, 아무도 돌보지 않는 차밭이었다. 노인은 소매를 걷고 풀부터 뽑기 시작했다.</p>
+          <div class="wt">
+            <figure class="wt-comic" data-page="P-1">
+        <img src="webtoon/P-1.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="안개 낀 무등산 자락의 찻자리. 흰 수염 어르신이 길손들에게 손짓한다.">
+        <p class="letter speech sage" style="--left:42.407%;--top:69.481%;--width:50.370%">어이, 양반. 차 한 잔 허고 가소.</p>
+      </figure>
+            <figure class="wt-comic" data-page="P-2">
+        <img src="webtoon/P-2.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="어르신이 말없이 차를 우리고 나그네는 산길을 내려간다.">
+        <p class="letter caption" style="--left:3.333%;--top:2.296%;--width:44.074%">어르신은 이름을 묻지 않았다.</p>
+        <p class="letter caption" style="--left:39.537%;--top:89.407%;--width:57.037%">찻잔이 비면, 사람들은 올라올 때보다 가벼운 걸음으로 내려갔다.</p>
+      </figure>
+            <figure class="wt-comic" data-page="P-3">
+        <img src="webtoon/P-3.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="봄눈이 내린 차밭. 어르신이 차를 마신 자리에는 김이 오르는 찻잔만 남아 있다.">
+        <p class="letter caption" style="--left:3.333%;--top:2.593%;--width:63.056%">그렇게 수십 해가 흘렀다. 어느 봄날 새벽, 차밭에 늦은 눈이 내렸다.</p>
+        <p class="letter caption" style="--left:3.241%;--top:69.630%;--width:44.815%">김이 오르는 찻잔 하나만 남아 있었다.</p>
+        <p class="letter caption" style="--left:49.630%;--top:76.519%;--width:46.574%">사람들은 어르신이 신선이 되었다고 했다.</p>
+      </figure>
+            <figure class="wt-comic" data-page="P-4">
+        <img src="webtoon/P-4.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="구름 위 다실에서 신선이 찻주전자의 소리를 듣는다.">
+        <p class="letter caption" style="--left:46.944%;--top:2.815%;--width:49.537%">하늘 위의 시간은 느리게 흘렀다.</p>
+        <p class="letter caption" style="--left:48.611%;--top:86.667%;--width:48.889%">한숨이었다. 산 아래에서 올라오는, 셀 수 없이 많은 한숨.</p>
+      </figure>
+            <figure class="wt-comic" data-page="P-5">
+        <img src="webtoon/P-5.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="차 신선이 무등산 차밭으로 돌아와 잡초를 뽑는다.">
+        <p class="letter speech sage tail-side" style="--left:39.907%;--top:8.370%;--width:54%">……허허. 요것들이 쉬는 법을 잊어부렀구마잉.</p>
+        <p class="letter caption" style="--left:56.852%;--top:79.852%;--width:39.537%">그해 봄, 무등산 차밭에 흰 수염 노인이 다시 나타났다. 노인은 소매를 걷고 풀부터 뽑기 시작했다.</p>
+      </figure>
           </div>
           <p class="lp-next"><button type="button" data-go="1">1화 · 먹물 꼬리 다람쥐 이어 읽기 <span aria-hidden="true">→</span></button></p>
         </article>
 
-        <article class="lore-page" role="tabpanel" id="lp-1" aria-labelledby="lt-1" data-ch="1" hidden>
+        <article class="lore-page webtoon" role="tabpanel" id="lp-1" aria-labelledby="lt-1" data-ch="1" hidden>
           <header class="lp-title">
-            <span class="lp-glyph" aria-hidden="true">一</span>
             <p class="lp-no">1화</p>
             <h4>먹물 꼬리 다람쥐</h4>
           </header>
-          <figure class="lp-art"><img class="seoli" data-from-alt="붓 꼬리로 春 자를 쓰는 설이" alt="붓 같은 먹물 꼬리로 春 자를 쓰는 설이"></figure>
-          <div class="lp-body">
-            <p>설이는 원래 평범한 다람쥐였다.</p>
-            <p>아니, 조금 평범하지 않았나. 설이가 사는 곳은 숲속 나무 구멍이 아니라 옛 화가의 화실이었으니까.</p>
-            <p>화실에는 좋은 냄새가 가득했다. 마른 종이 냄새, 오래된 나무 냄새, 그리고 무엇보다 먹 냄새. 설이는 그 냄새가 좋아서 매일 창틈으로 들어가 붓걸이 위에서 낮잠을 잤다.</p>
-            <hr class="lp-break">
-            <p>사건이 일어난 건 어느 겨울 아침이었다.</p>
-            <p>벼루 옆에 먹물이 찰랑찰랑 담긴 그릇이 놓여 있었다. 반짝이는 검은 수면에 비친 자기 얼굴이 너무 신기해서, 설이는 조금만, 아주 조금만 가까이 다가갔다.</p>
-            <p class="sfx">미끄덩.</p>
-            <p class="say">"찌익!"</p>
-            <p>정신을 차려 보니 꼬리가 통째로 먹물에 빠져 있었다. 허둥지둥 빠져나와 털어 봐도 소용없었다. 하얗던 꼬리 끝이 새카맣게 물들어서 꼭 커다란 붓 같았다.</p>
-            <p>설이는 한참 울상을 짓다가 하얀 종이 위에 꼬리를 슥 그어 보았다.</p>
-            <p class="still ink-line">까만 선이 그려졌다.</p>
-            <p class="say">"……?!"</p>
-            <p>그날부터 설이는 꼬리로 그림을 그렸다. 화실 벽에 걸린 산과 새와 국화를 따라 그렸다. 삐뚤빼뚤했지만 재미있었다.</p>
-            <hr class="lp-break">
-            <p>봄이 오자 화실 뒤 버려진 차밭에서 낯선 냄새가 났다.</p>
-            <p>풀 냄새와는 달랐다. 더 맑고, 더 달고, 코끝이 시원해지는 냄새였다. 설이는 코를 벌름거리며 냄새를 따라갔다.</p>
-            <p>차밭에는 흰 수염 노인이 쭈그려 앉아 있었다. 그 앞에는 막 돋은 찻잎이 줄지어 있었다. 그런데 잎 끝마다 밤사이 내린 봄눈이 하얗게 앉아 있었다.</p>
-            <p>맛있어 보였다. 너무너무 맛있어 보였다.</p>
-            <p>설이는 노인이 등을 돌린 틈에 한 잎을 냉큼 따서 볼에 쏙 넣었다.</p>
-            <p class="sfx">와삭.</p>
-            <p>입안에서 눈이 녹고, 찻잎의 맑은 맛이 머리끝까지 퍼졌다. 몸이 따뜻해지고, 귀 끝이 간질간질하고, 그리고,</p>
-            <p class="say seoli-say">"으앗, 맛있다!"</p>
-            <p>설이는 얼어붙었다.</p>
-            <p class="still">방금 그 소리, 내 입에서 나왔어?</p>
-            <p>천천히 고개를 돌리자, 노인이 반쯤 감은 눈으로 설이를 내려다보고 있었다. 화난 얼굴은 아니었다. 오히려 웃고 있었다.</p>
-            <p class="say">"허허. 고것을 먹어부렀구마잉."</p>
-            <p class="say seoli-say">"아, 아니, 그게, 지가 일부러 그런 게 아니고라! <i class="act">(볼을 감싸 쥐며 뒷걸음질)</i> 그냥 쪼까 맛만 볼라고……."</p>
-            <p class="say">"봄눈 맞은 첫 잎은 말을 트이게 허네. 인자 자네도 산 아래 소리를 알아듣겄제."</p>
-            <p>노인은 허리에 꽂은 붓을 빼서 설이의 먹물 꼬리를 톡 건드렸다.</p>
-            <p class="say">"마침 길잡이가 필요혔는디. 나는 다실을 비울 수가 없어서 말이여."</p>
-            <p class="say seoli-say">"기, 길잡이요?"</p>
-            <p class="say">"산길에 지친 사람이 있으믄 데려오소. 차는 내가 따를 테니께."</p>
-            <p>설이는 눈을 끔뻑였다. 꼬리가 자기도 모르게 붕붕 흔들리기 시작했다.</p>
-            <hr class="lp-break">
-            <p class="end">그렇게 설이는 무등산 차 신선의 막내 제자가 되었다.</p>
+          <div class="wt">
+            <figure class="wt-comic" data-page="1-1">
+        <img src="webtoon/1-1.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="하얀 꼬리를 가진 설이가 빈 화실에 들어와 붓걸이 위에서 잠든다.">
+        <p class="letter caption" style="--left:3.148%;--top:2.519%;--width:53.704%">설이는 원래 평범한 다람쥐였다. 아니, 조금 평범하지 않았나. 설이가 사는 곳은 옛 화가의 화실이었으니까.</p>
+        <p class="letter caption" style="--left:2.963%;--top:86.667%;--width:46.019%">설이는 먹 냄새가 좋아서 매일 붓걸이 위에서 낮잠을 잤다.</p>
+      </figure>
+            <figure class="wt-comic" data-page="1-2">
+        <img src="webtoon/1-2.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="먹물을 들여다보던 설이가 미끄러진다. 하얀 꼬리 끝이 먹색으로 물든다.">
+        <p class="letter sfx" style="--left:67.5%;--top:55%;--width:23.519%">미끄덩</p>
+        <p class="letter caption" style="--left:52.685%;--top:70.444%;--width:43.519%">하얗던 꼬리 끝이 새카맣게 물들어서 꼭 커다란 붓 같았다.</p>
+      </figure>
+            <figure class="wt-comic" data-page="1-3">
+        <img src="webtoon/1-3.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="먹색 꼬리로 화선지에 선을 그은 설이가 신나서 여러 그림을 그린다.">
+        <p class="letter shout" style="--left:54%;--top:45.111%;--width:13.981%">……?!</p>
+        <p class="letter caption" style="--left:56.667%;--top:69.037%;--width:40.556%">그날부터 설이는 꼬리로 그림을 그렸다. 삐뚤빼뚤했지만 재미있었다.</p>
+      </figure>
+            <figure class="wt-comic" data-page="1-4">
+        <img src="webtoon/1-4.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="설이가 화실 창으로 들어온 향기를 따라 봄눈이 앉은 차밭에 간다.">
+        <p class="letter caption" style="--left:3.148%;--top:2.519%;--width:48.519%">봄이 오자 화실 뒤 버려진 차밭에서 낯선 냄새가 났다.</p>
+        <p class="letter caption" style="--left:54.907%;--top:68.296%;--width:41.852%">맛있어 보였다. 너무너무 맛있어 보였다.</p>
+      </figure>
+            <figure class="wt-comic" data-page="1-5">
+        <img src="webtoon/1-5.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="찻잎을 베어 문 설이가 제 입에서 말이 나오는 소리를 듣고 놀란다.">
+        <p class="letter sfx" style="--left:75.648%;--top:36.370%;--width:17.963%">와삭</p>
+        <p class="letter shout" style="--left:56.019%;--top:72%;--width:33.426%">으앗, 맛있다!</p>
+        <p class="letter think" style="--left:52.778%;--top:80.5%;--width:43.796%">방금 그 소리, 내 입에서 나왔어?</p>
+      </figure>
+            <figure class="wt-comic" data-page="1-6">
+        <img src="webtoon/1-6.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="신선이 안심하라는 듯 웃으며 붓으로 설이의 먹색 꼬리 끝을 건드린다.">
+        <p class="letter speech sage tail-side" style="--left:27.685%;--top:4.667%;--width:50.185%">허허. 고것을 먹어부렀구마잉.</p>
+        <p class="letter speech seori tail-side" style="--left:39.630%;--top:37.926%;--width:54%">아, 아니, 그게, 지가 일부러 그런 게 아니고라! 그냥 쪼까 맛만 볼라고…….</p>
+        <p class="letter speech sage tail-side" style="--left:39.907%;--top:66.815%;--width:54%">봄눈 맞은 첫 잎은 말을 트이게 허네. 인자 자네도 산 아래 소리를 알아듣겄제.</p>
+      </figure>
+            <figure class="wt-comic" data-page="1-7">
+        <img src="webtoon/1-7.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="신선과 설이가 차밭에서 산길을 바라본다. 설이는 앞발을 들고 길로 나선다.">
+        <p class="letter speech sage no-tail" style="--left:30.000%;--top:3.926%;--width:59.815%">마침 길잡이가 필요혔는디. 나는 다실을 비울 수가 없어서 말이여.</p>
+        <p class="letter speech sage tail-side" style="--left:37.130%;--top:12.6%;--width:57%">산길에 지친 사람이 있으믄 데려오소. 차는 내가 따를 테니께.</p>
+        <p class="letter speech seori" style="--left:52.593%;--top:40.519%;--width:28.611%">기, 길잡이요?</p>
+        <p class="letter caption" style="--left:46.667%;--top:68.074%;--width:50.556%">그렇게 설이는 무등산 차 신선의 막내 제자가 되었다.</p>
+      </figure>
           </div>
           <div class="lp-after">
             <p>지금도 설이는 증심사 길에서 지친 사람을 찾고 있어요.<br>설이를 만나면 따라가 보세요. 차는 신선이 따라 줄 테니까요.</p>

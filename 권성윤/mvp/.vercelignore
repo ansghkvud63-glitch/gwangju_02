@@ -4,3 +4,6 @@
 
 # Analytics 주소(/8ebfab6fbc255c69/...)는 빌드를 거친 배포에만 붙어서 vercel.json도 올린다
 !vercel.json
+
+# 12/14 만나요 웹툰 그림 (index.html에 넣지 않고 따로 올림)
+!webtoon/
