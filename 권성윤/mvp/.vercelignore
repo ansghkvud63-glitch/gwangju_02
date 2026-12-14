@@ -6,4 +6,5 @@
 !vercel.json
 
 # 12/14 만나요 웹툰 그림 (index.html에 넣지 않고 따로 올림)
-!webtoon/
+!webtoon
+!webtoon/**
