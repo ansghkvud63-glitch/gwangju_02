@@ -1173,6 +1173,22 @@ body.view-shop #shop .sub-links,body.view-shop #shop .main-back{display:none}
 .hero .hero-art{display:none!important}
 /* 12/10 성윤: 상품(데려가요)은 첫 페이지에서 빼고 메뉴 데려가요(#shop)를 눌렀을 때만. QR ?from=card#shop 도 그 화면으로 열림 */
 body:not(.sub-mode) main > section#shop{display:none}
+/* 12/14 성윤: 한 잔 기록 칸 */
+#shop .cup-note{max-width:640px;margin:8px auto 56px;padding:28px 24px;background:#fbf8f1;border:1px solid var(--line);border-radius:14px;text-align:left}
+#shop .cup-note h3{font-family:var(--serif);font-size:22px;color:var(--deep);margin:0 0 6px}
+#shop .cup-note .cn-sub{font-size:13px;color:var(--muted);margin:0 0 18px}
+#shop .cup-note fieldset{border:0;padding:0;margin:0 0 16px}
+#shop .cup-note legend{font-size:14px;font-weight:600;color:var(--deep);margin-bottom:8px}
+#shop .cn-opts{display:flex;flex-wrap:wrap;gap:8px}
+#shop .cn-opts label{cursor:pointer}
+#shop .cn-opts input{position:absolute;opacity:0;pointer-events:none}
+#shop .cn-opts span{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;background:#fff;min-height:20px}
+#shop .cn-opts input:checked+span{background:var(--pine);border-color:var(--pine);color:#fff}
+#shop .cn-opts input:focus-visible+span{outline:2px solid var(--jade-d);outline-offset:2px}
+#shop .cup-note button{margin-top:6px;padding:12px 22px;border:0;border-radius:999px;background:var(--deep);color:#fff;font-size:15px;cursor:pointer}
+#shop .cup-note button[disabled]{opacity:.5;cursor:default}
+#shop .cn-msg{font-size:14px;color:var(--jade-d);margin:12px 0 0;min-height:1em}
+
 /* 12/14 성윤: (전역 .comic은 마실 네 컷이 써서 웹툰 컷은 wt-comic) 만나요 설이네 이야기를 진솔 웹툰(seorine-webtoon/)으로. 아래는 웹툰 레터링 스타일을 #lore 안에서만 쓰게 옮긴 것 */
 #lore .wt-comic{position:relative;isolation:isolate;container-type:inline-size;margin:0;background:#f4e7d3}
 #lore .wt-comic+.wt-comic{margin-top:clamp(.5rem,2vw,1.4rem)}
@@ -1564,6 +1580,18 @@ footer .ig-foot:hover{color:#fff}
           <div class="nc-foot"><span style="white-space:nowrap">설이와 한 잔, 어떠셨나요?</span><i class="qr" aria-hidden="true"></i></div>
         </figure>
       </div>
+
+      <!-- 12/14 성윤: 한 잔 기록. 누르면 Supabase likes 표에 한 줄 쌓여요 (공개 키는 넣기만 됨, 읽기 · 고치기 막힘). 이름 · 연락처는 받지 않아요 -->
+      <form class="cup-note rv" id="cupNote" autocomplete="off">
+        <h3>설이와 한 잔, 어떠셨나요?</h3>
+        <p class="cn-sub">세 가지만 눌러 주면 돼요. 이름이나 연락처는 받지 않아요.</p>
+        <fieldset><legend>어떤 차였어요?</legend><div class="cn-opts"><label><input type="radio" name="tea" value="춘설녹차" required><span>춘설녹차</span></label><label><input type="radio" name="tea" value="춘설발효차"><span>춘설발효차</span></label><label><input type="radio" name="tea" value="모르겠어요"><span>모르겠어요</span></label></div></fieldset>
+        <fieldset><legend>어디서 마셨어요?</legend><div class="cn-opts"><label><input type="radio" name="place" value="의재미술관 1층 카페" required><span>의재미술관 1층 카페</span></label><label><input type="radio" name="place" value="티 에디트"><span>티 에디트</span></label><label><input type="radio" name="place" value="집"><span>집</span></label><label><input type="radio" name="place" value="설이네 마루"><span>설이네 마루</span></label></div></fieldset>
+        <fieldset><legend>쉬어 간 것 같았어요?</legend><div class="cn-opts"><label><input type="radio" name="rested" value="네" required><span>네</span></label><label><input type="radio" name="rested" value="조금"><span>조금</span></label><label><input type="radio" name="rested" value="아니요"><span>아니요</span></label></div></fieldset>
+        <fieldset><legend>어떻게 알고 오셨어요? (골라도 되고 안 골라도 돼요)</legend><div class="cn-opts"><label><input type="radio" name="heard_from" value="인스타"><span>인스타</span></label><label><input type="radio" name="heard_from" value="지인"><span>지인</span></label><label><input type="radio" name="heard_from" value="지나가다"><span>지나가다</span></label><label><input type="radio" name="heard_from" value="검색"><span>검색</span></label><label><input type="radio" name="heard_from" value="기타"><span>기타</span></label></div></fieldset>
+        <button type="submit">한 잔 남기기</button>
+        <p class="cn-msg" id="cnMsg" role="status" aria-live="polite"></p>
+      </form>
 
       <div class="tea-table">
       <span class="steam" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -4111,6 +4139,33 @@ footer .ig-foot:hover{color:#fff}
       document.documentElement.dataset.items = 'db:' + rows.length;
     })
     .catch(function(e){ document.documentElement.dataset.items = 'static'; if(/[?&]track=debug/.test(location.search)) console.log('[items] 표를 못 불러와 적힌 글 그대로', e); });
+})();
+</script>
+<script>
+/* 12/14 성윤: 한 잔 기록 → Supabase likes 표에 넣기 (위 items 불러오기와 같은 공개 키) */
+(function(){
+  var f = document.getElementById('cupNote'); if(!f) return;
+  var src = [].slice.call(document.scripts).filter(function(x){ return x.textContent.indexOf('rest/v1/items') > -1; })[0];
+  var SB = src && (src.textContent.match(/SB = '([^']+)'/) || [])[1], KEY = src && (src.textContent.match(/KEY = '([^']+)'/) || [])[1];
+  var msg = document.getElementById('cnMsg'), btn = f.querySelector('button');
+  var q = new URLSearchParams(location.search);
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var d = new FormData(f);
+    var row = { tea: d.get('tea'), place: d.get('place'), rested: d.get('rested'),
+      heard_from: d.get('heard_from') || null,
+      came_by: q.get('from') === 'card' ? '노트 카드 QR' : '사이트',
+      channel: (q.get('utm_source') || '').slice(0, 100) || null };
+    btn.disabled = true; msg.textContent = '남기는 중이에요';
+    fetch(SB + '/rest/v1/likes', { method: 'POST',
+      headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify(row) })
+      .then(function(r){ if(!r.ok) throw new Error(r.status);
+        msg.textContent = '남겨 줘서 고마워요. 설이가 잘 받았어요.'; f.reset();
+        try{ window.va && window.va('event', {name: 'cup_note'}); }catch(_){}
+        setTimeout(function(){ btn.disabled = false; }, 3000); })
+      .catch(function(){ msg.textContent = '지금은 남기지 못했어요. 잠시 뒤에 다시 눌러 주세요.'; btn.disabled = false; });
+  });
 })();
 </script>
 </body>
