@@ -1214,6 +1214,8 @@ h1 em{color:inherit!important}
 #taste .tc-item{text-align:center}
 #taste .tc-ph{background:#EDE6D6;border-radius:4px;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
 #taste .tc-ph img{width:86%;height:auto;mix-blend-mode:multiply}
+/* 12/15 성윤: 맛봐요 녹차·발효차 사진을 진솔 새 티백 상자 그림(진솔/images/chunseol/*-teabag-package.webp)으로 바꿈. 정사각형 그림에 위아래 빈 곳이 많아 넓게 키우고 빈 곳은 칸 밖으로 */
+#taste .tc-ph:has(img.pkg){position:relative}#taste .tc-ph img.pkg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100%;max-width:none;height:auto;mix-blend-mode:normal}
 #taste .tc-kind{font-size:12px;letter-spacing:.14em;margin:20px 0 4px;color:var(--pine)}
 #taste .tc-item.ferm .tc-kind,#taste .tc-item.ferm .tc-words{color:var(--gold)}
 #taste .tc-item h3{font-family:var(--serif);font-size:26px;color:var(--deep);margin:0 0 10px}
@@ -1601,14 +1603,14 @@ body.sub-mode main{padding-top:54px}
       </div>
       <div class="tc-pair">
         <article class="tc-item green rv">
-          <div class="tc-ph"><img src="taste/teabag.webp" width="1000" height="750" loading="lazy" alt="춘설차 티백"></div>
+          <div class="tc-ph"><img class="pkg" src="taste/greentea-teabag-package.webp" width="1300" height="1300" loading="lazy" alt="춘설녹차 티백 상자"></div>
           <p class="tc-kind">녹차</p>
           <h3>춘설녹차</h3>
           <p class="tc-words">풋풋한 향<i>|</i>덜 떫은 맛<i>|</i>부드러운 목 넘김</p>
           <p class="tc-line">갓 딴 잎을 그대로 살려 맑고 가볍게 넘어가요.</p>
         </article>
         <article class="tc-item ferm rv">
-          <div class="tc-ph"><img src="taste/teabag.webp" width="1000" height="750" loading="lazy" alt="춘설차 티백"></div>
+          <div class="tc-ph"><img class="pkg" src="taste/fermented-teabag-package.webp" width="1300" height="1300" loading="lazy" alt="춘설발효차 티백 상자"></div>
           <p class="tc-kind">발효차</p>
           <h3>춘설발효차</h3>
           <p class="tc-words">구수한 향<i>|</i>끝에 단맛<i>|</i>둥근 목 넘김</p>
