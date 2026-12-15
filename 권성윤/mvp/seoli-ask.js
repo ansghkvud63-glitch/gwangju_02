@@ -1,6 +1,7 @@
 /* 설이에게 물어보기 — 화면 오른쪽 위 버튼 + 대화 창 (문화평/ai/my-feature.md · 교재 D25 p46)
  * 팀 MVP(권성윤/mvp)용: 첫 페이지 = 사이트 안내, 모여요(#brew) = 게임 Q&A. 다른 탭에서는 버튼을 숨긴다
- * 버튼은 위쪽 메뉴 줄(.fbar) 바로 아래에 붙는다
+ * 버튼은 위쪽 메뉴 줄(.fbar) 바로 아래 오른쪽에서 시작한다
+ * 12/15: 버튼이나 대화 창 윗줄을 누른 채 끌면 자리를 옮길 수 있다 (옮긴 자리는 이 기기에 기억)
  * 이 파일 하나만 붙이면 동작한다: <script src="seoli-ask.js"></script>
  * - 키는 여기에 없다. 질문은 서버 함수 /api/ask 로만 보낸다
  * - 모드 두 가지: 사이트 안내(site) · 게임 Q&A(game)
@@ -48,6 +49,9 @@
     ".sa-btn,.sa-box{top:var(--sa-top,12px)!important}",
     ".sa-box{max-height:min(620px,calc(100dvh - var(--sa-top,12px) - 12px))!important}",
     ".sa-modes{display:none!important}",
+    ".sa-btn{touch-action:none;-webkit-user-select:none;user-select:none}",
+    ".sa-head{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}",
+    ".sa-btn.sa-dragging,.sa-head.sa-dragging{cursor:grabbing}",
     "[hidden].sa-box,[hidden].sa-btn{display:none!important}"
   ].join("\n");
   var st = document.createElement("style");
@@ -106,11 +110,70 @@
     log.scrollTop = log.scrollHeight;
     return d;
   }
-  function open() { box.hidden = false; btn.hidden = true; q.focus(); }
+  function open() { box.hidden = false; btn.hidden = true; apply(); q.focus(); }
   function close() { box.hidden = true; btn.hidden = false; btn.focus(); }
 
   hint();
-  btn.addEventListener("click", open);
+  btn.addEventListener("click", function (e) {
+    if (moved) { moved = false; e.preventDefault(); return; }   // 끌고 난 뒤에는 열지 않는다
+    open();
+  });
+
+  // ── 누른 채 끌어서 자리 옮기기 (마우스 · 손가락 모두) ──
+  var KEY = "seoliAskPos";
+  var pos = null;            // { x, y } = 버튼 왼쪽 위 자리. 없으면 기본 자리(메뉴 줄 아래 오른쪽)
+  var moved = false;
+  try { pos = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { pos = null; }
+  function clamp(el, x, y) {
+    var w = el.offsetWidth || 200, h = el.offsetHeight || 50;
+    return {
+      x: Math.min(Math.max(8, x), Math.max(8, innerWidth - w - 8)),
+      y: Math.min(Math.max(8, y), Math.max(8, innerHeight - h - 8))
+    };
+  }
+  function put(el, x, y) {
+    var c = clamp(el, x, y);
+    el.style.setProperty("left", c.x + "px", "important");
+    el.style.setProperty("top", c.y + "px", "important");
+    el.style.setProperty("right", "auto", "important");
+  }
+  function apply() {
+    if (!pos) { btn.style.cssText = ""; box.style.cssText = ""; return; }
+    put(btn, pos.x, pos.y);
+    if (!box.hidden) put(box, pos.x, pos.y);
+  }
+  function drag(handle, target) {
+    var sx, sy, ox, oy, on = false, down = false;
+    handle.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0 || (e.target.closest && e.target.closest(".sa-x"))) return;
+      var r = target.getBoundingClientRect();
+      sx = e.clientX; sy = e.clientY; ox = r.left; oy = r.top; down = true; on = false;
+    });
+    handle.addEventListener("pointermove", function (e) {
+      if (!down) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!on && Math.abs(dx) + Math.abs(dy) < 6) return;   // 조금 흔들린 건 누르기로 본다
+      if (!on) { on = true; handle.setPointerCapture(e.pointerId); handle.classList.add("sa-dragging"); }
+      e.preventDefault();
+      put(target, ox + dx, oy + dy);
+    });
+    function end() {
+      if (!down) return;
+      down = false;
+      if (!on) return;
+      on = false; moved = (target === btn);
+      handle.classList.remove("sa-dragging");
+      var r = target.getBoundingClientRect();
+      pos = { x: Math.round(r.left), y: Math.round(r.top) };
+      try { localStorage.setItem(KEY, JSON.stringify(pos)); } catch (e) { /* 저장 못 해도 이번엔 옮겨진다 */ }
+      apply();
+    }
+    handle.addEventListener("pointerup", end);
+    handle.addEventListener("pointercancel", end);
+  }
+  drag(btn, btn);
+  drag(box.querySelector(".sa-head"), box);
+  addEventListener("resize", apply);
   box.querySelector(".sa-x").addEventListener("click", close);
   // Esc는 대화 창만 닫는다 (게임의 Esc = 나가기로 넘어가지 않게)
   box.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); close(); } });
