@@ -23,7 +23,7 @@ game = re.sub(r"'@img/([\w.-]+)'", img, read('game.js'))
 s = put(s, '<!-- brew:script -->', '<!-- /brew:script -->', '<script>\n' + game + '</script>', '</body>')
 
 nav = '      <a href="#shop">데려가요</a>\n    </nav>'
-if 'href="#brew">우려요' not in s:
+if 'href="#brew">' not in s: # 12/15: 성윤이 메뉴 이름을 모여요로 바꿔도 다시 넣지 않게
     assert s.count(nav) == 1
     s = s.replace(nav, '      <a href="#shop">데려가요</a>\n      <a href="#brew">우려요</a>\n    </nav>')
 old = "['story','day','goods','outro','walk','taste','shop'].forEach(function(k){ document.body.classList.toggle('view-' + k"

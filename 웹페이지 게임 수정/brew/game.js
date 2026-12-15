@@ -478,7 +478,7 @@
       // 12/15 납작한 돌을 눕혀 둔다 (가로로 길게, 바깥으로 아주 살짝만 기울임)
       st3.scale.set(1.02 + (k % 3) * .08, .52 + (k % 2) * .1, .92); st3.rotation.set((k % 2 ? .1 : -.05), -a2 + Math.PI / 2 + (k % 3 - 1) * .2, 0); fireG.add(st3);
     }
-    fireG.add(mesh(new THREE.CircleGeometry(.66, 24), M(0x231d19, {roughness: 1}), 0, .012, 0, false)).rotation.x = -Math.PI / 2;
+    var ash = mesh(new THREE.CircleGeometry(.66, 24), M(0x231d19, {roughness: 1}), 0, .012, 0, false); ash.rotation.x = -Math.PI / 2; fireG.add(ash); // 12/15: add()는 부모를 돌려주므로 원판만 따로 눕힌다 (전엔 화덕 전체가 90도 서 있었음)
     var logFM = M(0x6b4a2c, {roughness: 1}), logFD = M(0x4f3520, {roughness: 1}), upV = new THREE.Vector3(0, 1, 0);
     for(k = 0; k < 9; k++){
       var la = k / 9 * Math.PI * 2 + .2, B = new THREE.Vector3(Math.cos(la) * .5, .03, Math.sin(la) * .5), Tt = new THREE.Vector3(Math.cos(la) * .07, 1.02, Math.sin(la) * .07);
@@ -1997,6 +1997,10 @@
       var W = stage.clientWidth, H = stage.clientHeight, bw = el.offsetWidth, bh = el.offsetHeight;
       var x = (sayV.x + 1) / 2 * W, y = (1 - sayV.y) / 2 * H;
       var cx = Math.max(bw / 2 + 8, Math.min(W - bw / 2 - 8, x)), cy = Math.max(bh + 8, Math.min(H - 12, y));
+      // 12/14 성윤: 오른쪽 위 버튼 줄(소리 · 노래 · 선물 · 인증샷)과 겹치면 그 줄 아래로 내린다
+      var tb = $('bgSnd') && $('bgSnd').parentNode;
+      if(tb && tb.offsetParent){ var sr = stage.getBoundingClientRect(), r = tb.getBoundingClientRect();
+        if(cx + bw / 2 > r.left - sr.left - 6 && cx - bw / 2 < r.right - sr.left + 6) cy = Math.max(cy, r.bottom - sr.top + bh + 8); }
       el.style.left = cx + 'px'; el.style.top = cy + 'px';
       el.style.setProperty('--tail', Math.max(16, Math.min(bw - 16, bw / 2 + (x - cx))) + 'px');
     }
