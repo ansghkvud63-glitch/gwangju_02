@@ -115,16 +115,18 @@
     // 땅 · 차밭 비탈 (12/14 눈밭: 하얀 바탕에 풀빛이 군데군데 비친다)
     var snowTex = (function(){
       var c = document.createElement('canvas'); c.width = c.height = 512; var x = c.getContext('2d');
-      x.fillStyle = '#e9eef1'; x.fillRect(0, 0, 512, 512);
-      for(var i = 0; i < 260; i++){
-        var px = Math.random() * 512, py = Math.random() * 512, rr = 8 + Math.random() * 40, gg = x.createRadialGradient(px, py, 0, px, py, rr);
-        var tint = i < 40 ? 'rgba(140,160,120,' : i < 140 ? 'rgba(200,212,224,' : 'rgba(255,255,255,';
-        gg.addColorStop(0, tint + (i < 40 ? .22 : .35) + ')'); gg.addColorStop(1, tint + '0)'); x.fillStyle = gg; x.fillRect(px - rr, py - rr, rr * 2, rr * 2);
+      // 12/15 푹신한 새 눈: 흙빛 · 풀빛 없이 흰 바탕에 아주 옅은 푸른 그늘 둔덕 + 반짝이는 결정
+      x.fillStyle = '#f7f9fc'; x.fillRect(0, 0, 512, 512);
+      function blob(px, py, rr, c, a){ for(var ox = -512; ox <= 512; ox += 512) for(var oy = -512; oy <= 512; oy += 512){ var gg = x.createRadialGradient(px + ox, py + oy, 0, px + ox, py + oy, rr); gg.addColorStop(0, c + a + ')'); gg.addColorStop(1, c + '0)'); x.fillStyle = gg; x.fillRect(px + ox - rr, py + oy - rr, rr * 2, rr * 2); } }
+      for(var i = 0; i < 70; i++){ // 둔덕 그늘(아래쪽) + 볼록한 윗면(밝게)
+        var px = Math.random() * 512, py = Math.random() * 512, rr = 30 + Math.random() * 60;
+        blob(px, py + rr * .25, rr, 'rgba(206,220,238,', .28); blob(px - rr * .1, py - rr * .15, rr * .7, 'rgba(255,255,255,', .7);
       }
+      for(i = 0; i < 900; i++){ x.fillStyle = Math.random() < .5 ? 'rgba(255,255,255,.95)' : 'rgba(214,226,242,.5)'; x.fillRect(Math.random() * 512, Math.random() * 512, 1 + Math.random() * 1.5, 1 + Math.random() * 1.5); }
       var t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
     })();
     var gTex = snowTex.clone(); gTex.repeat.set(12, 7); gTex.needsUpdate = true;
-    var ground = mesh(new THREE.PlaneGeometry(110, 60), M(0xffffff, {map: gTex, roughness: 1}), 8, 0, 8); ground.rotation.x = -Math.PI / 2; ground.castShadow = false; scene.add(ground);
+    var ground = mesh(new THREE.PlaneGeometry(110, 60), M(0xffffff, {map: gTex, roughness: 1, emissive: 0xdce6f2, emissiveIntensity: .32}), 8, 0, 8); ground.rotation.x = -Math.PI / 2; ground.castShadow = false; scene.add(ground);
     var sTex = snowTex.clone(); sTex.repeat.set(7, 2); sTex.needsUpdate = true;
     var slope = mesh(new THREE.PlaneGeometry(76, 18), M(0xf2f5f2, {map: sTex, roughness: 1}), 6, 2.9, -7.5 - 8.4); slope.rotation.x = -Math.PI / 2 + 0.333; slope.castShadow = false; scene.add(slope);
     var bushGeo = new THREE.SphereGeometry(1, 14, 10), bushes = [];
@@ -472,8 +474,9 @@
     var FX = CX, FZ = CZ, fireG = new THREE.Group(); fireG.position.set(FX, PIT_Y, FZ); scene.add(fireG);
     var rockGeo = new THREE.DodecahedronGeometry(.25, 1);
     for(k = 0; k < 13; k++){
-      var a2 = k / 13 * Math.PI * 2, st3 = mesh(rockGeo, M([0xa39887, 0xb3a795, 0x958b7d, 0xbcae99][k % 4], {roughness: 1, flatShading: true, emissive: 0x4a3220, emissiveIntensity: .55}), Math.cos(a2) * .82, .15, Math.sin(a2) * .82);
-      st3.scale.set(1.15 + (k % 3) * .08, .82 + (k % 2) * .12, .95); st3.rotation.set(k * .7, -a2, k * .3); fireG.add(st3);
+      var a2 = k / 13 * Math.PI * 2, st3 = mesh(rockGeo, M([0xa39887, 0xb3a795, 0x958b7d, 0xbcae99][k % 4], {roughness: 1, flatShading: true, emissive: 0x4a3220, emissiveIntensity: .55}), Math.cos(a2) * .82, .11, Math.sin(a2) * .82);
+      // 12/15 납작한 돌을 눕혀 둔다 (가로로 길게, 바깥으로 아주 살짝만 기울임)
+      st3.scale.set(1.02 + (k % 3) * .08, .52 + (k % 2) * .1, .92); st3.rotation.set((k % 2 ? .1 : -.05), -a2 + Math.PI / 2 + (k % 3 - 1) * .2, 0); fireG.add(st3);
     }
     fireG.add(mesh(new THREE.CircleGeometry(.66, 24), M(0x231d19, {roughness: 1}), 0, .012, 0, false)).rotation.x = -Math.PI / 2;
     var logFM = M(0x6b4a2c, {roughness: 1}), logFD = M(0x4f3520, {roughness: 1}), upV = new THREE.Vector3(0, 1, 0);
@@ -1712,7 +1715,26 @@
     function peerXmasDrop(id){ var q = peerSm[id]; if(q){ if(q.g){ scene.remove(q.g); disposeGroup(q.g); } if(q.b) scene.remove(q.b); delete peerSm[id]; snowObstUpdate(); } decoSet(id, id, 0); }
     // 트리 전구 반짝임 · 별 빛 · 눈사람 이름표는 가까이에서만
     var visT = 0, visLast = 0;
+    // 12/15 내리는 눈: 플레이어 둘레 상자 안에서 송이가 흔들리며 내려오고, 바닥에 닿으면 위로 돌아간다 (집 안 · 불멍 땐 숨김)
+    var FALL_N = 1400, FBX = 46, FBY = 16, FBZ = 36, fallP = new Float32Array(FALL_N * 3), fallS = [];
+    for(var fi = 0; fi < FALL_N; fi++){ fallS.push({x: Math.random() * FBX, y: Math.random() * FBY, z: Math.random() * FBZ, v: .7 + Math.random() * .7, w: Math.random() * 6.28}); }
+    var fallGeo = new THREE.BufferGeometry(); fallGeo.setAttribute('position', new THREE.BufferAttribute(fallP, 3));
+    var fallTex = canvasTex(32, 32, function(x){ var g = x.createRadialGradient(16, 16, 0, 16, 16, 15); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.45, 'rgba(255,255,255,.85)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 32, 32); });
+    var snowfall = new THREE.Points(fallGeo, new THREE.PointsMaterial({size: .26, map: fallTex, transparent: true, depthWrite: false, opacity: .95}));
+    snowfall.frustumCulled = false; scene.add(snowfall);
+    function snowfallTick(dt){
+      snowfall.visible = cozy < .5;
+      if(!snowfall.visible) return;
+      var ox = pos.x - FBX / 2, oz = pos.z - FBZ / 2 + 4;
+      for(var i = 0; i < FALL_N; i++){
+        var s = fallS[i]; s.y -= dt * s.v; if(s.y < 0) s.y += FBY;
+        var wx = s.x + Math.sin(time * .8 + s.w) * .35 + time * .15, wz = s.z + Math.cos(time * .6 + s.w) * .25;
+        fallP[i * 3] = ox + (((wx - ox) % FBX) + FBX) % FBX; fallP[i * 3 + 1] = s.y; fallP[i * 3 + 2] = oz + (((wz - oz) % FBZ) + FBZ) % FBZ;
+      }
+      fallGeo.attributes.position.needsUpdate = true;
+    }
     function xmasTick(dt){
+      snowfallTick(dt);
       bulbMats.forEach(function(m, i){ m.emissiveIntensity = .7 + .6 * Math.max(0, Math.sin(time * 2.2 + i * 1.7)); });
       star.rotation.y = Math.sin(time * .6) * .5; star.material.emissiveIntensity = .9 + Math.sin(time * 3) * .2;
       var labs = [smG].concat(Object.keys(peerSm).map(function(k){ return peerSm[k].g; }));
