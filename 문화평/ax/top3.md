@@ -5,14 +5,19 @@
 1. 오늘 날씨 및 전날 하루 동안 있었던 각 카테고리별 건 사고 요약 정리
 2. 어제 했던 업무 정리 (클로드로 작업했던)
 3. 크크 동아리에 올릴 인스타 계정 숙제
+4. (추가) 수업 자료 요약해서 LMS 학습 로그 채우기
 
 ## 자동화 현황 (2026-11-26 기준)
 
 | 번호 | 상태 | 예약 작업 | 실행 시각 | 결과물 |
 |---|---|---|---|---|
-| 1 | 자동화 완료 | 매일 아침 광주 날씨·어제 사건사고 요약 (`daily-weather-news-briefing`) | 매일 오전 8시 무렵 | `C:\Users\admin\Documents\claude-daily-briefing\YYYY-MM-DD.html` + 휴대폰 알림 |
-| 2 | 자동화 완료 (기존 작업) | 매일 아침 어제 Claude 작업 정리 (`daily-claude-work-summary`) | 매일 오전 9시 무렵 | `C:\Users\admin\Documents\claude-daily-summary\YYYY-MM-DD.html` + 휴대폰 알림 |
-| 3 | 미진행 | - | - | - |
+| 1 | 중지 (2026-12-07) | 매일 아침 광주 날씨·어제 사건사고 요약 (`daily-weather-news-briefing`) | 매일 오전 8시 무렵 | `C:\Users\admin\Documents\claude-daily-briefing\YYYY-MM-DD.html` + 휴대폰 알림 |
+| 2 | 중지 (2026-12-07) | 매일 아침 어제 Claude 작업 정리 (`daily-claude-work-summary`) | 매일 오전 9시 무렵 | `C:\Users\admin\Documents\claude-daily-summary\YYYY-MM-DD.html` + 휴대폰 알림 |
+| 3 | 중지 (2026-12-04, 더 이상 안 함) | 매주 토요일 크크 동아리 인스타 단어 숙제 (`kk-insta-word`) | 매주 토요일 오후 5시 무렵 준비, 확인 후 7시 전 게시 | `문화평\kk-insta\YYYY-MM-DD\` (card.png, image1-meaning.png, image2-guess.png, caption.txt) + 휴대폰 알림 |
+| 4 | 자동화 완료 (제출은 직접) | 평일 5시 20분 LLM 아카데미 학습 로그 작성 (`lms-daily-learning-log`) | 평일 오후 5시 20분 무렵 | `C:\Users\admin\Documents\llm-academy-daily\YYYY-MM-DD\` (수업 PDF, summary.md) + LMS 학습 로그 입력 + 휴대폰 알림 |
 
 - 1번 사건·사고 카테고리: 광주·전남 지역, 사회, 교통사고, 화재·재난·안전사고, 정치, 경제, 국제, IT·과학
+- 3번 게시물 구성: ① 단어 뜻·사용 예시 카드(출처: 표준국어대사전) ② Gemini 이미지: 뜻을 인격화·동물화·식물화 중 하나로 표현 ③ Gemini 이미지: 뜻을 모른다고 가정하고 소리·글자 느낌만으로 상상한 동물·인격체
+- 4번: 드라이브 폴더에서 파일 이름 날짜(MMDD)가 가장 최근인 자료를 전부 받아 요약 → LMS 그 날짜의 "오늘 배운 내용 요약"에 입력, 금일 난이도 "보통", 속도 "적당함" 선택. 요약 칸이 이미 채워져 있으면 덮어쓰지 않는다. 제출 버튼은 누르지 않는다.
+- 3번은 인스타 게시 직전에 실행 세션에서 "올려"라고 답해야 게시된다. 지난 단어는 `문화평\kk-insta\words.csv`에 쌓아 중복을 막는다.
 - 예약 작업은 Claude 앱이 켜져 있을 때 실행되고, 꺼져 있었으면 다음에 앱을 켤 때 실행된다.

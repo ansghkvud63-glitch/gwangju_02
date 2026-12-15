@@ -1,0 +1,6 @@
+# 키 파일 — GitHub에 올리지 않는다 (교재 D25 p24)
+.env.local
+.env*.local
+.vercel
+
+.vercel

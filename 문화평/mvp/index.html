@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>쉬었茶 가랑께</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,10 +85,17 @@ fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
 .ghost{background:none;border:1px solid var(--ink);color:var(--ink);min-height:44px;border-radius:22px;padding:0 18px;font:inherit;cursor:pointer}
 
 /* 팀만 보는 칸 */
+[hidden]{display:none!important}  /* section · .done의 display가 hidden을 덮어써서 숨김이 안 되던 것을 고침 */
 .team{border:1px dashed var(--line);border-radius:14px;padding:16px;font-size:14px}
 .team table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .team td,.team th{text-align:left;padding:4px 0;border-bottom:1px solid var(--line)}
 .team td:last-child,.team th:last-child{text-align:right}
+.teas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.teas li{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center}
+.teas b{font-size:16px}
+.teas .tx{color:var(--ink-soft);font-size:14px;grid-column:1}
+.teas .pr{grid-column:2;grid-row:1/3;text-align:right;font-family:var(--display);font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.teas a{grid-column:1/3;font-size:14px;color:var(--leaf);font-weight:500;justify-self:start;padding-top:4px}
 footer{font-size:12px;color:var(--ink-soft);text-align:center}
 @media (prefers-reduced-motion:no-preference){.walk .path{animation:step 6s linear infinite}@keyframes step{to{stroke-dashoffset:-64}}}
 </style>
@@ -135,6 +143,14 @@ footer{font-size:12px;color:var(--ink-soft);text-align:center}
       <img src="v0/img/seoli_22.png" alt="방석에 앉아 찻잔을 든 설이" width="96" height="96">
       <p>숲길 끝에서 따뜻한 춘설차 한 잔을 앞에 두고, 서두르지 않고 잠깐 앉았다 가요. 춘설(春雪)은 봄눈이 채 녹기 전에 돋은 여린 잎으로 만든 차라는 뜻이에요.</p>
     </div>
+  </section>
+
+  <!-- 춘설차 목록: Supabase items 표에서 불러온다 (전에는 data/list.csv) -->
+  <section aria-labelledby="hTea">
+    <p class="eyebrow">집에서도 한 잔</p>
+    <h2 id="hTea">춘설차 고르기</h2>
+    <p class="muted" id="teaNote">차 목록을 불러오는 중이에요</p>
+    <ul class="teas" id="teaList" hidden></ul>
   </section>
 
   <!-- H9 첫 시범 걷기 신청 -->
@@ -203,6 +219,7 @@ footer{font-size:12px;color:var(--ink-soft);text-align:center}
       <tbody id="teamBody"></tbody>
       <tfoot><tr><th>합계 (인원)</th><th id="teamTotal"></th></tr></tfoot>
     </table>
+
   </section>
 
   <footer>
@@ -211,12 +228,15 @@ footer{font-size:12px;color:var(--ink-soft);text-align:center}
   </footer>
 </main>
 
+<script src="config.js"></script>
+<script src="seoli-ask.js"></script>  <!-- 설이에게 물어보기 (오른쪽 위 버튼, ai/my-feature.md) -->
 <script>
 (function(){
   var PROGRAM_ID = "PG_PILOT";
   var form = document.getElementById("f");
   var err = document.getElementById("err");
   var dbRef = null, uid = null, canWriteKnown = null;
+
 
   function today(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 
@@ -334,6 +354,55 @@ footer{font-size:12px;color:var(--ink-soft);text-align:center}
     }, function(){ clearTimeout(timer); note.textContent = "신청 기록을 읽을 수 없어요."; });
   }
 
+  // 춘설차 목록을 Supabase items 표에서 불러온다. 주소와 공개용 키는 config.js에 있다
+  async function loadTeas(){
+    var note = document.getElementById("teaNote");
+    var list = document.getElementById("teaList");
+    try{
+      if(!window.SUPABASE_URL || !window.SUPABASE_KEY) throw new Error("config.js 없음");
+      var res = await fetch(window.SUPABASE_URL + "/rest/v1/items?select=id,name,taste,pack,price,url&order=id",
+        { headers: { apikey: window.SUPABASE_KEY } });
+      if(!res.ok) throw new Error("HTTP " + res.status);
+      var rows = await res.json();
+      list.textContent = "";
+      rows.forEach(function(r){
+        var li = document.createElement("li");
+        var b = document.createElement("b"); b.textContent = r.name || "";
+        var tx = document.createElement("span"); tx.className = "tx";
+        tx.textContent = [r.taste, r.pack].filter(Boolean).join(" · ");
+        var pr = document.createElement("span"); pr.className = "pr";
+        pr.textContent = r.price == null ? "" : Number(r.price).toLocaleString("ko-KR") + "원";
+        li.appendChild(b); li.appendChild(pr); li.appendChild(tx);
+        if(r.url && /^https:\/\//.test(r.url)){
+          var a = document.createElement("a"); a.href = r.url; a.target = "_blank"; a.rel = "noopener";
+          a.textContent = "사러 가기 →";
+          a.addEventListener("click", function(){ saveLike(r.id); });  // 누른 기록을 likes에 남긴다
+          li.appendChild(a);
+        }
+        list.appendChild(li);
+      });
+      list.hidden = rows.length === 0;
+      note.hidden = rows.length > 0;
+      note.textContent = "아직 차 목록이 없어요.";
+    }catch(e){
+      note.textContent = "차 목록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요. (" + e.message + ")";
+    }
+  }
+
+  // "사러 가기"를 누를 때마다 likes 표에 한 줄 (tea_id · created_at). 이름 · 연락처는 보내지 않는다
+  // 판매처가 새 탭으로 열려도 저장이 끝나도록 keepalive를 쓴다. likes는 읽기가 막혀 있어 저장한 줄을 다시 읽지 않는다
+  function saveLike(teaId){
+    try{
+      fetch(window.SUPABASE_URL + "/rest/v1/likes", {
+        method: "POST",
+        keepalive: true,
+        headers: { apikey: window.SUPABASE_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify({ tea_id: teaId })
+      }).catch(function(){ /* 저장이 안 돼도 판매처로 가는 길은 막지 않는다 */ });
+    }catch(e){}
+  }
+
+  loadTeas();
   boot();
 })();
 </script>
