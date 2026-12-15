@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="광주 무등산 자락을 배경으로 펼쳐지는 설이와 차 신선 이야기. 프롤로그와 1화를 읽어보세요.">
+  <title>설이네 이야기 · 무등산</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/nanum-square-round.css">
+  <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&display=swap">
+  <style>
+    @font-face{font-family:"UhBeeSe_hyun";src:url("https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_five@.2.0/UhBeeSe_hyun.woff") format("woff");font-display:swap}
+    @font-face{font-family:"KyoboHand";src:url("https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@1.0/KyoboHand.woff") format("woff");font-display:swap}
+    :root{color-scheme:light;background:#f6efe1;color:#322b21;font-family:"Pretendard Variable","Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
+    *{box-sizing:border-box}
+    body{margin:0}
+    .masthead{padding:3rem 1rem 2.4rem;text-align:center}
+    h1{margin:0;font-family:"MaruBuri",serif;font-size:clamp(2.6rem,7vw,4.05rem);line-height:1.15;font-weight:700;letter-spacing:-.04em}
+    .setting{margin:.9rem 0 1.5rem;color:#42583b;font-size:clamp(1rem,2.5vw,1.25rem);font-weight:550}
+    .setting strong{font-weight:820}
+    nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.65rem}
+    a{color:#344e30;text-underline-offset:.24em}
+    nav a{display:inline-block;padding:.65rem 1rem;border:1px solid #ab997b;border-radius:.4rem;text-decoration:none;background:#fff9ef;font-weight:710}
+    nav a:hover{background:#f0e6d3}
+    a:focus-visible{outline:3px solid #496744;outline-offset:4px}
+    main{max-width:48rem;margin:auto}
+    section{scroll-margin-top:1rem}
+    section+section{margin-top:3rem}
+    .chapter{padding:1.5rem .75rem 1.7rem;text-align:center;border-top:1px solid #c6b69a}
+    .chapter p{margin:0 0 .5rem;color:#486442;font-size:.95rem;font-weight:760}
+    .chapter h2{margin:0;font-family:"MaruBuri",serif;font-size:clamp(1.7rem,5vw,2.6rem);font-weight:700;letter-spacing:-.03em;line-height:1.2}
+    .comic{position:relative;isolation:isolate;container-type:inline-size;margin:0;background:#f4e7d3}
+    .comic+.comic{margin-top:clamp(.5rem,2vw,1.4rem)}
+    .comic img{display:block;width:100%;height:auto}
+    /* ── 레터링: 역할별 폰트 · 그림자 없음 · 글 길이에 맞춘 말풍선 ── */
+    .letter{position:absolute;left:var(--left);top:var(--top);width:fit-content;max-width:var(--width);margin:0;line-height:1.36;letter-spacing:-.02em;word-break:keep-all;text-wrap:balance;color:#1f1a15}
+    /* 나레이션: 각진 종이 칸 + 고운바탕 */
+    .caption{padding:1.3cqw 1.8cqw;border:max(1px,.14cqw) solid #3a3026;background:#fbf6ea;font-family:"Gowun Batang",serif;font-size:3.05cqw;font-weight:400;line-height:1.55;letter-spacing:-.02em}
+    /* 대사: 타원 말풍선 + 둥근 고딕 */
+    .speech,.think{--edge:#211c17;--fill:#fff;padding:2cqw 4cqw 2.2cqw;border:max(1px,.22cqw) solid var(--edge);border-radius:50%;background:var(--fill);font-family:"NanumSquareRound",sans-serif;font-size:2.8cqw;font-weight:700;text-align:center}
+    /* 인물별 말풍선: 신선 = 연녹차색 + 짙은 녹색 선 + 고운돋움 / 설이 = 흰색 + 검은 선 + 둥근 고딕 */
+    .speech.sage{--fill:#e8f0da;--edge:#3f5a35;color:#26331f;font-family:"Gowun Dodum",sans-serif;font-weight:400;font-size:2.9cqw}
+    .speech.seori{--fill:#fff;--edge:#211c17}
+    /* 꼬리: 흰 면 + 양옆 선만 그린 SVG (말하는 사람 쪽으로 --tail 위치 조정) */
+    .speech::after{position:absolute;content:"";left:var(--tail,26%);top:calc(100% - 1cqw);width:4cqw;height:4cqw;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M8 0H30L2 38Z' fill='%23fff'/%3E%3Cpath d='M7.2 5L2 38L26.3 5' fill='none' stroke='%23211c17' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+    /* 같은 사람이 이어서 하는 말: 앞 말풍선은 꼬리 없이, 뒤 말풍선과 겹쳐 붙임 */
+    .speech.sage::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M8 0H30L2 38Z' fill='%23e8f0da'/%3E%3Cpath d='M7.2 5L2 38L26.3 5' fill='none' stroke='%233f5a35' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E")}
+    .speech.no-tail::after{display:none}
+    /* 말하는 사람이 말풍선 왼쪽 옆에 있을 때: 꼬리를 왼쪽 옆에서 아래로 */
+    .speech.tail-side::after{left:-3cqw;top:calc(50% - 1.6cqw);width:4.5cqw;height:4.5cqw;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M40 4V22L0 34Z' fill='%23fff'/%3E%3Cpath d='M28 13L0 34L28 25.6' fill='none' stroke='%23211c17' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E")}
+    .speech.sage.tail-side::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M40 4V22L0 34Z' fill='%23e8f0da'/%3E%3Cpath d='M28 13L0 34L28 25.6' fill='none' stroke='%233f5a35' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E")}
+    /* 외침: 말풍선 없이 손글씨 + 흰 테두리, 효과음과 같은 초록 (어비 세현체) */
+    .shout{font-family:"UhBeeSe_hyun",cursive;font-size:5.6cqw;line-height:1.1;text-align:center;white-space:nowrap;max-width:none;color:#1f3524;transform:rotate(-8deg);-webkit-text-stroke:.7cqw #fffaf0;paint-order:stroke fill}
+    /* 속마음: 교보손글씨 + 점선 구름 */
+    .think{--edge:#4a4237;border-style:dashed;color:#3b3329;font-family:"KyoboHand",cursive;font-size:3.9cqw;line-height:1.3;letter-spacing:-.02em;font-weight:700;padding:2cqw 4.2cqw 2.2cqw}
+    .think::after{position:absolute;content:"";left:24%;top:calc(100% + .5cqw);width:1.4cqw;height:1.4cqw;border:max(1px,.18cqw) solid var(--edge);border-radius:50%;background:var(--fill);box-shadow:-1cqw 1.5cqw 0 -.3cqw var(--fill),-1cqw 1.5cqw 0 -.12cqw var(--edge)}
+    /* 효과음: 나눔손글씨 붓 */
+    .sfx{font-family:"Nanum Brush Script",cursive;font-size:7.6cqw;line-height:1;font-weight:400;text-align:center;color:#1f3524;transform:rotate(-8deg);-webkit-text-stroke:.55cqw #fffaf0;paint-order:stroke fill;letter-spacing:.02em}
+    footer{padding:2rem 1rem 3rem;text-align:center}
+    footer a{font-weight:670}
+    @media(max-width:400px){.masthead{padding-top:2.1rem}.chapter{padding-block:1rem 1.2rem}}
+  </style>
+</head>
+<body id="top">
+  <header class="masthead">
+    <h1>설이네 이야기</h1>
+    <p class="setting">광주 <strong>무등산</strong> 자락에서 펼쳐지는 이야기</p>
+    <nav aria-label="회차 선택">
+      <a href="#prologue">프롤로그</a>
+      <a href="#episode-1">1화</a>
+    </nav>
+  </header>
+  <main>
+    <section id="prologue" aria-labelledby="prologue-title">
+      <header class="chapter"><p>프롤로그</p><h2 id="prologue-title">봄눈이 녹기 전</h2></header>
+      <figure class="comic" data-page="P-1">
+        <img src="art/P-1.jpg" width="1080" height="1350" fetchpriority="high" decoding="async" alt="안개 낀 무등산 자락의 찻자리. 흰 수염 어르신이 길손들에게 손짓한다.">
+        <p class="letter speech sage" style="--left:42.407%;--top:69.481%;--width:50.370%">어이, 양반. 차 한 잔 허고 가소.</p>
+      </figure>
+      <figure class="comic" data-page="P-2">
+        <img src="art/P-2.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="어르신이 말없이 차를 우리고 나그네는 산길을 내려간다.">
+        <p class="letter caption" style="--left:3.333%;--top:2.296%;--width:44.074%">어르신은 이름을 묻지 않았다.</p>
+        <p class="letter caption" style="--left:39.537%;--top:89.407%;--width:57.037%">찻잔이 비면, 사람들은 올라올 때보다 가벼운 걸음으로 내려갔다.</p>
+      </figure>
+      <figure class="comic" data-page="P-3">
+        <img src="art/P-3.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="봄눈이 내린 차밭. 어르신이 차를 마신 자리에는 김이 오르는 찻잔만 남아 있다.">
+        <p class="letter caption" style="--left:3.333%;--top:2.593%;--width:63.056%">그렇게 수십 해가 흘렀다. 어느 봄날 새벽, 차밭에 늦은 눈이 내렸다.</p>
+        <p class="letter caption" style="--left:3.241%;--top:69.630%;--width:44.815%">김이 오르는 찻잔 하나만 남아 있었다.</p>
+        <p class="letter caption" style="--left:49.630%;--top:76.519%;--width:46.574%">사람들은 어르신이 신선이 되었다고 했다.</p>
+      </figure>
+      <figure class="comic" data-page="P-4">
+        <img src="art/P-4.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="구름 위 다실에서 신선이 찻주전자의 소리를 듣는다.">
+        <p class="letter caption" style="--left:46.944%;--top:2.815%;--width:49.537%">하늘 위의 시간은 느리게 흘렀다.</p>
+        <p class="letter caption" style="--left:48.611%;--top:86.667%;--width:48.889%">한숨이었다. 산 아래에서 올라오는, 셀 수 없이 많은 한숨.</p>
+      </figure>
+      <figure class="comic" data-page="P-5">
+        <img src="art/P-5.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="차 신선이 무등산 차밭으로 돌아와 잡초를 뽑는다.">
+        <p class="letter speech sage tail-side" style="--left:39.907%;--top:8.370%;--width:54%">……허허. 요것들이 쉬는 법을 잊어부렀구마잉.</p>
+        <p class="letter caption" style="--left:56.852%;--top:79.852%;--width:39.537%">그해 봄, 무등산 차밭에 흰 수염 노인이 다시 나타났다. 노인은 소매를 걷고 풀부터 뽑기 시작했다.</p>
+      </figure>
+    </section>
+    <section id="episode-1" aria-labelledby="episode-title">
+      <header class="chapter"><p>1화</p><h2 id="episode-title">먹물 꼬리 다람쥐</h2></header>
+      <figure class="comic" data-page="1-1">
+        <img src="art/1-1.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="하얀 꼬리를 가진 설이가 빈 화실에 들어와 붓걸이 위에서 잠든다.">
+        <p class="letter caption" style="--left:3.148%;--top:2.519%;--width:53.704%">설이는 원래 평범한 다람쥐였다. 아니, 조금 평범하지 않았나. 설이가 사는 곳은 옛 화가의 화실이었으니까.</p>
+        <p class="letter caption" style="--left:2.963%;--top:86.667%;--width:46.019%">설이는 먹 냄새가 좋아서 매일 붓걸이 위에서 낮잠을 잤다.</p>
+      </figure>
+      <figure class="comic" data-page="1-2">
+        <img src="art/1-2.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="먹물을 들여다보던 설이가 미끄러진다. 하얀 꼬리 끝이 먹색으로 물든다.">
+        <p class="letter sfx" style="--left:67.5%;--top:55%;--width:23.519%">미끄덩</p>
+        <p class="letter caption" style="--left:52.685%;--top:70.444%;--width:43.519%">하얗던 꼬리 끝이 새카맣게 물들어서 꼭 커다란 붓 같았다.</p>
+      </figure>
+      <figure class="comic" data-page="1-3">
+        <img src="art/1-3.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="먹색 꼬리로 화선지에 선을 그은 설이가 신나서 여러 그림을 그린다.">
+        <p class="letter shout" style="--left:54%;--top:45.111%;--width:13.981%">……?!</p>
+        <p class="letter caption" style="--left:56.667%;--top:69.037%;--width:40.556%">그날부터 설이는 꼬리로 그림을 그렸다. 삐뚤빼뚤했지만 재미있었다.</p>
+      </figure>
+      <figure class="comic" data-page="1-4">
+        <img src="art/1-4.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="설이가 화실 창으로 들어온 향기를 따라 봄눈이 앉은 차밭에 간다.">
+        <p class="letter caption" style="--left:3.148%;--top:2.519%;--width:48.519%">봄이 오자 화실 뒤 버려진 차밭에서 낯선 냄새가 났다.</p>
+        <p class="letter caption" style="--left:54.907%;--top:68.296%;--width:41.852%">맛있어 보였다. 너무너무 맛있어 보였다.</p>
+      </figure>
+      <figure class="comic" data-page="1-5">
+        <img src="art/1-5.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="찻잎을 베어 문 설이가 제 입에서 말이 나오는 소리를 듣고 놀란다.">
+        <p class="letter sfx" style="--left:75.648%;--top:36.370%;--width:17.963%">와삭</p>
+        <p class="letter shout" style="--left:56.019%;--top:72%;--width:33.426%">으앗, 맛있다!</p>
+        <p class="letter think" style="--left:52.778%;--top:80.5%;--width:43.796%">방금 그 소리, 내 입에서 나왔어?</p>
+      </figure>
+      <figure class="comic" data-page="1-6">
+        <img src="art/1-6.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="신선이 안심하라는 듯 웃으며 붓으로 설이의 먹색 꼬리 끝을 건드린다.">
+        <p class="letter speech sage tail-side" style="--left:27.685%;--top:4.667%;--width:50.185%">허허. 고것을 먹어부렀구마잉.</p>
+        <p class="letter speech seori tail-side" style="--left:39.630%;--top:37.926%;--width:54%">아, 아니, 그게, 지가 일부러 그런 게 아니고라! 그냥 쪼까 맛만 볼라고…….</p>
+        <p class="letter speech sage tail-side" style="--left:39.907%;--top:66.815%;--width:54%">봄눈 맞은 첫 잎은 말을 트이게 허네. 인자 자네도 산 아래 소리를 알아듣겄제.</p>
+      </figure>
+      <figure class="comic" data-page="1-7">
+        <img src="art/1-7.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="신선과 설이가 차밭에서 산길을 바라본다. 설이는 앞발을 들고 길로 나선다.">
+        <p class="letter speech sage no-tail" style="--left:30.000%;--top:3.926%;--width:59.815%">마침 길잡이가 필요혔는디. 나는 다실을 비울 수가 없어서 말이여.</p>
+        <p class="letter speech sage tail-side" style="--left:37.130%;--top:12.6%;--width:57%">산길에 지친 사람이 있으믄 데려오소. 차는 내가 따를 테니께.</p>
+        <p class="letter speech seori" style="--left:52.593%;--top:40.519%;--width:28.611%">기, 길잡이요?</p>
+        <p class="letter caption" style="--left:46.667%;--top:68.074%;--width:50.556%">그렇게 설이는 무등산 차 신선의 막내 제자가 되었다.</p>
+      </figure>
+    </section>
+  </main>
+  <footer><a href="#top">맨 위로</a></footer>
+</body>
+</html>

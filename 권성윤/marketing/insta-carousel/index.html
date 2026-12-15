@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>설이 이모티콘 + 이야기 카드 (초안)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 홈페이지(권성윤/mvp/index.html)와 같은 색 · 글꼴 */
+:root{
+  --hanji:#F1ECE0; --hanji2:#E6E0D1; --paper:#F8F5EE;
+  --tea:#6F8B5B; --pine:#3E5B45; --deep:#24372B;
+  --ink:#2A2B27; --muted:#6B6A60; --line:#D8D1BF; --seal:#B03A2E;
+  --serif:"Noto Serif KR",serif; --sans:"Noto Sans KR",system-ui,sans-serif;
+}
+body{margin:0;background:#cfc9bb;font-family:var(--sans);color:var(--ink)}
+.note{max-width:1200px;margin:24px auto 8px;font-size:15px;line-height:1.6}
+.row{display:flex;gap:24px;overflow-x:auto;padding:16px 24px 40px}
+/* 한 장 = 1080×1440(3:4, 프로필 격자 칸과 같은 비율). 화면에서는 40%로 줄여 보여 줘요 */
+.wrap{flex:0 0 auto;width:432px;height:576px;position:relative}
+.wrap .no{position:absolute;top:-22px;left:0;font-size:13px;color:#4b4a43}
+.card{width:1080px;height:1440px;transform:scale(.4);transform-origin:0 0;
+  background:var(--hanji);position:relative;overflow:hidden;box-shadow:0 4px 30px rgba(0,0,0,.18)}
+/* 바닥 능선: 넘길 때마다 이어져 보이게 장마다 위치를 옮겨요 */
+.ridge{position:absolute;left:0;bottom:0;width:7560px;height:300px}
+/* 글 · 그림은 모두 가운데 1080×1350(4:5) 안에만 둬요. 4:5로 잘려 보여도 안 잘리게 */
+.safe{position:absolute;left:0;right:0;top:45px;height:1350px}
+.guide{display:none;position:absolute;left:60px;right:60px;top:45px;height:1350px;border:3px dashed rgba(176,58,46,.6);pointer-events:none}
+body.show .guide{display:block}
+.seal{position:absolute;top:70px;right:70px;width:86px;height:86px;border:4px solid var(--seal);
+  color:var(--seal);font-family:var(--serif);font-weight:900;font-size:50px;display:grid;place-items:center;border-radius:10px}
+.pg{position:absolute;top:84px;left:90px;font-size:28px;letter-spacing:.2em;color:var(--muted)}
+.seoli{position:absolute;left:50%;transform:translateX(-50%);mix-blend-mode:multiply}
+.txt{position:absolute;left:90px;right:90px;font-family:var(--serif);text-align:center}
+.h{font-size:76px;font-weight:700;line-height:1.35;color:var(--deep);margin:0}
+.s{font-size:40px;line-height:1.7;color:var(--ink);margin:28px 0 0;font-weight:500}
+.say{font-size:46px;color:var(--pine);font-weight:700}
+.small{font-family:var(--sans);font-size:34px;color:var(--muted);margin-top:22px}
+.grid{position:absolute;top:250px;left:110px;right:110px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid img{width:100%;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply;background:var(--paper);border-radius:24px}
+</style>
+</head>
+<body>
+<p class="note"><b>초안 · 7장 넘기는 게시물</b> (1장 표지 · 홈페이지 첫 문장 → 2~6장 설이 이야기 (5장 의재미술관 · 6장 티 에디트) → 7장 이모티콘 · 링크 안내). 실제 크기는 <b>1080×1440(3:4)</b>이고 여기서는 40%로 줄여 보여 줘요. 글 · 그림은 가운데 1080×1350 안에만 둬서, 피드에서 4:5로 보여도 · 프로필 격자에서 3:4로 보여도 잘리지 않아요. <label><input type="checkbox" onchange="document.body.classList.toggle('show',this.checked)"> 안전 영역 선 보기</label> 그림은 모두 <code>진솔/emoticons</code>에 있는 것만 썼어요. 배치 · 색은 솔이가 다듬을 자리예요.</p>
+<div class="row" id="row"></div>
+
+<template id="ridge">
+<svg class="ridge" viewBox="0 0 7560 300" preserveAspectRatio="none">
+  <path d="M0 210 C 300 150, 520 120, 760 170 S 1200 90, 1500 150 S 1980 200, 2250 120 S 2800 60, 3100 140 S 3600 210, 3900 130 S 4500 80, 4800 160 S 5400 200, 5700 120 S 6200 100, 6480 170 S 7200 110, 7560 160 L7560 300 L0 300 Z" fill="#E6E0D1"/>
+  <path d="M0 210 C 300 150, 520 120, 760 170 S 1200 90, 1500 150 S 1980 200, 2250 120 S 2800 60, 3100 140 S 3600 210, 3900 130 S 4500 80, 4800 160 S 5400 200, 5700 120 S 6200 100, 6480 170 S 7200 110, 7560 160" fill="none" stroke="#3E5B45" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+</svg>
+</template>
+
+<script>
+const E = '../../../진솔/emoticons/';
+const cards = [
+  // 1. 표지: 첫 줄 3칸 표지 틀(insta-grid)과 같게 (이름표 · 도장 · 두 줄 제목 · 둥근 한지 · 설이)
+  `<div class="pg" style="font-size:30px">설이 이야기</div><div class="seal">茶</div>
+   <div class="txt" style="top:160px">
+     <p class="h" style="font-size:84px;line-height:1.28">설이 따라 걷다가,<br>춘설차 한 잔</p>
+   </div>
+   <div style="position:absolute;left:50%;transform:translateX(-50%);top:430px;width:600px;height:600px;border-radius:50%;background:var(--paper)"></div>
+   <img class="seoli" src="${E}seoli_20.png" style="top:460px;width:600px" alt="">
+   <div class="txt" style="top:1120px"><p class="s" style="font-weight:700;color:var(--pine);font-size:42px">숲길 · 찻자리 · 설이 이모티콘</p></div>`,
+  // 2. 설이 소개
+  `<div class="pg">설이 이야기 · 1</div>
+   <img class="seoli" src="${E}seoli_01.png" style="top:170px;width:620px" alt="">
+   <div class="txt" style="top:820px">
+     <p class="h">무등산 숲길을 잘 아는<br>길잡이, 설이예요</p>
+   </div>`,
+  // 3. 춘설차 이름
+  `<div class="pg">설이 이야기 · 2</div>
+   <img class="seoli" src="${E}seoli_24.png" style="top:180px;width:640px" alt="">
+   <div class="txt" style="top:800px">
+     <p class="h">춘설(春雪), 봄눈</p>
+     <p class="s">봄눈이 녹기 전 돋은 여린 잎이라는 뜻이에요</p>
+   </div>`,
+  // 4. 숲길 20분
+  `<div class="pg">설이 이야기 · 3</div>
+   <img class="seoli" src="${E}seoli_27.png" style="top:170px;width:620px" alt="">
+   <div class="txt" style="top:800px">
+     <p class="h">증심사에서 숲길 따라<br>걸어서 20분</p>
+   </div>`,
+  // 5. 찻자리
+  `<div class="pg">설이 이야기 · 4</div>
+   <img class="seoli" src="${E}seoli_22.png" style="top:170px;width:640px" alt="">
+   <div class="txt" style="top:810px">
+     <p class="h">의재미술관에서<br>그림 보고, 춘설차 한 잔</p>
+   </div>`,
+  // 6. 티 에디트 (쉬어 갈 곳 두 번째). 가격 · 여는 시간은 그림에 넣지 않고 캡션에
+  `<div class="pg">설이 이야기 · 5</div>
+   <img class="seoli" src="${E}seoli_07.png" style="top:170px;width:600px" alt="">
+   <div class="txt" style="top:800px">
+     <p class="h">산길이 막 시작되는 찻집,<br>티 에디트</p>
+     <p class="s">오를 길을 그리며 천천히 한 잔<br>학동·증심사입구역 3번 출구에서 2분</p>
+   </div>`,
+  // 7. 링크 안내 (마지막 장)
+  `<div class="grid" style="top:150px">
+     ${['seoli_01','seoli_28','seoli_09','seoli_22','seoli_16','seoli_06'].map(n=>`<img src="${E}${n}.png" alt="">`).join('')}
+   </div>
+   <div class="txt" style="top:770px">
+     <p class="say">설이: "나도 같이 데려가실라요?"</p>
+     <p class="h" style="margin-top:30px">설이 이모티콘 24종</p>
+     <p class="s">링크는 프로필에 있어요 →</p>
+     <p class="small">설이 그림은 AI로 만들었어요</p>
+   </div>`
+];
+const row = document.getElementById('row');
+const ridge = document.getElementById('ridge').innerHTML;
+cards.forEach((html, i) => {
+  const w = document.createElement('div'); w.className = 'wrap';
+  w.innerHTML = `<span class="no">${i+1}장</span><div class="card">${ridge}<div class="safe">${html}</div><div class="guide"></div></div>`;
+  w.querySelector('.ridge').style.left = (-1080 * i) + 'px'; // 능선이 장을 넘어 이어지게
+  row.appendChild(w);
+});
+</script>
+</body>
+</html>

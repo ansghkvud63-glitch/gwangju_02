@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>쉬었茶 가랑께 · 홈페이지 숫자 리포트 · 권성윤</title>
+<style>
+  :root{--bg:#F6F2E9;--card:#FFFFFF;--ink:#24231F;--sub:#6B675E;--line:#E4DDCF;--bar:#4E7A3A;--track:#EFEAE0;--warn:#8A5A14}
+  @media (prefers-color-scheme:dark){:root{--bg:#1B1B18;--card:#25241F;--ink:#EEEAE0;--sub:#A7A296;--line:#3A382F;--bar:#8DB86F;--track:#302F28;--warn:#E0B062}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:32px 20px 64px}
+  h1{font-size:25px;margin:0 0 4px;letter-spacing:-.3px}
+  .meta{color:var(--sub);font-size:13px;margin-bottom:8px}
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px;font-size:13px}
+  .toc a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 11px;background:var(--card)}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px;margin-top:16px}
+  h2{font-size:18px;margin:0 0 4px}
+  h2 .no{color:var(--sub);font-weight:600;margin-right:6px}
+  .lead{color:var(--sub);font-size:13.5px;margin:0 0 16px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+  @media(max-width:680px){.kpis{grid-template-columns:1fr 1fr}}
+  .kpi{border:1px solid var(--line);border-radius:11px;padding:12px 14px}
+  .kpi .l{font-size:12.5px;color:var(--sub)}
+  .kpi .v{font-size:30px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+  .kpi .s{font-size:12px;color:var(--sub)}
+  .row{display:grid;grid-template-columns:150px 1fr 92px;gap:10px;align-items:center;padding:5px 0;font-size:13.5px}
+  .row .t{height:14px;background:var(--track);border-radius:4px;position:relative}
+  .row .b{position:absolute;left:0;top:0;bottom:0;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px}
+  .row .c{text-align:right;font-variant-numeric:tabular-nums}
+  .row .c small{color:var(--sub);margin-left:4px}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:6px 0 4px}
+  th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+  th{color:var(--sub);font-weight:600;font-size:12.5px}
+  td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.us td{font-weight:700}
+  ul{margin:6px 0 0;padding-left:20px}
+  li{margin:4px 0}
+  .warn{border-left:3px solid var(--warn);padding:8px 12px;background:var(--track);border-radius:0 8px 8px 0;font-size:13.5px;margin:14px 0 0}
+  .src{font-size:12px;color:var(--sub);margin-top:10px;line-height:1.7;word-break:break-all}
+  .src a{color:var(--sub)}
+  h3{font-size:14.5px;margin:18px 0 4px}
+  .tag{display:inline-block;font-size:11.5px;color:var(--sub);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-left:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>홈페이지 숫자 리포트</h1>
+  <div class="meta">2026-11-10 ~ 12-09 · 12/9 14:18 기준 · 권성윤</div>
+
+  <section id="s1">
+    <h2><span class="no">1</span>숫자</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="l">방문자</div><div class="v">6</div><div class="s">다시 연 것까지 14번</div></div>
+      <div class="kpi"><div class="l">판매처로 간 사람</div><div class="v">2</div><div class="s">33.3%</div></div>
+      <div class="kpi"><div class="l">쉼터 지도</div><div class="v">0</div></div>
+      <div class="kpi"><div class="l">설이 영상</div><div class="v">0</div></div>
+    </div>
+    <div class="row"><span>방문</span><div class="t"><div class="b" style="width:100%"></div></div><span class="c">6</span></div>
+    <div class="row"><span>맛봐요 · 데려가요 화면</span><div class="t"><div class="b" style="width:83.3%"></div></div><span class="c">5<small>83.3%</small></span></div>
+    <div class="row"><span>판매처 링크</span><div class="t"><div class="b" style="width:33.3%"></div></div><span class="c">2<small>33.3%</small></span></div>
+    <p class="lead" style="margin:12px 0 0">못 봄: 채널별(UTM) · 인스타 조회 · 댓글 · 스티커 판매 · 실제 구매</p>
+  </section>
+
+  <section id="s2">
+    <h2><span class="no">2</span>뜻</h2>
+    <ul>
+      <li><b>팀 내부 방문이다.</b> 6명 모두 컴퓨터, 휴대폰 0, 유입 경로 전부 '직접'.</li>
+      <li><b>가설은 아직 시험 못 했다.</b> 인스타 · 카톡으로 들어온 사람이 0명.</li>
+    </ul>
+  </section>
+
+  <section id="s3">
+    <h2><span class="no">3</span>바깥 비교</h2>
+    <table>
+      <tr><th>곳</th><th class="r">숫자</th><th>기준</th></tr>
+      <tr><td>오설록 티뮤지엄</td><td class="r">180만 명</td><td>2023 방문객</td></tr>
+      <tr><td>보성 차문화시설 3곳</td><td class="r">52만 3,359명</td><td>2025 이용객</td></tr>
+      <tr><td>국내 차류 가공업 생산액</td><td class="r">1조 1,249억 원</td><td>2024 · 4년 새 +30%</td></tr>
+      <tr class="us"><td>우리 홈페이지</td><td class="r">6명</td><td>30일</td></tr>
+    </table>
+    <p class="lead" style="margin:10px 0 0">차 + 쉬는 공간에 사람은 움직인다. 우리는 아직 사람을 못 데려왔다.</p>
+    <div class="src">
+      · <a href="https://biz.newdaily.co.kr/site/data/html/2024/06/19/2024061900386.html">뉴데일리 2024-06-19</a>
+      · <a href="https://www.twig24.com/news/local_govern/2026/01/08/20260108500083">트윅 2026-01-08</a>
+      · <a href="https://www.segye.com/newsView/20260824501438">세계일보 2026-08-24 (한국농촌경제연구원)</a>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2><span class="no">4</span>다음</h2>
+    <ul>
+      <li>홈페이지 재배포 (UTM 기록 켜기)</li>
+      <li>인스타 · 카톡엔 <code>utm-links.md</code> 링크만, 팀원은 <code>utm_source=team</code></li>
+      <li>휴대폰 방문 10명 넘으면 다시 보기</li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>

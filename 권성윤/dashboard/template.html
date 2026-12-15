@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>쉬었茶 가랑께 · 홈페이지 대시보드</title>
+<style>
+  :root{--bg:#F6F2E9;--card:#FFFFFF;--ink:#24231F;--sub:#6B675E;--line:#E4DDCF;--bar:#4E7A3A;--bar2:#A9C08F;--track:#EFEAE0}
+  @media (prefers-color-scheme:dark){:root{--bg:#1B1B18;--card:#25241F;--ink:#EEEAE0;--sub:#A7A296;--line:#3A382F;--bar:#8DB86F;--bar2:#4F6B3F;--track:#302F28}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:24px;margin:0 0 4px}
+  .meta{color:var(--sub);font-size:13px;margin-bottom:22px}
+  .grid{display:grid;gap:14px}
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .two{grid-template-columns:1fr 1fr}
+  @media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
+  .card h2{font-size:15px;margin:0 0 2px}
+  .card .hint{color:var(--sub);font-size:12.5px;margin:0 0 14px}
+  .kpi .v{font-size:34px;font-weight:700;letter-spacing:-.5px;line-height:1.15}
+  .kpi .l{font-size:13px;color:var(--sub)}
+  .kpi .s{font-size:12.5px;color:var(--sub);margin-top:4px}
+  section{margin-top:14px}
+  .row{display:grid;grid-template-columns:170px 1fr 84px;align-items:center;gap:10px;padding:5px 0}
+  .row .n{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .t{height:14px;background:var(--track);border-radius:4px;position:relative}
+  .row .b{position:absolute;left:0;top:0;bottom:0;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px}
+  .row .c{text-align:right;font-variant-numeric:tabular-nums;font-size:13.5px}
+  .row .c small{color:var(--sub)}
+  .row:hover .b{filter:brightness(1.12)}
+  .empty{color:var(--sub);font-size:13px;padding:6px 0}
+  .days{display:flex;align-items:flex-end;gap:2px;height:150px;border-bottom:1px solid var(--line);padding-top:8px}
+  .days .d{flex:1;display:flex;flex-direction:column-reverse;gap:2px;height:100%;cursor:default}
+  .days .d i{display:block;background:var(--bar);border-radius:4px 4px 0 0}
+  .days .d i.buy{background:var(--bar2);border-radius:4px 4px 0 0}
+  .xl{display:flex;justify-content:space-between;color:var(--sub);font-size:11.5px;margin-top:4px}
+  .legend{display:flex;gap:14px;font-size:12.5px;color:var(--sub);margin-bottom:8px}
+  .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--bar)}
+  .legend span.buy::before{background:var(--bar2)}
+  #tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;padding:6px 9px;border-radius:7px;opacity:0;transition:opacity .1s;z-index:9;white-space:nowrap}
+  details{margin-top:18px;color:var(--sub);font-size:13px}
+  details summary{cursor:pointer}
+  table{border-collapse:collapse;width:100%;margin-top:8px;font-size:12.5px}
+  td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left}
+  td.r,th.r{text-align:right}
+  .note{color:var(--sub);font-size:12.5px;margin-top:22px;line-height:1.7}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-bottom:10px}
+  .seg button{border:0;background:transparent;color:var(--sub);font:inherit;font-size:13px;padding:5px 12px;cursor:pointer}
+  .seg button[aria-pressed=true]{background:var(--bar);color:#fff}
+  .ft{overflow-x:auto}
+  .ft table{font-size:13px;margin-top:0;min-width:640px}
+  .ft th{color:var(--sub);font-weight:600;white-space:nowrap}
+  .ft td.r small{color:var(--sub);margin-left:4px}
+  .ft td.r .m{display:block;height:4px;background:var(--track);border-radius:2px;margin-top:3px}
+  .ft td.r .m i{display:block;height:100%;background:var(--bar);border-radius:2px}
+  .ft tr.tot td{font-weight:700;border-top:2px solid var(--line)}
+  .ft tbody tr:hover td{background:var(--track)}
+  .utm{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:8px;margin-top:14px}
+  .utm input{font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:0}
+  .utm button{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:6px 12px;cursor:pointer}
+  .utm output{grid-column:1/-1;font-size:12.5px;color:var(--sub);word-break:break-all}
+  @media(max-width:760px){.utm{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>쉬었茶 가랑께 · 홈페이지 대시보드</h1>
+  <div class="meta" id="meta"></div>
+
+  <div class="grid kpis" id="kpis"></div>
+
+  <section class="card">
+    <h2>날마다 들어온 사람</h2>
+    <p class="hint">막대에 마우스를 올리면 그날 숫자가 나와요.</p>
+    <div class="legend"><span>방문자</span><span class="buy">판매처로 간 사람</span></div>
+    <div class="days" id="days"></div>
+    <div class="xl" id="xl"></div>
+  </section>
+
+  <section class="card">
+    <h2>구매까지 어디서 빠지나요</h2>
+    <p class="hint">각 단계까지 간 사람 수예요. 오른쪽 %는 첫 단계(방문자) 대비예요.</p>
+    <div id="funnel"></div>
+  </section>
+
+  <section class="card">
+    <h2>채널별 퍼널 (UTM)</h2>
+    <p class="hint">어느 채널로 들어와서 어디까지 갔는지예요. 칸의 %는 그 줄 방문 대비, 마지막 칸은 방문 → 판매처 전환율이에요. 링크에 utm이 없으면 앞 페이지 주소로 채널을 짐작해요.</p>
+    <div class="seg" id="chDim" role="group" aria-label="묶는 기준">
+      <button type="button" data-d="0" aria-pressed="true">채널 (utm_source)</button><button type="button" data-d="1" aria-pressed="false">매체 (utm_medium)</button><button type="button" data-d="2" aria-pressed="false">캠페인 (utm_campaign)</button><button type="button" data-d="3" aria-pressed="false">전부</button>
+    </div>
+    <div class="ft"><table id="chTable"></table></div>
+    <div class="utm">
+      <input id="uS" placeholder="utm_source (예: instagram)" value="instagram">
+      <input id="uM" placeholder="utm_medium (예: reel, story, bio)" value="bio">
+      <input id="uC" placeholder="utm_campaign (예: 1209-grid)" value="">
+      <button type="button" id="uCopy">링크 복사</button>
+      <output id="uOut"></output>
+    </div>
+  </section>
+
+  <div class="grid two">
+    <section class="card"><h2>얼마나 머물렀나요</h2><p class="hint" id="stayHint">화면을 실제로 보고 있던 시간 기준, 그 시간을 넘긴 사람 수예요.</p><div id="stay"></div></section>
+    <section class="card"><h2>가장 많이 누른 것</h2><p class="hint">누른 횟수 순서예요. 오른쪽은 누른 사람 수예요.</p><div id="top"></div></section>
+  </div>
+
+  <div class="grid two">
+    <section class="card"><h2>어떤 차를 사러 갔나요</h2><p class="hint">판매처(스마트스토어) 링크를 누른 사람 수</p><div id="buy"></div></section>
+    <section class="card"><h2>어느 쉼터에 관심 있나요</h2><p class="hint">쉼터를 고르거나 지도를 누른 사람 수</p><div id="spot"></div></section>
+  </div>
+
+  <section class="card">
+    <h2>어느 화면까지 봤나요</h2>
+    <p class="hint">화면이 열린 사람 수 (한 사람은 화면마다 한 번만 세요)</p>
+    <div id="seen"></div>
+  </section>
+
+  <div class="grid two">
+    <section class="card"><h2>맛 카드 · 굿즈 · 영상</h2><p class="hint">눌러 본 사람 수</p><div id="play"></div></section>
+    <section class="card"><h2>어디서 왔나요</h2><p class="hint">직접 들어온 경우(주소 입력, 카톡 앱 안 링크 등)는 '직접'으로 묶여요</p><div id="ref"></div><h2 style="margin-top:18px">어떤 기기로 봤나요</h2><div id="dev"></div></section>
+  </div>
+
+  <details><summary>기록 전체 표로 보기</summary><table id="raw"></table></details>
+
+  <p class="note">
+    읽을 때 주의할 점<br>
+    · 숫자는 Vercel Web Analytics 기준이고, 같은 기기는 하루 안에서 한 사람으로 세요. 날을 넘기면 다시 셀 수 있어요.<br>
+    · 판매처 링크를 누른 것까지만 알 수 있어요. 실제로 샀는지는 스마트스토어 통계에서 봐야 해요.<br>
+    · 팀원이 시험으로 들어간 방문도 섞여 있어요. 특히 2026-12-07 숫자에는 설정 시험 기록이 들어 있어요.<br>
+    · 채널별 퍼널은 2026-12-09 이후 방문부터 쌓여요. 인스타 · 카톡 앱 안에서 연 링크는 앞 페이지 주소가 안 남는 경우가 많아서, utm 없이 올리면 'direct'로 잡혀요. 올리는 링크마다 아래 만들기 칸으로 utm을 붙여 주세요.<br>
+    · 채널별 숫자는 단계마다 '그 단계까지 간 기기 수'를 더한 거라, 같은 기기가 하루에 다른 링크로 두 번 오면 두 줄에 다 세요.<br>
+    · 이 화면은 만든 시각의 숫자로 고정돼 있어요. 위쪽 '기준' 시각을 꼭 확인해 주세요.<br>
+    · 새 숫자로 바꾸려면 이 폴더에서 <code>py build_dashboard.py</code> 를 다시 실행해요.
+  </p>
+</div>
+<div id="tip"></div>
+<script>
+const D = /*__DATA__*/null;
+const $ = id => document.getElementById(id);
+const P = {}; (D.paths||[]).forEach(r => P[r.key] = r);
+const who = k => (P[k] ? P[k].devices : 0);
+const times = k => (P[k] ? P[k].total : 0);
+const visitors = D.visitors.devices || 0;
+const pct = (a,b) => b ? Math.round(a/b*1000)/10 + '%' : '-';
+const tip = $('tip');
+function hover(el, text){
+  el.addEventListener('mousemove', e => {tip.textContent = text; tip.style.opacity = 1; tip.style.left = (e.clientX+12)+'px'; tip.style.top = (e.clientY-30)+'px'});
+  el.addEventListener('mouseleave', () => tip.style.opacity = 0);
+}
+function bars(id, rows, opt={}){
+  const box = $(id); rows = rows.filter(r => opt.keepZero || r.v > 0);
+  if(!rows.length){ box.innerHTML = '<div class="empty">아직 기록이 없어요.</div>'; return; }
+  const max = Math.max(opt.max || 0, ...rows.map(r => r.v), 1);
+  rows.forEach(r => {
+    const row = document.createElement('div'); row.className = 'row';
+    const right = opt.base ? `${r.v} <small>${pct(r.v, opt.base)}</small>` : `${r.v}`;
+    row.innerHTML = `<div class="n" title="${r.n}">${r.n}</div><div class="t"><div class="b" style="width:${r.v/max*100}%"></div></div><div class="c">${right}</div>`;
+    hover(row, `${r.n}: ${r.v}명` + (r.t != null ? ` · ${r.t}번` : ''));
+    box.appendChild(row);
+  });
+}
+const R = (n, k) => ({n, v: who(k), t: times(k)});
+
+$('meta').textContent = `${D.from} ~ ${D.to} (${D.days}일) · ${D.project}.vercel.app · ${D.built} 기준`;
+
+const buyers = D.buyers.devices || 0;
+const mapPeople = who('/click/map-uijae') + who('/click/map-teaedit');
+const kpi = [
+  ['방문자', visitors, `첫 화면이 열린 횟수 ${D.visitors.total}번`],
+  ['판매처로 간 사람', buyers, `방문자의 ${pct(buyers, visitors)}`],
+  ['쉼터 지도를 본 사람', mapPeople, `방문자의 ${pct(mapPeople, visitors)}`],
+  ['설이 영상을 튼 사람', who('/click/video-play'), `끝까지 본 사람 ${who('/click/video-end')}명`],
+];
+$('kpis').innerHTML = kpi.map(([l,v,s]) => `<div class="card kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+
+// 날마다
+const dv = D.dailyVisit, db = {}; (D.dailyBuy||[]).forEach(r => db[r.key] = r.devices);
+const dmax = Math.max(1, ...dv.map(r => r.devices));
+dv.forEach(r => {
+  const d = document.createElement('div'); d.className = 'd';
+  const b = db[r.key] || 0;
+  d.innerHTML = `<i style="height:${(r.devices-b)/dmax*100}%"></i><i class="buy" style="height:${b/dmax*100}%"></i>`;
+  hover(d, `${r.key} · 방문자 ${r.devices}명 · 판매처로 간 사람 ${b}명`);
+  $('days').appendChild(d);
+});
+$('xl').innerHTML = `<span>${dv[0]?.key||''}</span><span>${dv[dv.length-1]?.key||''}</span>`;
+
+// 깔때기
+bars('funnel', [
+  {n:'홈페이지 방문', v: visitors},
+  {n:'맛봐요 화면', v: who('/click/seen-taste')},
+  {n:'데려가요 화면', v: who('/click/seen-shop')},
+  {n:'판매처 링크 누름', v: buyers},
+], {base: visitors, keepZero: true, max: visitors});
+
+bars('buy', [R('춘설녹차 티백','/click/buy-green'), R('춘설발효차 티백','/click/buy-fermented'), R('선물세트','/click/buy-gift')], {keepZero:true});
+bars('spot', [
+  R('의재미술관 · 첫 화면','/click/spot-uijae'), R('의재미술관 · 탭','/click/place-uijae'), R('의재미술관 · 지도','/click/map-uijae'),
+  R('티 에디트 · 첫 화면','/click/spot-teaedit'), R('티 에디트 · 탭','/click/place-teaedit'), R('티 에디트 · 지도','/click/map-teaedit'),
+], {keepZero:true});
+bars('seen', [
+  R('만나요 (설이 이야기)','/click/seen-story'), R('쉬어요 (쉼터 두 곳)','/click/seen-walk'), R('쉬어요 (네 컷)','/click/seen-day'),
+  R('맛봐요','/click/seen-taste'), R('데려가요 (집에서 한 잔)','/click/seen-shop'), R('데려가요 (설이 굿즈)','/click/seen-goods'), R('봄눈을 마시는 일','/click/seen-outro'),
+], {base: visitors, keepZero: true, max: visitors});
+
+const goods = Object.keys(P).filter(k => k.startsWith('/click/goods-')).map(k => ({n: '굿즈 · ' + (k === '/click/goods-sticker' ? '엽서 · 스티커' : decodeURIComponent(k.slice(13))), v: who(k), t: times(k)}));
+bars('play', [R('맛 카드 · 춘설녹차','/click/taste-green'), R('맛 카드 · 춘설발효차','/click/taste-fermented'), R('설이 데려가기 버튼','/click/nav-to-goods'), ...goods, R('영상 재생','/click/video-play'), R('영상 끝까지','/click/video-end')]);
+
+bars('ref', (D.referrer||[]).map(r => ({n: r.key || '직접', v: r.devices, t: r.total})));
+const DEV = {mobile:'휴대폰', desktop:'컴퓨터', tablet:'태블릿'};
+bars('dev', (D.device||[]).map(r => ({n: DEV[r.key] || r.key, v: r.devices, t: r.total})));
+
+// 머문 시간
+const STAY = [['10s','10초'],['30s','30초'],['1m','1분'],['2m','2분'],['3m','3분'],['5m','5분'],['10m','10분']];
+bars('stay', STAY.map(([k,n]) => ({n: n + ' 넘게', v: who('/click/stay-' + k), t: times('/click/stay-' + k)})), {base: visitors, keepZero: true, max: visitors});
+(function(){
+  let half = null; STAY.forEach(([k,n]) => { if(visitors && who('/click/stay-' + k) >= visitors/2) half = n; });
+  if(!who('/click/stay-10s')) $('stayHint').textContent += ' 머문 시간 기록은 2026-12-07 15시 20분 이후 방문부터 쌓여요. 그 전 방문자는 여기서 빠져 있어서 %는 실제보다 낮게 나와요.';
+  else if(half) $('stayHint').textContent += ` 방문자 절반이 ${half} 넘게 머물렀어요. 머문 시간 기록은 12/7 15시 20분 이후 방문부터예요.`;
+})();
+
+// 가장 많이 누른 것
+const LABEL = {
+  'buy-green':'판매처 · 춘설녹차 티백','buy-fermented':'판매처 · 춘설발효차 티백','buy-gift':'판매처 · 선물세트',
+  'map-uijae':'지도 · 의재미술관','map-teaedit':'지도 · 티 에디트',
+  'spot-uijae':'첫 화면 · 의재미술관','spot-teaedit':'첫 화면 · 티 에디트',
+  'place-uijae':'쉼터 탭 · 의재미술관','place-teaedit':'쉼터 탭 · 티 에디트',
+  'taste-green':'맛 카드 · 춘설녹차','taste-fermented':'맛 카드 · 춘설발효차',
+  'nav-story':'위 메뉴 · 만나요','nav-taste':'위 메뉴 · 맛봐요','nav-walk':'위 메뉴 · 쉬어요','nav-shop':'위 메뉴 · 데려가요',
+  'nav-top':'처음으로','nav-day':'네 컷 크게 보기','nav-outro':'봄눈을 마시는 일','nav-goods':'설이 굿즈 보기','nav-to-goods':'설이 데려가기 버튼',
+  'goods-sticker':'굿즈 · 엽서 · 스티커','buy-emoticon':'판매처 · 설이 이모티콘 (OGQ)','video-play':'영상 재생','video-end':'영상 끝까지'
+};
+const taps = (D.paths||[]).filter(r => r.key.startsWith('/click/') && !/^\/click\/(seen|stay)-/.test(r.key))
+  .map(r => { const k = decodeURIComponent(r.key.slice(7)); return {n: LABEL[k] || (k.startsWith('goods-') ? '굿즈 · ' + k.slice(6) : k), v: r.total, who: r.devices}; })
+  .sort((a,b) => b.v - a.v).slice(0, 12);
+(function(){
+  const box = $('top'); if(!taps.length){ box.innerHTML = '<div class="empty">아직 기록이 없어요.</div>'; return; }
+  const max = Math.max(...taps.map(r => r.v));
+  taps.forEach((r,i) => {
+    const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = `<div class="n" title="${r.n}">${i+1}. ${r.n}</div><div class="t"><div class="b" style="width:${r.v/max*100}%"></div></div><div class="c">${r.v}번 <small>${r.who}명</small></div>`;
+    hover(row, `${r.n}: ${r.v}번 눌림 · ${r.who}명`); box.appendChild(row);
+  });
+})();
+
+// 채널별 퍼널: 경로 "/ch/출처/매체/캠페인/단계"
+(function(){
+  const ST = [['visit','방문'],['taste','맛봐요 화면'],['shop','데려가요 화면'],['buy','판매처 링크'],['map','쉼터 지도']];
+  const rows = (D.paths||[]).filter(r => r.key.startsWith('/ch/')).map(r => {
+    const a = decodeURIComponent(r.key).split('/').slice(2);   // [출처, 매체, 캠페인, 단계]
+    return a.length === 4 ? {k: a.slice(0,3), st: a[3], v: r.devices} : null;
+  }).filter(Boolean);
+  const NICE = {direct:'직접 (주소 · 앱 안 링크)', '-':'(없음)'};
+  const name = (k, d) => d === 3 ? k.map(x => NICE[x] || x).join(' · ') : (NICE[k[d]] || k[d]);
+  function draw(d){
+    const g = {};
+    rows.forEach(r => { const n = name(r.k, d); (g[n] = g[n] || {})[r.st] = ((g[n]||{})[r.st] || 0) + r.v; });
+    const list = Object.entries(g).sort((a,b) => (b[1].visit||0) - (a[1].visit||0));
+    const t = $('chTable');
+    if(!list.length){ t.innerHTML = '<tr><td class="empty">아직 기록이 없어요. 12/9에 새로 넣은 기록이라, 홈페이지에 반영된 뒤 들어온 방문부터 쌓여요.</td></tr>'; return; }
+    const tot = {}; list.forEach(([,o]) => ST.forEach(([k]) => tot[k] = (tot[k]||0) + (o[k]||0)));
+    const cell = (o, k) => { const v = o[k]||0, b = o.visit||0, w = b ? Math.min(100, v/b*100) : 0;
+      return k === 'visit' ? `<td class="r">${v}</td>` : `<td class="r">${v}<small>${pct(v,b)}</small><span class="m"><i style="width:${w}%"></i></span></td>`; };
+    const line = (n, o, cls='') => `<tr class="${cls}" data-tip="${n}: 방문 ${o.visit||0}명 → 판매처 ${o.buy||0}명 (${pct(o.buy||0, o.visit||0)})"><td>${n}</td>${ST.map(([k]) => cell(o,k)).join('')}<td class="r"><b>${pct(o.buy||0, o.visit||0)}</b></td></tr>`;
+    t.innerHTML = `<thead><tr><th>${['채널','매체','캠페인','채널 · 매체 · 캠페인'][d]}</th>${ST.map(([,n]) => `<th class="r">${n}</th>`).join('')}<th class="r">전환율</th></tr></thead><tbody>` +
+      list.map(([n,o]) => line(n,o)).join('') + line('합계', tot, 'tot') + '</tbody>';
+    t.querySelectorAll('tbody tr').forEach(tr => hover(tr, tr.dataset.tip));
+  }
+  $('chDim').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return;
+    $('chDim').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(+b.dataset.d); });
+  draw(0);
+
+  // utm 링크 만들기
+  const SITE = 'https://' + D.project + '.vercel.app/';
+  const slug = v => v.trim().toLowerCase().replace(/[^0-9a-z가-힣_-]+/g,'-').replace(/^-+|-+$/g,'');
+  function link(){ const q = [['utm_source',$('uS').value],['utm_medium',$('uM').value],['utm_campaign',$('uC').value]].map(([k,v]) => [k, slug(v)]).filter(([,v]) => v);
+    return SITE + (q.length ? '?' + q.map(([k,v]) => k + '=' + encodeURIComponent(v)).join('&') : ''); }
+  const show = () => $('uOut').textContent = link();
+  ['uS','uM','uC'].forEach(id => $(id).addEventListener('input', show)); show();
+  $('uCopy').addEventListener('click', () => { navigator.clipboard && navigator.clipboard.writeText(link()).then(() => { $('uCopy').textContent = '복사했어요'; setTimeout(() => $('uCopy').textContent = '링크 복사', 1500); }); });
+})();
+
+$('raw').innerHTML = '<tr><th>기록</th><th class="r">사람</th><th class="r">횟수</th></tr>' +
+  (D.paths||[]).map(r => `<tr><td>${decodeURIComponent(r.key)}</td><td class="r">${r.devices}</td><td class="r">${r.total}</td></tr>`).join('');
+</script>
+</body>
+</html>

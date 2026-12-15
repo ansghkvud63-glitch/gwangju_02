@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>이벤트 카드 C-2 (최종 초안)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 홈페이지 · 설이 이야기 카드(insta-carousel)와 같은 색 · 글꼴 · 크기 */
+:root{
+  --hanji:#F1ECE0; --hanji2:#E6E0D1; --paper:#F8F5EE;
+  --tea:#6F8B5B; --pine:#3E5B45; --deep:#24372B;
+  --ink:#2A2B27; --muted:#6B6A60; --line:#D8D1BF; --seal:#B03A2E;
+  --serif:"Noto Serif KR",serif; --sans:"Noto Sans KR",system-ui,sans-serif;
+}
+body{margin:0;background:#cfc9bb;font-family:var(--sans);color:var(--ink)}
+.note{max-width:1400px;margin:24px auto 8px;font-size:15px;line-height:1.6;padding:0 24px}
+.row{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;padding:30px 24px 40px}
+.wrap{flex:0 0 auto;width:432px;height:576px;position:relative}
+.wrap .no{position:absolute;top:-26px;left:0;font-size:14px;font-weight:700;color:#3b3a34}
+.card{width:1080px;height:1440px;transform:scale(.4);transform-origin:0 0;
+  background:var(--hanji);position:relative;overflow:hidden;box-shadow:0 4px 30px rgba(0,0,0,.18)}
+.safe{position:absolute;left:0;right:0;top:45px;height:1350px}
+.guide{display:none;position:absolute;left:60px;right:60px;top:45px;height:1350px;border:3px dashed rgba(176,58,46,.6);pointer-events:none}
+body.show .guide{display:block}
+.ridge{position:absolute;left:0;bottom:0;width:1080px;height:90px}
+.seal{position:absolute;top:70px;right:80px;width:86px;height:86px;border:4px solid var(--seal);
+  color:var(--seal);font-family:var(--serif);font-weight:900;font-size:50px;display:grid;place-items:center;border-radius:10px}
+.tag{position:absolute;top:84px;left:90px;font-size:28px;letter-spacing:.2em;color:var(--muted)}
+.t{position:absolute;left:90px;right:90px;text-align:center;font-family:var(--serif);font-weight:700;color:var(--deep);margin:0}
+.say{color:var(--pine)}
+.foot{position:absolute;left:90px;right:90px;text-align:center}
+.foot .a{font-family:var(--serif);font-size:44px;font-weight:700;color:var(--deep);margin:0}
+.foot .b{font-size:32px;color:var(--muted);margin:14px 0 0}
+.big{position:absolute;left:50%;transform:translateX(-50%);mix-blend-mode:multiply}
+/* A안: 산길 지도 */
+.path{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.stop{position:absolute;width:300px;text-align:center}
+.stop img{width:230px;height:230px;object-fit:contain;mix-blend-mode:multiply;display:block;margin:0 auto}
+.stop .n{position:absolute;top:6px;left:8px;width:66px;height:66px;border-radius:50%;background:var(--pine);color:#fff;
+  font-family:var(--serif);font-weight:700;font-size:40px;display:grid;place-items:center}
+.stop.home .n{background:var(--muted)}
+.stop .w{font-family:var(--serif);font-size:38px;font-weight:700;color:var(--ink);line-height:1.25}
+.stop .w small{display:block;font-family:var(--sans);font-size:28px;font-weight:500;color:var(--muted)}
+/* C안 발전: 봄눈 점 · 설이 뒤 둥근 한지 · 말풍선 · 고르기 칩 */
+.snowdot{position:absolute;border-radius:50%;background:#fff;opacity:.9}
+.halo{position:absolute;left:50%;transform:translateX(-50%);border-radius:50%;background:var(--paper)}
+.bubble{position:absolute;background:#fff;border-radius:40px;padding:26px 40px;font-family:var(--serif);
+  font-size:44px;font-weight:700;color:var(--pine);box-shadow:0 2px 0 var(--line);white-space:nowrap}
+.bubble:after{content:"";position:absolute;left:70px;bottom:-26px;border:16px solid transparent;border-top:20px solid #fff}
+.chips{position:absolute;left:90px;right:90px;display:flex;justify-content:center;gap:22px}
+.chips span{border:3px solid var(--tea);border-radius:999px;padding:14px 34px;font-family:var(--serif);font-size:42px;font-weight:600;color:var(--pine);background:var(--paper)}
+.or{position:absolute;left:90px;right:90px;text-align:center;font-size:34px;color:var(--muted)}
+</style>
+</head>
+<body>
+<p class="note"><b>최종 초안 · 이벤트 한 장 (C-2 고르기 쉽게, 12/8 성윤 선택)</b>. 모두 1080×1440(3:4), 글 · 그림은 가운데 1080×1350 안. 그림은 <code>진솔/emoticons</code>에 있는 것만 썼어요. 응모 방법 · 유의사항은 캡션에 (<code>글.md</code>). <b>선물 방법이 정해지기 전에는 올리지 마세요.</b>
+<label><input type="checkbox" onchange="document.body.classList.toggle('show',this.checked)"> 안전 영역 선 보기</label></p>
+<div class="row" id="row"></div>
+
+<script>
+const E = '../../../진솔/emoticons/';
+const ridge = `<svg class="ridge" viewBox="0 0 1080 170" preserveAspectRatio="none">
+  <path d="M0 110 C 220 60, 420 50, 600 90 S 900 120, 1080 70 L1080 170 L0 170 Z" fill="#E6E0D1"/>
+  <path d="M0 110 C 220 60, 420 50, 600 90 S 900 120, 1080 70" fill="none" stroke="#3E5B45" stroke-width="4" opacity=".55"/></svg>`;
+const foot = (top, a) => `<div class="foot" style="top:${top}px">
+   <p class="a">${a}</p>
+   <p class="b">추첨해서 10명에게 설이 이모티콘 · 12/10(목)까지</p></div>`;
+
+const snow = [[120,300,14],[210,520,10],[930,330,12],[860,560,9],[160,760,11],[950,800,13],[300,250,8],[780,250,10],[90,1000,9],[990,1040,11]]
+  .map(([x,y,r])=>`<span class="snowdot" style="left:${x}px;top:${y}px;width:${r*2}px;height:${r*2}px"></span>`).join('');
+const cards = {
+  '최종 초안 · C-2 고르기 쉽게 (첫 줄 3칸 표지 틀에 맞춤)': `
+    ${snow}
+    <div class="tag" style="font-size:30px">설이 이벤트</div><div class="seal">茶</div>
+    <p class="t" style="top:160px;left:80px;right:80px;font-size:84px;line-height:1.28">요즘 언제 제일<br>쉬고 싶어요?</p>
+    <div class="halo" style="top:430px;width:500px;height:500px"></div>
+    <img class="big" src="${E}seoli_22.png" style="top:440px;width:520px" alt="">
+    <div class="chips" style="top:1000px"><span>퇴근길</span><span>일요일 저녁</span><span>지금</span></div>
+    <p class="or" style="top:1140px">댓글로 들려주면 10명에게 설이 이모티콘 · 12/10(목)까지</p>`
+};
+
+const row = document.getElementById('row');
+Object.entries(cards).forEach(([name, html]) => {
+  const w = document.createElement('div'); w.className = 'wrap';
+  w.innerHTML = `<span class="no">${name}</span><div class="card">${ridge}<div class="safe">${html}</div><div class="guide"></div></div>`;
+  row.appendChild(w);
+});
+</script>
+</body>
+</html>

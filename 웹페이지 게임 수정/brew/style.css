@@ -1,0 +1,199 @@
+  /* 우려요: 설이네 마루 */
+  body.view-brew .bar nav a[href="#brew"]{color:var(--seal)}
+  #brew .brew-head{text-align:center;margin-bottom:22px}
+  #brew .brew-kicker{font-size:13px;letter-spacing:.08em;color:var(--tea);margin:0 0 6px}
+  #brew h2{font-family:var(--serif);font-size:clamp(26px,3.6vw,40px);line-height:1.3;margin:0 0 10px}
+  #brew .brew-how{color:var(--muted);font-size:15px;margin:0}
+  #brew .brew-how b{color:var(--ink)}
+  #brew .brew-note{text-align:center;color:var(--muted);font-size:13px;margin:12px 0 0}
+  .bg-stage{position:relative;height:min(72vh,640px);min-height:420px;border-radius:18px;overflow:hidden;background:#cfd8c4;border:1px solid var(--line);touch-action:none;user-select:none;-webkit-user-select:none}
+  .bg-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
+  .bg-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(180deg,rgba(36,55,43,.25),rgba(36,55,43,.55));color:#fff;text-align:center;padding:20px}
+  .bg-cover[hidden]{display:none}
+  .bg-cover small{font-size:13px;opacity:.9}
+  .bg-btn{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 18px;border-radius:99px;border:0;background:var(--pine);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+  .bg-btn:hover{background:var(--deep)}
+  .bg-btn:focus-visible,.bg-up:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  .bg-btn[disabled]{opacity:.55;cursor:default}
+  .bg-btn.big{font-size:17px;min-height:52px;padding:0 26px}
+  .bg-btn.ghost{background:rgba(248,245,238,.95);color:var(--pine);border:1px solid var(--line)}
+  .bg-btn.ghost:hover{background:#fff}
+  .bg-btn kbd{font:inherit;font-size:12px;background:rgba(255,255,255,.2);border-radius:5px;padding:1px 6px}
+  .bg-sit{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+  .bg-sit[hidden]{display:none}
+  .bg-say{position:absolute;right:16px;top:16px;max-width:min(48%,420px);margin:0;padding:10px 16px;border-radius:14px;background:rgba(248,245,238,.95);color:var(--ink);font-size:15px;line-height:1.5;box-shadow:0 4px 14px rgba(0,0,0,.12);text-align:center}
+  .bg-say b{color:var(--tea)}
+  .bg-say[hidden]{display:none}
+  .bg-guide{position:absolute;left:0;top:0;z-index:2;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:4px;transform:translate(-50%,-100%);animation:bgBob 1.1s ease-in-out infinite}
+  .bg-guide[hidden]{display:none}
+  .bg-guide .lbl{background:var(--seal,#B03A2E);color:#fff;font-size:13px;font-weight:700;padding:5px 11px;border-radius:99px;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+  .bg-guide .arw{width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:12px solid var(--seal,#B03A2E)}
+  .bg-guide.edge .arw{display:none}
+  @keyframes bgBob{50%{margin-top:-6px}}
+  .bg-move{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;margin:0;padding:8px 14px;border-radius:12px;background:rgba(31,42,36,.78);color:#fff;font-size:14px;white-space:nowrap;pointer-events:none}
+  .bg-move[hidden]{display:none}
+  .bg-move kbd{display:inline-block;min-width:22px;padding:1px 5px;margin:0 1px;border-radius:5px;background:#fff;color:#1f2a24;font:700 12px/18px sans-serif;text-align:center}
+  @media (pointer:coarse){.bg-move{left:146px;transform:none;bottom:60px}}
+  .bg-joy{position:absolute;left:18px;bottom:18px;width:116px;height:116px;border-radius:50%;background:rgba(248,245,238,.35);border:1.5px solid rgba(248,245,238,.8)}
+  .bg-joy[hidden]{display:none}
+  .bg-joy i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(248,245,238,.95);box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  .bg-panel{position:absolute;right:16px;bottom:16px;width:min(360px,calc(100% - 32px));padding:14px 16px 16px;border-radius:16px;background:rgba(248,245,238,.96);box-shadow:0 8px 24px rgba(0,0,0,.18);color:var(--ink)}
+  .bg-panel[hidden]{display:none}
+  .bg-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:4px}
+  .bg-top span{font-weight:700;color:var(--pine)}
+  .bg-up{font:inherit;font-size:13px;border:0;background:none;color:var(--muted);cursor:pointer;padding:8px 4px;min-height:36px;text-decoration:underline;text-underline-offset:3px}
+  .bg-tip{font-size:15px;line-height:1.5;margin:0 0 12px}
+  .bg-tip b{color:var(--tea)}
+  .bg-meter{position:relative;height:16px;border-radius:99px;background:linear-gradient(90deg,#d9e4ef,#f0e2c6 50%,#e9b9a3);margin:0 0 14px;overflow:hidden}
+  .bg-meter[hidden]{display:none}
+  .bg-meter .zone{position:absolute;top:0;bottom:0;border:2px solid var(--pine);border-radius:99px;background:rgba(62,91,69,.15)}
+  .bg-meter .fill{position:absolute;left:0;top:0;bottom:0;background:var(--tea);border-radius:99px;opacity:.9}
+  .bg-meter .needle{position:absolute;top:-2px;bottom:-2px;width:4px;margin-left:-2px;background:var(--ink);border-radius:2px}
+  .bg-acts{display:flex;flex-wrap:wrap;gap:8px}
+  .bg-acts .bg-btn{flex:1 1 auto}
+  .bg-acts a.bg-btn{text-decoration:none}
+  .bg-result{font-size:14px;color:var(--muted);margin:0 0 12px}
+  .bg-result b{display:block;font-family:var(--serif);font-size:19px;color:var(--ink);margin-bottom:2px}
+  @media (max-width:600px){
+    .bg-stage{height:76vh;min-height:460px;border-radius:14px}
+    .bg-panel{left:10px;right:10px;bottom:10px;width:auto}
+    .bg-say{top:10px;font-size:14px}
+  }
+  .bg-hud{position:absolute;left:12px;top:12px;max-width:min(60%,360px);z-index:3;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+  .bg-hud[hidden]{display:none}
+  .bg-hud > span{font-size:12.5px;font-weight:700;color:#fff;background:rgba(36,55,43,.72);padding:4px 10px;border-radius:99px}
+  .bg-talk{display:flex;flex-wrap:wrap;gap:5px}
+  .bg-talk button{font:inherit;font-size:13px;min-height:34px;padding:0 11px;border-radius:99px;border:1px solid rgba(216,209,191,.9);background:rgba(248,245,238,.92);color:var(--ink);cursor:pointer}
+  .bg-talk button:hover{background:#fff}
+  .bg-talk button.cheers{background:var(--amber);border-color:var(--amber);color:#fff;font-weight:700}
+  .bg-talk button:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
+  @media (max-width:600px){.bg-hud{max-width:calc(100% - 24px)}.bg-talk button{font-size:12.5px;min-height:32px;padding:0 9px}.bg-say{top:112px;left:12px;right:12px;max-width:none}}
+  .bg-talk button.emo-tg{width:38px;min-height:38px;padding:0;font-size:24px;line-height:1;font-weight:400;display:inline-grid;place-items:center}
+  .bg-talk button.emo-tg span{font-size:18px}
+  .bg-emo{flex-basis:100%;width:min(330px,calc(100vw - 48px));display:flex;flex-wrap:wrap;align-content:flex-start;gap:2px;padding:6px 8px;background:rgba(248,245,238,.95);border:1px solid var(--line);border-radius:12px;max-height:230px;overflow:auto;overscroll-behavior:contain}
+  .bg-emo p{flex-basis:100%;margin:6px 0 2px;font-size:11.5px;font-weight:700;color:var(--muted,#6b6a5e)}
+  .bg-emo p:first-child{margin-top:0}
+  .bg-talk .bg-emo button{flex:0 0 36px;width:36px;height:36px;min-height:36px;padding:0;border-radius:8px;border:0;background:transparent;font-size:24px;line-height:1.2;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+  .bg-talk .bg-emo button:hover{background:#fff}
+    @media (max-width:600px){.bg-emo{max-height:180px}}
+  .bg-name{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700}
+  .bg-name input{font:inherit;font-weight:400;font-size:16px;width:min(240px,70vw);min-height:42px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.95);color:var(--ink);text-align:center}
+  .bg-name input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  .bg-cover small.bg-name-note{font-size:12px;opacity:.85;margin-top:-6px}
+  .bg-hud > span.bg-board{background:rgba(201,138,58,.9);font-weight:600;border-radius:12px;line-height:1.45}
+  .bg-hud > span[hidden]{display:none}
+  .bg-game{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:min(320px,calc(100% - 24px));padding:12px 16px 14px;border-radius:16px;background:rgba(248,245,238,.96);box-shadow:0 8px 24px rgba(0,0,0,.18);color:var(--ink);text-align:center;z-index:4}
+  .bg-game[hidden]{display:none}
+  .bg-g-top{display:flex;justify-content:space-between;align-items:baseline;margin:0;font-size:15px}
+  .bg-g-top b{font-size:18px;color:var(--pine)}
+  .bg-g-top span{font-variant-numeric:tabular-nums;color:var(--muted,#6b6a5e)}
+  .bg-g-tip{margin:6px 0 0;font-size:13px;line-height:1.5}
+  .bg-g-tip b.g{color:#b8871c}.bg-g-tip b.s{color:#6c8aa3}
+  .bg-g-res{margin:8px 0 0;font-size:26px;font-weight:800;color:var(--pine)}
+  .bg-game .bg-acts{display:flex;gap:8px;margin-top:12px}
+  .bg-cup{position:relative;width:96px;height:110px;margin:12px auto 4px;border:4px solid #9fb8a3;border-top:0;border-radius:0 0 40px 40px;overflow:hidden;background:#fff}
+  .bg-cup .tea{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#d9cf7a,#b9ad4f)}
+  .bg-cup .line{position:absolute;left:-4px;right:-4px;height:0;border-top:2px dashed #c0392b}
+  .bg-game #bgPourBtn{margin-top:10px;width:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+  @media (max-width:600px){.bg-game{top:auto;bottom:12px}}
+  /* 찻잎 주머니 · NPC(차 신선 · 오목눈이) 말 걸기 창 */
+  .bg-hud > span.bg-leaf{background:rgba(95,138,62,.9)}
+  .bg-npc-say{margin:8px 0 0;font-family:var(--serif);font-size:15.5px;line-height:1.6;color:var(--ink)}
+  .bg-game .bg-npc-x{position:absolute;right:6px;top:4px;width:36px;height:36px;border:0;background:none;font-size:22px;line-height:1;color:var(--muted,#6b6a5e);cursor:pointer;border-radius:50%}
+  .bg-game .bg-npc-x:hover{background:rgba(0,0,0,.06)}
+  .bg-game .bg-npc-x:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
+  .bg-game .bg-g-top{padding-right:30px}
+  .bg-game .bg-acts{flex-wrap:wrap}
+  .bg-ch .bg-btn{flex:1 1 30%;font-size:14px;padding:0 10px}
+  .bg-btn.ch-kakao{background:#fee500;color:#191919}.bg-btn.ch-kakao:hover{background:#f2d900}
+  .bg-btn.ch-insta{background:linear-gradient(45deg,#f58529,#dd2a7b 55%,#8134af)}.bg-btn.ch-insta:hover{filter:brightness(.95)}
+  .bg-btn.ch-yt{background:#ff0000}.bg-btn.ch-yt:hover{background:#d90000}
+  .bg-npc-url{width:100%;box-sizing:border-box;margin:8px 0 0;font:inherit;font-size:12px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+  /* 인증샷 */
+  .bg-talk button.shot{font-weight:700}
+  .bg-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9;animation:bgFlash .45s ease-out}
+  @keyframes bgFlash{0%{opacity:.85}100%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.bg-flash{animation:none}}
+  /* 12/11 이모지 · 인증샷 · 다 같이 짠 · 소리 줄: 오른쪽 위 */
+  .bg-stage > .bg-talk{position:absolute;right:12px;top:12px;left:auto;z-index:3;max-width:min(62%,380px);justify-content:flex-end}
+  .bg-stage > .bg-talk[hidden]{display:none}
+  .bg-stage > .bg-talk .bg-emo{order:9}
+  .bg-talk button.view-rs[hidden]{display:none}
+  @media (max-width:600px){.bg-stage > .bg-talk{right:8px;top:8px;max-width:calc(100% - 16px)}.bg-hud{top:52px}}
+  /* 12/11 설이 말: 오른쪽 위 상자 대신 내 캐릭터 머리 위 말풍선 (위치는 game.js가 매 장면 맞춘다) */
+  .bg-stage .bg-say{right:auto;left:50%;top:40%;transform:translate(-50%,-100%);max-width:min(78%,300px);padding:8px 13px;font-size:14px;line-height:1.45;border-radius:14px;z-index:2;pointer-events:none;box-shadow:0 3px 12px rgba(0,0,0,.16)}
+  .bg-stage .bg-say::after{content:"";position:absolute;left:var(--tail,50%);bottom:-8px;margin-left:-8px;border-left:8px solid transparent;border-right:8px solid transparent;border-top:9px solid rgba(248,245,238,.95)}
+  @media (max-width:600px){.bg-stage .bg-say{left:50%;right:auto;top:40%;max-width:min(82%,280px);font-size:13.5px}}
+  /* 버튼마다 붙는 단축키 표시 */
+  .bg-btn kbd.hk{font-size:11px;background:rgba(255,255,255,.22);border-radius:5px;padding:0 5px;margin-left:2px}
+  .bg-btn.ghost kbd.hk{background:rgba(62,91,69,.12)}
+  @media (pointer:coarse){.bg-btn kbd.hk,.bg-sit kbd{display:none}}
+  /* 휴대폰 점프 버튼 (조이스틱을 끝까지 밀면 달린다) */
+  .bg-jump{position:absolute;right:18px;bottom:26px;width:72px;height:72px;border-radius:50%;border:1.5px solid rgba(248,245,238,.85);background:rgba(36,55,43,.55);color:#fff;font:inherit;font-weight:700;font-size:15px;z-index:2}
+  .bg-jump[hidden]{display:none}
+  .bg-stage.hot canvas{cursor:pointer}
+  .bg-stage.drag canvas{cursor:grabbing}
+  /* 12/11 마우스 커서 밑을 따라 뛰는 설이 (홈페이지 전체, 마우스가 있는 화면만) */
+  .seoli-cur{position:fixed;left:0;top:0;width:60px;height:auto;z-index:2147483000;pointer-events:none;opacity:0;transition:opacity .2s;transform-origin:50% 90%;will-change:transform;filter:drop-shadow(0 0 .6px rgba(70,50,30,.9)) drop-shadow(0 0 .6px rgba(70,50,30,.6)) drop-shadow(0 3px 3px rgba(0,0,0,.22))}
+  @media (pointer:fine){
+    html.seoli-cur-on, html.seoli-cur-on body, html.seoli-cur-on *{cursor:default}
+    html.seoli-cur-on :is(a,button,[role=tab],label,summary,select,.cup,.good,.door){cursor:pointer}
+    html.seoli-cur-on :is(input,textarea){cursor:text}
+    html.seoli-cur-on .bg-stage canvas{cursor:grab}
+    html.seoli-cur-on .bg-stage.hot canvas{cursor:pointer}
+    html.seoli-cur-on .bg-stage.drag canvas{cursor:grabbing}
+  }
+  .bg-move{white-space:normal;text-align:center;line-height:1.7;max-width:calc(100% - 24px)}
+  /* 12/11 놀이 중 나가기 버튼 */
+  .bg-g-top{position:relative}
+  .bg-g-x{position:absolute;right:-4px;top:-6px;font:inherit;font-size:12.5px;font-weight:700;min-height:32px;padding:0 10px;border-radius:99px;border:1px solid var(--line,#d8d1bf);background:#fff;color:var(--ink);cursor:pointer}
+  .bg-g-x:hover{background:#f3efe6}
+  .bg-g-x kbd{font:inherit;font-size:11px;background:rgba(62,91,69,.12);border-radius:5px;padding:0 5px;margin-left:2px}
+  @media (pointer:coarse){.bg-g-x kbd{display:none}}
+  .bg-g-top:has(.bg-g-x) span{margin-right:84px}
+
+  /* 12/11(3차) 나가기 버튼: 오른쪽 위 · 놀이 설명 접기 · 배경음악 · 모습 바꾸기 */
+  .bg-stage > .bg-exit{position:absolute;right:12px;top:12px;z-index:5;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:99px;border:0;background:rgba(31,42,36,.86);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+  .bg-stage > .bg-exit:hover{background:rgba(31,42,36,.96)}
+  .bg-stage > .bg-exit:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  .bg-stage > .bg-exit[hidden]{display:none}
+  .bg-stage > .bg-exit kbd{display:inline-block;min-width:22px;padding:1px 5px;border-radius:5px;background:#fff;color:#1f2a24;font:700 11px/16px sans-serif}
+  @media (max-width:600px){.bg-stage > .bg-exit{right:8px;top:8px}}
+  .bg-game .bg-g-how{display:block;width:100%;margin:6px 0 0;padding:0;border:0;background:none;font:inherit;font-size:13px;line-height:1.5;color:inherit;text-align:center;cursor:pointer}
+  .bg-game .bg-g-how .how-mini{display:none}
+  .bg-game .bg-g-how.fold .how-full{display:none}
+  .bg-game .bg-g-how.fold .how-mini{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;background:rgba(62,91,69,.1);color:var(--pine);font-size:12.5px;font-weight:700}
+  .bg-game .bg-g-how .how-mini kbd{display:inline-block;min-width:18px;padding:0 4px;border-radius:4px;background:#fff;color:#1f2a24;font:700 11px/16px sans-serif;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+  .bg-game .bg-g-how:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:8px}
+  .bg-game .bg-g-tip:empty{display:none}
+  .bg-talk button.bgm{font-size:17px;width:38px;padding:0}
+  .bg-talk button.bgm.off{opacity:.5;text-decoration:line-through}
+  .bg-talk button.skin{font-weight:700;color:#8a5a1c;border-color:rgba(201,138,58,.8)}
+  .bg-npc-say + .bg-g-tip kbd, .bg-g-tip kbd{display:inline-block;min-width:18px;padding:0 4px;border-radius:4px;background:#fff;color:#1f2a24;font:700 11px/16px sans-serif;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+
+  /* 12/14(4차) 눈 굴리기 버튼 · 겨울 선물 알림 · 선물 목록 · 눈사람 이름 · 장식 버튼 */
+  .bg-stage > .bg-roll{position:absolute;right:14px;bottom:18px;z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 15px;border-radius:99px;border:1.5px solid rgba(255,255,255,.9);background:rgba(47,74,90,.78);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.16);touch-action:manipulation}
+  .bg-stage > .bg-roll.on{background:#2f6b8a;border-color:#fff}
+  .bg-stage > .bg-roll:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  .bg-stage > .bg-roll[hidden]{display:none}
+  .bg-stage > .bg-roll kbd{display:inline-block;min-width:20px;padding:0 5px;border-radius:5px;background:#fff;color:#1f2a24;font:700 11px/16px sans-serif}
+  @media (pointer:coarse){.bg-stage > .bg-roll{right:12px;bottom:110px;min-height:48px}}
+  .bg-stage > .bg-toast{position:absolute;left:50%;top:60px;transform:translateX(-50%);z-index:6;margin:0;max-width:min(92%,420px);padding:9px 16px;border-radius:14px;background:rgba(36,55,43,.92);color:#fff;font-size:13.5px;line-height:1.5;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.2);pointer-events:none}
+  .bg-stage > .bg-toast[hidden]{display:none}
+  .bg-stage > .bg-toast.on{animation:bgToast .35s ease-out}
+  .bg-stage > .bg-toast b{color:#ffe2a0}
+  @keyframes bgToast{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
+  @media (prefers-reduced-motion:reduce){.bg-stage > .bg-toast.on{animation:none}}
+  @media (max-width:600px){.bg-stage > .bg-toast{top:96px}}
+  .bg-talk button.gifts{font-weight:700;color:#2f4a5a;border-color:rgba(47,74,90,.55)}
+  .bg-game .bg-gifts{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;text-align:left;font-size:13px}
+  .bg-game .bg-gifts li{display:flex;justify-content:space-between;gap:10px;padding:5px 10px;border-radius:9px;background:rgba(0,0,0,.035)}
+  .bg-game .bg-gifts li span{color:var(--muted,#6b6a5e);text-align:right}
+  .bg-game .bg-gifts li.ok{background:rgba(62,91,69,.1)}
+  .bg-game .bg-gifts li.ok b{color:var(--pine,#3e5b45)}
+  .bg-game .bg-sm-name{display:flex;gap:6px;margin-top:8px}
+  .bg-game .bg-sm-name input{flex:1;min-width:0;font:inherit;font-size:14px;padding:8px 10px;border-radius:10px;border:1px solid var(--line,#d8d1bf);background:#fff;color:var(--ink)}
+  .bg-game .bg-sm-name .bg-btn{flex:0 0 auto;padding-left:12px;padding-right:12px}
+  .bg-game .bg-acc{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .bg-game .bg-acc .bg-btn{width:100%;font-size:13.5px;padding-left:6px;padding-right:6px}
+  .bg-game .bg-acc .bg-btn:disabled{opacity:.45}

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>첫 줄 3칸 표지 맞추기 (초안)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --hanji:#F1ECE0; --hanji2:#E6E0D1; --paper:#F8F5EE;
+  --tea:#6F8B5B; --pine:#3E5B45; --deep:#24372B;
+  --ink:#2A2B27; --muted:#6B6A60; --line:#D8D1BF; --seal:#B03A2E;
+  --serif:"Noto Serif KR",serif; --sans:"Noto Sans KR",system-ui,sans-serif;
+}
+body{margin:0;background:#cfc9bb;font-family:var(--sans);color:var(--ink)}
+.note{max-width:1100px;margin:20px auto 0;font-size:15px;line-height:1.65;padding:0 24px}
+.note ol{margin:6px 0 0;padding-left:20px}
+h3{max-width:1100px;margin:26px auto 10px;padding:0 24px;font-size:16px}
+
+/* 표지 한 장: 1080×1440(3:4). --s 로 줄여 보여 줘요 */
+.tile{width:calc(1080px*var(--s));height:calc(1440px*var(--s));position:relative;overflow:hidden;flex:0 0 auto}
+.card{width:1080px;height:1440px;transform:scale(var(--s));transform-origin:0 0;background:var(--hanji);position:relative;overflow:hidden}
+.safe{position:absolute;left:0;right:0;top:45px;height:1350px}
+.ridge{position:absolute;left:0;bottom:0;width:1080px;height:90px}
+
+/* 세 표지 공통 틀 */
+.tag{position:absolute;top:84px;left:90px;font-size:30px;letter-spacing:.2em;color:var(--muted)}
+.seal{position:absolute;top:70px;right:80px;width:86px;height:86px;border:4px solid var(--seal);color:var(--seal);
+  font-family:var(--serif);font-weight:900;font-size:50px;display:grid;place-items:center;border-radius:10px}
+.title{position:absolute;top:160px;left:80px;right:80px;margin:0;text-align:center;font-family:var(--serif);
+  font-size:84px;font-weight:700;line-height:1.28;color:var(--deep)}
+.snowdot{position:absolute;border-radius:50%;background:#fff;opacity:.9}
+.halo{position:absolute;left:50%;transform:translateX(-50%);border-radius:50%;background:var(--paper)}
+.seoli{position:absolute;left:50%;transform:translateX(-50%);mix-blend-mode:multiply}
+.frame{position:absolute;left:50%;transform:translateX(-50%);border-radius:44px;overflow:hidden;box-shadow:0 0 0 10px var(--paper)}
+.frame img{width:100%;height:100%;object-fit:cover;display:block}
+.bottom{position:absolute;left:80px;right:80px;text-align:center;font-family:var(--serif);font-size:42px;font-weight:700;color:var(--pine)}
+.small{position:absolute;left:80px;right:80px;text-align:center;font-size:30px;color:var(--muted)}
+.chips{position:absolute;left:80px;right:80px;display:flex;justify-content:center;gap:22px}
+.chips span{border:3px solid var(--tea);border-radius:999px;padding:14px 34px;font-family:var(--serif);font-size:42px;font-weight:600;color:var(--pine);background:var(--paper)}
+
+/* 프로필 격자 흉내 (휴대폰 폭 390px 기준 한 칸 약 129px, 칸 사이 2px) */
+.phone{width:390px;margin:0 auto;background:#fff;border-radius:28px;padding:18px 0 22px;box-shadow:0 6px 30px rgba(0,0,0,.2)}
+.prof{display:flex;align-items:center;gap:14px;padding:0 16px 14px}
+.prof .av{width:64px;height:64px;border-radius:50%;overflow:hidden;background:var(--hanji);display:grid;place-items:center}
+.prof .av img{width:58px;mix-blend-mode:multiply}
+.prof b{font-size:15px}.prof span{display:block;font-size:12px;color:#666}
+.grid{display:flex;gap:2px}
+.big{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;padding:6px 24px 40px}
+.big .lbl{font-size:13px;font-weight:700;margin-bottom:6px}
+</style>
+</head>
+<body>
+<p class="note"><b>첫 줄 3칸 표지 맞추기 · 초안.</b> 유튜브 썸네일처럼 세 칸이 한 계정으로 보이게 같은 틀을 썼어요.</p>
+<ol class="note">
+  <li>같은 자리: 왼쪽 위 작은 이름표 · 오른쪽 위 茶 도장 · 위쪽 두 줄 제목 (같은 크기) · 가운데 설이 · 바닥 능선</li>
+  <li>같은 색: 한지 바탕, 글은 먹색 · 솔잎색만. 봄눈 점(홈페이지 첫 화면 눈 효과)</li>
+  <li>제목은 세 칸이 서로 다른 말: 겹치면 같은 게시물로 보여요</li>
+  <li>올리는 순서: 카드뉴스 → 릴스 → 이벤트 (마지막에 올린 이벤트가 왼쪽 맨 앞)</li>
+</ol>
+
+<h3>A안 · 칸마다 따로 완성 — 휴대폰 프로필 크기 (한 칸 약 129px)</h3>
+<div class="phone">
+  <div class="prof"><div class="av"><img src="../../../진솔/emoticons/seoli_01.png" alt=""></div><div><b>설이 (계정 이름 미정)</b><span>무등산 숲길 길잡이 · 춘설차 한 잔</span></div></div>
+  <div class="grid" id="small"></div>
+</div>
+
+<h3>A안 · 크게 보기</h3>
+<div class="big" id="big"></div>
+
+<h3>B안 · 줄로 이어지는 피드 — 휴대폰 프로필 크기</h3>
+<p class="note" style="margin-top:0">세 칸에 걸쳐 능선 · 산길 점선 · 봄눈이 이어져요. 칸 하나만 봐도 완성된 그림이라, 한 줄씩 올리면 깨지지 않아요. 왼쪽에서 오른쪽으로 읽으면 <b>걷다가 → 찻방에 들러 → 언제 쉬고 싶어요?</b>로 이어지게 순서를 바꿨어요. 그래서 올리는 순서는 <b>이벤트 → 릴스 → 카드뉴스</b> (이벤트를 가장 먼저 올려 댓글 받을 시간이 가장 길어요).</p>
+<div class="phone">
+  <div class="prof"><div class="av"><img src="../../../진솔/emoticons/seoli_01.png" alt=""></div><div><b>설이 (계정 이름 미정)</b><span>무등산 숲길 길잡이 · 춘설차 한 잔</span></div></div>
+  <div class="grid" id="smallB"></div>
+</div>
+<h3>B안 · 크게 보기 (칸 사이 틈까지 그대로)</h3>
+<div class="big" id="bigB" style="gap:6px"></div>
+
+<script>
+const E = '../../../진솔/emoticons/';
+const ridge = `<svg class="ridge" viewBox="0 0 1080 90" preserveAspectRatio="none">
+  <path d="M0 60 C 220 30, 420 25, 600 48 S 900 64, 1080 36 L1080 90 L0 90 Z" fill="#E6E0D1"/>
+  <path d="M0 60 C 220 30, 420 25, 600 48 S 900 64, 1080 36" fill="none" stroke="#3E5B45" stroke-width="4" opacity=".55"/></svg>`;
+const snow = [[120,330,14],[210,560,10],[940,360,12],[880,600,9],[150,820,11],[960,860,13],[90,1060,9],[990,1080,11]]
+  .map(([x,y,r])=>`<span class="snowdot" style="left:${x}px;top:${y}px;width:${r*2}px;height:${r*2}px"></span>`).join('');
+const head = (tag) => `${snow}<div class="tag">${tag}</div><div class="seal">茶</div>`;
+
+const covers = [
+  { name:'왼쪽 · 이벤트 (마지막에 올림)', html: `${head('설이 이벤트')}
+      <p class="title">요즘 언제 제일<br>쉬고 싶어요?</p>
+      <div class="halo" style="top:430px;width:500px;height:500px"></div>
+      <img class="seoli" src="${E}seoli_22.png" style="top:440px;width:520px" alt="">
+      <div class="chips" style="top:1000px"><span>퇴근길</span><span>일요일 저녁</span><span>지금</span></div>
+      <p class="small" style="top:1140px">댓글로 들려주면 10명에게 설이 이모티콘</p>` },
+  { name:'가운데 · 릴스 표지 (화평 영상)', html: `${head('설이 영상')}
+      <p class="title">설이네 찻방에<br>잠깐 들러요</p>
+      <div class="frame" style="top:430px;width:720px;height:642px"><img src="reel-frame.jpg" alt="찻잎을 든 설이 (영상 한 장면)"></div>
+      <p class="small" style="top:1170px">AI로 만든 영상이에요</p>` },
+  { name:'오른쪽 · 카드뉴스 1장 (먼저 올림)', html: `${head('설이 이야기')}
+      <p class="title">설이 따라 걷다가,<br>춘설차 한 잔</p>
+      <div class="halo" style="top:430px;width:600px;height:600px"></div>
+      <img class="seoli" src="${E}seoli_20.png" style="top:460px;width:600px" alt="">
+      <p class="bottom" style="top:1120px">숲길 · 찻자리 · 설이 이모티콘</p>` }
+];
+
+const card = c => `<div class="card">${ridge}<div class="safe">${c.html}</div></div>`;
+document.getElementById('small').innerHTML = covers.map(c=>`<div class="tile" style="--s:${129/1080}">${card(c)}</div>`).join('');
+document.getElementById('big').innerHTML = covers.map(c=>`<div><div class="lbl">${c.name}</div><div class="tile" style="--s:.3">${card(c)}</div></div>`).join('');
+
+/* ---------- B안: 세 칸에 걸쳐 이어지는 능선 · 산길 · 봄눈 ---------- */
+const W = 3240;
+const longRidge = `<svg style="position:absolute;bottom:0;width:${W}px;height:300px" viewBox="0 0 ${W} 300" preserveAspectRatio="none">
+  <path d="M0 150 C 400 70, 700 60, 1000 120 S 1600 40, 1900 100 S 2500 150, 2800 70 S 3100 60, 3240 90 L3240 300 L0 300 Z" fill="#E6E0D1" opacity=".7"/>
+  <path d="M0 230 C 300 170, 600 180, 900 210 S 1400 150, 1700 190 S 2300 230, 2600 160 S 3000 140, 3240 170 L3240 300 L0 300 Z" fill="#DDD6C4"/>
+  <path d="M0 230 C 300 170, 600 180, 900 210 S 1400 150, 1700 190 S 2300 230, 2600 160 S 3000 140, 3240 170" fill="none" stroke="#3E5B45" stroke-width="4" opacity=".55"/>
+  <path d="M120 270 C 500 240, 800 255, 1100 250 S 1700 225, 2000 235 S 2700 215, 3150 205" fill="none" stroke="#6F8B5B" stroke-width="6" stroke-dasharray="4 20" stroke-linecap="round"/>
+</svg>`;
+const longSnow = [[120,330,14],[460,250,9],[880,600,10],[1230,320,12],[1500,880,9],[1820,280,11],[2010,620,10],[2350,300,13],[2620,840,9],[2950,360,12],[3120,600,10],[700,960,8],[1700,1040,9],[2800,1020,8]]
+  .map(([x,y,r])=>`<span class="snowdot" style="left:${x}px;top:${y}px;width:${r*2}px;height:${r*2}px"></span>`).join('');
+const headB = tag => `<div class="tag">${tag}</div><div class="seal">茶</div>`;
+const coversB = [
+  { name:'왼쪽 · 카드뉴스 1장 (마지막에 올림)', html: `${headB('설이 이야기')}
+      <p class="title">설이 따라 걷다가,<br>춘설차 한 잔</p>
+      <img class="seoli" src="${E}seoli_20.png" style="top:470px;width:600px" alt="">
+      <p class="bottom" style="top:1060px">숲길 · 찻자리 · 설이 이모티콘</p>` },
+  { name:'가운데 · 릴스 표지', html: `${headB('설이 영상')}
+      <p class="title">설이네 찻방에<br>잠깐 들러요</p>
+      <div class="frame" style="top:430px;width:720px;height:642px"><img src="reel-frame.jpg" alt="찻잎을 든 설이 (영상 한 장면)"></div>
+      <p class="small" style="top:1100px">AI로 만든 영상이에요</p>` },
+  { name:'오른쪽 · 이벤트 (가장 먼저 올림)', html: `${headB('설이 이벤트')}
+      <p class="title">요즘 언제 제일<br>쉬고 싶어요?</p>
+      <img class="seoli" src="${E}seoli_22.png" style="top:440px;width:500px" alt="">
+      <div class="chips" style="top:930px"><span>퇴근길</span><span>일요일 저녁</span><span>지금</span></div>
+      <p class="small" style="top:1050px">댓글로 들려주면 10명에게 설이 이모티콘</p>` }
+];
+const cardB = (c,i) => `<div class="card"><div style="position:absolute;left:${-1080*i}px;top:0;width:${W}px;height:1440px">${longRidge}<div style="position:absolute;top:0;left:0">${longSnow}</div></div><div class="safe">${c.html}</div></div>`;
+document.getElementById('smallB').innerHTML = coversB.map((c,i)=>`<div class="tile" style="--s:${129/1080}">${cardB(c,i)}</div>`).join('');
+document.getElementById('bigB').innerHTML = coversB.map((c,i)=>`<div><div class="lbl">${c.name}</div><div class="tile" style="--s:.3">${cardB(c,i)}</div></div>`).join('');
+</script>
+</body>
+</html>

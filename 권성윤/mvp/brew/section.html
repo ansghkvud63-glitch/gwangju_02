@@ -1,0 +1,45 @@
+  <!-- 우려요: 설이네 마루 (3D 찻자리 체험, three.js는 이 탭을 열고 '들어가기'를 누를 때만 불러온다) -->
+  <section id="brew" class="view">
+    <div class="wrap">
+      <div class="brew-head">
+        <p class="brew-kicker">설이네 마루</p>
+        <h2>랜선 티타임,<br>설이네 마루에서 같이 한 잔</h2>
+      </div>
+      <div class="bg-stage" id="bgStage">
+        <canvas id="bgCanvas" aria-label="설이네 마루 3D 화면"></canvas>
+        <div class="bg-cover" id="bgCover">
+          <label class="bg-name" for="bgName">마루에서 쓸 이름
+            <input id="bgName" type="text" maxlength="8" autocomplete="off" spellcheck="false" placeholder="비워 두면 설이 숫자">
+          </label>
+          <small class="bg-name-note">한글 · 영문 · 숫자 8자까지. 실명이나 연락처는 적지 마세요.</small>
+          <button type="button" class="bg-btn big" id="bgStart" disabled>마루로 들어가기</button>
+          <small id="bgLoad">3D 화면이라 처음 여는 데 몇 초 걸려요</small>
+        </div>
+        <p class="bg-say" id="bgSay" hidden></p>
+        <!-- 12/10: 위 설명글 대신 게임 안에서 이끈다. 다음에 갈 곳 위에 표시, 처음 걷는 법은 한 번만 -->
+        <div class="bg-guide" id="bgGuide" hidden><span class="lbl" id="bgGuideTxt"></span><i class="arw" aria-hidden="true"></i></div>
+        <p class="bg-move" id="bgMove" hidden></p>
+        <div class="bg-hud" id="bgHud" hidden><span id="bgCount"></span><span class="bg-leaf" id="bgLeaf" hidden></span><span class="bg-board" id="bgBoard" hidden></span></div>
+        <!-- 12/11 이모지 · 인증샷 · 다 같이 짠 · 소리: 오른쪽 위로 옮김 -->
+        <div class="bg-talk" id="bgTalk" hidden></div>
+        <button type="button" class="bg-jump" id="bgJump" hidden>점프</button>
+        <!-- 12/11(3차) 놀이 · 불멍 중 나가기: 오른쪽 위 (그동안 이모지 · 인증샷 줄은 숨긴다) -->
+        <button type="button" class="bg-exit" id="bgExit" hidden>나가기 <kbd>Esc</kbd></button>
+        <!-- 12/14(4차) 눈 굴리기 (F를 누른 채 걷기 · 휴대폰은 이 버튼으로 켜고 끈다) · 겨울 선물 알림 -->
+        <button type="button" class="bg-roll" id="bgRoll" hidden>⛄ 눈 굴리기</button>
+        <p class="bg-toast" id="bgToast" role="status" hidden></p>
+        <button type="button" class="bg-btn bg-sit" id="bgPlay" hidden></button>
+        <div class="bg-game" id="bgGame" hidden></div>
+        <button type="button" class="bg-btn bg-sit" id="bgSit" hidden>찻상에 앉기 <kbd>E</kbd><kbd>Space</kbd></button>
+        <div class="bg-joy" id="bgJoy" hidden><i></i></div>
+        <div class="bg-panel" id="bgPanel" hidden>
+          <div class="bg-top"><span id="bgStep"></span><button type="button" class="bg-up" id="bgUp">일어나기</button></div>
+          <p class="bg-tip" id="bgTip"></p>
+          <div class="bg-meter" id="bgMeter" hidden><i class="zone" id="bgZone"></i><i class="fill" id="bgFill"></i><i class="needle" id="bgNeedle"></i></div>
+          <div class="bg-acts" id="bgActs"></div>
+        </div>
+      </div>
+      <p class="brew-note">게임 속 단계예요. 실제로 우릴 때는 포장에 적힌 방법을 따라 주세요.</p>
+      <p class="story-back"><a href="#top">← 처음으로</a></p>
+    </div>
+  </section>
