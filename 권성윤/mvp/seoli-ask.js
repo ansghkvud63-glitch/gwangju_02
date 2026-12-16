@@ -1,6 +1,6 @@
-/* 설이에게 물어보기 — 화면 오른쪽 위 버튼 + 대화 창 (문화평/ai/my-feature.md · 교재 D25 p46)
+/* 설이에게 물어보기 — 화면 오른쪽 아래 버튼 + 대화 창 (문화평/ai/my-feature.md · 교재 D25 p46)
  * 팀 MVP(권성윤/mvp)용: 첫 페이지 = 사이트 안내, 모여요(#brew) = 게임 Q&A. 다른 탭에서는 버튼을 숨긴다
- * 버튼은 위쪽 메뉴 줄(.fbar) 바로 아래 오른쪽에서 시작한다
+ * 버튼은 화면 오른쪽 아래에서 시작한다 (12/16 전: 위쪽 메뉴 줄(.fbar) 바로 아래 오른쪽)
  * 12/15: 버튼이나 대화 창 윗줄을 누른 채 끌면 자리를 옮길 수 있다 (옮긴 자리는 이 기기에 기억)
  * 이 파일 하나만 붙이면 동작한다: <script src="seoli-ask.js"></script>
  * - 키는 여기에 없다. 질문은 서버 함수 /api/ask 로만 보낸다
@@ -46,8 +46,10 @@
     ".sa-send{padding:0 16px;border:0;border-radius:10px;background:var(--leaf,#4F6B34);color:var(--paper,#fff);font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}",
     ".sa-send:disabled{opacity:.5;cursor:default}",
     ".sa-note{margin:0;font-size:12px;color:var(--ink-soft,#56605A)}",
-    ".sa-btn,.sa-box{top:var(--sa-top,12px)!important}",
-    ".sa-box{max-height:min(620px,calc(100dvh - var(--sa-top,12px) - 12px))!important}",
+    // 12/16 문화평: 기본 자리를 오른쪽 아래로 (전: 메뉴 줄 바로 아래 오른쪽 → 첫 화면 세로 글씨 "春雪茶"와 본문을 가렸음)
+    ".sa-btn,.sa-box{top:auto!important;bottom:max(16px,env(safe-area-inset-bottom,0px))!important;right:max(16px,env(safe-area-inset-right,0px))!important}",
+    ".sa-box{max-height:min(620px,calc(100dvh - var(--sa-top,12px) - 16px))!important}",   // 대화 창이 위쪽 메뉴 줄은 덮지 않게
+    "@media (max-width:600px){.sa-btn{padding:4px}.sa-btn span{display:none}.sa-btn img{width:48px;height:48px}}",   // 폰에서는 설이 얼굴만 (글자까지 있으면 스크롤할 때 본문을 많이 가림)
     ".sa-modes{display:none!important}",
     ".sa-btn{touch-action:none;-webkit-user-select:none;user-select:none}",
     ".sa-head{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}",
@@ -63,6 +65,7 @@
   btn.type = "button";
   btn.className = "sa-btn";
   btn.setAttribute("aria-haspopup", "dialog");
+  btn.setAttribute("aria-label", "설이에게 물어보기");   // 폰에서 글자를 숨겨도 이름이 남게
   btn.innerHTML = '<img alt="" src="' + IMG + '"><span>설이에게 물어보기</span>';
 
   var box = document.createElement("div");
@@ -121,7 +124,7 @@
 
   // ── 누른 채 끌어서 자리 옮기기 (마우스 · 손가락 모두) ──
   var KEY = "seoliAskPos";
-  var pos = null;            // { x, y } = 버튼 왼쪽 위 자리. 없으면 기본 자리(메뉴 줄 아래 오른쪽)
+  var pos = null;            // { x, y } = 버튼 왼쪽 위 자리. 없으면 기본 자리(오른쪽 아래)
   var moved = false;
   try { pos = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { pos = null; }
   function clamp(el, x, y) {
@@ -136,6 +139,7 @@
     el.style.setProperty("left", c.x + "px", "important");
     el.style.setProperty("top", c.y + "px", "important");
     el.style.setProperty("right", "auto", "important");
+    el.style.setProperty("bottom", "auto", "important");   // 기본 자리(아래 기준)를 풀어야 끈 자리에 그대로 선다
   }
   function apply() {
     if (!pos) { btn.style.cssText = ""; box.style.cssText = ""; return; }

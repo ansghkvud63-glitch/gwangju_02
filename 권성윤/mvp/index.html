@@ -1400,6 +1400,19 @@ footer .ig-foot:hover{color:#fff}
   .lp-art{max-width:180px}
 }
 @media (max-width:420px){.lore-soon{display:none}}
+
+/* 12/16 문화평: 화면 검토 3가지 고침 (문화평/my-check.md) */
+/* 2-1. 맛봐요 티백 상자 칸: 사진 속 상자가 가로로 길어(약 3.2:1) 4:3 칸 위아래가 비었음 → 칸을 5:2로 줄여 상자가 칸을 채우게 */
+#taste .tc-ph:has(img.pkg){aspect-ratio:5/2}
+/* 2-2. 첫 페이지에서 맛봐요 아래 여백 160px + 쉬어요 위 여백 160px이 겹쳐 320px이 비었음 → 첫 페이지에서만 줄임 (따로 열리는 화면은 그대로) */
+body:not(.sub-mode) main > section#taste{padding-bottom:clamp(40px,4.5vw,64px)}
+body:not(.sub-mode) main > section#walk{padding-top:clamp(60px,6.7vw,96px)}
+/* 3. 쉼터 고르기: 고르지 않은 칸이 흐려서(opacity .6) 닫힌 가게처럼 보였음 → 글씨는 또렷하게, 고른 칸은 테두리로만 구분하고 고르지 않은 칸에 "눌러서 보기" */
+.place-tabs .door{opacity:1!important}
+.place-tabs .door[aria-selected=false]{box-shadow:0 0 0 1px var(--line),0 10px 28px rgba(36,55,43,.07)}
+.place-tabs .door .tx::after{content:"보고 있어요";display:block;margin-top:10px;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--muted)}
+.place-tabs .door[aria-selected=false] .tx::after{content:"눌러서 보기";color:var(--jade-d)}
+.place-tabs .door[aria-selected=false]:hover{transform:translateY(-2px)}
 </style>
 <style>
 /* 12/15 성윤: 진솔 F안 첫 화면 (메뉴 · 첫 화면 · 카드 3장). 값은 시안 그대로, 이름만 fbar/fhero/fpaths로 묶음 */
